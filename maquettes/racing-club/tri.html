@@ -100,6 +100,9 @@ header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px
 .btn:hover{transform:translateY(-1px)}
 .btn.gold{background:var(--gold);color:var(--on-gold);box-shadow:0 4px 0 var(--gold-d)}
 .btn.line{border:1px solid var(--line);background:var(--ink3)}
+#auto.on{background:var(--gold);border-color:var(--gold);color:var(--on-gold)}
+#auto.warn{border-color:var(--red-hi);color:var(--red-hi)}
+#auto small{font:600 11px var(--mono);opacity:.85}
 .btn.danger{border:1px solid var(--red);color:var(--danger-txt);background:rgba(167,27,28,.18)}
 .chip{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--ink2);font-weight:700;font-size:13px;white-space:nowrap}
 .chip:hover:not(:disabled){border-color:var(--cream)}
@@ -281,6 +284,7 @@ dialog::backdrop{background:rgba(8,8,8,.88);backdrop-filter:blur(6px)}
     <button class="btn line" id="theme"></button>
     <button class="btn line" id="export" title="Enregistre toutes tes catégories dans un fichier JSON">💾 Enregistrer</button>
     <button class="btn line" id="saveAs" style="display:none" title="Choisir un autre dossier ou un autre nom pour le fichier JSON">Enregistrer sous…</button>
+    <button class="btn line" id="auto" hidden></button>
     <button class="btn line" id="pack" title="Crée un fichier .zip prêt à envoyer : l'outil, les miniatures et ton tri">📦 Créer le paquet</button>
     <button class="btn line" id="importBtn" title="Recharge un fichier enregistré (remplace le tri actuel, annulable)">⬆ Importer</button>
     <input type="file" id="importFile" accept="application/json,.json" hidden>
@@ -470,6 +474,7 @@ function save() {
     localStorage.setItem(KEY, JSON.stringify(S));
     el.textContent = '✓ Enregistré à ' + new Date().toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit', second:'2-digit' });
     el.classList.remove('warn');
+    scheduleAuto();
   } catch (e) {
     el.textContent = '⚠ Non enregistré : exporte ton tri !';
     el.classList.add('warn');
@@ -756,6 +761,8 @@ function download(name, data, type = 'application/json') {
 const canPick = () => typeof window.showSaveFilePicker === 'function';
 const JSON_TYPES = [{ description:'Fichier JSON', accept:{ 'application/json':['.json'] } }];
 let fileHandle = null;
+/* Écriture auto : off (arrêtée) | on | pause (le navigateur redemande l'autorisation) | lost (fichier introuvable) */
+let autoState = 'off', autoAt = '', autoTimer = null, autoBusy = false, autoAgain = false;
 function idbOpen() {
   return new Promise((ok, ko) => {
     const r = indexedDB.open('rc-tri-fichier', 1);
@@ -763,20 +770,21 @@ function idbOpen() {
     r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error);
   });
 }
-async function idbGet() {
+async function idbGet(key = 'handle') {
   try {
     const db = await idbOpen();
-    return await new Promise((ok, ko) => { const q = db.transaction('kv').objectStore('kv').get('handle'); q.onsuccess = () => ok(q.result || null); q.onerror = () => ko(q.error); });
+    return await new Promise((ok, ko) => { const q = db.transaction('kv').objectStore('kv').get(key); q.onsuccess = () => ok(q.result ?? null); q.onerror = () => ko(q.error); });
   } catch (e) { return null; }
 }
-async function idbSet(h) {
+async function idbSet(h, key = 'handle') {
   try {
     const db = await idbOpen();
-    await new Promise((ok, ko) => { const tx = db.transaction('kv', 'readwrite'); h ? tx.objectStore('kv').put(h, 'handle') : tx.objectStore('kv').delete('handle'); tx.oncomplete = ok; tx.onerror = () => ko(tx.error); });
+    await new Promise((ok, ko) => { const tx = db.transaction('kv', 'readwrite'); h ? tx.objectStore('kv').put(h, key) : tx.objectStore('kv').delete(key); tx.oncomplete = ok; tx.onerror = () => ko(tx.error); });
   } catch (e) { /* tant pis : le fichier ne sera simplement pas retenu après fermeture de la page */ }
 }
 function showSaveTarget() {
   $('#export').title = fileHandle ? `Remet à jour le fichier « ${fileHandle.name} »` : 'Enregistre toutes tes catégories dans un fichier JSON';
+  showAuto();
 }
 async function canWrite(h) {
   const o = { mode:'readwrite' };
@@ -813,7 +821,82 @@ async function doExport(choose = false) {
     toast(`Impossible d'écrire à l'endroit choisi : ${name} est dans tes Téléchargements.`, { warn:true });
   }
 }
-if (canPick()) { $('#saveAs').style.display = ''; idbGet().then(h => { if (h && !fileHandle) { fileHandle = h; showSaveTarget(); } }); }
+/* ---------- Écriture automatique dans le fichier choisi (Chrome et Edge) ----------
+   Une fois allumée, chaque changement du tri est réécrit dans le fichier, une demi-seconde après le dernier
+   geste. Elle suit le fichier de « Enregistrer » / « Enregistrer sous… ». Après fermeture de la page, le
+   navigateur peut redemander l'autorisation d'écrire : le bouton passe en pause, un clic la redonne. */
+function showAuto() {
+  const b = $('#auto'); if (!b) return;
+  if (autoState === 'on' && !fileHandle) autoState = 'lost';
+  const n = fileHandle ? esc(fileHandle.name) : '';
+  const v = {
+    off:   ['🔄 Écriture auto', fileHandle ? `Écrit chaque changement du tri dans « ${fileHandle.name} » (« Enregistrer sous… » pour changer de fichier)` : 'Choisis un fichier : chaque changement du tri y sera écrit tout seul', ''],
+    on:    [`🔄 Auto · ${n}${autoAt ? ` <small>${autoAt}</small>` : ''}`, `Chaque changement est écrit dans « ${fileHandle && fileHandle.name} ». Clique pour arrêter l'écriture auto.`, 'on'],
+    pause: ['⏸ Auto en pause', `Le navigateur redemande l'autorisation d'écrire dans « ${fileHandle && fileHandle.name} » : clique pour reprendre.`, 'warn'],
+    lost:  ['⚠ Auto : fichier introuvable', 'Le fichier a été déplacé ou supprimé : clique pour en choisir un autre.', 'warn'],
+  }[autoState];
+  b.innerHTML = v[0]; b.title = v[1]; b.setAttribute('aria-label', v[1]);
+  b.classList.toggle('on', v[2] === 'on'); b.classList.toggle('warn', v[2] === 'warn');
+}
+function scheduleAuto() {
+  if (autoState !== 'on') return;
+  clearTimeout(autoTimer); autoTimer = setTimeout(autoWrite, 500);
+}
+async function autoWrite() {
+  clearTimeout(autoTimer); autoTimer = null;
+  if (autoState !== 'on' || !fileHandle) return;
+  if (autoBusy) { autoAgain = true; return; }         // une écriture à la fois : la suivante repart du tri le plus récent
+  autoBusy = true;
+  try {
+    if (await fileHandle.queryPermission({ mode:'readwrite' }) !== 'granted') { autoState = 'pause'; return; }
+    await writeTo(fileHandle, JSON.stringify(exportData(), null, 2));
+    autoAt = new Date().toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit', second:'2-digit' });
+  } catch (e) {
+    autoState = 'lost';
+    toast(`Écriture auto impossible dans « ${fileHandle.name} ». Ton tri reste gardé dans le navigateur ; clique le bouton rouge pour choisir un fichier.`, { warn:true });
+  } finally {
+    autoBusy = false; showAuto();
+    if (autoAgain) { autoAgain = false; autoWrite(); }
+  }
+}
+async function autoStart() {        // appelée par un clic : le navigateur n'autorise le choix du fichier qu'ainsi
+  try {
+    if (!fileHandle || autoState === 'lost') {
+      const h = await showSaveFilePicker({ suggestedName:'racing-club-tri.json', types:JSON_TYPES });
+      fileHandle = h; idbSet(h);
+    }
+    if (!await canWrite(fileHandle)) { autoState = 'pause'; showAuto(); toast('Autorisation refusée : l\'écriture auto reste en pause.', { warn:true }); return; }
+    autoState = 'on'; idbSet(true, 'auto'); showSaveTarget();
+    await autoWrite();
+    if (autoState === 'on') toast(`Écriture auto allumée : chaque changement est écrit dans « ${fileHandle.name} ».`);
+  } catch (e) {
+    if (e.name !== 'AbortError') toast('Impossible d\'utiliser ce fichier pour l\'écriture auto.', { warn:true });
+  }
+}
+$('#auto').addEventListener('click', () => {
+  if (autoState === 'on') {
+    if (autoTimer) autoWrite();                   // un changement attendait encore : on l'écrit avant d'arrêter
+    autoState = 'off'; autoAt = ''; idbSet(null, 'auto'); showAuto();
+    toast(`Écriture auto arrêtée. « ${fileHandle.name} » garde la dernière version.`);
+    return;
+  }
+  autoStart();
+});
+/* Page cachée ou fermée : écrire tout de suite ce qui attendait */
+addEventListener('visibilitychange', () => { if (document.hidden && autoTimer) autoWrite(); });
+addEventListener('pagehide', () => { if (autoTimer) autoWrite(); });
+if (canPick()) {
+  $('#saveAs').style.display = ''; $('#auto').hidden = false; showAuto();
+  Promise.all([idbGet(), idbGet('auto')]).then(async ([h, on]) => {
+    if (h && !fileHandle) fileHandle = h;
+    if (on && fileHandle) {
+      let ok = false;
+      try { ok = await fileHandle.queryPermission({ mode:'readwrite' }) === 'granted'; } catch (e) {}
+      autoState = ok ? 'on' : 'pause';
+    }
+    showSaveTarget();
+  });
+}
 /* ---------- Créer le paquet à envoyer (un .zip : l'outil + les miniatures + le tri) ---------- */
 const CRC_TAB = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
 function crc32(u8) { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = CRC_TAB[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }

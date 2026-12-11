@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 11/12/2026 16:42:30 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 11/12/2026 16:55:29 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -43,14 +43,14 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → **[ P
 #### DS-001 · Idée · P2 · Maquettes
 **Repenser les catégories de trophées**
 
-GOAT et « la plus belle » se recoupent ; « meilleure réf » entrerait en collision avec « meilleur titre ». Trouver 3 ou 4 catégories nettement distinctes. Maquetté le 11/12 dans v2.html, à faire valider par Guillaume : 3 trophées, un par élément de la miniature (🎨 La plus belle image, 🎣 Le meilleur titre, ❤️ Le plus beau souvenir) ; boutons, Racing Awards, classements et story passés à 3.
+GOAT et « la plus belle » se recoupent ; « meilleure réf » entrerait en collision avec « meilleur titre ». Trouver 3 ou 4 catégories nettement distinctes. Maquetté le 11/12 dans v2.html, à faire valider par Guillaume : 3 trophées, un par élément de la miniature (🎨 La plus belle image, 🎣 Le meilleur titre, ❤️ Le plus beau souvenir) ; boutons, Racing Awards, classements et story passés à 3. Le 11/12, Guillaume ne tranche pas encore la clôture (ni Fait ni Parké) : il veut refaire un brainstorming pour trouver la meilleure version.
 
 <sub>créé le 2026-12-11T10:49:15.757Z · maj 2026-12-11T14:55:00.000Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Facile · Conseillé Haiku 4.5</sub>
 
 #### DS-002 · UI & UX · P2 · Maquettes
 **Hiérarchie entre miniatures : les trophées libres les mettent toutes à égalité**
 
-Guillaume juge que certaines sont meilleures que d'autres. Pistes : GOAT rare (un seul ou quelques-uns par votant), note, ou tier list. Maquetté le 11/12 dans v2.html, à faire valider par Guillaume : ligne « Sur ton podium ? » 🥇🥈🥉 sous les trophées (3 médailles pour toute la collection, une par miniature, une médaille redonnée change de miniature), « Classement général » en points podium ouvert par défaut dans les Racing Awards et dans la fiche, story « Mon podium » ; tier list S/A/B/C en option (bouton sous la frise, toucher puis ranger, ou glisser), sans effet sur le classement.
+Guillaume juge que certaines sont meilleures que d'autres. Pistes : GOAT rare (un seul ou quelques-uns par votant), note, ou tier list. Maquetté le 11/12 dans v2.html, à faire valider par Guillaume : ligne « Sur ton podium ? » 🥇🥈🥉 sous les trophées (3 médailles pour toute la collection, une par miniature, une médaille redonnée change de miniature), « Classement général » en points podium ouvert par défaut dans les Racing Awards et dans la fiche, story « Mon podium » ; tier list S/A/B/C en option (bouton sous la frise, toucher puis ranger, ou glisser), sans effet sur le classement. Le 11/12, Guillaume ne tranche pas encore la clôture (ni Fait ni Parké) : il veut refaire un brainstorming pour trouver la meilleure version.
 
 <sub>créé le 2026-12-11T10:49:15.939Z · maj 2026-12-11T15:20:00.000Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Moyen · Conseillé Sonnet 5.5</sub>
 
@@ -64,6 +64,6 @@ Capture de Guillaume : la story (9:16) est plus haute que la fenêtre, la bande 
 #### DS-004 · Feature · P2 · Maquettes
 **Outil de tri des miniatures (back-office) : grille, catégories, rangement**
 
-Avant de refaire la maquette publique en vote « à la Oscars », Guillaume veut voir toutes ses miniatures et les ranger lui-même dans des catégories qu'il crée. Fait le 11/12 : maquettes/racing-club/tri.html, un seul fichier. Grande grille (format YouTube ou carré, taille réglable, clic = agrandir), catégories à créer, renommer, réordonner, supprimer (emoji + nom + maximum facultatif ; GOAT = 1, une autre miniature remplace la précédente). On choisit une catégorie (ou touche 1 à 9) puis on clique les miniatures ; glisser-déposer possible ; une miniature peut être dans plusieurs catégories. Enregistrement automatique dans le navigateur, export et import JSON. Liste des fichiers écrite dans la page (commentaire en tête pour la régénérer). Vérifié dans le navigateur le 11/12 : création, rangement, maximum, rechargement, renommage, suppression + Annuler, agrandissement + clavier, glisser-déposer, export puis import. À faire valider par Guillaume.
+Avant de refaire la maquette publique en vote « à la Oscars », Guillaume veut voir toutes ses miniatures et les ranger lui-même dans des catégories qu'il crée. Fait le 11/12 : maquettes/racing-club/tri.html, un seul fichier. Grande grille (format YouTube ou carré, taille réglable, clic = agrandir), catégories à créer, renommer, réordonner, supprimer (emoji + nom + maximum facultatif ; GOAT = 1, une autre miniature remplace la précédente). On choisit une catégorie (ou touche 1 à 9) puis on clique les miniatures ; glisser-déposer possible ; une miniature peut être dans plusieurs catégories. Enregistrement automatique dans le navigateur, export et import JSON. Liste des fichiers écrite dans la page (commentaire en tête pour la régénérer). Vérifié dans le navigateur le 11/12 : création, rangement, maximum, rechargement, renommage, suppression + Annuler, agrandissement + clavier, glisser-déposer, export puis import. Essayé par Guillaume le 11/12 : il manquait l'écriture automatique dans un fichier. Ajoutée le 11/12 : bouton « 🔄 Écriture auto » (Chrome et Edge seulement, caché ailleurs) ; on choisit le fichier une fois (ou celui de « Enregistrer »), puis chaque changement y est réécrit une demi-seconde après le dernier geste ; clic pour arrêter ; après fermeture, le navigateur peut redemander l'autorisation (bouton « ⏸ Auto en pause », un clic la redonne) ; fichier déplacé ou supprimé : bouton rouge pour en choisir un autre. Vérifié avec un fichier simulé (le navigateur de Claude ne sait pas écrire de fichier) : allumage, plusieurs changements = une écriture, pause puis reprise, fichier perdu puis reprise, arrêt ; lisible en clair et en sombre. À faire valider par Guillaume dans Chrome ou Edge.
 
 <sub>créé le 2026-12-11T13:55:00.299Z · maj 2026-12-11T16:00:00.000Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Moyen · Conseillé Sonnet 5.5</sub>
