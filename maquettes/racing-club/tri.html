@@ -220,6 +220,8 @@ input[type=range]{accent-color:var(--gold);width:120px}
 .bhead .add{margin-left:auto;font:700 12px var(--text);color:var(--mute);padding:3px 8px;border-radius:999px}
 .bhead .add:hover{color:var(--cream);background:var(--ink3)}
 .bsec .empty{font-size:12px;padding:0 0 2px}
+.bsec.free{margin-top:10px}
+.bsec.free .bhead{border-bottom-style:dashed}
 #board .bgrid{gap:6px}
 #board .pic{border-radius:6px}
 #board .meta{position:absolute;left:5px;right:5px;bottom:5px;padding:0;pointer-events:none}
@@ -640,7 +642,24 @@ function renderBoard() {
         <button class="add" data-addto="${c.id}" title="Ouvre toutes les miniatures pour en ranger ici">+ Ajouter</button></div>
       ${cards ? `<div class="bgrid${sq}">${cards}</div>` : '<p class="empty">Aucune miniature rangée ici pour l\'instant.</p>'}
     </section>`;
-  }).join('') || '<p class="empty">Aucune catégorie : crée-en une avec « + Nouvelle ».</p>';
+  }).join('') + (S.cats.length ? '' : '<p class="empty">Aucune catégorie : crée-en une avec « + Nouvelle ».</p>') + renderFree(sq);
+}
+/* Les miniatures rangées nulle part, à la suite des catégories : on les glisse vers une catégorie pour les ranger,
+   et une miniature glissée ici sort de la catégorie d'où elle vient */
+const freeIds = () => (S.sort === 'desc' ? [...THUMBS].reverse() : THUMBS).filter(t => !S.cats.some(c => c.items.includes(t.id))).map(t => t.id);
+function renderFree(sq) {
+  const ids = freeIds();
+  const cards = ids.map(id => {
+    const t = byId.get(id);
+    return `<div class="card" data-id="${esc(id)}" data-bc="" draggable="true" tabindex="0" role="button" aria-label="Agrandir ${esc(t.label)}">
+      <div class="pic"><img src="${src(imgOf(t, S.format))}" alt="" loading="lazy" decoding="async"></div>
+      <div class="meta"><b>${esc(t.short)}</b><span class="badges"></span></div></div>`;
+  }).join('');
+  return `<section class="bsec free" id="b-free" data-free="1">
+    <div class="bhead"><span class="emo">📥</span><h2>Pas encore rangées</h2><span class="cnt">${ids.length}</span>
+      ${ids.length ? '<button class="add" data-tofree="1" title="Les voir dans la grille, pour les ranger d\'un clic">Voir dans la grille</button>' : ''}</div>
+    ${cards ? `<div class="bgrid${sq}">${cards}</div>` : '<p class="empty">Tout est rangé 🎉</p>'}
+  </section>`;
 }
 function render() {
   renderCats(); updateGrid(); renderBar();
@@ -670,6 +689,7 @@ function toast(msg, { warn = false, undo = null } = {}) {
 /* ---------- Agrandissement ---------- */
 let lbId = null, lbIdx = 0, lbCat = null;     // lbCat : on feuillette une seule catégorie
 function visibleIds() {
+  if (lbCat === 'free') return freeIds();
   const c = lbCat && catById(lbCat);
   if (c) return c.items.filter(id => byId.has(id));
   return $$('#grid .card').filter(el => !el.hidden).sort((a, b) => a.style.order - b.style.order).map(el => el.dataset.id);
@@ -683,7 +703,7 @@ function showLb() {
   const list = visibleIds(), i = list.indexOf(lbId);
   if (i >= 0) lbIdx = i;
   const lc = lbCat && catById(lbCat);
-  $('#lbPos').textContent = (lc ? `${lc.emo} ${lc.name} · ` : '') + (i >= 0 ? `${i + 1} / ${list.length}` : 'retirée');
+  $('#lbPos').textContent = (lc ? `${lc.emo} ${lc.name} · ` : lbCat === 'free' ? '📥 Pas encore rangées · ' : '') +(i >= 0 ? `${i + 1} / ${list.length}` : 'retirée');
   $('#lbCats').innerHTML = S.cats.map((c, k) => {
     const on = c.items.includes(lbId);
     return `<button class="chip" data-lbcat="${c.id}" aria-pressed="${on}">${k < 9 ? `<kbd>${k + 1}</kbd> ` : ''}${esc(c.emo)} ${esc(c.name)} <small>${c.items.length}${c.max ? ' / ' + c.max : ''}</small></button>`;
@@ -1025,13 +1045,14 @@ function showView(v) { S.view = v; commit(); window.scrollTo({ top:0 }); }
 $('#board').addEventListener('click', e => {
   const b = e.target.closest('button');
   if (b?.dataset.addto) { S.active = b.dataset.addto; S.filter = 'all'; return showView('grid'); }
+  if (b?.dataset.tofree) { S.filter = 'free'; return showView('grid'); }
   const card = e.target.closest('.card'); if (!card) return;
   if (b?.dataset.bx) return remove(card.dataset.bc, b.dataset.bx);
-  openLb(card.dataset.id, card.dataset.bc);
+  openLb(card.dataset.id, card.dataset.bc || 'free');
 });
 $('#board').addEventListener('keydown', e => {
   const card = e.target.closest('.card');
-  if (card && e.target === card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openLb(card.dataset.id, card.dataset.bc); }
+  if (card && e.target === card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openLb(card.dataset.id, card.dataset.bc || 'free'); }
 });
 function cardAction(id, zoom) {
   const act = activeCat();
@@ -1141,6 +1162,7 @@ $('#board').addEventListener('dragstart', e => {
 });
 function boardTarget(e) {
   const sec = e.target.closest?.('.bsec'); if (!drag || drag.type !== 'thumb' || !sec) return null;
+  if (sec.dataset.free) return { sec, free:true, can: !!drag.from };     // déposée ici : elle sort de sa catégorie
   const c = catById(sec.dataset.bcat), card = e.target.closest('.card');
   let at = null, after = false;
   if (card) { const r = card.getBoundingClientRect(); after = e.clientX > r.left + r.width / 2; at = c.items.indexOf(card.dataset.id) + (after ? 1 : 0); }
@@ -1151,6 +1173,7 @@ $('#board').addEventListener('dragover', e => {
   const t = boardTarget(e); if (!t) return;
   e.preventDefault();
   $$('#board .ins-before,#board .ins-after').forEach(x => x.classList.remove('ins-before', 'ins-after'));
+  if (t.free) { e.dataTransfer.dropEffect = t.can ? 'move' : 'none'; return; }
   if (t.can && t.card && t.card.dataset.id !== drag.id) t.card.classList.add(t.after ? 'ins-after' : 'ins-before');
   e.dataTransfer.dropEffect = !t.can ? 'none' : drag.from === t.c.id ? 'move' : 'copy';
 });
@@ -1158,6 +1181,7 @@ $('#board').addEventListener('drop', e => {
   const t = boardTarget(e); if (!t) return;
   e.preventDefault();
   const d = drag; drag = null;
+  if (t.free) { if (t.can) { const c = catById(d.from); remove(d.from, d.id); toast(`${labelOf(d.id)} retirée de ${c.emo} ${c.name}.`); } return; }
   if (t.can) add(t.c.id, d.id, t.at);
 });
 document.addEventListener('dragend', () => $$('#board .ins-before,#board .ins-after').forEach(x => x.classList.remove('ins-before', 'ins-after')));
