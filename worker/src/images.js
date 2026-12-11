@@ -13,6 +13,10 @@ export async function servirImage(env, chemin) {
     headers: {
       'Content-Type': 'image/webp',
       'Cache-Control': 'public, max-age=31536000, immutable',
+      // la page recopie les images dans « Partager mon podium » (DS-011) : sans cet en-tête, le navigateur
+      // refuse d'exporter un canvas qui contient une image d'un autre site. Images publiques : « * » suffit,
+      // et la réponse gardée un an reste la même quelle que soit la page qui la demande.
+      'Access-Control-Allow-Origin': '*',
       'X-Content-Type-Options': 'nosniff',
     },
   });

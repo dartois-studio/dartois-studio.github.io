@@ -154,6 +154,7 @@ const im = await fetch(VOTES + '/img/' + a.data.image);
 const octets = Buffer.from(await im.arrayBuffer());
 verifier('le programme des votes sert l\'image, à l\'octet près', im.status === 200 && im.headers.get('content-type') === 'image/webp' && octets.equals(WEBP));
 verifier('… gardée un an par le navigateur', /max-age=31536000/.test(im.headers.get('cache-control') || ''));
+verifier('… et recopiable dans l\'image à partager (CORS « * », DS-011)', im.headers.get('access-control-allow-origin') === '*');
 verifier('le back-office la sert aussi (vignettes)', (await fetch(ADMIN + '/img/' + a.data.image)).status === 200);
 verifier('nom d\'image inconnu ou bizarre : 404', (await fetch(VOTES + '/img/ep901-00000000.webp')).status === 404 && (await fetch(VOTES + '/img/..%2Fwrangler.toml')).status === 404);
 verifier('deuxième ajout du même numéro refusé (409)', (await ajout({})).status === 409);

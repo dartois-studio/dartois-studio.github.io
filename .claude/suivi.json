@@ -165,14 +165,14 @@
       "n": 11,
       "created": "2026-12-11T20:17:33.120Z",
       "title": "Finitions : retirer les mentions de maquette, limiter les votes abusifs",
-      "desc": "Retirer de la page les mentions de maquette (« résultats factices », « votes factices », « maquette v3 »), limiter les votes abusifs côté stockage (nombre de votes par identifiant et par période), vérifier la page en ligne sur ordinateur et téléphone.",
+      "desc": "Retirer de la page les mentions de maquette (« résultats factices », « votes factices », « maquette v3 »), limiter les votes abusifs côté stockage (nombre de votes par identifiant et par période), vérifier la page en ligne sur ordinateur et téléphone. Fait le 11/12 : plus aucune mention de maquette dans la page (titre, pied de page, commentaire, toasts « Maquette : ») ; liens réels vers le portfolio et la chaîne YouTube ; « Partager mon podium » fabrique la vraie image (story, post Instagram, post X), la télécharge, la partage depuis le téléphone, ouvre X avec texte et lien, copie le lien ; page racing-club/ qui renvoie à la page du podcast ; images /img servies avec Access-Control-Allow-Origin « * » (programme des votes à redéployer). Reste : limite des votes par identifiant et période, adresses localhost de ORIGINES en ligne, essai sur téléphone.",
       "type": "UI & UX",
       "dom": "",
       "lot": "L-racing-club-podcast",
       "prio": "P2",
-      "stat": "À faire",
+      "stat": "En cours",
       "captures": [],
-      "updated": "2026-12-11T20:17:33.120Z"
+      "updated": "2026-12-11T22:20:09.446Z"
     }
   ],
   "categories": [
@@ -292,6 +292,10 @@
         {
           "date": "2026-12-11",
           "txt": "Les images des miniatures sont rangées dans la base des votes (D1), choisi par Guillaume (DS-010) : le back-office les y envoie, le programme des votes les sert à la page (adresse /img/…, gardée par le navigateur). Rien de nouveau à ouvrir chez Cloudflare ; chaque image affichée compte dans les 100 000 demandes gratuites par jour du programme (environ 2 500 visites, au-dessus des ~800 permises par les votes). Les 36 images actuelles y sont copiées une fois, par l'import groupé du back-office (une instruction SQL est limitée à 100 Ko, trop peu pour une image). Écartés : Cloudflare R2 (activation avec moyen de paiement), envoi au dépôt GitHub (clé d'écriture sur tout le site confiée au back-office), images à la main (Guillaume ne peut pas ajouter seul)."
+        },
+        {
+          "date": "2026-12-11",
+          "txt": "Finitions de la page, choisies par Guillaume (DS-011) : les boutons « Télécharger l'image » et « Partager depuis mon téléphone » fabriquent la vraie image dans ce lot, plutôt que d'être cachés ; l'adresse courte dartois.studio/racing-club reste imprimée sur les images, une petite page racing-club/ renvoie à racing-club-podcast/ ; « S'abonner » ouvre https://www.youtube.com/@LeRacingClubPodcast avec la fenêtre d'abonnement. L'image est redessinée dans un canvas sans bibliothèque (choix technique de Claude) : un effet ajouté au CSS de l'aperçu est à ajouter aussi à la fonction dessiner()."
         }
       ],
       "reprise": {

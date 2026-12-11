@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maquette v3 — Le championnat des miniatures · Le Racing Club</title>
+<title>Le championnat des miniatures · Le Racing Club</title>
 <link rel="icon" href="../maquettes/racing-club/logos/fav_blason_colors_round.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Permanent+Marker&family=Plus+Jakarta+Sans:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -426,14 +426,14 @@ dialog::backdrop{background:rgba(8,6,6,.85);backdrop-filter:blur(6px)}
 
 <header>
   <a class="brand" href="#jouer"><img src="../maquettes/racing-club/logos/logo_LRC_yellow.svg" alt="Le Racing Club"><span>Le Racing Club<small>Le championnat des miniatures</small></span></a>
-  <a class="hd-studio" href="#" data-toast="Maquette : renvoie vers le portfolio dartois.studio">
+  <a class="hd-studio" href="../">
     <img src="../images/dar-studio_transparent.png" alt="Dartois Studio"><span>Miniatures par<b>Dartois Studio</b></span></a>
   <nav class="links">
     <a href="#jouer">Jouer</a>
     <a href="#classement">Classement</a>
     <a href="#awards">Racing Awards</a>
   </nav>
-  <a class="sub" href="#" data-toast="Maquette : ouvre la chaîne YouTube avec la fenêtre d'abonnement">S'abonner ▶</a>
+  <a class="sub" href="https://www.youtube.com/@LeRacingClubPodcast?sub_confirmation=1" target="_blank" rel="noopener">S'abonner ▶</a>
 </header>
 
 <!-- ================= 1. JOUER : duel → bilan → tes prix ================= -->
@@ -530,14 +530,14 @@ dialog::backdrop{background:rgba(8,6,6,.85);backdrop-filter:blur(6px)}
 <div class="next-ep">
   <img src="../maquettes/racing-club/logos/logo_LRC_yellow.svg" alt="">
   <h2>Un nouvel épisode chaque semaine.<small>Et une nouvelle miniature qui entre dans le championnat : elle joue ses premiers matchs tout de suite. Abonne-toi pour ne pas la rater.</small></h2>
-  <a class="btn gold" href="#" data-toast="Maquette : ouvre la chaîne YouTube avec la fenêtre d'abonnement">S'abonner à la chaîne ▶</a>
+  <a class="btn gold" href="https://www.youtube.com/@LeRacingClubPodcast?sub_confirmation=1" target="_blank" rel="noopener">S'abonner à la chaîne ▶</a>
 </div>
 
 <footer>
   <img src="../maquettes/racing-club/logos/logo_blason_LRC_white.svg" alt="Le Racing Club">
-  <a class="studio" href="#" data-toast="Maquette : renvoie vers le portfolio dartois.studio">
+  <a class="studio" href="../">
     <img src="../images/dar-studio_transparent.png" alt="Dartois Studio">
-    <span>Les miniatures du Racing Club sont réalisées <b>chaque semaine</b> par <b>Dartois Studio</b><small>maquette v3 (duel court), résultats factices</small></span>
+    <span>Les miniatures du Racing Club sont réalisées <b>chaque semaine</b> par <b>Dartois Studio</b></span>
   </a>
 </footer>
 
@@ -583,7 +583,7 @@ dialog::backdrop{background:rgba(8,6,6,.85);backdrop-filter:blur(6px)}
 
 <script>
 /* =====================================================================
-   Maquette v3 — duel court (décisions du lot L-miniatures-racing-club, 11/12/2026)
+   Règles du jeu — duel court (décisions du lot L-miniatures-racing-club, 11/12/2026)
    - 10 duels par visite, « encore 10 » au choix ; sans catégories dans le duel.
    - Chaque miniature joue à peu près le même nombre de matchs ; ensuite des duels entre niveaux proches.
    - « Impossible de choisir » = match nul. Gauche/droite tirées au sort, même format des deux côtés,
@@ -970,16 +970,18 @@ function ajusterAwards(avant){
    les formats ; résolutions à décider). Proposées : story 1080×1920 (9:16), post Instagram 1080×1350
    (4:5, le portrait qui prend le plus de place dans le fil), post X 1600×900 (16:9, affiché en entier). */
 const FORMATS = {
-  story: { name:'image story', res:'1080×1920',
+  story: { name:'image story', res:'1080×1920', w:1080, h:1920,
     txt:"Pour ta story Instagram, Facebook ou WhatsApp. Identifie le podcast : ses auditeurs verront ton podium." },
-  ig:    { name:'image du post Instagram', res:'1080×1350',
+  ig:    { name:'image du post Instagram', res:'1080×1350', w:1080, h:1350,
     txt:"Pour un post Instagram ou Facebook : le format portrait est celui qui prend le plus de place dans le fil." },
-  x:     { name:'image du post X', res:'1600×900',
+  x:     { name:'image du post X', res:'1600×900', w:1600, h:900,
     txt:"Pour un post X (ou Bluesky, LinkedIn) : le format paysage s'affiche en entier dans le fil. Le texte du post est prêt, avec le lien du jeu." },
 };
 let shareFmt = 'story';
 const LOGO = `<img class="sl" src="../maquettes/racing-club/logos/logo_LRC_yellow.svg" alt="">`;
 const CREDIT = `<div class="cr"><img src="../images/dar-studio_transparent.png" alt=""><span>Miniatures réalisées <b>chaque semaine</b> par <b>Dartois Studio</b></span></div>`;
+// l'adresse courte, imprimée sur l'image et copiée : la page racing-club/ renvoie ici (DS-011)
+const LIEN = 'https://dartois.studio/racing-club';
 const URL_BAR = `<div class="url">dartois.studio/<wbr>racing-club</div>`;
 
 function renderShare(fmt){
@@ -1019,15 +1021,157 @@ function renderShare(fmt){
   const F = FORMATS[fmt];
   $('#fmtTxt').textContent = F.txt;
   $('#shareActs').innerHTML = `
-    <button class="btn gold" data-toast="Maquette : télécharge l'${F.name} ${F.res}">⬇ Télécharger l'image</button>
+    <button class="btn gold" data-act="telecharger">⬇ Télécharger l'image</button>
     ${fmt === 'x'
-      ? `<button class="btn line" data-toast="Maquette : ouvre X avec le texte et le lien du jeu prêts ; l'image téléchargée est à joindre">𝕏 Publier sur X</button>`
-      : `<button class="btn line" data-toast="Maquette : sur téléphone, ouvre le menu de partage (Instagram, WhatsApp…) avec l'image prête">↗ Partager depuis mon téléphone</button>`}
-    <button class="btn line" data-toast="Lien copié : dartois.studio/racing-club">↗ Copier le lien du jeu</button>
+      ? `<button class="btn line" data-act="x">𝕏 Publier sur X</button>`
+      : `<button class="btn line" data-act="partager">↗ Partager depuis mon téléphone</button>`}
+    <button class="btn line" data-act="copier">↗ Copier le lien du jeu</button>
     <button class="btn line" onclick="shareDlg.close()">Fermer</button>`;
+  imagePrete = fabriquerImage(fmt);    // prête avant le clic : le partage du téléphone exige un geste récent
+  imagePrete.catch(() => {});          // l'erreur est dite au clic
 }
 $$('.fmts button').forEach(b => b.addEventListener('click', () => renderShare(b.dataset.f)));
 $('#shareBtn').addEventListener('click', () => { renderShare(shareFmt); shareDlg.showModal(); });
+
+/* ---------- L'image à partager (DS-011) ----------
+   L'aperçu est tout en cqw : on le recopie hors écran à la vraie taille (1080 de large…), où chaque morceau
+   prend sa vraie place, puis on le redessine dans un canvas en lisant cette place — fonds, cadres, dégradé,
+   images, textes, médaille penchée ou ombrée. Pas de bibliothèque : l'aperçu n'utilise que ces effets-là ;
+   un effet ajouté à son CSS (bordure pleine, ombre floue…) est à ajouter ici aussi. */
+let imagePrete = null;
+const TEXTE_PARTAGE = 'Mes Racing Awards du championnat des miniatures du Racing Club 🏁';
+
+async function fabriquerImage(fmt){
+  const F = FORMATS[fmt];
+  const hors = document.createElement('div');
+  hors.style.cssText = 'position:fixed;left:-30000px;top:0;pointer-events:none';
+  const s = $('#story').cloneNode(true);
+  s.removeAttribute('id');
+  s.style.width = F.w + 'px'; s.style.height = F.h + 'px';
+  s.style.borderRadius = '0'; s.style.boxShadow = 'none';
+  hors.append(s); document.body.append(hors);
+  try {
+    // la rotation est rendue par le canvas : sans elle, chaque morceau se mesure droit
+    const angles = new Map();
+    for (const el of s.querySelectorAll('*')){
+      const t = getComputedStyle(el).transform;
+      if (t && t !== 'none'){ const [a, b] = t.slice(7, -1).split(',').map(Number); angles.set(el, Math.atan2(b, a)); el.style.transform = 'none'; }
+    }
+    const familles = ['Bowlby One', 'Permanent Marker', 'Plus Jakarta Sans', 'JetBrains Mono'];
+    await Promise.all(familles.map(f => document.fonts.load(`700 20px "${f}"`).catch(() => {})));
+    await Promise.all(familles.map(f => document.fonts.load(`400 20px "${f}"`).catch(() => {})));
+    const images = new Map();
+    await Promise.all([...s.querySelectorAll('img')].map(async el => {
+      const im = new Image(); im.crossOrigin = 'anonymous'; im.src = el.currentSrc || el.src;
+      await im.decode(); images.set(el, im);
+    }));
+    const cv = document.createElement('canvas'); cv.width = F.w; cv.height = F.h;
+    const ctx = cv.getContext('2d');
+    const o = s.getBoundingClientRect();
+    dessiner(ctx, s, o, angles, images);
+    return await new Promise((ok, ko) => cv.toBlob(b => b ? ok(b) : ko(new Error('image vide')), 'image/jpeg', .92));
+  } finally { hors.remove(); }
+}
+
+function dessiner(ctx, el, o, angles, images){
+  const cs = getComputedStyle(el);
+  if (cs.display === 'none' || cs.visibility === 'hidden') return;
+  const r = el.getBoundingClientRect(), x = r.left - o.left, y = r.top - o.top, w = r.width, h = r.height;
+  const px = v => parseFloat(v) || 0;
+  const rayon = v => /%$/.test(v) ? px(v) / 100 * Math.min(w, h) : px(v);
+  const rayons = [cs.borderTopLeftRadius, cs.borderTopRightRadius, cs.borderBottomRightRadius, cs.borderBottomLeftRadius].map(rayon);
+  const forme = (dx = 0, rr = rayons) => { ctx.beginPath(); ctx.roundRect(x - dx, y - dx, w + 2 * dx, h + 2 * dx, rr.map(v => v ? v + dx : 0)); };
+  ctx.save();
+  const angle = angles.get(el);
+  if (angle){ ctx.translate(x + w / 2, y + h / 2); ctx.rotate(angle); ctx.translate(-x - w / 2, -y - h / 2); }
+  const ombre = /drop-shadow\((rgba?\([^)]*\))\s+(\S+)\s+(\S+)\s+(\S+)\)/.exec(cs.filter);
+  if (ombre){ ctx.shadowColor = ombre[1]; ctx.shadowOffsetX = px(ombre[2]); ctx.shadowOffsetY = px(ombre[3]); ctx.shadowBlur = px(ombre[4]); }
+  // le cadre de couleur : une ombre « 0 0 0 épaisseur couleur », sans flou
+  const cadre = /^(rgba?\([^)]*\))\s+0px\s+0px\s+0px\s+(\S+)$/.exec(cs.boxShadow);
+  if (cadre){ forme(px(cadre[2])); ctx.fillStyle = cadre[1]; ctx.fill(); }
+  if (!/rgba\(0, 0, 0, 0\)|transparent/.test(cs.backgroundColor)){ forme(); ctx.fillStyle = cs.backgroundColor; ctx.fill(); }
+  const deg = /^linear-gradient\((.*)\)$/.exec(cs.backgroundImage);
+  if (deg){                                   // dégradé de haut en bas, le seul que l'aperçu emploie
+    const g = ctx.createLinearGradient(0, y, 0, y + h);
+    const arrets = deg[1].split(/,(?![^(]*\))/).map(t => t.trim());
+    arrets.forEach((t, i) => { const m = /^(.*?\))\s*([\d.]+%)?$/.exec(t) || [, t];
+      g.addColorStop(m[2] ? px(m[2]) / 100 : i / (arrets.length - 1), m[1]); });
+    forme(); ctx.fillStyle = g; ctx.fill();
+  }
+  if (cs.borderTopStyle === 'dashed'){
+    const b = px(cs.borderTopWidth);
+    ctx.setLineDash([b * 3, b * 2]); ctx.lineWidth = b; ctx.strokeStyle = cs.borderTopColor;
+    ctx.beginPath(); ctx.roundRect(x + b / 2, y + b / 2, w - b, h - b, rayons.map(v => Math.max(0, v - b / 2))); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  const im = images.get(el);
+  if (im){
+    const p = [cs.paddingTop, cs.paddingRight, cs.paddingBottom, cs.paddingLeft].map(px);
+    const cx = x + p[3], cy = y + p[0], cw = w - p[1] - p[3], ch = h - p[0] - p[2];
+    ctx.save(); forme(); ctx.clip();
+    let sx = 0, sy = 0, sw = im.naturalWidth, sh = im.naturalHeight;
+    if (cs.objectFit === 'cover' && sw && sh){        // recadrer au centre, comme object-fit:cover
+      const k = Math.max(cw / sw, ch / sh); sw = cw / k; sh = ch / k;
+      sx = (im.naturalWidth - sw) / 2; sy = (im.naturalHeight - sh) / 2;
+      ctx.drawImage(im, sx, sy, sw, sh, cx, cy, cw, ch);
+    } else ctx.drawImage(im, cx, cy, cw, ch);
+    ctx.restore();
+  }
+  for (const n of el.childNodes){
+    if (n.nodeType === 1) dessiner(ctx, n, o, angles, images);
+    else if (n.nodeType === 3 && n.textContent.trim()) ecrire(ctx, n, cs, o);
+  }
+  ctx.restore();
+}
+
+// un texte, mot par mot, à la place que la page lui donne (retours à la ligne compris)
+function ecrire(ctx, n, cs, o){
+  ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+  ctx.fillStyle = cs.color; ctx.textBaseline = 'alphabetic';
+  const range = document.createRange(), txt = n.textContent;
+  for (const m of txt.matchAll(/\S+/g)){
+    range.setStart(n, m.index); range.setEnd(n, m.index + m[0].length);
+    const r = range.getClientRects()[0];
+    if (!r) continue;
+    const mot = cs.textTransform === 'uppercase' ? m[0].toLocaleUpperCase('fr') : m[0];
+    const t = ctx.measureText(mot), haut = t.fontBoundingBoxAscent, bas = t.fontBoundingBoxDescent;
+    ctx.fillText(mot, r.left - o.left, r.top - o.top + (r.height - haut - bas) / 2 + haut);
+  }
+}
+
+// les boutons de la fenêtre de partage
+const nomImage = () => `mes-racing-awards-${shareFmt}.jpg`;
+function telecharger(blob){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = nomImage();
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+}
+async function image(){
+  try { return await imagePrete; }
+  catch (e){ console.error(e); toast('Image impossible à créer : réessaie dans un instant'); imagePrete = fabriquerImage(shareFmt); imagePrete.catch(() => {}); return null; }
+}
+$('#shareActs').addEventListener('click', async ev => {
+  const act = ev.target.closest('[data-act]')?.dataset.act;
+  if (act === 'telecharger'){ const b = await image(); if (b){ telecharger(b); toast('Image téléchargée'); } }
+  else if (act === 'x'){
+    // la fenêtre de X s'ouvre tout de suite (sinon le navigateur la bloque) ; X ne prend pas d'image : on la télécharge pour la joindre
+    open('https://x.com/intent/post?' + new URLSearchParams({ text: TEXTE_PARTAGE, url: LIEN }), '_blank', 'noopener');
+    const b = await image(); if (b){ telecharger(b); toast('Image téléchargée : joins-la à ton post'); }
+  }
+  else if (act === 'partager'){
+    const b = await image(); if (!b) return;
+    const f = new File([b], nomImage(), { type: 'image/jpeg' });
+    if (navigator.canShare?.({ files: [f] })){
+      try { await navigator.share({ files: [f], text: TEXTE_PARTAGE + ' ' + LIEN }); }
+      catch (e){ if (e.name === 'NotAllowedError') toast('Image prête : touche encore « Partager »'); }   // AbortError : partage annulé
+    } else { telecharger(b); toast('Partage direct impossible ici : image téléchargée'); }
+  }
+  else if (act === 'copier'){
+    navigator.clipboard.writeText(LIEN).then(() => toast('Lien copié : dartois.studio/racing-club'),
+      () => toast('Copie impossible : dartois.studio/racing-club'));
+  }
+});
 
 /* ---------- 2. Classement général ---------- */
 let showAll = false;
@@ -1087,7 +1231,6 @@ function renderAwards(){
 /* ---------- Divers ---------- */
 let tt;
 function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2600); }
-document.addEventListener('click', ev => { const a = ev.target.closest('[data-toast]'); if (a){ ev.preventDefault(); toast(a.dataset.toast); } });
 shareDlg.addEventListener('click', ev => { if (ev.target === shareDlg) shareDlg.close(); });
 
 /* ---------- Le votant, sans inscription (DS-006) ----------
