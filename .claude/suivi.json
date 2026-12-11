@@ -5,7 +5,7 @@
       "n": 1,
       "created": "2026-12-11T10:49:15.757Z",
       "title": "Repenser les catégories de trophées",
-      "desc": "GOAT et « la plus belle » se recoupent ; « meilleure réf » entrerait en collision avec « meilleur titre ». Trouver 3 ou 4 catégories nettement distinctes. Maquetté le 11/12 dans v2.html, à faire valider par Guillaume : 3 trophées, un par élément de la miniature (🎨 La plus belle image, 🎣 Le meilleur titre, ❤️ Le plus beau souvenir) ; boutons, Racing Awards, classements et story passés à 3. Le 11/12, Guillaume ne tranche pas encore la clôture (ni Fait ni Parké) : il veut refaire un brainstorming pour trouver la meilleure version.",
+      "desc": "GOAT et « la plus belle » se recoupent ; « meilleure réf » entrerait en collision avec « meilleur titre ». Trouver 3 ou 4 catégories nettement distinctes. Maquetté le 11/12 dans v2.html, à faire valider par Guillaume : 3 trophées, un par élément de la miniature (🎨 La plus belle image, 🎣 Le meilleur titre, ❤️ Le plus beau souvenir) ; boutons, Racing Awards, classements et story passés à 3. Le 11/12, Guillaume ne tranche pas encore la clôture (ni Fait ni Parké) : il veut refaire un brainstorming pour trouver la meilleure version. Brainstorming du 11/12 : principe des nominés retenu (voir décisions). Reste ouvert : quelles catégories — Guillaume en veut moins que les 7 de son tri (Coupe de France, seum, réf, titre, belle image, (Pas) Visionnaire, détournement), sans trancher le nombre (pistes : 3, 4 ou 5). Le choix des catégories et des nominés reviendrait sans doute à la rédaction du podcast, avec l'outil de tri (une miniature dans plusieurs catégories possible ; « Créer le paquet » pour le leur envoyer).",
       "type": "Idée",
       "dom": "Maquettes",
       "lot": "L-miniatures-racing-club",
@@ -15,13 +15,13 @@
       "model": "Opus 5.5",
       "difficulty": "Facile",
       "captures": [],
-      "updated": "2026-12-11T14:55:00.000Z"
+      "updated": "2026-12-11T16:22:30.315Z"
     },
     {
       "n": 2,
       "created": "2026-12-11T10:49:15.939Z",
       "title": "Hiérarchie entre miniatures : les trophées libres les mettent toutes à égalité",
-      "desc": "Guillaume juge que certaines sont meilleures que d'autres. Pistes : GOAT rare (un seul ou quelques-uns par votant), note, ou tier list. Maquetté le 11/12 dans v2.html, à faire valider par Guillaume : ligne « Sur ton podium ? » 🥇🥈🥉 sous les trophées (3 médailles pour toute la collection, une par miniature, une médaille redonnée change de miniature), « Classement général » en points podium ouvert par défaut dans les Racing Awards et dans la fiche, story « Mon podium » ; tier list S/A/B/C en option (bouton sous la frise, toucher puis ranger, ou glisser), sans effet sur le classement. Le 11/12, Guillaume ne tranche pas encore la clôture (ni Fait ni Parké) : il veut refaire un brainstorming pour trouver la meilleure version.",
+      "desc": "Guillaume juge que certaines sont meilleures que d'autres. Pistes : GOAT rare (un seul ou quelques-uns par votant), note, ou tier list. Maquetté le 11/12 dans v2.html, à faire valider par Guillaume : ligne « Sur ton podium ? » 🥇🥈🥉 sous les trophées (3 médailles pour toute la collection, une par miniature, une médaille redonnée change de miniature), « Classement général » en points podium ouvert par défaut dans les Racing Awards et dans la fiche, story « Mon podium » ; tier list S/A/B/C en option (bouton sous la frise, toucher puis ranger, ou glisser), sans effet sur le classement. Le 11/12, Guillaume ne tranche pas encore la clôture (ni Fait ni Parké) : il veut refaire un brainstorming pour trouver la meilleure version. Brainstorming du 11/12 : réglé par le principe des nominés — un gagnant par catégorie, puis une finale entre les gagnants de l'auditeur pour son GOAT (voir décisions). Le podium 🥇🥈🥉 et la tier list de v2 ne sont pas repris.",
       "type": "UI & UX",
       "dom": "Maquettes",
       "lot": "L-miniatures-racing-club",
@@ -31,7 +31,7 @@
       "model": "Opus 5.5",
       "difficulty": "Moyen",
       "captures": [],
-      "updated": "2026-12-11T15:20:00.000Z"
+      "updated": "2026-12-11T16:22:30.315Z"
     },
     {
       "n": 3,
@@ -120,6 +120,10 @@
         {
           "date": "2026-12-11",
           "txt": "Les maquettes peuvent être en ligne, choisi par Guillaume : intégrer la PR du lot les publie sur dartois.studio/maquettes/racing-club/ (images en WebP). Remplace le « restent hors du site en ligne » de la décision sur les images PNG. Les fichiers d'essai de maquettes/ (JSON et paquet zip de l'outil de tri) restent sur le disque, ignorés par git : Guillaume n'a pas fini de s'en servir."
+        },
+        {
+          "date": "2026-12-11",
+          "txt": "Brainstorming DS-001/DS-002, choisi par Guillaume : le vote public se fait par « nominés », à la manière des Oscars — un écran par catégorie, l'auditeur choisit 1 miniature parmi les nominés de la catégorie, puis passe à la suivante ; à la fin, ses gagnants de chaque catégorie s'affrontent en finale et il en garde un seul, son GOAT. La hiérarchie (DS-002) en découle : un gagnant par catégorie, un seul GOAT au-dessus. Une miniature peut être nominée dans plusieurs catégories (sinon une miniature forte à la fois en image et en titre serait éliminée de l'une des deux). Écartés : toutes les miniatures en concurrence dans chaque catégorie (36 à départager à chaque fois), la tier list seule, un GOAT choisi parmi les 36."
         }
       ],
       "reprise": {
