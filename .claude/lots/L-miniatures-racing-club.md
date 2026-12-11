@@ -1,6 +1,6 @@
 # L-miniatures-racing-club · Miniatures Racing Club
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 11/12/2026 17:38. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 11/12/2026 17:39. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
 _En cours · Moyen · branche `lot/miniatures-racing-club` · PR #1 (ouverte) · 4 ticket(s) ouvert(s) · 0 % fait (0/6 points)_
 
@@ -8,8 +8,8 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → **[ P
 
 ## Reprise (2026-12-11)
 
-- **Arrêt** — tri.html (DS-004) : écriture auto dans un fichier choisi (cfe6e0f, Chrome/Edge, testée avec un fichier simulé) et section « 📥 Pas encore rangées » en bas de la vue Par catégorie (1fc1ffc, testée). Rangés en local, pas envoyés. DS-003 reconfirmé validé par Guillaume. DS-001/DS-002 : clôture pas tranchée, Guillaume veut refaire un brainstorming. Son tri à jour : maquettes/racing-club-tri-2026-12-11.json.
-- **Reste** — 1) Premier geste : refaire tri.html en deux colonnes, vignettes à gauche, catégories à droite, la colonne des catégories la plus large (demande de Guillaume, pas commencée). 2) Envoyer (push) les commits sur la PR #1, avec son accord. 3) Faire valider DS-004 dans Chrome ou Edge. 4) Brainstorming DS-001/DS-002, puis maquette publique en vote à la Oscars. 5) Clôture : dernier commit de la PR #1 (tickets à Fait avec codedWith, model, difficulty), puis retirer le brouillon.
+- **Arrêt** — tri.html (DS-004) refait en deux colonnes à glisser-déposer, validé par Guillaume, envoyé sur la PR #1 (e2125c1). Brainstorming DS-001/DS-002 fait, inscrit en décisions : duel court (10 duels par visite, duels de tous additionnés = classement, GOAT, podium) et Racing Awards à part ; règles du duel retenues. 4 commits du suivi rangés en local, pas envoyés (e25a806, f62d387, f0ea08f, a80c4b3).
+- **Reste** — 1) Envoyer (push) les 4 commits sur la PR #1, avec l'accord de Guillaume. 2) Premier vrai geste : maquetter le duel court et le classement en championnat selon les décisions du lot (nouvelle page dans maquettes/racing-club/), Racing Awards à part avec les catégories du tri actuel en attendant la rédaction. 3) Faire valider la maquette, puis trancher la clôture de DS-001 (catégories : moins de 7, nombre ouvert, choix sans doute par la rédaction) et DS-002. 4) Clôture : dernier commit de la PR #1 (tickets à Fait avec codedWith, model, difficulty).
 
 ## But
 
