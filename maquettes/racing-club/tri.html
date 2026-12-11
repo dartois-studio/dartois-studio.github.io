@@ -109,131 +109,97 @@ header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px
 .chip[aria-pressed="true"]{background:var(--gold);color:var(--on-gold);border-color:var(--gold)}
 .chip small{font:700 11px var(--mono);opacity:.75}
 
-/* ---------- Mise en page ---------- */
-.app{display:grid;grid-template-columns:minmax(320px,380px) 1fr;gap:clamp(16px,2.2vw,28px);padding:20px var(--pad) 80px;align-items:start}
-aside{position:sticky;top:80px;max-height:calc(100vh - 96px);overflow:auto;padding-right:4px;scrollbar-width:thin}
-@media (max-width:900px){.app{grid-template-columns:1fr}aside{position:static;max-height:none}}
-/* Vue « Par catégorie » avec la colonne de gauche masquée */
-.board.noside .app{grid-template-columns:1fr}
-.board.noside aside{display:none}
-.kicker{margin:0 0 8px;font:700 12px var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
-h1{margin:0 0 4px;font:clamp(26px,3vw,40px)/.95 var(--display);text-transform:uppercase}
-h1 em{font-style:normal;color:var(--accent)}
+/* ---------- Mise en page : deux colonnes côte à côte, chacune défile seule ----------
+   Gauche : toutes les miniatures. Droite : les catégories (la plus large par défaut).
+   La séparation se glisse ; la largeur choisie est gardée (S.split, en % de la largeur). */
+body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.app{flex:1;min-height:0;display:grid;grid-template-columns:var(--split,36%) 16px minmax(0,1fr)}
+.col{min-height:0;overflow:auto;scrollbar-width:thin;padding:0 6px 60px var(--pad)}
+#right{padding:0 var(--pad) 60px 6px}
+#left{transition:background .15s,box-shadow .15s}
+#left.drop-out{background:var(--drop-no);box-shadow:inset 0 0 0 3px var(--red-hi)}
+.split{position:relative;cursor:col-resize;touch-action:none}
+.split::before{content:'';position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--line);transform:translateX(-50%);transition:width .15s,background .15s}
+.split::after{content:'⋮';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:16px;height:52px;border-radius:999px;
+  background:var(--ink3);border:1px solid var(--line);display:grid;place-items:center;color:var(--mute);font-weight:800;font-size:15px}
+.split:hover::before,.split.on::before,.split:focus-visible::before{width:3px;background:var(--gold)}
+.split:hover::after,.split.on::after{border-color:var(--gold);color:var(--cream)}
+.split:focus-visible{outline:none}
+body.resizing{cursor:col-resize;user-select:none}
+body.resizing .col{pointer-events:none}
+@media (max-width:900px){body{height:auto;overflow:visible}.app{display:block}.split{display:none}.col,#right{overflow:visible;padding:0 var(--pad) 40px}}
 
-/* ---------- Catégories (colonne de gauche) : une liste, pas des boîtes ---------- */
-.side-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
-.side-top h2{margin:0;font:18px var(--display);text-transform:uppercase}
-#cats{display:flex;flex-direction:column;border-top:1px solid var(--line)}
-.cat{padding:4px 0 8px 8px;border-bottom:1px solid var(--line);box-shadow:inset 3px 0 0 transparent;transition:box-shadow .2s,background .2s,transform .2s}
-.cat.on{box-shadow:inset 4px 0 0 var(--gold)}
-.cat.drop-ok{background:var(--drop-ok);box-shadow:inset 4px 0 0 var(--gold)}
-.cat.drop-no{background:var(--drop-no);box-shadow:inset 4px 0 0 var(--red-hi)}
-.cat.drop-before{box-shadow:0 -3px 0 var(--gold)}
-.cat.drop-after{box-shadow:0 3px 0 var(--gold)}
-.cat.shake{animation:shake .4s}
-@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
-.cat-head{display:flex;align-items:center;gap:4px}
-.grip{cursor:grab;color:var(--mute);font-size:16px;padding:6px 2px;user-select:none}
-.grip:active{cursor:grabbing}
-.pick{flex:1;display:flex;align-items:center;gap:10px;min-width:0;padding:6px 8px;border-radius:8px;text-align:left}
-.pick:hover{background:var(--ink3)}
-.pick .emo{font-size:20px;line-height:1}
-.pick .nm{flex:1;min-width:0;font-weight:800;font-size:15px;line-height:1.2;overflow-wrap:anywhere}
-.cat.on .pick .nm{color:var(--accent)}
-.pick .cnt{flex:none;font:700 12px var(--mono);padding:3px 8px;border-radius:999px;background:var(--ink3);color:var(--cream)}
-.cat.full .pick .cnt{background:var(--red);color:#fff}
-.cat.on .pick .cnt{background:var(--gold);color:var(--on-gold)}
-.tools{display:flex;gap:2px}
-.ic{width:27px;height:30px;border-radius:8px;font-size:14px;font-weight:800;color:var(--mute)}
-.ic:hover:not(:disabled){background:var(--ink3);color:var(--cream)}
-.strip{display:flex;flex-wrap:wrap;gap:4px;padding:4px 8px 0;min-height:26px}
-.empty{margin:0;font-size:12px;color:var(--mute);padding:2px 0 4px}
-.mini{position:relative;width:74px;aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:var(--ink3);cursor:grab}
-.strip.sq .mini{width:52px;aspect-ratio:1}
-.mini img{width:100%;height:100%;object-fit:cover;pointer-events:none}
-.mini .x{position:absolute;top:2px;right:2px;width:20px;height:20px;border-radius:50%;background:var(--over);color:#fff;font-size:14px;line-height:1;opacity:0;transition:opacity .15s}
-.mini:hover .x,.mini .x:focus-visible{opacity:1}
-@media (hover:none){.mini .x{opacity:1}}
-.mini.ins-before{box-shadow:-4px 0 0 var(--gold)}
-.mini.ins-after{box-shadow:4px 0 0 var(--gold)}
-.mini.gone{display:grid;place-items:center;font:700 9px/1.2 var(--mono);color:var(--mute);text-align:center;border:1px dashed var(--line)}
-.side-foot{margin-top:16px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
-.linkbtn{font-size:12px;color:var(--mute);text-decoration:underline;text-underline-offset:3px;padding:2px 0}
-.linkbtn:hover{color:var(--cream)}
-
-/* ---------- Barre au-dessus de la grille ---------- */
-.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0 10px}
-.group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+/* ---------- Haut de chaque colonne (reste visible quand on fait défiler) ---------- */
+.col-top{position:sticky;top:0;z-index:5;padding:12px 0 10px;margin-bottom:12px;background:var(--glass);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.col-title{display:flex;align-items:center;gap:10px;margin-bottom:8px;min-height:40px}
+.col-title h2{margin:0;font:18px var(--display);text-transform:uppercase}
+.col-title .n{font:700 12px var(--mono);color:var(--mute)}
+.col-title .btn{margin-left:auto}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.group{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .group > span{font:700 11px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin-right:2px}
-input[type=range]{accent-color:var(--gold);width:120px}
-/* Barre d'explication : une bande, pas une boîte (fond pour rester lisible quand elle colle en haut) */
-.mode{position:sticky;top:65px;z-index:10;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0 8px 12px;margin-bottom:12px;
-  background:var(--glass);backdrop-filter:blur(10px);box-shadow:inset 3px 0 0 var(--line);font-size:14px}
-.mode b{font-weight:800}
-.mode .emo{font-size:18px}
-.ranging .mode{box-shadow:inset 4px 0 0 var(--gold)}
-.mode .btn{margin-left:auto;padding:6px 14px;font-size:13px}
+.col .chip{padding:6px 11px;font-size:12px}
+input[type=range]{accent-color:var(--gold);width:110px}
+.help{margin:8px 0 0;font-size:12px;line-height:1.45;color:var(--mute)}
+.help b{color:var(--cream)}
+.out-hint{margin:8px 0 0;padding:8px 12px;border-radius:8px;background:var(--red-hi);color:#fff;font-weight:800;font-size:13px}
 
-/* ---------- Grille des miniatures : l'image seule, le libellé dessous sans fond ---------- */
-#grid,.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(var(--size),100%),1fr));gap:14px}
-.card{position:relative;cursor:zoom-in;transition:transform .15s,opacity .2s}
+/* ---------- Une miniature (à gauche comme dans les catégories) ---------- */
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(var(--lsize,150px),100%),1fr));gap:10px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(var(--csize,150px),100%),1fr));gap:6px}
+.card{position:relative;cursor:grab;user-select:none;transition:transform .15s,opacity .2s}
+.card:active{cursor:grabbing}
 .card[hidden]{display:none}
-.ranging #grid .card{cursor:pointer}
-.card.blocked{opacity:.4}
-.card.pop{animation:pop .3s}
-@keyframes pop{50%{transform:scale(.97)}}
-.pic{position:relative;aspect-ratio:16/9;background:var(--ink3);border-radius:10px;overflow:hidden;transition:box-shadow .15s}
+.card.dragging{opacity:.3}
+.card.pop{animation:pop .45s}
+@keyframes pop{0%{transform:scale(.88)}60%{transform:scale(1.04)}}
+.pic{position:relative;aspect-ratio:16/9;background:var(--ink3);border-radius:8px;overflow:hidden;transition:box-shadow .15s}
+.sq .pic{aspect-ratio:1}
+.cgrid .pic{border-radius:6px}
+.pic img{width:100%;height:100%;object-fit:cover;pointer-events:none}
 .card:hover .pic{box-shadow:0 0 0 2px var(--hover-line)}
-.card.in .pic{box-shadow:0 0 0 3px var(--gold)}
-#grid.sq .pic,.bgrid.sq .pic{aspect-ratio:1}
-.pic img{width:100%;height:100%;object-fit:cover}
-.tick{position:absolute;top:8px;left:8px;width:40px;height:40px;border-radius:50%;background:var(--gold);display:none;place-items:center;font-size:22px;box-shadow:0 4px 12px rgba(0,0,0,.5)}
-.card.in .tick{display:grid}
-.zoom{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;background:var(--over);color:#fff;font-size:18px;font-weight:800;opacity:0;transition:opacity .15s;backdrop-filter:blur(4px)}
-.card:hover .zoom,.zoom:focus-visible{opacity:1}
-@media (hover:none){.zoom{opacity:1}}
-.ranging #grid .card:hover .pic::after{content:attr(data-hint);position:absolute;left:50%;bottom:10px;transform:translateX(-50%);padding:6px 12px;border-radius:999px;
-  background:var(--over);color:#fff;font-weight:800;font-size:13px;white-space:nowrap}
-.nosq{display:none;position:absolute;left:8px;bottom:8px;padding:3px 8px;border-radius:6px;background:var(--over);font:700 11px var(--mono);color:#d8d0c8}
+.lab{position:absolute;left:5px;bottom:5px;padding:1px 6px;border-radius:4px;background:var(--over);color:#fff;font:700 11px var(--mono);pointer-events:none}
+.badges{position:absolute;right:5px;bottom:5px;display:flex;gap:2px;font-size:13px;padding:1px 4px;border-radius:4px;background:var(--over);pointer-events:none}
+.badges:empty{display:none}
+.nosq{display:none;position:absolute;left:5px;top:5px;padding:2px 6px;border-radius:4px;background:var(--over);font:700 10px var(--mono);color:#d8d0c8}
 #grid.sq .nosq{display:block}
-.meta{display:flex;align-items:center;gap:8px;padding:6px 2px 0}
-.meta b{font:800 14px var(--text)}
-.badges{margin-left:auto;display:flex;gap:3px;font-size:16px}
-.badges span{opacity:.85}
-.badges .hi{opacity:1;filter:drop-shadow(0 0 4px rgba(246,212,12,.8))}
-#gridEmpty{color:var(--mute);padding:30px 0}
-
-/* ---------- Vue « Par catégorie » : le plus d'images possible ----------
-   Pas de cadre : un titre sur une ligne + un filet ; les images serrées ; « Ép. N » posé sur l'image. */
-.board main > .kicker,.board main > h1{display:none}
-.board .bar{margin-top:0}
-.board .mode{position:static;padding:0 0 0 2px;margin:-4px 0 8px;background:none;backdrop-filter:none;box-shadow:none;font-size:12px;color:var(--mute)}
-#board{display:flex;flex-direction:column;gap:12px}
-.bsec{scroll-margin-top:72px}
-.bhead{display:flex;align-items:center;gap:8px;padding:0 0 4px;margin-bottom:6px;border-bottom:1px solid var(--line)}
-.bsec.on .bhead{border-bottom:2px solid var(--gold)}
-.bhead .emo{font-size:18px;line-height:1}
-.bhead h2{margin:0;font:16px/1.1 var(--display);text-transform:uppercase}
-.bsec.on .bhead h2{color:var(--accent)}
-.bhead .cnt{font:700 11px var(--mono);padding:2px 7px;border-radius:999px;background:var(--ink3);color:var(--cream)}
-.bsec.full .bhead .cnt{background:var(--red);color:#fff}
-.bhead .add{margin-left:auto;font:700 12px var(--text);color:var(--mute);padding:3px 8px;border-radius:999px}
-.bhead .add:hover{color:var(--cream);background:var(--ink3)}
-.bsec .empty{font-size:12px;padding:0 0 2px}
-.bsec.free{margin-top:10px}
-.bsec.free .bhead{border-bottom-style:dashed}
-#board .bgrid{gap:6px}
-#board .pic{border-radius:6px}
-#board .meta{position:absolute;left:5px;right:5px;bottom:5px;padding:0;pointer-events:none}
-#board .meta b{padding:1px 6px;border-radius:4px;background:var(--over);color:#fff;font:700 11px var(--mono)}
-#board .badges{font-size:13px;padding:1px 4px;border-radius:4px;background:var(--over)}
-#board .badges:empty{display:none}
-.rank{position:absolute;top:5px;left:5px;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:var(--gold);color:var(--on-gold);display:grid;place-items:center;font:800 13px var(--mono);box-shadow:0 2px 8px rgba(0,0,0,.5)}
-.bx{position:absolute;top:5px;right:5px;width:28px;height:28px;border-radius:50%;background:var(--over);color:#fff;font-size:17px;opacity:0;transition:opacity .15s;backdrop-filter:blur(4px)}
+.rank{position:absolute;top:5px;left:5px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--gold);color:var(--on-gold);display:grid;place-items:center;font:800 12px var(--mono);box-shadow:0 2px 8px rgba(0,0,0,.5);pointer-events:none}
+.bx{position:absolute;top:5px;right:5px;width:26px;height:26px;border-radius:50%;background:var(--over);color:#fff;font-size:16px;opacity:0;transition:opacity .15s;backdrop-filter:blur(4px)}
 .card:hover .bx,.bx:focus-visible{opacity:1}
 @media (hover:none){.bx{opacity:1}}
-.bgrid .card.ins-before .pic{box-shadow:-5px 0 0 var(--gold)}
-.bgrid .card.ins-after .pic{box-shadow:5px 0 0 var(--gold)}
+.card.ins-before .pic{box-shadow:-5px 0 0 var(--gold)}
+.card.ins-after .pic{box-shadow:5px 0 0 var(--gold)}
+.card.gone{cursor:default}
+.card.gone .pic{display:grid;place-items:center;border:1px dashed var(--line);font:700 10px/1.2 var(--mono);color:var(--mute);text-align:center}
+#gridEmpty{color:var(--mute);padding:30px 0;margin:0}
+
+/* ---------- Catégories (colonne de droite) : un titre, un filet, les miniatures serrées ----------
+   Pendant qu'on glisse une miniature, chaque catégorie se dessine en pointillés : on voit où la lâcher. */
+#cats{display:flex;flex-direction:column;gap:10px}
+.cat{padding:4px 8px 10px;border:2px dashed transparent;border-radius:12px;transition:background .15s,border-color .15s,box-shadow .15s}
+body.dragging-thumb .cat{border-color:var(--line)}
+.cat.drop-ok{background:var(--drop-ok);border-color:var(--gold)}
+.cat.drop-no{background:var(--drop-no);border-color:var(--red-hi)}
+.cat.drop-before{box-shadow:0 -4px 0 var(--gold)}
+.cat.drop-after{box-shadow:0 4px 0 var(--gold)}
+.cat.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.cat-head{user-select:none;display:flex;align-items:center;gap:8px;padding:0 0 5px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.grip{cursor:grab;color:var(--mute);font-size:16px;padding:4px 2px;user-select:none}
+.grip:active{cursor:grabbing}
+.cat-head .emo{font-size:18px;line-height:1}
+.cat-head h3{margin:0;min-width:0;font:16px/1.1 var(--display);text-transform:uppercase;overflow-wrap:anywhere}
+.cnt{flex:none;font:700 11px var(--mono);padding:2px 7px;border-radius:999px;background:var(--ink3);color:var(--cream)}
+.cat.full .cnt{background:var(--red);color:#fff}
+.tools{margin-left:auto;display:flex;gap:2px;opacity:.35;transition:opacity .15s}
+.cat-head:hover .tools,.tools:focus-within{opacity:1}
+@media (hover:none){.tools{opacity:1}}
+.ic{width:27px;height:28px;border-radius:8px;font-size:14px;font-weight:800;color:var(--mute)}
+.ic:hover:not(:disabled){background:var(--ink3);color:var(--cream)}
+.drop-here{margin:0;padding:16px 12px;border:1px dashed var(--line);border-radius:8px;text-align:center;font-size:13px;color:var(--mute)}
+.side-foot{margin-top:20px}
+.linkbtn{font-size:12px;color:var(--mute);text-decoration:underline;text-underline-offset:3px;padding:2px 0}
+.linkbtn:hover{color:var(--cream)}
 
 /* ---------- Agrandissement ---------- */
 dialog{border:0;padding:0;background:none;color:inherit}
@@ -293,44 +259,42 @@ dialog::backdrop{background:rgba(8,8,8,.88);backdrop-filter:blur(6px)}
   </div>
 </header>
 
-<div class="app">
-  <aside>
-    <div class="side-top">
-      <h2>Catégories</h2>
-      <button class="btn gold" id="newCat">+ Nouvelle</button>
+<div class="app" id="app">
+  <section class="col" id="left" aria-label="Toutes les miniatures">
+    <div class="col-top">
+      <div class="col-title"><h2>Miniatures</h2><span class="n"><span id="nbAll">0</span> épisodes</span></div>
+      <div class="bar" id="leftBar">
+        <div class="group" id="filters"></div>
+        <div class="group"><span>Ordre</span>
+          <button class="chip" data-sort="asc" title="Plus anciennes d'abord">Anciennes</button>
+          <button class="chip" data-sort="desc" title="Plus récentes d'abord">Récentes</button>
+        </div>
+        <div class="group"><span>Format</span>
+          <button class="chip" data-fmt="yt">▭ YouTube</button>
+          <button class="chip" data-fmt="sq">◻ Carré</button>
+        </div>
+        <div class="group"><span>Taille</span><input type="range" id="lsize" min="100" max="480" step="10" aria-label="Taille des miniatures de gauche"></div>
+      </div>
+      <p class="out-hint" id="outHint" hidden></p>
+    </div>
+    <div id="grid"></div>
+    <p id="gridEmpty" hidden>Tout est rangé 🎉</p>
+  </section>
+
+  <div class="split" id="split" role="separator" aria-orientation="vertical" aria-valuemin="20" aria-valuemax="65" tabindex="0"
+       aria-label="Largeur des deux colonnes" title="Glisser pour changer la largeur des colonnes · double-clic : revenir au réglage de départ"></div>
+
+  <section class="col" id="right" aria-label="Catégories">
+    <div class="col-top">
+      <div class="col-title"><h2>Catégories</h2><span class="n" id="nbIn"></span><button class="btn gold" id="newCat">+ Nouvelle</button></div>
+      <div class="bar">
+        <div class="group"><span>Taille</span><input type="range" id="csize" min="80" max="360" step="10" aria-label="Taille des miniatures dans les catégories"></div>
+      </div>
+      <p class="help"><b>Glisse</b> une miniature de gauche sur une catégorie pour l'y ranger · d'une catégorie à une autre pour la <b>déplacer</b> · vers la gauche pour la <b>retirer</b> · <b>clic</b> = agrandir · <span aria-hidden="true">⠿</span> = changer l'ordre des catégories.</p>
     </div>
     <div id="cats"></div>
-    <div class="side-foot">
-      <p class="hint">Touches <kbd>1</kbd> à <kbd>9</kbd> : choisir une catégorie. <kbd>Échap</kbd> : arrêter de ranger.<br>Glisse <span aria-hidden="true">⠿</span> pour réordonner, une miniature sur une catégorie pour l'y ranger.</p>
-      <button class="linkbtn" id="reset">Repartir des 5 catégories de départ (vide le tri)</button>
-    </div>
-  </aside>
-
-  <main>
-    <p class="kicker">Le Racing Club Podcast · <span id="nbAll">0</span> miniatures</p>
-    <h1>Range tes <em>miniatures</em></h1>
-    <div class="bar">
-      <div class="group"><span>Vue</span>
-        <button class="chip" data-view="grid">▦ Toutes les miniatures</button>
-        <button class="chip" data-view="cats">🗂 Par catégorie</button>
-        <button class="chip" data-wide id="wideBtn"></button>
-      </div>
-      <div class="group"><span>Format</span>
-        <button class="chip" data-fmt="yt">▭ YouTube</button>
-        <button class="chip" data-fmt="sq">◻ Carré</button>
-      </div>
-      <div class="group"><span>Taille</span><input type="range" id="size" min="160" max="520" step="20" aria-label="Taille des miniatures"></div>
-      <div class="group" id="sortGroup"><span>Ordre</span>
-        <button class="chip" data-sort="asc">Plus anciennes d'abord</button>
-        <button class="chip" data-sort="desc">Plus récentes d'abord</button>
-      </div>
-      <div class="group" id="filters"><span>Voir</span></div>
-    </div>
-    <div class="mode" id="mode"></div>
-    <div id="grid"></div>
-    <p id="gridEmpty" hidden>Aucune miniature à montrer avec ce filtre.</p>
-    <div id="board" hidden></div>
-  </main>
+    <div class="side-foot"><button class="linkbtn" id="reset">Repartir des 5 catégories de départ (vide le tri)</button></div>
+  </section>
 </div>
 
 <!-- Agrandissement -->
@@ -357,7 +321,7 @@ dialog::backdrop{background:rgba(8,8,8,.88);backdrop-filter:blur(6px)}
     </label>
     <label class="field"><span>Nom</span><input id="edName" maxlength="60" autocomplete="off" placeholder="Ex. : La plus drôle"></label>
     <label class="field"><span>Nombre maximum de miniatures</span><input id="edMax" type="number" min="1" step="1" inputmode="numeric" placeholder="Sans limite">
-      <p class="hint">Laisse vide pour « sans limite ». Avec 1, cliquer une autre miniature remplace la précédente.</p></label>
+      <p class="hint">Laisse vide pour « sans limite ». Avec 1, déposer une autre miniature remplace la précédente.</p></label>
     <p id="edErr" role="alert"></p>
     <div class="ed-actions">
       <button type="button" class="btn danger" id="edDel">Supprimer</button>
@@ -416,7 +380,6 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 const src = f => DIR + encodeURIComponent(f);
 const uid = () => 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-const clampSize = v => Number.isFinite(+v) && v !== null && v !== '' ? Math.min(520, Math.max(160, Math.round(+v / 20) * 20)) : 280;
 
 /* ---------- Les miniatures : un épisode = une version YouTube + une version carrée ---------- */
 const THUMBS = (() => {
@@ -442,10 +405,12 @@ const imgOf = (t, fmt) => t[fmt] || t.yt || t.sq;
 const labelOf = id => byId.get(id)?.label || id;
 
 /* ---------- État, enregistré dans le navigateur ---------- */
+const SPLIT0 = 36;      /* largeur de départ de la colonne des miniatures, en % : les catégories ont le reste */
+const clampNum = (v, lo, hi, step, def) => v !== null && v !== '' && Number.isFinite(+v) ? Math.min(hi, Math.max(lo, Math.round(+v / step) * step)) : def;
 function fresh() {
   // theme : null = suivre le système ; 'light' ou 'dark' dès que Guillaume clique ☀ / ☾
-  // wide : true = colonne de gauche masquée dans la vue « Par catégorie »
-  return { v:1, view:'grid', format:'yt', size:280, sort:'asc', filter:'all', active:null, theme:null, wide:false,
+  // lsize / csize : taille des miniatures à gauche / dans les catégories ; split : largeur de la colonne de gauche (%)
+  return { v:2, format:'yt', lsize:150, csize:150, sort:'asc', filter:'all', split:SPLIT0, theme:null,
            cats: DEFAULT_CATS.map(c => ({ id:uid(), ...c, items:[] })) };
 }
 function normalize(o) {
@@ -460,10 +425,10 @@ function normalize(o) {
     return { id, emo: typeof c.emo === 'string' && c.emo.trim() ? c.emo.trim() : '🏷️', name: c.name.trim().slice(0, 60),
              max, items: max ? items.slice(0, max) : items };
   });
-  return { v:1, view: o.view === 'cats' ? 'cats' : 'grid', format: o.format === 'sq' ? 'sq' : 'yt', size: clampSize(o.size), sort: o.sort === 'desc' ? 'desc' : 'asc',
-           filter: ['all','free','in'].includes(o.filter) ? o.filter : 'all',
-           active: cats.some(c => c.id === o.active) ? o.active : null,
-           theme: o.theme === 'light' || o.theme === 'dark' ? o.theme : null, wide: o.wide === true, cats };
+  return { v:2, format: o.format === 'sq' ? 'sq' : 'yt', sort: o.sort === 'desc' ? 'desc' : 'asc',
+           lsize: clampNum(o.lsize, 100, 480, 10, 150), csize: clampNum(o.csize, 80, 360, 10, 150),
+           filter: o.filter === 'free' ? 'free' : 'all', split: clampNum(o.split, 20, 65, .5, SPLIT0),
+           theme: o.theme === 'light' || o.theme === 'dark' ? o.theme : null, cats };
 }
 function load() {
   try { const raw = localStorage.getItem(KEY); if (raw) return normalize(JSON.parse(raw)); if (DEPART) return normalize(DEPART); }
@@ -495,42 +460,55 @@ function applyTheme() {
 }
 sysLight.addEventListener('change', () => { if (!S.theme) applyTheme(); });
 const catById = id => S.cats.find(c => c.id === id);
-const activeCat = () => catById(S.active) || null;
 function commit() { save(); render(); }
+const isFull = c => !!(c.max && c.items.length >= c.max);
 
 /* ---------- Ranger ---------- */
+/* at : place dans la catégorie (null = à la fin) */
 function add(catId, id, at = null) {
   const c = catById(catId); if (!c) return false;
   const k = c.items.indexOf(id);
   if (k >= 0) {                                   // déjà rangée : on ne fait que la déplacer dans la catégorie
     if (at === null) return true;
     c.items.splice(k, 1); if (k < at) at--;
-    c.items.splice(Math.min(at, c.items.length), 0, id); commit(); return true;
+    c.items.splice(Math.min(at, c.items.length), 0, id); commit(); pop(catId, id); return true;
   }
-  if (c.max && c.items.length >= c.max) {
+  if (isFull(c)) {
     if (c.max === 1) {                            // un seul choix : la nouvelle remplace l'ancienne
-      const old = c.items[0]; c.items = [id]; commit(); pop(id);
-      toast(`${c.emo} ${c.name} : ${labelOf(id)} remplace ${labelOf(old)}`);
+      const before = JSON.stringify(S), old = c.items[0]; c.items = [id]; commit(); pop(catId, id);
+      toast(`${c.emo} ${c.name} : ${labelOf(id)} remplace ${labelOf(old)}`, { undo:before });
       return true;
     }
     toast(`${c.emo} ${c.name} est complète (${c.max} / ${c.max}) : retire d'abord une miniature.`, { warn:true });
     shake(c.id); return false;
   }
   if (at === null || at > c.items.length) c.items.push(id); else c.items.splice(at, 0, id);
-  commit(); pop(id); return true;
+  commit(); pop(catId, id); return true;
+}
+/* D'une catégorie à une autre : la miniature quitte la première. (Pour l'avoir dans les deux, on la reprend à gauche.) */
+function move(fromId, toId, id, at = null) {
+  const f = catById(fromId), c = catById(toId); if (!f || !c) return;
+  const before = JSON.stringify(S);
+  f.items = f.items.filter(x => x !== id);
+  let old = null;
+  if (c.items.includes(id)) {                     // elle y était déjà : il ne reste qu'à la retirer de la première
+    if (at !== null) { const k = c.items.indexOf(id); c.items.splice(k, 1); if (k < at) at--; c.items.splice(Math.min(at, c.items.length), 0, id); }
+  } else {
+    if (c.max === 1 && c.items.length) { old = c.items[0]; c.items = []; }
+    if (at === null || at > c.items.length) c.items.push(id); else c.items.splice(at, 0, id);
+  }
+  commit(); pop(toId, id);
+  toast(`${labelOf(id)} : ${f.emo} → ${c.emo} ${c.name}${old ? ` (remplace ${labelOf(old)})` : ''}`, { undo:before });
 }
 function remove(catId, id) {
   const c = catById(catId); if (!c) return;
+  const before = JSON.stringify(S);
   c.items = c.items.filter(x => x !== id); commit();
+  toast(`${labelOf(id)} retirée de ${c.emo} ${c.name}.`, { undo:before });
 }
 function toggle(catId, id) {
   const c = catById(catId); if (!c) return;
   if (c.items.includes(id)) remove(catId, id); else add(catId, id);
-}
-function setActive(id) {
-  S.active = id;
-  if (!id && S.filter === 'in') S.filter = 'all';
-  commit();
 }
 function moveCat(id, to) {
   const from = S.cats.findIndex(c => c.id === id); if (from < 0) return;
@@ -540,143 +518,93 @@ function moveCat(id, to) {
   commit();
 }
 
-/* ---------- Affichage : catégories ---------- */
-function renderCats() {
-  $('#cats').innerHTML = S.cats.map((c, i) => {
-    const n = c.items.length, full = c.max && n >= c.max, on = S.active === c.id;
-    const minis = c.items.map(id => {
-      const t = byId.get(id);
-      return t
-        ? `<div class="mini" draggable="true" data-id="${esc(id)}" title="${esc(t.label)} — clic pour agrandir, glisser pour déplacer"><img src="${src(imgOf(t, S.format))}" alt="${esc(t.short)}" loading="lazy"><button class="x" data-x="${esc(id)}" aria-label="Retirer ${esc(t.label)} de ${esc(c.name)}" title="Retirer">×</button></div>`
-        : `<div class="mini gone" data-id="${esc(id)}" title="Ce fichier n'est plus dans le dossier miniatures/"><span>${esc(id)}<br>absente</span><button class="x" data-x="${esc(id)}" aria-label="Retirer" title="Retirer">×</button></div>`;
-    }).join('');
-    return `<section class="cat${on ? ' on' : ''}${full ? ' full' : ''}" data-cat="${c.id}">
-      <div class="cat-head">
-        <span class="grip" draggable="true" title="Glisser pour réordonner" aria-hidden="true">⠿</span>
-        <button class="pick" data-pick="${c.id}" aria-pressed="${on}" title="${on ? 'Arrêter de ranger ici' : 'Ranger dans cette catégorie'}${i < 9 ? ' (touche ' + (i + 1) + ')' : ''}">
-          <span class="emo">${esc(c.emo)}</span><span class="nm">${esc(c.name)}</span><span class="cnt">${n}${c.max ? ' / ' + c.max : ''}</span></button>
-        <span class="tools">
-          <button class="ic" data-up="${c.id}" ${i === 0 ? 'disabled' : ''} title="Monter" aria-label="Monter ${esc(c.name)}">↑</button>
-          <button class="ic" data-down="${c.id}" ${i === S.cats.length - 1 ? 'disabled' : ''} title="Descendre" aria-label="Descendre ${esc(c.name)}">↓</button>
-          <button class="ic" data-edit="${c.id}" title="Renommer, changer le maximum ou supprimer" aria-label="Modifier ${esc(c.name)}">✎</button>
-        </span>
-      </div>
-      <div class="strip${S.format === 'sq' ? ' sq' : ''}">${minis || `<p class="empty">${c.max === 1 ? 'Un seul choix. ' : ''}Clique la catégorie puis des miniatures, ou glisse-les ici.</p>`}</div>
-    </section>`;
-  }).join('') || '<p class="empty">Aucune catégorie : crée-en une avec « + Nouvelle ».</p>';
-}
-
-/* ---------- Affichage : grille ---------- */
+/* ---------- Affichage : colonne de gauche, toutes les miniatures (construite une fois, mise à jour ensuite) ---------- */
 function buildGrid() {
-  $('#grid').innerHTML = THUMBS.map(t => `<div class="card" data-id="${esc(t.id)}" draggable="true" tabindex="0" role="button" aria-label="${esc(t.label)}">
-    <div class="pic"><img alt="" loading="lazy" decoding="async"><span class="tick" aria-hidden="true"></span>
-      <button class="zoom" title="Agrandir" aria-label="Agrandir ${esc(t.label)}">⤢</button>${t.sq ? '' : '<span class="nosq">pas de version carrée</span>'}</div>
-    <div class="meta"><b>${esc(t.short)}</b><span class="badges"></span></div></div>`).join('');
+  $('#grid').innerHTML = THUMBS.map(t => `<div class="card" data-id="${esc(t.id)}" draggable="true" tabindex="0" role="button" aria-label="Agrandir ${esc(t.label)}" title="${esc(t.label)} — glisser vers une catégorie, clic pour agrandir">
+    <div class="pic"><img alt="" loading="lazy" decoding="async"><span class="lab">${esc(t.short)}</span><span class="badges"></span>${t.sq ? '' : '<span class="nosq">pas de version carrée</span>'}</div></div>`).join('');
   $('#nbAll').textContent = THUMBS.length;
 }
 function setImages() {
   $('#grid').classList.toggle('sq', S.format === 'sq');
   $$('#grid .card').forEach(el => { el.querySelector('img').src = src(imgOf(byId.get(el.dataset.id), S.format)); });
 }
-function effFilter() { return S.filter === 'in' && !activeCat() ? 'all' : S.filter; }
+const ordered = () => S.sort === 'desc' ? [...THUMBS].reverse() : THUMBS;
+const freeIds = () => ordered().filter(t => !S.cats.some(c => c.items.includes(t.id))).map(t => t.id);
 function updateGrid() {
-  const act = activeCat(), full = act && act.max && act.items.length >= act.max, f = effFilter();
-  const order = S.sort === 'desc' ? [...THUMBS].reverse() : THUMBS;
-  const rank = new Map(order.map((t, i) => [t.id, i]));
+  const rank = new Map(ordered().map((t, i) => [t.id, i]));
   let shown = 0;
   $$('#grid .card').forEach(el => {
-    const id = el.dataset.id, cats = S.cats.filter(c => c.items.includes(id)), isIn = !!(act && act.items.includes(id));
+    const id = el.dataset.id, cats = S.cats.filter(c => c.items.includes(id));
     el.style.order = rank.get(id);
-    el.classList.toggle('in', isIn);
-    el.classList.toggle('blocked', !!(act && !isIn && full && act.max !== 1));
-    el.querySelector('.tick').textContent = isIn ? act.emo : '';
-    el.querySelector('.pic').dataset.hint = !act ? '' : isIn ? '− Retirer de ' + act.emo : full ? (act.max === 1 ? '⇄ Remplacer ' + act.emo : 'Complet') : '+ Ajouter à ' + act.emo;
-    el.querySelector('.badges').innerHTML = cats.map(c => `<span class="${act && c.id === act.id ? 'hi' : ''}" title="${esc(c.name)}">${esc(c.emo)}</span>`).join('');
-    const vis = f === 'all' || (f === 'free' && !cats.length) || (f === 'in' && isIn);
+    el.querySelector('.badges').innerHTML = cats.map(c => `<span title="${esc(c.name)}">${esc(c.emo)}</span>`).join('');
+    const vis = S.filter === 'all' || !cats.length;
     el.hidden = !vis; if (vis) shown++;
   });
   $('#gridEmpty').hidden = shown > 0;
-  document.body.classList.toggle('ranging', !!act);
 }
 function renderBar() {
-  const act = activeCat(), f = effFilter();
-  const free = THUMBS.filter(t => !S.cats.some(c => c.items.includes(t.id))).length;
+  const free = freeIds().length;
   $('#filters').innerHTML = `<span>Voir</span>
-    <button class="chip" data-filter="all" aria-pressed="${f === 'all'}">Toutes <small>${THUMBS.length}</small></button>
-    <button class="chip" data-filter="free" aria-pressed="${f === 'free'}">Pas encore rangées <small>${free}</small></button>
-    <button class="chip" data-filter="in" aria-pressed="${f === 'in'}" ${act ? '' : 'disabled title="Choisis d\'abord une catégorie"'}>${act ? 'Dans ' + esc(act.emo) + ' ' + esc(act.name) : 'Dans la catégorie choisie'} <small>${act ? act.items.length : '–'}</small></button>`;
-  const board = S.view === 'cats';
-  $$('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === S.view));
-  $('#filters').hidden = $('#sortGroup').hidden = board;
-  const wb = $('#wideBtn');
-  wb.hidden = !board;
-  wb.setAttribute('aria-pressed', S.wide);
-  wb.textContent = S.wide ? '⇥ Colonne' : '⇤ Colonne';
-  wb.title = S.wide ? 'Remontrer la colonne des catégories à gauche' : 'Masquer la colonne de gauche pour voir plus d\'images';
-  document.body.classList.toggle('board', board);
-  document.body.classList.toggle('noside', board && S.wide);
+    <button class="chip" data-filter="all" aria-pressed="${S.filter === 'all'}">Toutes <small>${THUMBS.length}</small></button>
+    <button class="chip" data-filter="free" aria-pressed="${S.filter === 'free'}">Pas encore rangées <small>${free}</small></button>`;
   $$('[data-fmt]').forEach(b => b.setAttribute('aria-pressed', b.dataset.fmt === S.format));
   $$('[data-sort]').forEach(b => b.setAttribute('aria-pressed', b.dataset.sort === S.sort));
-  $('#size').value = S.size;
-  document.documentElement.style.setProperty('--size', S.size + 'px');
-  $('#mode').innerHTML = board
-    ? `<span>Dans l'ordre où tu les as rangées · clic = agrandir (← → restent dans la catégorie) · <b>×</b> = retirer · glisser = changer l'ordre ou ranger ailleurs</span>`
-    : act
-    ? `<span class="emo">${esc(act.emo)}</span><span>Tu ranges dans <b>${esc(act.name)}</b> · ${act.items.length}${act.max ? ' / ' + act.max : ''}${act.max === 1 ? ' (un seul choix : cliquer une autre la remplace)' : ''}. Clique une miniature pour l'ajouter ou la retirer ; <b>⤢</b> l'agrandit.</span>
-       <button class="btn line" id="stop">Terminer <kbd>Échap</kbd></button>`
-    : `<span class="emo">👈</span><span><b>Choisis une catégorie</b> à gauche (ou touche <kbd>1</kbd> à <kbd>9</kbd>), puis clique les miniatures pour les ranger. Sans catégorie choisie, un clic agrandit l'image.</span>`;
+  $('#lsize').value = S.lsize; $('#csize').value = S.csize;
+  const r = document.documentElement.style;
+  r.setProperty('--lsize', S.lsize + 'px'); r.setProperty('--csize', S.csize + 'px');
+  $('#nbIn').textContent = `${THUMBS.length - free} / ${THUMBS.length} rangées`;
+  setSplit(S.split);
 }
-function renderBoard() {
+
+/* ---------- Affichage : colonne de droite, les catégories ---------- */
+function renderCats() {
   const sq = S.format === 'sq' ? ' sq' : '';
-  $('#board').innerHTML = S.cats.map(c => {
-    const n = c.items.length, ids = c.items.filter(id => byId.has(id));
-    const cards = ids.map((id, i) => {
-      const t = byId.get(id), others = S.cats.filter(o => o.id !== c.id && o.items.includes(id));
-      return `<div class="card" data-id="${esc(id)}" data-bc="${c.id}" draggable="true" tabindex="0" role="button" aria-label="Agrandir ${esc(t.label)}">
-        <div class="pic"><img src="${src(imgOf(t, S.format))}" alt="" loading="lazy" decoding="async">${ids.length > 1 ? `<span class="rank">${i + 1}</span>` : ''}
-          <button class="bx" data-bx="${esc(id)}" title="Retirer de ${esc(c.name)}" aria-label="Retirer ${esc(t.label)} de ${esc(c.name)}">×</button></div>
-        <div class="meta"><b>${esc(t.short)}</b><span class="badges">${others.map(o => `<span title="Aussi dans ${esc(o.name)}">${esc(o.emo)}</span>`).join('')}</span></div></div>`;
+  $('#cats').innerHTML = S.cats.map((c, i) => {
+    const n = c.items.length;
+    const cards = c.items.map((id, k) => {
+      const t = byId.get(id);
+      if (!t) return `<div class="card gone" data-id="${esc(id)}" title="Ce fichier n'est plus dans le dossier miniatures/"><div class="pic"><span>${esc(id)}<br>absente</span>
+        <button class="bx" data-bx="${esc(id)}" aria-label="Retirer ${esc(id)}" title="Retirer">×</button></div></div>`;
+      const others = S.cats.filter(o => o.id !== c.id && o.items.includes(id));
+      return `<div class="card" data-id="${esc(id)}" draggable="true" tabindex="0" role="button" aria-label="Agrandir ${esc(t.label)}" title="${esc(t.label)} — glisser pour changer sa place ou la déplacer, clic pour agrandir">
+        <div class="pic"><img src="${src(imgOf(t, S.format))}" alt="" loading="lazy" decoding="async">${n > 1 ? `<span class="rank">${k + 1}</span>` : ''}
+          <button class="bx" data-bx="${esc(id)}" title="Retirer de ${esc(c.name)}" aria-label="Retirer ${esc(t.label)} de ${esc(c.name)}">×</button>
+          <span class="lab">${esc(t.short)}</span><span class="badges">${others.map(o => `<span title="Aussi dans ${esc(o.name)}">${esc(o.emo)}</span>`).join('')}</span></div></div>`;
     }).join('');
-    return `<section class="bsec${S.active === c.id ? ' on' : ''}${c.max && n >= c.max ? ' full' : ''}" id="b-${c.id}" data-bcat="${c.id}">
-      <div class="bhead"><span class="emo">${esc(c.emo)}</span><h2>${esc(c.name)}</h2><span class="cnt">${n}${c.max ? ' / ' + c.max : ''}</span>
-        <button class="add" data-addto="${c.id}" title="Ouvre toutes les miniatures pour en ranger ici">+ Ajouter</button></div>
-      ${cards ? `<div class="bgrid${sq}">${cards}</div>` : '<p class="empty">Aucune miniature rangée ici pour l\'instant.</p>'}
+    return `<section class="cat${isFull(c) ? ' full' : ''}" data-cat="${c.id}">
+      <div class="cat-head">
+        <span class="grip" draggable="true" title="Glisser pour changer l'ordre des catégories" aria-hidden="true">⠿</span>
+        <span class="emo">${esc(c.emo)}</span><h3>${esc(c.name)}</h3><span class="cnt" title="${c.max ? 'Rangées / maximum' : 'Rangées'}">${n}${c.max ? ' / ' + c.max : ''}</span>
+        <span class="tools">
+          <button class="ic" data-up="1" ${i === 0 ? 'disabled' : ''} title="Monter" aria-label="Monter ${esc(c.name)}">↑</button>
+          <button class="ic" data-down="1" ${i === S.cats.length - 1 ? 'disabled' : ''} title="Descendre" aria-label="Descendre ${esc(c.name)}">↓</button>
+          <button class="ic" data-edit="1" title="Renommer, changer le maximum ou supprimer" aria-label="Modifier ${esc(c.name)}">✎</button>
+        </span>
+      </div>
+      ${cards ? `<div class="cgrid${sq}">${cards}</div>` : `<p class="drop-here">${c.max === 1 ? 'Un seul choix · ' : ''}Glisse une miniature ici</p>`}
     </section>`;
-  }).join('') + (S.cats.length ? '' : '<p class="empty">Aucune catégorie : crée-en une avec « + Nouvelle ».</p>') + renderFree(sq);
-}
-/* Les miniatures rangées nulle part, à la suite des catégories : on les glisse vers une catégorie pour les ranger,
-   et une miniature glissée ici sort de la catégorie d'où elle vient */
-const freeIds = () => (S.sort === 'desc' ? [...THUMBS].reverse() : THUMBS).filter(t => !S.cats.some(c => c.items.includes(t.id))).map(t => t.id);
-function renderFree(sq) {
-  const ids = freeIds();
-  const cards = ids.map(id => {
-    const t = byId.get(id);
-    return `<div class="card" data-id="${esc(id)}" data-bc="" draggable="true" tabindex="0" role="button" aria-label="Agrandir ${esc(t.label)}">
-      <div class="pic"><img src="${src(imgOf(t, S.format))}" alt="" loading="lazy" decoding="async"></div>
-      <div class="meta"><b>${esc(t.short)}</b><span class="badges"></span></div></div>`;
-  }).join('');
-  return `<section class="bsec free" id="b-free" data-free="1">
-    <div class="bhead"><span class="emo">📥</span><h2>Pas encore rangées</h2><span class="cnt">${ids.length}</span>
-      ${ids.length ? '<button class="add" data-tofree="1" title="Les voir dans la grille, pour les ranger d\'un clic">Voir dans la grille</button>' : ''}</div>
-    ${cards ? `<div class="bgrid${sq}">${cards}</div>` : '<p class="empty">Tout est rangé 🎉</p>'}
-  </section>`;
+  }).join('') || '<p class="drop-here">Aucune catégorie : crée-en une avec « + Nouvelle ».</p>';
 }
 function render() {
   renderCats(); updateGrid(); renderBar();
-  const board = S.view === 'cats';
-  $('#grid').hidden = board; $('#board').hidden = !board;
-  if (board) { $('#gridEmpty').hidden = true; renderBoard(); }
   if ($('#lb').open) showLb();
 }
-function pop(id) {
-  const el = $(`#grid .card[data-id="${CSS.escape(id)}"]`);
-  if (el) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+/* La miniature qui vient d'arriver dans une catégorie fait un petit saut, pour qu'on la repère */
+function pop(catId, id) {
+  const el = $(`.cat[data-cat="${CSS.escape(catId)}"] .card[data-id="${CSS.escape(id)}"]`);
+  if (el) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); el.scrollIntoView({ block:'nearest' }); }
 }
 function shake(catId) {
   const el = $(`.cat[data-cat="${CSS.escape(catId)}"]`);
   if (el) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
 }
 
+/* ---------- Largeur des deux colonnes ---------- */
+function setSplit(p) {
+  S.split = clampNum(p, 20, 65, .5, SPLIT0);
+  $('#app').style.setProperty('--split', S.split + '%');
+  $('#split').setAttribute('aria-valuenow', Math.round(S.split));
+}
 /* ---------- Message (avec « Annuler » quand il le faut) ---------- */
 function toast(msg, { warn = false, undo = null } = {}) {
   const t = $('#toast');
@@ -687,9 +615,8 @@ function toast(msg, { warn = false, undo = null } = {}) {
 }
 
 /* ---------- Agrandissement ---------- */
-let lbId = null, lbIdx = 0, lbCat = null;     // lbCat : on feuillette une seule catégorie
+let lbId = null, lbIdx = 0, lbCat = null;     // lbCat : ouverte depuis une catégorie, on ne feuillette qu'elle
 function visibleIds() {
-  if (lbCat === 'free') return freeIds();
   const c = lbCat && catById(lbCat);
   if (c) return c.items.filter(id => byId.has(id));
   return $$('#grid .card').filter(el => !el.hidden).sort((a, b) => a.style.order - b.style.order).map(el => el.dataset.id);
@@ -703,7 +630,7 @@ function showLb() {
   const list = visibleIds(), i = list.indexOf(lbId);
   if (i >= 0) lbIdx = i;
   const lc = lbCat && catById(lbCat);
-  $('#lbPos').textContent = (lc ? `${lc.emo} ${lc.name} · ` : lbCat === 'free' ? '📥 Pas encore rangées · ' : '') +(i >= 0 ? `${i + 1} / ${list.length}` : 'retirée');
+  $('#lbPos').textContent = (lc ? `${lc.emo} ${lc.name} · ` : S.filter === 'free' ? '📥 Pas encore rangées · ' : '') + (i >= 0 ? `${i + 1} / ${list.length}` : 'retirée');
   $('#lbCats').innerHTML = S.cats.map((c, k) => {
     const on = c.items.includes(lbId);
     return `<button class="chip" data-lbcat="${c.id}" aria-pressed="${on}">${k < 9 ? `<kbd>${k + 1}</kbd> ` : ''}${esc(c.emo)} ${esc(c.name)} <small>${c.items.length}${c.max ? ' / ' + c.max : ''}</small></button>`;
@@ -712,7 +639,7 @@ function showLb() {
 function stepLb(d) {
   const list = visibleIds(); if (!list.length) return;
   let i = list.indexOf(lbId);
-  if (i < 0) i = d > 0 ? lbIdx - 1 : lbIdx;     // la miniature vient de sortir du filtre : on repart de sa place
+  if (i < 0) i = d > 0 ? lbIdx - 1 : lbIdx;     // la miniature vient de sortir de la liste : on repart de sa place
   lbId = list[((i + d) % list.length + list.length) % list.length];
   showLb();
 }
@@ -746,15 +673,15 @@ $('#edForm').addEventListener('submit', e => {
     $('#ed').close(); commit(); toast(`Catégorie ${emo} ${name} modifiée.`);
   } else {
     const c = { id:uid(), emo, name, max, items:[] };
-    S.cats.push(c); S.active = c.id;
-    $('#ed').close(); commit(); toast(`Catégorie ${emo} ${name} créée : clique des miniatures pour la remplir.`);
+    S.cats.push(c);
+    $('#ed').close(); commit(); toast(`Catégorie ${emo} ${name} créée : glisse des miniatures dessus pour la remplir.`);
+    $(`.cat[data-cat="${CSS.escape(c.id)}"]`)?.scrollIntoView({ behavior:'smooth', block:'nearest' });
   }
 });
 $('#edDel').addEventListener('click', () => {
   const c = catById(edId); if (!c) return;
   const before = JSON.stringify(S);
   S.cats = S.cats.filter(x => x.id !== c.id);
-  if (S.active === c.id) S.active = null;
   $('#ed').close(); commit();
   toast(`Catégorie ${c.emo} ${c.name} supprimée.`, { undo:before });
 });
@@ -763,7 +690,7 @@ $('#edDel').addEventListener('click', () => {
 function exportData() {
   return {
     app:'racing-club-tri', version:1, exporte_le:new Date().toISOString(),
-    format:S.format, size:S.size, sort:S.sort,
+    format:S.format, sort:S.sort,
     cats:S.cats.map(c => ({ id:c.id, emo:c.emo, name:c.name, max:c.max, items:[...c.items],
       episodes:c.items.map(labelOf) })),
   };
@@ -995,7 +922,8 @@ function importText(text) {
   try { next = normalize(JSON.parse(text)); }
   catch (e) { toast('Import impossible : ' + (e instanceof SyntaxError ? 'ce fichier n\'est pas un JSON lisible.' : e.message), { warn:true }); return false; }
   const before = JSON.stringify(S);
-  next.theme = S.theme; next.wide = S.wide;      // le thème et la colonne sont des réglages d'affichage : l'import ne les change pas
+  // le thème, la largeur des colonnes et les tailles sont des réglages d'affichage : l'import ne les change pas
+  Object.assign(next, { theme:S.theme, split:S.split, lsize:S.lsize, csize:S.csize, filter:S.filter });
   S = next; setImages(); commit();
   const n = S.cats.reduce((a, c) => a + c.items.length, 0);
   toast(`Import réussi : ${S.cats.length} catégories, ${n} miniature${n > 1 ? 's' : ''} rangée${n > 1 ? 's' : ''}.`, { undo:before });
@@ -1018,173 +946,173 @@ $('#importFile').addEventListener('change', async e => {
   importText(await f.text()); e.target.value = '';
 });
 $('#reset').addEventListener('click', () => {
-  const before = JSON.stringify(S), keep = { view:S.view, format:S.format, size:S.size, sort:S.sort, theme:S.theme, wide:S.wide };
+  const before = JSON.stringify(S), keep = { format:S.format, lsize:S.lsize, csize:S.csize, sort:S.sort, filter:S.filter, theme:S.theme, split:S.split };
   S = Object.assign(fresh(), keep); commit();
   toast('Retour aux 5 catégories de départ, toutes vides.', { undo:before });
 });
 $('#newCat').addEventListener('click', () => openEditor());
 
-/* ---------- Clics ---------- */
+/* ---------- Clics : un clic agrandit, toujours. Ranger se fait en glissant. ---------- */
 $('#cats').addEventListener('click', e => {
   const sec = e.target.closest('.cat'); if (!sec) return;
   const cid = sec.dataset.cat, b = e.target.closest('button');
-  if (b?.dataset.x) return remove(cid, b.dataset.x);
-  if (b?.dataset.pick) {
-    setActive(S.active === cid ? null : cid);
-    if (S.view === 'cats' && S.active) $('#b-' + CSS.escape(cid))?.scrollIntoView({ behavior:'smooth', block:'start' });
-    return;
-  }
+  if (b?.dataset.bx) return remove(cid, b.dataset.bx);
   if (b?.dataset.up) return moveCat(cid, S.cats.findIndex(c => c.id === cid) - 1);
   if (b?.dataset.down) return moveCat(cid, S.cats.findIndex(c => c.id === cid) + 2);
   if (b?.dataset.edit) return openEditor(cid);
-  const mini = e.target.closest('.mini');
-  if (mini && byId.has(mini.dataset.id)) openLb(mini.dataset.id, cid);
-});
-/* Vue « Par catégorie » */
-function showView(v) { S.view = v; commit(); window.scrollTo({ top:0 }); }
-$('#board').addEventListener('click', e => {
-  const b = e.target.closest('button');
-  if (b?.dataset.addto) { S.active = b.dataset.addto; S.filter = 'all'; return showView('grid'); }
-  if (b?.dataset.tofree) { S.filter = 'free'; return showView('grid'); }
-  const card = e.target.closest('.card'); if (!card) return;
-  if (b?.dataset.bx) return remove(card.dataset.bc, b.dataset.bx);
-  openLb(card.dataset.id, card.dataset.bc || 'free');
-});
-$('#board').addEventListener('keydown', e => {
   const card = e.target.closest('.card');
-  if (card && e.target === card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openLb(card.dataset.id, card.dataset.bc || 'free'); }
+  if (card && byId.has(card.dataset.id)) openLb(card.dataset.id, cid);
 });
-function cardAction(id, zoom) {
-  const act = activeCat();
-  if (zoom || !act) openLb(id); else toggle(act.id, id);
-}
-$('#grid').addEventListener('click', e => {
-  const card = e.target.closest('.card'); if (card) cardAction(card.dataset.id, !!e.target.closest('.zoom'));
-});
-$('#grid').addEventListener('keydown', e => {
+$('#grid').addEventListener('click', e => { const card = e.target.closest('.card'); if (card) openLb(card.dataset.id); });
+for (const zone of ['#grid', '#cats']) $(zone).addEventListener('keydown', e => {
   const card = e.target.closest('.card');
-  if (card && e.target === card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); cardAction(card.dataset.id); }
+  if (card && e.target === card && byId.has(card.dataset.id) && (e.key === 'Enter' || e.key === ' ')) {
+    e.preventDefault(); openLb(card.dataset.id, card.closest('.cat')?.dataset.cat || null);
+  }
 });
-document.querySelector('.bar').addEventListener('click', e => {
+$('#leftBar').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || b.disabled) return;
-  if (b.dataset.view) showView(b.dataset.view);
-  else if (b.dataset.fmt) { S.format = b.dataset.fmt; setImages(); commit(); }
+  if (b.dataset.fmt) { S.format = b.dataset.fmt; setImages(); commit(); }
   else if (b.dataset.sort) { S.sort = b.dataset.sort; commit(); }
-  else if (b.dataset.filter) { S.filter = b.dataset.filter; commit(); }
-  else if ('wide' in b.dataset) { S.wide = !S.wide; commit(); }
+  else if (b.dataset.filter) { S.filter = b.dataset.filter; commit(); $('#left').scrollTop = 0; }
 });
 $('#theme').addEventListener('click', () => { S.theme = curTheme() === 'light' ? 'dark' : 'light'; applyTheme(); save(); });
 let sizeT;
-$('#size').addEventListener('input', e => {
-  S.size = clampSize(e.target.value);
-  document.documentElement.style.setProperty('--size', S.size + 'px');
-  clearTimeout(sizeT); sizeT = setTimeout(save, 300);
-});
-$('#mode').addEventListener('click', e => { if (e.target.closest('#stop')) setActive(null); });
+for (const [sel, key, lo, hi, def] of [['#lsize', 'lsize', 100, 480, 150], ['#csize', 'csize', 80, 360, 150]]) {
+  $(sel).addEventListener('input', e => {
+    S[key] = clampNum(e.target.value, lo, hi, 10, def);
+    document.documentElement.style.setProperty('--' + key, S[key] + 'px');
+    clearTimeout(sizeT); sizeT = setTimeout(save, 300);
+  });
+}
 $('#lbCats').addEventListener('click', e => { const b = e.target.closest('[data-lbcat]'); if (b) toggle(b.dataset.lbcat, lbId); });
 $('#lbPrev').addEventListener('click', () => stepLb(-1));
 $('#lbNext').addEventListener('click', () => stepLb(1));
 $('#lbClose').addEventListener('click', () => $('#lb').close());
 $('#lb').addEventListener('click', e => { if (e.target === e.currentTarget || e.target.classList.contains('lb-in') || e.target.classList.contains('lb-row')) $('#lb').close(); });
 
-/* ---------- Clavier ---------- */
+/* ---------- Clavier : seulement dans l'agrandissement (← → pour feuilleter, 1 à 9 pour ranger ou retirer) ---------- */
 document.addEventListener('keydown', e => {
-  if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input,textarea,select') || $('#ed').open) return;
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input,textarea,select') || $('#ed').open || !$('#lb').open) return;
   const num = /^[1-9]$/.test(e.key) ? S.cats[+e.key - 1] : null;
-  if ($('#lb').open) {
-    if (e.key === 'ArrowRight') { e.preventDefault(); stepLb(1); }
-    else if (e.key === 'ArrowLeft') { e.preventDefault(); stepLb(-1); }
-    else if (num) toggle(num.id, lbId);
-    return;
-  }
-  if (num) setActive(S.active === num.id ? null : num.id);
-  else if (e.key === 'Escape' && S.active) setActive(null);
+  if (e.key === 'ArrowRight') { e.preventDefault(); stepLb(1); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); stepLb(-1); }
+  else if (num) toggle(num.id, lbId);
 });
 
-/* ---------- Glisser-déposer ---------- */
-let drag = null;
-function clearMarks() {
-  $$('.cat').forEach(s => s.classList.remove('drop-ok', 'drop-no', 'drop-before', 'drop-after'));
-  $$('.mini.ins-before,.mini.ins-after').forEach(m => m.classList.remove('ins-before', 'ins-after'));
-}
-$('#grid').addEventListener('dragstart', e => {
-  const card = e.target.closest('.card'); if (!card) return;
-  drag = { type:'thumb', id:card.dataset.id, from:null };
-  e.dataTransfer.effectAllowed = 'copy'; e.dataTransfer.setData('text/plain', card.dataset.id);
+/* ---------- La séparation entre les deux colonnes : glisser, flèches, double-clic ---------- */
+$('#split').addEventListener('pointerdown', e => {
+  if (e.button !== 0) return;
+  const bar = e.currentTarget, r = $('#app').getBoundingClientRect();
+  e.preventDefault(); bar.setPointerCapture(e.pointerId);
+  bar.classList.add('on'); document.body.classList.add('resizing');
+  const mv = ev => setSplit((ev.clientX - r.left) / r.width * 100);
+  const up = () => {
+    bar.removeEventListener('pointermove', mv); bar.removeEventListener('pointerup', up); bar.removeEventListener('pointercancel', up);
+    bar.classList.remove('on'); document.body.classList.remove('resizing'); save();
+  };
+  bar.addEventListener('pointermove', mv); bar.addEventListener('pointerup', up); bar.addEventListener('pointercancel', up);
 });
+$('#split').addEventListener('dblclick', () => { setSplit(SPLIT0); save(); toast('Colonnes remises au réglage de départ.'); });
+$('#split').addEventListener('keydown', e => {
+  const d = { ArrowLeft:-2, ArrowRight:2 }[e.key];
+  if (d) { e.preventDefault(); setSplit(S.split + d); save(); }
+});
+
+/* ---------- Glisser-déposer ----------
+   Miniature de gauche → catégorie : elle y est ajoutée (elle reste à gauche, et peut aller dans plusieurs catégories).
+   Miniature d'une catégorie → même catégorie : elle change de place ; → autre catégorie : elle y est déplacée ;
+   → colonne de gauche : elle est retirée de sa catégorie. ⠿ d'une catégorie : change l'ordre des catégories. */
+let drag = null;
+/* L'élément visé (un texte sélectionné qu'on glisse a pour cible un nœud texte, sans closest) */
+const elOf = e => e.target?.nodeType === 1 ? e.target : e.target?.parentElement || document.body;
+function clearMarks() {
+  $$('.cat.drop-ok,.cat.drop-no,.cat.drop-before,.cat.drop-after').forEach(s => s.classList.remove('drop-ok', 'drop-no', 'drop-before', 'drop-after'));
+  $$('.card.ins-before,.card.ins-after').forEach(m => m.classList.remove('ins-before', 'ins-after'));
+}
+function leftOff() { $('#left').classList.remove('drop-out'); $('#outHint').hidden = true; }
+/* Appelée au lâcher : l'affichage est refait juste après, et l'élément glissé disparaît avant son « dragend » */
+function endDrag() {
+  drag = null; clearMarks(); leftOff();
+  document.body.classList.remove('dragging-thumb', 'dragging-cat');
+  $$('.card.dragging').forEach(c => c.classList.remove('dragging'));
+}
+function startThumb(e, card, from) {
+  drag = { type:'thumb', id:card.dataset.id, from };
+  e.dataTransfer.effectAllowed = from ? 'copyMove' : 'copy';
+  e.dataTransfer.setData('text/plain', card.dataset.id);
+  document.body.classList.add('dragging-thumb');
+  requestAnimationFrame(() => card.classList.add('dragging'));     // après la capture de l'image qui suit la souris
+  if (from) { const c = catById(from); $('#outHint').textContent = `Lâche ici pour retirer ${labelOf(card.dataset.id)} de ${c.emo} ${c.name}`; }
+}
+$('#grid').addEventListener('dragstart', e => { const card = elOf(e).closest('.card'); if (card) startThumb(e, card, null); });
 $('#cats').addEventListener('dragstart', e => {
-  const sec = e.target.closest('.cat'); if (!sec) return;
-  if (e.target.classList?.contains('grip')) {
+  const el = elOf(e), sec = el.closest('.cat'); if (!sec) return e.preventDefault();
+  if (el.classList.contains('grip')) {
     drag = { type:'cat', id:sec.dataset.cat };
     e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', sec.dataset.cat);
     e.dataTransfer.setDragImage(sec, 20, 20);
-  } else {
-    const mini = e.target.closest('.mini'); if (!mini) return;
-    drag = { type:'thumb', id:mini.dataset.id, from:sec.dataset.cat };
-    e.dataTransfer.effectAllowed = 'copyMove'; e.dataTransfer.setData('text/plain', mini.dataset.id);
+    document.body.classList.add('dragging-cat');
+    return;
   }
+  const card = el.closest('.card');
+  if (card && !card.classList.contains('gone')) startThumb(e, card, sec.dataset.cat); else e.preventDefault();
 });
-document.addEventListener('dragend', () => { drag = null; clearMarks(); });
-function dropTarget(e) {
-  const sec = e.target.closest?.('.cat'); if (!drag || !sec) return null;
-  const c = catById(sec.dataset.cat);
+document.addEventListener('dragend', endDrag);
+/* En dehors d'une catégorie ou de la colonne de gauche, plus rien n'est surligné */
+document.addEventListener('dragover', e => {
+  if (!drag) return;
+  const el = elOf(e);
+  if (!el.closest('.cat')) clearMarks();
+  if (!el.closest('#left')) leftOff();
+});
+function catTarget(e) {
+  const el = elOf(e), sec = el.closest('.cat'); if (!drag || !sec) return null;
+  const c = catById(sec.dataset.cat); if (!c) return null;
   if (drag.type === 'cat') {
     const r = sec.getBoundingClientRect(), after = e.clientY > r.top + r.height / 2;
-    const i = S.cats.indexOf(c);
-    return { sec, c, cat:true, after, to: i + (after ? 1 : 0) };
+    return { sec, c, cat:true, after, to: S.cats.indexOf(c) + (after ? 1 : 0) };
   }
-  const mini = e.target.closest('.mini');
-  let at = null;
-  if (mini) { const r = mini.getBoundingClientRect(), after = e.clientX > r.left + r.width / 2; at = c.items.indexOf(mini.dataset.id) + (after ? 1 : 0); }
-  const can = c.items.includes(drag.id) ? (at !== null) : !(c.max && c.items.length >= c.max && c.max !== 1);
-  return { sec, c, mini, at, can };
+  const card = el.closest('.card:not(.gone)');
+  let at = null, after = false;
+  if (card) { const r = card.getBoundingClientRect(); after = e.clientX > r.left + r.width / 2; at = c.items.indexOf(card.dataset.id) + (after ? 1 : 0); }
+  const has = c.items.includes(drag.id);
+  const can = drag.from && drag.from !== c.id ? (has || !isFull(c) || c.max === 1)       // depuis une autre catégorie
+            : has ? at !== null                                                         // déjà dedans : seulement changer sa place
+            : !isFull(c) || c.max === 1;                                                // depuis la gauche
+  return { sec, c, card, at, after, can, has };
 }
 $('#cats').addEventListener('dragover', e => {
-  const t = dropTarget(e); if (!t) return;
+  const t = catTarget(e); if (!t) return;
   e.preventDefault(); clearMarks();
   if (t.cat) { if (t.c.id !== drag.id) t.sec.classList.add(t.after ? 'drop-after' : 'drop-before'); e.dataTransfer.dropEffect = 'move'; return; }
   t.sec.classList.add(t.can ? 'drop-ok' : 'drop-no');
-  if (t.can && t.mini) t.mini.classList.add(e.clientX > t.mini.getBoundingClientRect().left + t.mini.offsetWidth / 2 ? 'ins-after' : 'ins-before');
-  e.dataTransfer.dropEffect = !t.can ? 'none' : drag.from === t.c.id ? 'move' : 'copy';
+  if (t.can && t.card && t.card.dataset.id !== drag.id) t.card.classList.add(t.after ? 'ins-after' : 'ins-before');
+  e.dataTransfer.dropEffect = !t.can ? 'none' : drag.from ? 'move' : 'copy';
 });
 $('#cats').addEventListener('drop', e => {
-  const t = dropTarget(e); if (!t) return;
-  e.preventDefault(); clearMarks();
-  const d = drag; drag = null;
+  const t = catTarget(e); if (!t) return;
+  e.preventDefault();
+  const d = drag; endDrag();
   if (t.cat) { if (t.c.id !== d.id) moveCat(d.id, t.to); return; }
-  add(t.c.id, d.id, t.at);
+  if (!t.can) {
+    if (t.has) { if (!d.from) toast(`${labelOf(d.id)} est déjà dans ${t.c.emo} ${t.c.name}.`); }
+    else { toast(`${t.c.emo} ${t.c.name} est complète (${t.c.max} / ${t.c.max}) : retire d'abord une miniature.`, { warn:true }); shake(t.c.id); }
+    return;
+  }
+  if (d.from && d.from !== t.c.id) move(d.from, t.c.id, d.id, t.at); else add(t.c.id, d.id, t.at);
 });
-/* Vue « Par catégorie » : glisser une miniature pour changer son rang, ou vers une autre catégorie pour l'y ajouter */
-$('#board').addEventListener('dragstart', e => {
-  const card = e.target.closest('.card'); if (!card) return;
-  drag = { type:'thumb', id:card.dataset.id, from:card.dataset.bc };
-  e.dataTransfer.effectAllowed = 'copyMove'; e.dataTransfer.setData('text/plain', card.dataset.id);
+/* Colonne de gauche : on y lâche une miniature venue d'une catégorie pour l'en retirer */
+$('#left').addEventListener('dragover', e => {
+  if (!drag || drag.type !== 'thumb' || !drag.from) return;
+  e.preventDefault(); e.dataTransfer.dropEffect = 'move';
+  $('#left').classList.add('drop-out'); $('#outHint').hidden = false;
 });
-function boardTarget(e) {
-  const sec = e.target.closest?.('.bsec'); if (!drag || drag.type !== 'thumb' || !sec) return null;
-  if (sec.dataset.free) return { sec, free:true, can: !!drag.from };     // déposée ici : elle sort de sa catégorie
-  const c = catById(sec.dataset.bcat), card = e.target.closest('.card');
-  let at = null, after = false;
-  if (card) { const r = card.getBoundingClientRect(); after = e.clientX > r.left + r.width / 2; at = c.items.indexOf(card.dataset.id) + (after ? 1 : 0); }
-  const can = c.items.includes(drag.id) ? at !== null : !(c.max && c.items.length >= c.max && c.max !== 1);
-  return { sec, c, card, at, after, can };
-}
-$('#board').addEventListener('dragover', e => {
-  const t = boardTarget(e); if (!t) return;
+$('#left').addEventListener('drop', e => {
+  if (!drag || drag.type !== 'thumb' || !drag.from) return;
   e.preventDefault();
-  $$('#board .ins-before,#board .ins-after').forEach(x => x.classList.remove('ins-before', 'ins-after'));
-  if (t.free) { e.dataTransfer.dropEffect = t.can ? 'move' : 'none'; return; }
-  if (t.can && t.card && t.card.dataset.id !== drag.id) t.card.classList.add(t.after ? 'ins-after' : 'ins-before');
-  e.dataTransfer.dropEffect = !t.can ? 'none' : drag.from === t.c.id ? 'move' : 'copy';
+  const d = drag; endDrag(); remove(d.from, d.id);
 });
-$('#board').addEventListener('drop', e => {
-  const t = boardTarget(e); if (!t) return;
-  e.preventDefault();
-  const d = drag; drag = null;
-  if (t.free) { if (t.can) { const c = catById(d.from); remove(d.from, d.id); toast(`${labelOf(d.id)} retirée de ${c.emo} ${c.name}.`); } return; }
-  if (t.can) add(t.c.id, d.id, t.at);
-});
-document.addEventListener('dragend', () => $$('#board .ins-before,#board .ins-after').forEach(x => x.classList.remove('ins-before', 'ins-after')));
 
 /* ---------- Démarrage ---------- */
 applyTheme(); buildGrid(); setImages(); render(); save();
