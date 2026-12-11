@@ -1,8 +1,8 @@
 # L-racing-club-podcast · Racing Club Podcast — vrai code
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 11/12/2026 22:46. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 11/12/2026 22:59. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
-_En cours · branche `lot/racing-club-podcast` · 2 ticket(s) ouvert(s) · 69 % fait (9/13 points)_
+_En cours · branche `lot/racing-club-podcast` · 1 ticket(s) ouvert(s) · 85 % fait (11/13 points)_
 
 Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé (PR) → Intégré (merge) → Déployé (déploiement) → Terminé
 
@@ -15,24 +15,21 @@ Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé 
 
 Faire de dartois.studio/racing-club-podcast/ une vraie page, à partir de la maquette retenue (lot Miniatures Racing Club) : votes réels des auditeurs — duels de la journée, podium, prix —, classement du championnat et Racing Awards calculés sur les votes de tous, miniatures et liens d'épisodes réels, plus de « résultats factices ». Le site est statique (GitHub Pages) : où garder les votes de tous les auditeurs est la première décision du lot. Le lot se clôt quand la page en ligne enregistre et affiche les vrais votes.
 
-## Tickets ouverts (2)
-
-- DS-010 · P2 · En cours · L-racing-club-podcast — Back-office : gérer les miniatures et les liens d'épisodes du site
-
-  Demandé par Guillaume le 11/12 : dans le back-office, choisir les miniatures incluses dans le site, ajouter celle de la semaine, avec son numéro d'épisode et le lien vers l'épisode, en retirer une. Remplace la liste écrite en dur dans la maquette. Images allégées (WebP), comme décidé au lot Miniatures Racing Club.
+## Tickets ouverts (1)
 
 - DS-011 · P2 · À faire · L-racing-club-podcast — Finitions : retirer les mentions de maquette, limiter les votes abusifs
 
   Retirer de la page les mentions de maquette (« résultats factices », « votes factices », « maquette v3 »), limiter les votes abusifs côté stockage (nombre de votes par identifiant et par période), vérifier la page en ligne sur ordinateur et téléphone.
 
 
-## Livrés (5)
+## Livrés (6)
 
 - DS-005 · Fait — Choisir où garder les votes et le brancher à la page
 - DS-006 · Fait — Demander un nom avant de voter, sans inscription
 - DS-007 · Fait — Enregistrer les votes : duels, podium, prix
 - DS-008 · Fait — Calculer et afficher le vrai classement et les vrais Racing Awards
 - DS-009 · Fait — Back-office : voir qui a voté, supprimer spams et doublons
+- DS-010 · Fait — Back-office : gérer les miniatures et les liens d'épisodes du site
 
 ## Décisions (5)
 

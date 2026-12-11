@@ -244,6 +244,10 @@ table.champ{width:100%;border-collapse:separate;border-spacing:0 5px;font-size:1
 .champ td.m div{display:flex;align-items:center;gap:10px}
 .champ td.m img{width:64px;aspect-ratio:16/9;object-fit:cover;border-radius:5px}
 .champ td.m small{font:800 10px var(--text);text-transform:uppercase;padding:2px 6px;border-radius:5px;background:var(--green);color:#fff}
+/* Le titre en lien vers l'épisode (DS-010) : discret, le ▶ doré dit qu'on peut l'écouter */
+a.ep-lien{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+a.ep-lien i{font-style:normal;font-size:.75em;color:var(--gold)}
+a.ep-lien:hover,a.ep-lien:focus-visible{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
 .champ td.pts{color:var(--gold)}
 .champ td.mv{width:52px;font-size:12px}
 .champ td.mv .up{color:var(--up)} .champ td.mv .dn{color:var(--red-hi)}
@@ -618,7 +622,9 @@ let EP = [];                  // rempli par demarrer(), depuis /api/etat
 // La dernière ajoutée est la « Nouvelle » : elle joue d'abord, jusqu'à NEW_MIN matchs.
 function miniatures(liste){
   const derniere = Math.max(...liste.map(m => m.ajoutee));
-  return liste.map(m => ({ n: m.ep, id: m.id, title: m.titre, short: `Ép. ${m.ep}`, yt: m.image, lien: m.lien,
+  // title : pour textContent et alt ; t : le même, échappé, pour le HTML (le titre s'écrit au back-office).
+  return liste.map(m => ({ n: m.ep, id: m.id, title: m.titre, t: esc(m.titre), short: `Ép. ${m.ep}`, yt: m.image,
+    lien: typeof m.lien === 'string' && /^https:\/\//.test(m.lien) ? m.lien : null,
     J: m.J, V: m.V, N: m.N, D: m.D, X: m.X, isNew: m.ajoutee === derniere }));
 }
 
@@ -650,6 +656,11 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 // Les images sont rangées dans la base des votes (DS-010) et servies par le programme : /img/<nom>.
 const img = f => API + '/img/' + encodeURIComponent(f);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+// Le titre d'une miniature, en lien vers son épisode quand le back-office en a donné un (DS-010).
+const titreLien = e => e.lien
+  ? `<a class="ep-lien" href="${esc(e.lien)}" target="_blank" rel="noopener" title="Écouter l'épisode ${e.n}">${e.t}<i aria-hidden="true">▶</i></a>`
+  : e.t;
 const byId = id => EP.find(e => e.id === id);
 const pts = e => 3 * e.V + e.N + e.X;
 const pct = e => e.J ? Math.round(100 * e.V / e.J) : 0;
@@ -864,7 +875,7 @@ function endBatch(){
   $('#recap').innerHTML = batch.map(b => {
     const cl = i => b.w >= 0 && b.w !== i ? 'l' : '';
     const tag = b.refuse ? '<em class="n">non compté</em>' : b.w < 0 ? '<em class="n">nul</em>' : b.exploit ? '<em>⚡</em>' : '';
-    return `<div class="rc" title="${b.L.title} contre ${b.R.title}${b.refuse ? ' · vote non compté' : ''}"><img class="${cl(0)}" src="${img(b.L.yt)}" alt="${b.L.title}"><img class="${cl(1)}" src="${img(b.R.yt)}" alt="${b.R.title}">${tag}</div>`;
+    return `<div class="rc" title="${b.L.t} contre ${b.R.t}${b.refuse ? ' · vote non compté' : ''}"><img class="${cl(0)}" src="${img(b.L.yt)}" alt="${b.L.t}"><img class="${cl(1)}" src="${img(b.R.yt)}" alt="${b.R.t}">${tag}</div>`;
   }).join('');
   const moved = EP.map(e => ({ e, d: batchStart.get(e.id) - now.get(e.id) })).filter(x => x.d).sort((a,b) => b.d - a.d);
   const shown = [...moved.filter(x => x.d > 0).slice(0,3), ...moved.filter(x => x.d < 0).slice(-2)];
@@ -901,7 +912,7 @@ function renderPrizes(flashId){
     return `<button class="prize ${e ? 'on' : ''} ${p.id === flashId ? 'flash' : ''}" data-p="${p.id}">
       <span class="pc"><i>${p.emo}</i>${p.name}</span><span class="ps">${p.sub}</span>
       <span class="pimg">${e ? `<img src="${img(e.yt)}" alt="">` : '+ Choisir'}</span>
-      <span class="pt">${e ? e.title : ''}</span></button>`;
+      <span class="pt">${e ? e.t : ''}</span></button>`;
   };
   $('#medals').innerHTML = MEDALS.map(card).join('');
   $('#prizes').innerHTML = PRIZES.map(card).join('');
@@ -916,7 +927,7 @@ $('#stPrix').addEventListener('click', ev => {
   $('#pkSub').textContent = picking.sub + (isMedal(picking)
     ? ' Une médaille par miniature : si elle en a déjà une, elle change de marche.'
     : ' Une miniature de ton podium peut aussi gagner ce prix.');
-  const tile = e => `<button class="pk ${myPrizes[picking.id] === e.id ? 'sel' : ''}" data-e="${e.id}"><img src="${img(e.yt)}" alt="${e.title}"><span>${e.short}</span></button>`;
+  const tile = e => `<button class="pk ${myPrizes[picking.id] === e.id ? 'sel' : ''}" data-e="${e.id}"><img src="${img(e.yt)}" alt="${e.t}"><span>${e.short}</span></button>`;
   const order = [...EP].sort((a,b) => b.n - a.n);
   const others = order.filter(e => !mine.has(e.id));
   $('#pkMine').innerHTML = order.filter(e => mine.has(e.id)).map(tile).join('');
@@ -1038,7 +1049,7 @@ function renderTable(flash = new Set()){
     const r = R.get(e.id), d = arrival.get(e.id) - r;
     const cls = [r <= 3 ? 'top' : '', r ? '' : 'pas-joue', mine.has(e.id) ? 'me' : '', flash.has(e.id) ? 'flash' : ''].join(' ');
     return `<tr class="${cls}"><td>${r || '—'}</td><td class="mv">${d ? arrow(d) : ''}</td>
-      <td class="m"><div><img src="${img(e.yt)}" alt="">${e.title}${e.isNew ? ' <small>Nouvelle</small>' : ''}${e.X ? ` <span title="Exploits">${'⚡'.repeat(Math.min(e.X,3))}</span>` : ''}</div></td>
+      <td class="m"><div><img src="${img(e.yt)}" alt="">${titreLien(e)}${e.isNew ? ' <small>Nouvelle</small>' : ''}${e.X ? ` <span title="Exploits">${'⚡'.repeat(Math.min(e.X,3))}</span>` : ''}</div></td>
       <td>${e.J}</td><td>${e.V}</td><td>${e.N}</td><td>${e.D}</td><td>${pct(e)}</td><td class="pts">${pts(e)}</td></tr>`;
   }).join('');
   $('#more').textContent = showAll ? 'Réduire ↑' : `Voir les ${st.length - 12} autres ↓`;
@@ -1053,7 +1064,7 @@ $('#more').addEventListener('click', () => { showAll = !showAll; renderTable(); 
 // et les autres sont nommées.
 function renderAwards(){
   const card = (p, e, line, extra = '', moi = false) => `<div class="award ${extra}"><div class="aw-cat"><i>${p.emo}</i>${p.name}</div>
-    <div class="aw-img"><img src="${img(e.yt)}" alt=""></div><div class="aw-t">${e.title}</div><div class="aw-v">${line}</div>
+    <div class="aw-img"><img src="${img(e.yt)}" alt=""></div><div class="aw-t">${titreLien(e)}</div><div class="aw-v">${line}</div>
     ${moi ? '<span class="aw-me">Ton choix aussi</span>' : ''}</div>`;
   const vide = (p, titre, line, extra = '', ph = 'Pas encore de vote') => `<div class="award vide ${extra}"><div class="aw-cat"><i>${p.emo}</i>${p.name}</div>
     <div class="aw-img"><div class="ph">${ph}</div></div><div class="aw-t">${titre}</div><div class="aw-v">${line}</div></div>`;

@@ -154,9 +154,12 @@
       "dom": "",
       "lot": "L-racing-club-podcast",
       "prio": "P2",
-      "stat": "En cours",
+      "stat": "Fait",
+      "codedWith": "Claude Code",
+      "model": "Opus 5.5",
+      "difficulty": "Moyen",
       "captures": [],
-      "updated": "2026-12-11T23:30:00.000Z"
+      "updated": "2026-12-12T00:10:00.000Z"
     },
     {
       "n": 11,

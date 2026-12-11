@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 11/12/2026 22:46:40 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 11/12/2026 22:59:57 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -9,9 +9,9 @@ _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticke
 | Statut | P0 | P1 | P2 | P3 | Total |
 |---|---:|---:|---:|---:|---:|
 | À faire | 0 | 0 | 1 | 0 | 1 |
-| En cours | 0 | 0 | 1 | 0 | 1 |
+| En cours | 0 | 0 | 0 | 0 | 0 |
 | En PR | 0 | 0 | 0 | 0 | 0 |
-| Fait | 0 | 0 | 9 | 0 | 9 |
+| Fait | 0 | 0 | 10 | 0 | 10 |
 | Parké | 0 | 0 | 0 | 0 | 0 |
 | Abandonné | 0 | 0 | 0 | 0 | 0 |
 | **Total** | 0 | 0 | 11 | 0 | **11** |
@@ -57,7 +57,7 @@ Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé 
 - DS-007 · P2 · **Fait** · _Feature_ — Enregistrer les votes : duels, podium, prix · Codé avec **Claude Code** · Modèle **Opus 5.5** · Difficulté **Moyen** · Conseillé **Sonnet 5.5**
 - DS-008 · P2 · **Fait** · _Feature_ — Calculer et afficher le vrai classement et les vrais Racing Awards · Codé avec **Claude Code** · Modèle **Opus 5.5** · Difficulté **Moyen** · Conseillé **Sonnet 5.5**
 - DS-009 · P2 · **Fait** · _Feature_ — Back-office : voir qui a voté, supprimer spams et doublons · Codé avec **Claude Code** · Modèle **Opus 5.5** · Difficulté **Moyen** · Conseillé **Sonnet 5.5**
-- DS-010 · P2 · **En cours** · _Feature_ — Back-office : gérer les miniatures et les liens d'épisodes du site
+- DS-010 · P2 · **Fait** · _Feature_ — Back-office : gérer les miniatures et les liens d'épisodes du site · Codé avec **Claude Code** · Modèle **Opus 5.5** · Difficulté **Moyen** · Conseillé **Sonnet 5.5**
 - DS-011 · P2 · **À faire** · _UI & UX_ — Finitions : retirer les mentions de maquette, limiter les votes abusifs
 
 ## Détail par statut
@@ -71,16 +71,7 @@ Retirer de la page les mentions de maquette (« résultats factices », « votes
 
 <sub>créé le 2026-12-11T20:17:33.120Z</sub>
 
-### En cours (1)
-
-#### DS-010 · Feature · P2 · 
-**Back-office : gérer les miniatures et les liens d'épisodes du site**
-
-Demandé par Guillaume le 11/12 : dans le back-office, choisir les miniatures incluses dans le site, ajouter celle de la semaine, avec son numéro d'épisode et le lien vers l'épisode, en retirer une. Remplace la liste écrite en dur dans la maquette. Images allégées (WebP), comme décidé au lot Miniatures Racing Club.
-
-<sub>créé le 2026-12-11T20:17:32.862Z · maj 2026-12-11T23:30:00.000Z</sub>
-
-### Fait (9)
+### Fait (10)
 
 #### DS-001 · Idée · P2 · Maquettes
 **Repenser les catégories de trophées**
@@ -144,3 +135,10 @@ Remplacer les résultats factices de la maquette : classement du championnat (J,
 Demandé par Guillaume le 11/12 : une page réservée (Guillaume seul y accède) pour voir qui a voté — pseudo, date, votes — et supprimer les spams et les doublons. Une suppression retire ces votes du classement et des Racing Awards. Fait le 11/12 : programme à part worker/src/admin.js (wrangler.admin.toml, même base), qui sert sa page (src/admin.html). La page montre le résumé (votants, duels, podiums, bloqués), chaque votant avec pseudo, premier et dernier vote, nombre de duels et de choix, et une lettre commune aux votants venus de la même adresse internet (l'empreinte elle-même ne sort pas du programme) ; recherche par pseudo, filtres « adresses partagées » et « bloqués », fiche d'un votant (ses duels et son podium). Supprimer retire tous les duels et choix des votants cochés (jusqu'à 100 à la fois), au choix en les bloquant, après confirmation ; le classement et les Racing Awards sont recalculés depuis les votes restants dans le même lot d'écriture (src/compteurs.js), l'exploit de chaque duel gardé tel qu'au vote. Débloquer rend le vote possible. Accès : voir la décision du 11/12 (programme à part derrière Cloudflare Access, jeton vérifié par le programme). Reste à faire en ligne, avec Guillaume : déployer, activer Access sur son adresse, recopier les deux réglages (étapes dans wrangler.admin.toml). Vérifié : 32 vérifications du back-office (npm run admin:essai, contre les deux programmes lancés sur l'ordinateur), 11 sur le jeton Access (node test/acces.mjs), programme sans réglage Access qui refuse tout (503), page essayée : pseudo piégé affiché en texte, suppression de trois votants avec blocage, fiche, déblocage.
 
 <sub>créé le 2026-12-11T20:17:32.595Z · maj 2026-12-11T23:59:00.000Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Moyen · Conseillé Sonnet 5.5</sub>
+
+#### DS-010 · Feature · P2 · 
+**Back-office : gérer les miniatures et les liens d'épisodes du site**
+
+Demandé par Guillaume le 11/12 : dans le back-office, choisir les miniatures incluses dans le site, ajouter celle de la semaine, avec son numéro d'épisode et le lien vers l'épisode, en retirer une. Remplace la liste écrite en dur dans la maquette. Images allégées (WebP), comme décidé au lot Miniatures Racing Club.
+
+<sub>créé le 2026-12-11T20:17:32.862Z · maj 2026-12-12T00:10:00.000Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Moyen · Conseillé Sonnet 5.5</sub>
