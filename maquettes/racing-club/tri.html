@@ -21,7 +21,11 @@
   Les sous-dossiers (comme NO/, les miniatures écartées) ne sont pas listés.
 
   ENREGISTREMENT : automatique dans ce navigateur (clé rc-tri-v1).
-  « Exporter » télécharge un fichier JSON à garder ; « Importer » le recharge.
+  « Enregistrer » sauvegarde tout le tri dans un fichier JSON à garder. Sur Chrome et Edge, une fenêtre
+  demande où le mettre et sous quel nom ; ensuite, chaque clic remet à jour ce même fichier, sans redemander.
+  « Enregistrer sous… » permet d'en choisir un autre. Sur un autre navigateur, ou si l'autorisation est
+  refusée, le fichier est simplement téléchargé dans les Téléchargements.
+  « Importer » recharge un fichier enregistré (le tri actuel est remplacé, mais on peut annuler).
 -->
 <link rel="icon" href="logos/fav_blason_colors_round.svg" type="image/svg+xml">
 <script>/* Thème posé avant l'affichage, pour éviter un éclair de la mauvaise couleur : le choix enregistré, sinon celui du système */
@@ -275,8 +279,9 @@ dialog::backdrop{background:rgba(8,8,8,.88);backdrop-filter:blur(6px)}
   <div class="head-r">
     <span id="saved">—</span>
     <button class="btn line" id="theme"></button>
-    <button class="btn line" id="export" title="Télécharge un fichier JSON avec toutes tes catégories">⬇ Exporter</button>
-    <button class="btn line" id="importBtn" title="Recharge un fichier exporté (remplace le tri actuel, annulable)">⬆ Importer</button>
+    <button class="btn line" id="export" title="Enregistre toutes tes catégories dans un fichier JSON">💾 Enregistrer</button>
+    <button class="btn line" id="saveAs" style="display:none" title="Choisir un autre dossier ou un autre nom pour le fichier JSON">Enregistrer sous…</button>
+    <button class="btn line" id="importBtn" title="Recharge un fichier enregistré (remplace le tri actuel, annulable)">⬆ Importer</button>
     <input type="file" id="importFile" accept="application/json,.json" hidden>
   </div>
 </header>
@@ -736,14 +741,77 @@ function exportData() {
       episodes:c.items.map(labelOf) })),
   };
 }
-function doExport() {
-  const name = `racing-club-tri-${new Date().toISOString().slice(0, 10)}.json`;
-  const url = URL.createObjectURL(new Blob([JSON.stringify(exportData(), null, 2)], { type:'application/json' }));
+/* Téléchargement simple : le fichier arrive dans les Téléchargements (repli quand on ne peut pas choisir l'endroit) */
+function download(name, text) {
+  const url = URL.createObjectURL(new Blob([text], { type:'application/json' }));
   const a = Object.assign(document.createElement('a'), { href:url, download:name });
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 3000);
-  toast(`Exporté : ${name} (dans tes Téléchargements).`);
 }
+
+/* Choisir où enregistrer (Chrome et Edge). Le fichier choisi est gardé dans le navigateur (IndexedDB)
+   pour qu'un clic suivant le remette à jour sans redemander, même après avoir fermé la page. */
+const canPick = () => typeof window.showSaveFilePicker === 'function';
+const JSON_TYPES = [{ description:'Fichier JSON', accept:{ 'application/json':['.json'] } }];
+let fileHandle = null;
+function idbOpen() {
+  return new Promise((ok, ko) => {
+    const r = indexedDB.open('rc-tri-fichier', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('kv');
+    r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error);
+  });
+}
+async function idbGet() {
+  try {
+    const db = await idbOpen();
+    return await new Promise((ok, ko) => { const q = db.transaction('kv').objectStore('kv').get('handle'); q.onsuccess = () => ok(q.result || null); q.onerror = () => ko(q.error); });
+  } catch (e) { return null; }
+}
+async function idbSet(h) {
+  try {
+    const db = await idbOpen();
+    await new Promise((ok, ko) => { const tx = db.transaction('kv', 'readwrite'); h ? tx.objectStore('kv').put(h, 'handle') : tx.objectStore('kv').delete('handle'); tx.oncomplete = ok; tx.onerror = () => ko(tx.error); });
+  } catch (e) { /* tant pis : le fichier ne sera simplement pas retenu après fermeture de la page */ }
+}
+function showSaveTarget() {
+  $('#export').title = fileHandle ? `Remet à jour le fichier « ${fileHandle.name} »` : 'Enregistre toutes tes catégories dans un fichier JSON';
+}
+async function canWrite(h) {
+  const o = { mode:'readwrite' };
+  if (await h.queryPermission(o) === 'granted') return true;
+  return await h.requestPermission(o) === 'granted';
+}
+async function writeTo(h, text) {
+  const w = await h.createWritable();
+  try { await w.write(text); } finally { await w.close(); }
+}
+/* choose = true : « Enregistrer sous… », on redemande toujours où mettre le fichier */
+async function doExport(choose = false) {
+  const name = `racing-club-tri-${new Date().toISOString().slice(0, 10)}.json`;
+  const text = JSON.stringify(exportData(), null, 2);
+  if (!canPick()) { download(name, text); toast(`Enregistré : ${name} (dans tes Téléchargements).`); return; }
+  try {
+    let h = choose ? null : (fileHandle || (fileHandle = await idbGet()));
+    if (h) {
+      if (!await canWrite(h)) {
+        download(name, text);
+        toast(`Autorisation refusée : ${name} est dans tes Téléchargements. « Enregistrer sous… » pour choisir un autre endroit.`, { warn:true });
+        return;
+      }
+      try { await writeTo(h, text); fileHandle = h; showSaveTarget(); toast(`Enregistré dans « ${h.name} ».`); return; }
+      catch (e) { if (e.name === 'AbortError') return; h = null; fileHandle = null; idbSet(null); showSaveTarget(); }   // fichier déplacé ou supprimé : on redemande
+    }
+    h = await showSaveFilePicker({ suggestedName:name, types:JSON_TYPES });
+    await writeTo(h, text);
+    fileHandle = h; idbSet(h); showSaveTarget();
+    toast(`Enregistré dans « ${h.name} ».`);
+  } catch (e) {
+    if (e.name === 'AbortError') return;                 // fenêtre fermée : on ne fait rien
+    download(name, text);
+    toast(`Impossible d'écrire à l'endroit choisi : ${name} est dans tes Téléchargements.`, { warn:true });
+  }
+}
+if (canPick()) { $('#saveAs').style.display = ''; idbGet().then(h => { if (h && !fileHandle) { fileHandle = h; showSaveTarget(); } }); }
 function importText(text) {
   let next;
   try { next = normalize(JSON.parse(text)); }
@@ -755,8 +823,18 @@ function importText(text) {
   toast(`Import réussi : ${S.cats.length} catégories, ${n} miniature${n > 1 ? 's' : ''} rangée${n > 1 ? 's' : ''}.`, { undo:before });
   return true;
 }
-$('#export').addEventListener('click', doExport);
-$('#importBtn').addEventListener('click', () => $('#importFile').click());
+$('#export').addEventListener('click', () => doExport());
+$('#saveAs').addEventListener('click', () => doExport(true));
+$('#importBtn').addEventListener('click', async () => {
+  if (typeof window.showOpenFilePicker === 'function') {
+    try {
+      const [h] = await showOpenFilePicker({ types:JSON_TYPES, multiple:false });
+      importText(await (await h.getFile()).text());
+      return;
+    } catch (e) { if (e.name === 'AbortError') return; }   // fenêtre fermée : rien ; autre souci : champ fichier classique
+  }
+  $('#importFile').click();
+});
 $('#importFile').addEventListener('change', async e => {
   const f = e.target.files[0]; if (!f) return;
   importText(await f.text()); e.target.value = '';
