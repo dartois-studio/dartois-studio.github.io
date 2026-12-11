@@ -1,0 +1,24 @@
+# Garde-fou des fins de ligne -- ATL-021 / ATL-092, pose le 11/12/2026 avec le suivi.
+#
+# Les fichiers du suivi sont ecrits en LF strict par le tracker et par
+# generate-suivi.ps1 (contrat de format, SOCLE.md). Sans regle ici, la
+# conversion depend de core.autocrlf, herite de la configuration SYSTEME de
+# Git for Windows : ce reglage est sur la machine, il ne suit pas le depot.
+# Au prochain checkout ou clone la copie de travail repasse en CRLF, et le
+# premier enregistrement depuis la page de suivi reecrit le fichier entier --
+# exactement le defaut qu'ATL-046 avait paye.
+#
+# Portee limitee au suivi, volontairement : ce depot a deja des commits, donc
+# des fichiers deja enregistres. Un `* -text` global les rendrait tous modifies
+# d'un coup et les recommiterait en CRLF au premier `git add` -- il defait la
+# normalisation qu'il pretend proteger (ECARTE le 10/09/2026, ATL-092). Meme
+# forme que sur les autres depots du parc, pour qu'il n'y ait qu'une regle a relire.
+.claude/suivi.json          -text
+.claude/suivi.md            -text
+.claude/suivi-actif.md      -text
+.claude/suivi-projet*.html  -text
+.claude/generate-suivi.ps1  -text
+.claude/sync-pr.ps1         -text
+
+# Et ce fichier lui-meme, sinon git avertit a chaque `add` qu il le convertira.
+.gitattributes              -text

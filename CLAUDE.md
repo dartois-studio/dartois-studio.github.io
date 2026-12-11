@@ -1,0 +1,42 @@
+# dartois-studio — instructions Claude Code
+
+## Ordre de lecture
+
+| Tâche | Fichiers à lire |
+|---|---|
+| Reprendre le travail | `.claude/suivi-actif.md` — **rien d'autre** |
+| Écrire dans le suivi | `.claude/suivi.json`, par Edit ciblé |
+| Écrire le point d'arrêt de la séance | `/fin-de-seance` — jamais par Edit |
+| Ouvrir le suivi dans le navigateur | `.claude/suivi-projet.html` — **jamais à charger en séance** |
+
+> Ce fichier est né avec le suivi, le 11/12/2026. Il ne porte que le
+> minimum que le socle demande — un ordre de lecture et le bloc ci-dessous. Ce que fait l'app,
+> où vit son code et comment la lancer restent à écrire : cette table est faite pour s'allonger.
+
+## Suivi projet (tickets & roadmap)
+
+<!-- suiviRegles:debut — bloc posé par tools/propager-suivi.js, ne pas éditer ici -->
+Le suivi vit dans `.claude`. **Avant d'écrire dans le suivi, lire `.claude/regles-suivi.md`** : format de
+`suivi.json`, statuts, lots, clôture. C'est une copie identique dans tous les dépôts, posée par l'Atelier.
+
+- **Reprendre** : « regarde le suivi » → `.claude/suivi-actif.md`, puis la page du lot visé,
+  `.claude/lots/<ID>.md` — rien d'autre. Ne jamais lire `suivi.md` (dérivé complet) ni
+  `suivi-projet.html` (trop gros) par défaut.
+- **Écrire** : seulement dans `.claude/suivi.json`, puis régénérer les dérivés :
+  `powershell -ExecutionPolicy Bypass -File .claude\generate-suivi.ps1`.
+- **Avant `Fait`** : `codedWith`, `model` et `difficulty` sont obligatoires sur chaque ticket.
+- **Ici** : tickets `DS-001`, `DS-002`… ; le dernier commit de la PR d'un lot le passe à `Mergé — à déployer` ; Guillaume le marque `Déployé` après l'opération.
+<!-- suiviRegles:fin -->
+
+<!-- granularitePR:debut — paragraphe posé par tools/propager-suivi.js, ne pas éditer ici -->
+**Granularité des PR** : `granularitePR` = `lot` (déclarée dans le CONFIG de `.claude/suivi-projet.html`).
+Une PR par lot, clôture comprise : son dernier commit passe les tickets à `Fait` et le lot à son étape
+d'après merge — pas de PR de solde. Le suivi voyage dans la PR du lot, jamais dans une PR « Suivi : … » à
+part ; une correction après test est un commit de plus sur la PR ouverte.
+<!-- granularitePR:fin -->
+
+<!-- seancesParalleles:debut — paragraphe posé par tools/propager-suivi.js, ne pas éditer ici -->
+**Séances parallèles** : une séance = un dépôt = une branche, avec un worktree par séance quand le dépôt en
+prévoit. Deux séances dans le MÊME dépôt se gênent. On ne propage
+(`propager-suivi.js --appliquer`) que si aucune autre séance n'est ouverte sur le dépôt cible.
+<!-- seancesParalleles:fin -->
