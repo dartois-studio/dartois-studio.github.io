@@ -66,8 +66,10 @@ nav.links a:hover{color:var(--cream);background:var(--ink3)}
 .intro p b{color:var(--cream)}
 .count{display:flex;flex-direction:column;align-items:flex-end;gap:8px;font:700 14px var(--mono)}
 .count strong{font:clamp(22px,2.4vw,30px) var(--display);color:var(--gold)}
-.dots{display:flex;gap:5px}
-.dots i{width:14px;height:14px;border-radius:50%;background:var(--ink3);border:1px solid var(--line);transition:background .3s}
+.dots{display:flex;gap:4px}
+.stop{font-weight:700;font-size:13px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+.stop:hover{color:var(--cream)}
+.dots i{width:11px;height:11px;border-radius:50%;background:var(--ink3);border:1px solid var(--line);transition:background .3s}
 .dots i.done{background:var(--gold);border-color:var(--gold)}
 .dots i.cur{border-color:var(--gold);box-shadow:0 0 0 3px rgba(246,212,12,.25)}
 
@@ -104,7 +106,13 @@ nav.links a:hover{color:var(--cream);background:var(--ink3)}
 @media (max-width:760px){
   #stDuel .kicker,.intro p,.vs span,.side .lab,.hint{display:none}
   .intro h1{font-size:26px}
-  .count{flex-direction:row;align-items:center}
+  .intro > div{min-width:0}
+  .count{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 10px}
+  .count > span{white-space:nowrap}
+  .count strong{font-size:20px}
+  .dots{gap:3px}
+  .dots i{width:8px;height:8px}
+  .stop{flex-basis:100%;text-align:left}
   .arena{grid-template-columns:1fr;gap:8px;margin-top:14px}
   .vs{flex-direction:row;justify-content:center}
   .nul{flex-direction:row;max-width:none;padding:8px 14px}
@@ -159,11 +167,18 @@ nav.links a:hover{color:var(--cream);background:var(--ink3)}
 .prize.goat{background:linear-gradient(var(--ink2),var(--ink2)) padding-box,linear-gradient(135deg,var(--gold),var(--red-hi)) border-box;border:2px solid transparent}
 .prize .pc{display:flex;align-items:center;gap:8px;font:15px/1.05 var(--display);text-transform:uppercase}
 .prize .pc i{font-style:normal;font-size:24px}
-.prize .ps{display:block;font:600 12px var(--text);color:var(--mute);margin-top:3px;min-height:15px}
+.prize .ps{display:block;font:600 13px/1.3 var(--text);color:var(--mute);margin-top:6px;min-height:34px}
 .prize .pimg{margin-top:10px;aspect-ratio:16/9;border-radius:10px;background:var(--ink3);display:grid;place-items:center;overflow:hidden;color:var(--mute);font-weight:800;font-size:14px}
 .prize .pimg img{width:100%;height:100%;object-fit:cover}
 .prize .pt{display:block;margin-top:8px;font-weight:800;font-size:14px;min-height:18px}
 .prize.flash{animation:flash 1s}
+.sub-h.grp{margin:28px 0 0;font-size:15px}
+.sub-h.grp small{color:var(--mute);text-transform:none;letter-spacing:0;font-weight:500}
+.medals .prize{border-style:solid}
+.medals .prize[data-p="or"]{background:linear-gradient(var(--ink2),var(--ink2)) padding-box,linear-gradient(135deg,var(--gold),#fff6b0,var(--gold-d)) border-box;border:2px solid transparent}
+.medals .prize[data-p="argent"]{border-color:var(--silver)}
+.medals .prize[data-p="bronze"]{border-color:#b9733f}
+.medals .prize .pc i{font-size:30px}
 @keyframes flash{0%{box-shadow:0 0 0 8px rgba(246,212,12,.35)}}
 
 /* ---------- 2. Classement général ---------- */
@@ -223,7 +238,7 @@ table.champ{width:100%;border-collapse:separate;border-spacing:0 5px;font-size:1
 .award .aw-img{position:relative;margin:12px 0 10px}
 .award .aw-img img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
 .award .aw-img::after{content:"🏆";position:absolute;right:-8px;top:-10px;width:40px;height:40px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-size:20px;box-shadow:0 0 0 3px var(--ink)}
-.award.goat .aw-img::after{content:"🐐"}
+.award.goat .aw-img::after{content:"👑"}
 .award .aw-t{font-weight:800}
 .award .aw-v{font:700 12px var(--mono);color:var(--mute)}
 .award .aw-me{display:inline-block;margin-top:6px;font:800 11px var(--text);text-transform:uppercase;background:var(--gold);color:var(--ink);padding:3px 8px;border-radius:6px}
@@ -237,6 +252,12 @@ table.champ{width:100%;border-collapse:separate;border-spacing:0 5px;font-size:1
 footer{padding:36px var(--pad);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--mute);font-size:14px}
 footer img{height:44px}
 footer a{color:var(--gold);font-weight:800}
+/* le crédit Dartois Studio : logo noir posé sur un disque crème, lisible sur fond sombre comme sur le rouge */
+.studio{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--cream);font-weight:600;font-size:15px;line-height:1.35;max-width:520px}
+.studio img{flex:none;width:64px;height:64px;border-radius:50%;background:var(--cream);padding:3px;transition:transform .6s}
+.studio:hover img{transform:rotate(-360deg)}
+.studio b{color:var(--gold)}
+.studio small{display:block;color:var(--mute);font-size:12px;font-weight:500;margin-top:3px}
 
 /* ---------- Fenêtres ---------- */
 dialog{border:0;padding:0;background:transparent;color:var(--cream);max-width:min(1000px,94vw);width:100%}
@@ -263,18 +284,33 @@ dialog::backdrop{background:rgba(8,6,6,.85);backdrop-filter:blur(6px)}
    et ne dépasse jamais la hauteur de la fenêtre (leçon de DS-003). */
 .story{container-type:inline-size;width:min(100%,280px,calc((100dvh - 110px) * 9 / 16));aspect-ratio:9/16;margin:0 auto;border-radius:20px;
   background:var(--red);box-shadow:0 30px 60px -20px rgba(0,0,0,.8);overflow:hidden}
-.story .si{height:100%;padding:6.4cqw 5.7cqw;display:flex;flex-direction:column;gap:3.6cqw}
-.story .sl{width:16cqw;align-self:center}
-.story .st{font:8.6cqw/.9 var(--display);color:var(--gold);text-align:center;text-transform:uppercase}
-.story .st em{display:inline-block;font:6.4cqw var(--marker);color:var(--ink);background:var(--gold);padding:0 2.9cqw;transform:rotate(-3deg);margin-top:2.1cqw;text-transform:none}
-.story .sg{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5cqw}
-.story .sg div{background:rgba(0,0,0,.25);border-radius:2.5cqw;padding:1.6cqw}
-.story .sg img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:1.4cqw}
-.story .sg span{display:block;margin-top:1.2cqw;font:2.9cqw/1.05 var(--display);text-transform:uppercase;color:var(--gold)}
-.story .sg div.big{grid-column:1/-1;display:grid;grid-template-columns:58% 1fr;gap:3cqw;align-items:center;background:var(--gold)}
-.story .sg div.big span{margin:0;font-size:5cqw;color:var(--red)}
-.story .sg div.big small{display:block;margin-top:1.5cqw;font:700 3.3cqw var(--mono);color:var(--ink);text-transform:none}
-.story .sc{font:700 3.3cqw var(--mono);color:var(--cream);text-align:center;opacity:.85}
+.story .si{height:100%;padding:4.6cqw 5.7cqw;display:flex;flex-direction:column;gap:2.6cqw}
+.story .cr{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:2.2cqw;font:600 2.9cqw/1.25 var(--text);color:var(--cream)}
+.story .cr img{flex:none;width:8.5cqw;height:8.5cqw;border-radius:50%;background:var(--cream);padding:.4cqw}
+.story .cr b{color:var(--gold)}
+.story .cr + .url{margin-top:0}
+/* en-tête : logo à gauche, titre à droite, pour laisser la place au podium et aux prix */
+.story .sh{display:flex;align-items:center;justify-content:center;gap:3.6cqw}
+.story .sl{width:13cqw}
+.story .st{font:6.6cqw/.9 var(--display);color:var(--gold);text-transform:uppercase}
+.story .st em{display:inline-block;font:4.6cqw var(--marker);color:var(--ink);background:var(--gold);padding:0 2.2cqw;transform:rotate(-3deg);margin-top:1.4cqw;text-transform:none}
+/* le podium : 2e à gauche, 1re au centre plus grande, 3e à droite, sur leurs marches */
+.story .sp{display:grid;grid-template-columns:1fr 1.6fr 1fr;align-items:end;gap:1.8cqw}
+.story .sp figure{margin:0;position:relative}
+.story .sp img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:1.8cqw;box-shadow:0 0 0 .7cqw rgba(0,0,0,.35)}
+.story .sp .empty{aspect-ratio:16/9;border-radius:1.8cqw;border:.5cqw dashed rgba(255,255,255,.3)}
+.story .sp i{position:absolute;top:-2.6cqw;right:-1.6cqw;font-style:normal;font-size:6cqw;line-height:1}
+.story .sp b{display:grid;place-items:center;margin-top:1.4cqw;border-radius:1.4cqw 1.4cqw 0 0;font:4.6cqw/1 var(--display)}
+.story .sp .m1 b{height:8.5cqw;background:var(--gold);color:var(--red)}
+.story .sp .m2 b{height:6cqw;background:var(--silver);color:var(--ink)}
+.story .sp .m3 b{height:4.2cqw;background:#b9733f;color:var(--ink);font-size:3.6cqw}
+/* les prix : deux par ligne, le nom posé sur l'image */
+.story .sg{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5cqw;padding:0 4cqw}
+.story .sg div{grid-column:span 2;position:relative;border-radius:2.2cqw;overflow:hidden;box-shadow:0 0 0 .7cqw rgba(0,0,0,.3)}
+.story .sg div.solo{grid-column:2/4}
+.story .sg img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.story .sg span{position:absolute;left:0;right:0;bottom:0;padding:4cqw 1.8cqw 1.4cqw;background:linear-gradient(transparent,rgba(16,16,16,.92));
+  font:3.1cqw/1.05 var(--display);text-transform:uppercase;color:var(--gold)}
 .story .url{margin-top:auto;font:700 3.9cqw var(--mono);background:var(--gold);color:var(--ink);padding:2.5cqw 3.6cqw;border-radius:2.9cqw;text-align:center}
 
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,140px);background:var(--gold);color:var(--ink);font-weight:800;padding:14px 22px;border-radius:999px;
@@ -304,9 +340,10 @@ dialog::backdrop{background:rgba(8,6,6,.85);backdrop-filter:blur(6px)}
       <div>
         <p class="kicker">Le championnat des miniatures · <span id="nbAll">36</span> miniatures</p>
         <h1>Laquelle est <em>la meilleure</em> ?</h1>
-        <p><b>10 duels, deux miniatures à chaque fois.</b> Tes choix s'ajoutent à ceux de tous les auditeurs : c'est ça qui fait le classement… et le GOAT.</p>
+        <p><b>Une journée de championnat : 18 duels, chaque miniature joue une fois.</b> Tes choix s'ajoutent à ceux de tous les auditeurs : c'est ça qui fait le classement… et le GOAT de la saison.</p>
       </div>
-      <div class="count"><span>Duel <strong id="duelN">1</strong> / 10</span><div class="dots" id="dots"></div></div>
+      <div class="count"><span>Duel <strong id="duelN">1</strong> / <span id="duelOf">18</span></span><div class="dots" id="dots"></div>
+        <button class="stop" id="stop" hidden>Arrêter là · mes votes comptent déjà</button></div>
     </div>
 
     <div class="arena" id="arena">
@@ -321,14 +358,14 @@ dialog::backdrop{background:rgba(8,6,6,.85);backdrop-filter:blur(6px)}
     <div class="hint">Clique la miniature que tu préfères. Au clavier : <kbd>←</kbd> <kbd>→</kbd>, et <kbd>↓</kbd> si tu ne peux pas choisir.</div>
   </div>
 
-  <!-- 1b. Le bilan des 10 duels -->
+  <!-- 1b. Le bilan de la journée -->
   <div class="done" id="stDone" hidden>
-    <p class="kicker">Duels joués : <span id="doneTotal">10</span></p>
-    <h2>Ton championnat <em>est joué</em></h2>
-    <p>Tes 10 choix sont comptés dans le classement général. <b>Et maintenant, à toi de remettre tes prix.</b></p>
+    <p class="kicker">Duels joués : <span id="doneTotal">18</span></p>
+    <h2 id="doneTitle">Ta journée <em>est jouée</em></h2>
+    <p>Tes <span id="doneN">18</span> choix sont comptés dans le classement général. <b>Et maintenant, à toi de faire ton podium.</b></p>
     <div class="done-grid">
       <div>
-        <h3 class="sub-h">Tes 10 duels</h3>
+        <h3 class="sub-h">Tes <span id="doneN2">18</span> duels</h3>
         <div class="recap" id="recap"></div>
       </div>
       <div>
@@ -338,8 +375,8 @@ dialog::backdrop{background:rgba(8,6,6,.85);backdrop-filter:blur(6px)}
       </div>
     </div>
     <div class="cta">
-      <button class="btn gold" id="toPrix">🏆 Remettre mes prix →</button>
-      <button class="btn line" data-again>Encore 10 duels</button>
+      <button class="btn gold" id="toPrix">🥇 Faire mon podium →</button>
+      <button class="btn line" data-again>Une autre journée</button>
       <a class="btn line" href="#classement">Voir tout le classement</a>
     </div>
   </div>
@@ -347,12 +384,15 @@ dialog::backdrop{background:rgba(8,6,6,.85);backdrop-filter:blur(6px)}
   <!-- 1c. Tes prix (idée de Guillaume, 11/12) -->
   <div class="prix" id="stPrix" hidden>
     <p class="kicker">Tes Racing Awards · pour le plaisir</p>
-    <h2>Et toi, <em>tu donnes quels prix ?</em></h2>
-    <p>Une miniature par prix, <b>autant de prix que tu veux</b> — la même peut en gagner plusieurs. Tes prix ne changent pas le classement : ils font <b>ton image à partager</b>.</p>
+    <h2>Ton podium, <em>et tes prix</em></h2>
+    <p>Tes trois préférées de toutes, puis <b>autant de prix que tu veux</b> — une miniature du podium peut aussi gagner un prix. Rien de tout ça ne change le classement : c'est <b>ton image à partager</b>.</p>
+    <h3 class="sub-h grp">🏆 Mon podium</h3>
+    <div class="prizes medals" id="medals"></div>
+    <h3 class="sub-h grp">🎖️ Mes prix <small>facultatifs</small></h3>
     <div class="prizes" id="prizes"></div>
     <div class="cta">
-      <button class="btn gold" id="shareBtn" disabled>Partager mes prix</button>
-      <button class="btn line" data-again>Encore 10 duels</button>
+      <button class="btn gold" id="shareBtn" disabled>Partager mon podium</button>
+      <button class="btn line" data-again>Une autre journée</button>
     </div>
   </div>
 </section>
@@ -389,7 +429,10 @@ dialog::backdrop{background:rgba(8,6,6,.85);backdrop-filter:blur(6px)}
 
 <footer>
   <img src="logos/logo_blason_LRC_white.svg" alt="Le Racing Club">
-  <span>Miniatures conçues par <a href="#" data-toast="Maquette : renvoie vers le portfolio dartois.studio">Dartois Studio</a> · maquette v3 (duel court), résultats factices</span>
+  <a class="studio" href="#" data-toast="Maquette : renvoie vers le portfolio dartois.studio">
+    <img src="../../images/dar-studio_transparent.png" alt="Dartois Studio">
+    <span>Les miniatures du Racing Club sont réalisées <b>chaque semaine</b> par <b>Dartois Studio</b><small>maquette v3 (duel court), résultats factices</small></span>
+  </a>
 </footer>
 
 <dialog id="pickDlg"><div class="picker">
@@ -407,7 +450,7 @@ dialog::backdrop{background:rgba(8,6,6,.85);backdrop-filter:blur(6px)}
   <button class="close" onclick="shareDlg.close()" aria-label="Fermer">×</button>
   <div>
     <h3>Mes Racing Awards</h3>
-    <p>Une image au format story (1080×1920) avec tes prix et l'adresse du site. Publie-la et identifie le podcast : chaque partage ramène des joueurs.</p>
+    <p>Une image au format story (1080×1920) avec ton podium, tes prix et l'adresse du site. Publie-la et identifie le podcast : chaque partage ramène des joueurs.</p>
     <div class="acts">
       <button class="btn gold" data-toast="Maquette : télécharge l'image story 1080×1920">⬇ Télécharger l'image</button>
       <button class="btn line" data-toast="Lien copié : dartois.studio/racing-club">↗ Copier le lien du jeu</button>
@@ -429,6 +472,12 @@ dialog::backdrop{background:rgba(8,6,6,.85);backdrop-filter:blur(6px)}
    - L'exploit : une miniature mal classée bat une favorite → animation, +1 pt.
    - Le classement qui bouge : « Ép. 33 : +2 places » juste après le vote.
    - Puis (idée de Guillaume du 11/12) : bilan, puis « tes prix » à partager — sans effet sur le classement.
+   Revu le 11/12 avec Guillaume :
+   - une visite = une journée de championnat : 18 duels, chaque miniature joue une fois (nombre impair :
+     une miniature est exemptée) ; « Arrêter là » à tout moment, chaque vote compte tout de suite ;
+   - « Mon GOAT » devient « Mon podium » 🥇🥈🥉 (une médaille par miniature), puis 5 prix facultatifs,
+     chacun avec une phrase qui dit quoi choisir ;
+   - la 1re du championnat est le leader pendant la saison, sacrée GOAT à la clôture ; pas de couperet.
    ===================================================================== */
 
 /* ---------- Les 36 miniatures (même liste que v2.html) ---------- */
@@ -438,7 +487,6 @@ const NUMS = [4, ...Array.from({length:36}, (_,i) => i + 6)].filter(n => n !== 1
 const NEW_EP = 41;            // la dernière sortie : elle joue en priorité
 const NEW_MIN = 12;           // … jusqu'à ce nombre de matchs
 const EXPLOIT_GAP = 5;       // places d'écart pour parler d'exploit
-const BATCH = 10;
 
 /* Résultats factices, stables d'un chargement à l'autre. Les meilleures miniatures sont tirées
    du tri de Guillaume (« La plus belle image » et « Meilleure réf ») pour que le classement ait l'air vrai. */
@@ -460,15 +508,24 @@ const EP = NUMS.map(n => ({ n, id:'ep'+p2(n), title:`Épisode ${n}`, short:`Ép.
   });
 }
 
-const PRIZES = [
-  { id:'goat',  emo:'🐐', name:'Mon GOAT',            sub:'la meilleure de toutes, pour toi' },
-  { id:'image', emo:'🎨', name:'La plus belle image', sub:"l'image seule" },
-  { id:'drole', emo:'😂', name:'La plus drôle',       sub:'' },
-  { id:'seum',  emo:'💔', name:'Le plus grand seum',  sub:'' },
-  { id:'titre', emo:'🎣', name:'Le meilleur titre',   sub:'' },
-  { id:'ref',   emo:'🎬', name:'La meilleure réf',    sub:'' },
+/* Une journée : chaque miniature joue une fois (36 → 18 duels ; nombre impair → une exemptée) */
+const BATCH = Math.floor(EP.length / 2);
+
+/* Mon podium : une médaille par miniature. Puis les prix, facultatifs, chacun expliqué en une phrase. */
+const MEDALS = [
+  { id:'or',     emo:'🥇', name:"Médaille d'or",    short:'Or',     sub:'Ta préférée de toutes, toutes catégories confondues.' },
+  { id:'argent', emo:'🥈', name:"Médaille d'argent", short:'Argent', sub:'Celle qui vient juste derrière.' },
+  { id:'bronze', emo:'🥉', name:'Médaille de bronze', short:'Bronze', sub:'Celle qui complète ton podium.' },
 ];
-const myPrizes = {};   // id du prix → id de la miniature
+const PRIZES = [
+  { id:'image', emo:'🎨', name:'La plus belle image', sub:"Oublie le titre : l'image seule, celle que tu accrocherais au mur." },
+  { id:'drole', emo:'😂', name:'La plus drôle',       sub:"Celle qui t'a fait rire la première fois que tu l'as vue passer." },
+  { id:'seum',  emo:'💔', name:'Le plus grand seum',  sub:'Celle qui rappelle le match, le but ou la décision qui fait encore mal.' },
+  { id:'titre', emo:'🎣', name:'Le meilleur titre',   sub:'Le jeu de mots ou la formule la mieux trouvée.' },
+  { id:'ref',   emo:'🎬', name:'La meilleure réf',    sub:'Le clin d\'œil le mieux vu à un film, une série, une chanson ou un mème.' },
+];
+const ALL_PICKS = [...MEDALS, ...PRIZES];
+const myPrizes = {};   // id de la médaille ou du prix → id de la miniature
 
 /* ---------- Outils ---------- */
 const $ = s => document.querySelector(s);
@@ -491,20 +548,20 @@ let batch = [], batchSeen = new Set(), batchStart = arrival, total = 0;
 let pair = null, locked = false, nextTimer = 0;
 const key = (a,b) => [a.id, b.id].sort().join('|');
 
-/* Le tirage : d'abord une nouvelle en qualification, sinon une miniature parmi les moins jouées ;
-   en face, une adversaire de niveau proche, jamais déjà rencontrée par cet auditeur. */
+/* Le tirage d'une journée : seules jouent les miniatures pas encore vues dans la journée.
+   D'abord une nouvelle en qualification, sinon une parmi les moins jouées ; en face, une adversaire
+   de niveau proche, jamais déjà rencontrée par cet auditeur (en tout dernier recours, une revanche). */
 function drawPair(){
   const R = rankMap();
-  const fresh = EP.filter(e => !batchSeen.has(e.id));
-  const pool = fresh.length >= 2 ? fresh : EP;
+  const pool = EP.filter(e => !batchSeen.has(e.id));
+  if (pool.length < 2) return null;                     // journée finie (une exemptée si nombre impair)
   let A = pool.find(e => e.isNew && e.J < NEW_MIN);
   if (!A){
     const minJ = Math.min(...pool.map(e => e.J));
     A = pick(pool.filter(e => e.J <= minJ + 1));
   }
   let cands = pool.filter(e => e !== A && !met.has(key(A,e)));
-  if (!cands.length) cands = EP.filter(e => e !== A && !met.has(key(A,e)));
-  if (!cands.length) return null;                       // il a tout joué (36 × 35 / 2 duels…)
+  if (!cands.length) cands = pool.filter(e => e !== A);
   let B;
   if (A.isNew) B = pick(cands);                         // niveau encore inconnu : adversaire au hasard
   else {
@@ -532,6 +589,8 @@ function showDuel(){
   });
   $('#ticker').innerHTML = '';
   $('#duelN').textContent = batch.length + 1;
+  $('#duelOf').textContent = BATCH;
+  $('#stop').hidden = !batch.length;
   $('#dots').innerHTML = Array.from({length:BATCH}, (_,i) => `<i class="${i < batch.length ? 'done' : i === batch.length ? 'cur' : ''}"></i>`).join('');
 }
 
@@ -584,6 +643,7 @@ function boom(W, rw, rl){
 }
 sides.forEach(s => s.addEventListener('click', () => vote(+s.dataset.w)));
 $('#nul').addEventListener('click', () => vote(-1));
+$('#stop').addEventListener('click', () => { if (batch.length) endBatch(); });
 document.addEventListener('keydown', ev => {
   if ($('#stDuel').hidden || document.querySelector('dialog[open]')) return;
   if (ev.key === 'ArrowLeft'){ ev.preventDefault(); vote(0); }
@@ -597,8 +657,11 @@ function stage(id){
   $('#jouer').scrollIntoView({ block:'start' });
 }
 function endBatch(){
-  const now = rankMap();
+  clearTimeout(nextTimer);
+  const now = rankMap(), full = batch.length >= BATCH;
   $('#doneTotal').textContent = total;
+  $('#doneTitle').innerHTML = full ? 'Ta journée <em>est jouée</em>' : 'Tu t\'arrêtes là, <em>c\'est compté</em>';
+  $('#doneN').textContent = $('#doneN2').textContent = batch.length;
   $('#recap').innerHTML = batch.map(b => {
     const cl = i => b.w >= 0 && b.w !== i ? 'l' : '';
     const tag = b.w < 0 ? '<em class="n">nul</em>' : b.exploit ? '<em>⚡</em>' : '';
@@ -610,7 +673,7 @@ function endBatch(){
     ? shown.map(x => `<li><img src="${img(x.e.yt)}" alt=""><b>${x.e.short} · ${ord(now.get(x.e.id))}</b><span class="${x.d < 0 ? 'dn' : ''}">${places(x.d)}</span></li>`).join('')
     : '<li class="none">Aucune place n\'a changé cette fois : le haut du classement est serré.</li>';
   const g = standings()[0];
-  $('#goatline').innerHTML = `<img src="${img(g.yt)}" alt=""><div><b>🐐 Le GOAT du club : ${g.short}</b><small>1<sup>re</sup> du classement · ${pts(g)} pts en ${g.J} matchs</small></div>`;
+  $('#goatline').innerHTML = `<img src="${img(g.yt)}" alt=""><div><b>👑 Le leader : ${g.short}</b><small>${pts(g)} pts en ${g.J} matchs · sacrée GOAT si elle tient jusqu'à la fin de la saison</small></div>`;
   stage('#stDone');
 }
 function again(){
@@ -622,21 +685,26 @@ $('#toPrix').addEventListener('click', () => { renderPrizes(); stage('#stPrix');
 
 /* ---------- 1c. Tes prix ---------- */
 function renderPrizes(flashId){
-  $('#prizes').innerHTML = PRIZES.map(p => {
+  const card = p => {
     const e = myPrizes[p.id] && byId(myPrizes[p.id]);
-    return `<button class="prize ${e ? 'on' : ''} ${p.id === 'goat' ? 'goat' : ''} ${p.id === flashId ? 'flash' : ''}" data-p="${p.id}">
+    return `<button class="prize ${e ? 'on' : ''} ${p.id === flashId ? 'flash' : ''}" data-p="${p.id}">
       <span class="pc"><i>${p.emo}</i>${p.name}</span><span class="ps">${p.sub}</span>
       <span class="pimg">${e ? `<img src="${img(e.yt)}" alt="">` : '+ Choisir'}</span>
       <span class="pt">${e ? e.title : ''}</span></button>`;
-  }).join('');
+  };
+  $('#medals').innerHTML = MEDALS.map(card).join('');
+  $('#prizes').innerHTML = PRIZES.map(card).join('');
   $('#shareBtn').disabled = !Object.keys(myPrizes).length;
 }
 let picking = null;
-$('#prizes').addEventListener('click', ev => {
+const isMedal = p => MEDALS.includes(p);
+$('#stPrix').addEventListener('click', ev => {
   const b = ev.target.closest('[data-p]'); if (!b) return;
-  picking = PRIZES.find(p => p.id === b.dataset.p);
+  picking = ALL_PICKS.find(p => p.id === b.dataset.p);
   $('#pkTitle').textContent = `${picking.emo} ${picking.name}`;
-  $('#pkSub').textContent = 'Choisis parmi les miniatures de tes duels, ou ouvre toutes les autres.';
+  $('#pkSub').textContent = picking.sub + (isMedal(picking)
+    ? ' Une médaille par miniature : si elle en a déjà une, elle change de marche.'
+    : ' Une miniature de ton podium peut aussi gagner ce prix.');
   const tile = e => `<button class="pk ${myPrizes[picking.id] === e.id ? 'sel' : ''}" data-e="${e.id}"><img src="${img(e.yt)}" alt="${e.title}"><span>${e.short}</span></button>`;
   const order = [...EP].sort((a,b) => b.n - a.n);
   const others = order.filter(e => !mine.has(e.id));
@@ -652,22 +720,26 @@ $('#pkMoreBtn').addEventListener('click', () => { $('#pkOthers').hidden = false;
 pickDlg.addEventListener('click', ev => {
   if (ev.target === pickDlg){ pickDlg.close(); return; }
   const t = ev.target.closest('[data-e]'); if (!t) return;
+  if (isMedal(picking)) MEDALS.forEach(m => { if (myPrizes[m.id] === t.dataset.e) delete myPrizes[m.id]; });
   myPrizes[picking.id] = t.dataset.e;
   pickDlg.close(); renderPrizes(picking.id); renderAwards();
 });
 $('#pkClear').addEventListener('click', () => { delete myPrizes[picking.id]; pickDlg.close(); renderPrizes(); renderAwards(); });
 
 $('#shareBtn').addEventListener('click', () => {
+  // le podium : 2e à gauche, 1re au centre, 3e à droite ; une marche vide reste en pointillé
+  const step = (m, k) => { const e = myPrizes[m.id] && byId(myPrizes[m.id]);
+    return `<figure class="m${k}">${e ? `<img src="${img(e.yt)}" alt=""><i>${m.emo}</i>` : '<div class="empty"></div>'}<b>${k}</b></figure>`; };
+  const podium = MEDALS.some(m => myPrizes[m.id])
+    ? `<div class="sp">${step(MEDALS[1], 2)}${step(MEDALS[0], 1)}${step(MEDALS[2], 3)}</div>` : '';
+  // les prix : deux par ligne ; s'il en reste un seul sur la dernière ligne, il est centré
   const given = PRIZES.filter(p => myPrizes[p.id]);
-  const cell = p => { const e = byId(myPrizes[p.id]);
-    return p.id === 'goat'
-      ? `<div class="big"><img src="${img(e.yt)}" alt=""><span>${p.emo} ${p.name}<small>${e.title}</small></span></div>`
-      : `<div><img src="${img(e.yt)}" alt=""><span>${p.emo} ${p.name}</span></div>`; };
+  const cell = (p, i) => `<div class="${given.length % 2 && i === given.length - 1 ? 'solo' : ''}"><img src="${img(byId(myPrizes[p.id]).yt)}" alt=""><span>${p.emo} ${p.name}</span></div>`;
   $('#story').innerHTML = `<div class="si">
-    <img class="sl" src="logos/logo_LRC_yellow.svg" alt="">
-    <div class="st">Mes Racing<br>Awards<br><em>${total} duels joués</em></div>
-    <div class="sg">${given.map(cell).join('')}</div>
-    <div class="sc">Et toi, laquelle est la meilleure ?</div>
+    <div class="sh"><img class="sl" src="logos/logo_LRC_yellow.svg" alt=""><div class="st">Mes Racing<br>Awards<br><em>${total} duels joués</em></div></div>
+    ${podium}
+    ${given.length ? `<div class="sg">${given.map(cell).join('')}</div>` : ''}
+    <div class="cr"><img src="../../images/dar-studio_transparent.png" alt=""><span>Miniatures réalisées <b>chaque semaine</b><br>par <b>Dartois Studio</b></span></div>
     <div class="url">dartois.studio/racing-club</div></div>`;
   shareDlg.showModal();
 });
@@ -678,7 +750,7 @@ function renderTable(flash = new Set()){
   const st = standings();
   const R = new Map(st.map((e,i) => [e.id, i + 1]));
   $('#podium').innerHTML = [1,0,2].map(i => { const e = st[i];
-    return `<div class="pod p${i + 1}">${i === 0 ? '<span class="goat">🐐 Le GOAT</span>' : ''}
+    return `<div class="pod p${i + 1}">${i === 0 ? '<span class="goat" title="Sacrée GOAT si elle tient jusqu\'à la fin de la saison">👑 Leader · futur GOAT ?</span>' : ''}
       <div class="tile"><img src="${img(e.yt)}" alt=""><span>${e.short}</span><em>${pts(e)} pts</em></div>
       <div class="step">${i + 1}</div></div>`; }).join('');
   const rows = showAll ? st : st.slice(0, 12);
@@ -694,8 +766,8 @@ function renderTable(flash = new Set()){
 $('#more').addEventListener('click', () => { showAll = !showAll; renderTable(); });
 
 /* ---------- 3. Racing Awards du public ---------- */
-// Votes factices : le gagnant de chaque prix vient du tri de Guillaume. Pas de prix GOAT ici :
-// le GOAT du club, c'est la 1re du championnat.
+// Votes factices : le gagnant de chaque prix vient du tri de Guillaume. Pas de prix GOAT ni de podium ici :
+// le GOAT, c'est la 1re du championnat à la fin de la saison (leader d'ici là).
 const PUBLIC = { image:[TRI.image[4], 412], drole:[TRI.detour[1], 287], seum:[TRI.seum[0], 344], titre:[TRI.titre[1], 301], ref:[TRI.ref[0], 376] };
 function renderAwards(){
   const g = standings()[0];
@@ -703,8 +775,8 @@ function renderAwards(){
     <div class="aw-img"><img src="${img(e.yt)}" alt=""></div><div class="aw-t">${e.title}</div><div class="aw-v">${line}</div>
     ${myPrizes[p.id] === e.id ? '<span class="aw-me">Ton choix aussi</span>' : ''}</div>`;
   $('#awardCards').innerHTML =
-    card({ id:'goat', emo:'🐐', name:'Le GOAT du club' }, g, `1<sup>re</sup> du championnat · ${pts(g)} pts`, 'goat') +
-    PRIZES.filter(p => p.id !== 'goat').map(p => { const [n, v] = PUBLIC[p.id];
+    card({ id:'leader', emo:'👑', name:'Le leader du championnat' }, g, `${pts(g)} pts · sacrée GOAT si elle tient jusqu'à la fin de la saison`, 'goat') +
+    PRIZES.map(p => { const [n, v] = PUBLIC[p.id];
       return card(p, byId('ep' + p2(n)), `${v.toLocaleString('fr-FR')} votes`); }).join('');
 }
 
