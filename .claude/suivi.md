@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 11/12/2026 22:03:14 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 11/12/2026 22:10:25 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -8,10 +8,10 @@ _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticke
 
 | Statut | P0 | P1 | P2 | P3 | Total |
 |---|---:|---:|---:|---:|---:|
-| À faire | 0 | 0 | 4 | 0 | 4 |
+| À faire | 0 | 0 | 3 | 0 | 3 |
 | En cours | 0 | 0 | 0 | 0 | 0 |
 | En PR | 0 | 0 | 0 | 0 | 0 |
-| Fait | 0 | 0 | 7 | 0 | 7 |
+| Fait | 0 | 0 | 8 | 0 | 8 |
 | Parké | 0 | 0 | 0 | 0 | 0 |
 | Abandonné | 0 | 0 | 0 | 0 | 0 |
 | **Total** | 0 | 0 | 11 | 0 | **11** |
@@ -53,21 +53,14 @@ Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé 
 - DS-005 · P2 · **Fait** · _Feature_ — Choisir où garder les votes et le brancher à la page · Codé avec **Claude Code** · Modèle **Opus 5.5** · Difficulté **Moyen** · Conseillé **Sonnet 5.5**
 - DS-006 · P2 · **Fait** · _Feature_ — Demander un nom avant de voter, sans inscription · Codé avec **Claude Code** · Modèle **Opus 5.5** · Difficulté **Facile** · Conseillé **Haiku 4.5**
 - DS-007 · P2 · **Fait** · _Feature_ — Enregistrer les votes : duels, podium, prix · Codé avec **Claude Code** · Modèle **Opus 5.5** · Difficulté **Moyen** · Conseillé **Sonnet 5.5**
-- DS-008 · P2 · **À faire** · _Feature_ — Calculer et afficher le vrai classement et les vrais Racing Awards
+- DS-008 · P2 · **Fait** · _Feature_ — Calculer et afficher le vrai classement et les vrais Racing Awards · Codé avec **Claude Code** · Modèle **Opus 5.5** · Difficulté **Moyen** · Conseillé **Sonnet 5.5**
 - DS-009 · P2 · **À faire** · _Feature_ — Back-office : voir qui a voté, supprimer spams et doublons
 - DS-010 · P2 · **À faire** · _Feature_ — Back-office : gérer les miniatures et les liens d'épisodes du site
 - DS-011 · P2 · **À faire** · _UI & UX_ — Finitions : retirer les mentions de maquette, limiter les votes abusifs
 
 ## Détail par statut
 
-### À faire (4)
-
-#### DS-008 · Feature · P2 · 
-**Calculer et afficher le vrai classement et les vrais Racing Awards**
-
-Remplacer les résultats factices de la maquette : classement du championnat (J, V, N, D, %, Pts ; victoire 3, nul 1, exploit +1), leader puis GOAT en fin de saison, Racing Awards (prix de tous les auditeurs additionnés), tout calculé sur les vrais votes, sans compter ceux supprimés dans le back-office.
-
-<sub>créé le 2026-12-11T20:17:32.328Z</sub>
+### À faire (3)
 
 #### DS-009 · Feature · P2 · 
 **Back-office : voir qui a voté, supprimer spams et doublons**
@@ -90,7 +83,7 @@ Retirer de la page les mentions de maquette (« résultats factices », « votes
 
 <sub>créé le 2026-12-11T20:17:33.120Z</sub>
 
-### Fait (7)
+### Fait (8)
 
 #### DS-001 · Idée · P2 · Maquettes
 **Repenser les catégories de trophées**
@@ -140,3 +133,10 @@ Demandé par Guillaume le 11/12 : un nom avant de voter, sans inscription (pas d
 Les duels de la journée, le podium 🥇🥈🥉 et les 5 prix facultatifs, tels que la maquette retenue les présente, partent vers le stockage choisi, avec le pseudo et l'identifiant du votant. Chaque vote compte tout de suite, comme dans la maquette. Fait le 11/12 : chaque duel part vers POST /api/duel dès le clic (affiché tout de suite, retiré du classement avec un message si le programme le refuse ou ne répond pas, marqué « non compté » dans le bilan) ; l'exploit suit la règle du programme (les deux miniatures à 12 matchs ou plus), et la réponse du programme a le dernier mot. Chaque changement du podium ou d'un prix envoie TOUS les choix à POST /api/prix, un envoi après l'autre. Le navigateur garde les duels joués et les choix d'une visite à l'autre (localStorage) : un duel déjà joué n'est plus proposé, et le podium d'une visite précédente n'est pas effacé. Pour les essais, ?api=http://127.0.0.1:8787 (seulement sur localhost) fait parler la page au programme lancé sur l'ordinateur : rien n'a été écrit dans la vraie base. Vérifié ainsi : deux journées de 18 duels, classement de la page identique à celui du programme, quatre changements rapides du podium enregistrés dans le bon état final, duels et choix retrouvés après rechargement sans aucun duel rejoué, duel déjà joué (409) et réseau coupé retirés avec un message.
 
 <sub>créé le 2026-12-11T20:17:32.051Z · maj 2026-12-11T23:15:00.000Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Moyen · Conseillé Sonnet 5.5</sub>
+
+#### DS-008 · Feature · P2 · 
+**Calculer et afficher le vrai classement et les vrais Racing Awards**
+
+Remplacer les résultats factices de la maquette : classement du championnat (J, V, N, D, %, Pts ; victoire 3, nul 1, exploit +1), leader puis GOAT en fin de saison, Racing Awards (prix de tous les auditeurs additionnés), tout calculé sur les vrais votes, sans compter ceux supprimés dans le back-office. Fait le 11/12 : les Racing Awards du public viennent de /api/etat (awards), plus de gagnants factices (TRI et PUBLIC retirés, ainsi que les étiquettes « résultats factices » et « votes factices » des deux sections) ; un prix sans vote reste « À prendre », à égalité de voix la première par épisode est montrée et les autres nommées, un changement de choix compte tout de suite à l'écran. Lisible avec peu de votes : une miniature sans match n'a pas de rang (« — », en bas), à égalité parfaite (points, %, matchs) même rang, le podium garde ses marches vides « À prendre », « N leaders à égalité » au lieu d'un leader tiré par numéro d'épisode, « Pas encore de leader » avant le premier duel, nombre de duels comptés en tête du classement, « entre 3e » pour une miniature qui joue son premier match. Même règle de rang dans le programme (worker/src/index.js) : deux miniatures à égalité ne font plus d'exploit — à remettre en ligne avec le reste du programme. Les votes supprimés au back-office sortiront des compteurs quand DS-009 les recalculera. Corrigé au passage : npm run essai visait l'ancien nom de la base d'essai depuis la mise en ligne et vidait une base à côté ; il lit maintenant l'identifiant dans wrangler.toml. Vérifié : 51 vérifications du programme réussies (dont l'égalité sans exploit), page essayée contre le programme local à vide, après un puis deux duels (égalité en tête), bilan, prix choisi puis retrouvé après rechargement.
+
+<sub>créé le 2026-12-11T20:17:32.328Z · maj 2026-12-11T23:55:00.000Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Moyen · Conseillé Sonnet 5.5</sub>

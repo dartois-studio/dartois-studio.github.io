@@ -1,8 +1,8 @@
 # L-racing-club-podcast · Racing Club Podcast — vrai code
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 11/12/2026 22:03. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 11/12/2026 22:10. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
-_En cours · branche `lot/racing-club-podcast` · 4 ticket(s) ouvert(s) · 38 % fait (5/13 points)_
+_En cours · branche `lot/racing-club-podcast` · 3 ticket(s) ouvert(s) · 54 % fait (7/13 points)_
 
 Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé (PR) → Intégré (merge) → Déployé (déploiement) → Terminé
 
@@ -15,11 +15,7 @@ Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé 
 
 Faire de dartois.studio/racing-club-podcast/ une vraie page, à partir de la maquette retenue (lot Miniatures Racing Club) : votes réels des auditeurs — duels de la journée, podium, prix —, classement du championnat et Racing Awards calculés sur les votes de tous, miniatures et liens d'épisodes réels, plus de « résultats factices ». Le site est statique (GitHub Pages) : où garder les votes de tous les auditeurs est la première décision du lot. Le lot se clôt quand la page en ligne enregistre et affiche les vrais votes.
 
-## Tickets ouverts (4)
-
-- DS-008 · P2 · À faire · L-racing-club-podcast — Calculer et afficher le vrai classement et les vrais Racing Awards
-
-  Remplacer les résultats factices de la maquette : classement du championnat (J, V, N, D, %, Pts ; victoire 3, nul 1, exploit +1), leader puis GOAT en fin de saison, Racing Awards (prix de tous les auditeurs additionnés), tout calculé sur les vrais votes, sans compter ceux supprimés dans le back-office.
+## Tickets ouverts (3)
 
 - DS-009 · P2 · À faire · L-racing-club-podcast — Back-office : voir qui a voté, supprimer spams et doublons
 
@@ -34,11 +30,12 @@ Faire de dartois.studio/racing-club-podcast/ une vraie page, à partir de la maq
   Retirer de la page les mentions de maquette (« résultats factices », « votes factices », « maquette v3 »), limiter les votes abusifs côté stockage (nombre de votes par identifiant et par période), vérifier la page en ligne sur ordinateur et téléphone.
 
 
-## Livrés (3)
+## Livrés (4)
 
 - DS-005 · Fait — Choisir où garder les votes et le brancher à la page
 - DS-006 · Fait — Demander un nom avant de voter, sans inscription
 - DS-007 · Fait — Enregistrer les votes : duels, podium, prix
+- DS-008 · Fait — Calculer et afficher le vrai classement et les vrais Racing Awards
 
 ## Décisions (3)
 

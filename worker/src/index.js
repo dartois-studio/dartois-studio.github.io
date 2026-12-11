@@ -120,13 +120,16 @@ async function duel(req, env) {
   return { ok: true, exploit: !!exploit };
 }
 
-// Rang de chaque miniature, avec l'ordre de la maquette : points, puis % de victoires,
-// puis le moins de matchs joués, puis le numéro d'épisode.
+// Rang de chaque miniature (DS-008), même règle que la page (racing-club-podcast/index.html, devant et
+// rankMap) : celles qui ont joué d'abord, puis les points, le % de victoires, le moins de matchs joués.
+// À égalité parfaite, même rang : un rang = 1 + le nombre de miniatures devant. Le numéro d'épisode ne
+// départage plus : deux miniatures à égalité ne sont jamais à 5 places l'une de l'autre, donc pas d'exploit.
+const pts = m => 3 * m.V + m.N + m.X;
+const pct = m => m.J ? Math.round(100 * m.V / m.J) : 0;
+const joue = m => m.J > 0;
+const devant = (a, b) => (joue(b) - joue(a)) || pts(b) - pts(a) || pct(b) - pct(a) || a.J - b.J;   // < 0 : a devant b
 function rangs(tableau) {
-  const pts = m => 3 * m.V + m.N + m.X;
-  const pct = m => m.J ? Math.round(100 * m.V / m.J) : 0;
-  const tri = [...tableau].sort((a, b) => pts(b) - pts(a) || pct(b) - pct(a) || a.J - b.J || a.ep - b.ep);
-  return new Map(tri.map((m, i) => [m.id, i + 1]));
+  return new Map(tableau.map(m => [m.id, 1 + tableau.filter(o => devant(o, m) < 0).length]));
 }
 
 /* ---------- POST /api/prix ---------- */

@@ -117,14 +117,17 @@
       "n": 8,
       "created": "2026-12-11T20:17:32.328Z",
       "title": "Calculer et afficher le vrai classement et les vrais Racing Awards",
-      "desc": "Remplacer les résultats factices de la maquette : classement du championnat (J, V, N, D, %, Pts ; victoire 3, nul 1, exploit +1), leader puis GOAT en fin de saison, Racing Awards (prix de tous les auditeurs additionnés), tout calculé sur les vrais votes, sans compter ceux supprimés dans le back-office.",
+      "desc": "Remplacer les résultats factices de la maquette : classement du championnat (J, V, N, D, %, Pts ; victoire 3, nul 1, exploit +1), leader puis GOAT en fin de saison, Racing Awards (prix de tous les auditeurs additionnés), tout calculé sur les vrais votes, sans compter ceux supprimés dans le back-office. Fait le 11/12 : les Racing Awards du public viennent de /api/etat (awards), plus de gagnants factices (TRI et PUBLIC retirés, ainsi que les étiquettes « résultats factices » et « votes factices » des deux sections) ; un prix sans vote reste « À prendre », à égalité de voix la première par épisode est montrée et les autres nommées, un changement de choix compte tout de suite à l'écran. Lisible avec peu de votes : une miniature sans match n'a pas de rang (« — », en bas), à égalité parfaite (points, %, matchs) même rang, le podium garde ses marches vides « À prendre », « N leaders à égalité » au lieu d'un leader tiré par numéro d'épisode, « Pas encore de leader » avant le premier duel, nombre de duels comptés en tête du classement, « entre 3e » pour une miniature qui joue son premier match. Même règle de rang dans le programme (worker/src/index.js) : deux miniatures à égalité ne font plus d'exploit — à remettre en ligne avec le reste du programme. Les votes supprimés au back-office sortiront des compteurs quand DS-009 les recalculera. Corrigé au passage : npm run essai visait l'ancien nom de la base d'essai depuis la mise en ligne et vidait une base à côté ; il lit maintenant l'identifiant dans wrangler.toml. Vérifié : 51 vérifications du programme réussies (dont l'égalité sans exploit), page essayée contre le programme local à vide, après un puis deux duels (égalité en tête), bilan, prix choisi puis retrouvé après rechargement.",
       "type": "Feature",
       "dom": "",
       "lot": "L-racing-club-podcast",
       "prio": "P2",
-      "stat": "À faire",
+      "stat": "Fait",
+      "codedWith": "Claude Code",
+      "model": "Opus 5.5",
+      "difficulty": "Moyen",
       "captures": [],
-      "updated": "2026-12-11T20:17:32.328Z"
+      "updated": "2026-12-11T23:55:00.000Z"
     },
     {
       "n": 9,

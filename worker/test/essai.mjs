@@ -2,6 +2,7 @@
 // Vide la base d'essai LOCALE (jamais celle en ligne : pas de --remote ici) avant chaque groupe.
 // Usage : npm run essai
 import { randomUUID } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 
 const BASE = process.env.BASE || 'http://127.0.0.1:8787';
 const ORIGINE = 'http://localhost:8080';
@@ -25,9 +26,12 @@ async function api(chemin, { methode = 'GET', corps, origine = ORIGINE, ip, brut
 
 // La base d'essai se lit et s'écrit par le serveur d'essai lui-même (porte /cdn-cgi/local/explorer,
 // propre au serveur local) : l'écrire de l'extérieur pendant qu'il tourne lui fait couper les connexions.
+// La porte nomme la base par son identifiant, lu dans wrangler.toml (une autre valeur ouvre une base vide,
+// sans erreur : les essais écriraient à côté).
+const BASE_ID = readFileSync(new URL('../wrangler.toml', import.meta.url), 'utf8').match(/^database_id\s*=\s*"([^"]+)"/m)[1];
 async function sql(commandes) {
   const batch = commandes.split(';').map(s => s.trim()).filter(Boolean).map(sql => ({ sql }));
-  const r = await fetch(BASE + '/cdn-cgi/local/explorer/api/d1/database/a-remplir-a-la-mise-en-ligne/raw',
+  const r = await fetch(`${BASE}/cdn-cgi/local/explorer/api/d1/database/${BASE_ID}/raw`,
     { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ batch }) });
   const j = await r.json();
   if (!j.success) throw new Error('requête refusée : ' + JSON.stringify(j.errors));
@@ -105,6 +109,12 @@ const x2 = await duel(vx, 'ep06', 'ep07', 'gauche');
 verifier('la première bat une moins bien classée : pas d\'exploit', x2.data && x2.data.exploit === false, x2);
 const x3 = await duel(vx, 'ep08', 'ep06', 'gauche');
 verifier('une miniature à moins de 12 matchs ne fait pas d\'exploit', x3.data && x3.data.exploit === false, x3);
+// DS-008 : à égalité parfaite, même rang. Toutes à 20 matchs, 5 victoires : la dernière par numéro
+// d'épisode qui bat la première n'est pas un exploit (l'ancienne règle les mettait 35 places à part).
+await viderVotes();
+await sql('INSERT INTO scores (miniature, j, v, n, d, x) SELECT id, 20, 5, 0, 15, 0 FROM miniatures;');
+const x4 = await duel(randomUUID(), 'ep41', 'ep04', 'gauche');
+verifier('égalité parfaite : même rang, pas d\'exploit', x4.data && x4.data.exploit === false, x4);
 
 /* ------------------------------------------------------------------ */
 console.log('\nPodium et prix');
