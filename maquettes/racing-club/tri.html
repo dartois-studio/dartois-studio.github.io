@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tri des miniatures · Le Racing Club (outil interne)</title>
+<!--
+  OUTIL INTERNE : ranger les miniatures du Racing Club Podcast dans des catégories.
+  Un seul fichier, rien à installer. Il n'est pas publié et n'envoie rien nulle part.
+
+  LISTE DES MINIATURES : le tableau FILES (plus bas, dans le script) est écrit dans ce fichier,
+  car une page web ne peut pas lire le contenu d'un dossier.
+  Pour la mettre à jour après avoir ajouté, renommé ou supprimé des images dans miniatures/ :
+    1. ouvrir un terminal dans le dossier maquettes/racing-club
+    2. lancer :
+       node -e "console.log(JSON.stringify(require('fs').readdirSync('miniatures').filter(f=>/\.(png|jpe?g|webp)$/i.test(f)),null,1))"
+    3. remplacer le contenu du tableau FILES par ce qui s'affiche.
+  (Ou demander à Claude : « régénère la liste des miniatures de tri.html ».)
+  Les images sont associées par épisode : Youtube_Thumbnail_<X>.webp = format YouTube,
+  720x720_thumbnail_<X>.webp = format carré ; un suffixe « - 2 » est ignoré.
+  Les sous-dossiers (comme NO/, les miniatures écartées) ne sont pas listés.
+
+  ENREGISTREMENT : automatique dans ce navigateur (clé rc-tri-v1).
+  « Enregistrer » sauvegarde tout le tri dans un fichier JSON à garder. Sur Chrome et Edge, une fenêtre
+  demande où le mettre et sous quel nom ; ensuite, chaque clic remet à jour ce même fichier, sans redemander.
+  « Enregistrer sous… » permet d'en choisir un autre. Sur un autre navigateur, ou si l'autorisation est
+  refusée, le fichier est simplement téléchargé dans les Téléchargements.
+  « Importer » recharge un fichier enregistré (le tri actuel est remplacé, mais on peut annuler).
+-->
+<link rel="icon" href="logos/fav_blason_colors_round.svg" type="image/svg+xml">
+<script>/* Thème posé avant l'affichage, pour éviter un éclair de la mauvaise couleur : le choix enregistré, sinon celui du système */
+try { const t = JSON.parse(localStorage.getItem('rc-tri-v1') || '{}').theme;
+  document.documentElement.dataset.theme = t === 'light' || t === 'dark' ? t : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; } catch (e) {}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Permanent+Marker&family=Plus+Jakarta+Sans:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Palette : « RC LENS - Colors.html » — Domicile (mêmes variables que v2.html)
+   Deux thèmes : sombre (ci-dessous) et clair (:root[data-theme="light"]).
+   --ink = fond de page, --cream = texte : ils s'inversent en clair.
+   --on-gold = texte posé sur l'or : toujours foncé.
+   --accent = texte d'accent : l'or en sombre, le rouge en clair (l'or est illisible sur fond clair).
+   L'agrandissement (#lb) reste toujours sombre : il reprend les valeurs sombres. */
+:root,#lb{
+  color-scheme:dark;
+  --ink:#101010; --ink2:#1b1817; --ink3:#26211f; --line:#38302c;
+  --cream:#f7f1e6; --mute:#a99f96;
+  --gold:#F6D40C; --gold-d:#b59b00;
+  --red:#A71B1C; --red-hi:#d9262a;
+  --accent:var(--gold); --focus:var(--gold);
+  --head-bg:rgba(16,16,16,.85); --glass:rgba(27,24,23,.92);
+  --glow1:rgba(167,27,28,.40); --glow2:rgba(246,212,12,.07);
+  --hover-line:#6b5f57; --drop-ok:#2a2412; --drop-no:#2a1414;
+  --danger-txt:#ffb3b3; --err:#ff9b9b; --shadow:rgba(0,0,0,.6);
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --ink:#f4efe6; --ink2:#fffdf8; --ink3:#e9e1d3; --line:#d8cdbd;
+  --cream:#1b1817; --mute:#6b6058;
+  --accent:#A71B1C; --focus:#A71B1C;
+  --head-bg:rgba(244,239,230,.88); --glass:rgba(250,247,240,.92);
+  --glow1:rgba(167,27,28,.10); --glow2:rgba(246,212,12,.22);
+  --hover-line:#a99f96; --drop-ok:#fbf0b4; --drop-no:#f6d5d5;
+  --danger-txt:#A71B1C; --err:#A71B1C; --shadow:rgba(60,40,20,.25);
+}
+:root{
+  --on-gold:#101010; --over:rgba(16,16,16,.72);
+  --silver:#B1C1C1; --green:#007448;
+  --display:'Bowlby One',Impact,sans-serif;
+  --text:'Plus Jakarta Sans',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --marker:'Permanent Marker',cursive;
+  --pad:clamp(16px,3vw,36px);
+  --size:280px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--ink);color:var(--cream);font-family:var(--text);
+  background-image:radial-gradient(60vw 45vw at 95% -10%,var(--glow1),transparent 70%),
+                   radial-gradient(45vw 40vw at -10% 30%,var(--glow2),transparent 70%);background-attachment:fixed}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:disabled{cursor:not-allowed;opacity:.35}
+img{display:block}
+kbd{font:700 11px var(--mono);border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:0 5px;color:var(--cream);background:var(--ink)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+/* ---------- En-tête ---------- */
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px var(--pad);
+  background:var(--head-bg);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:44px;height:44px}
+.logo-light,[data-theme="light"] .logo-dark{display:none}
+[data-theme="light"] .logo-light{display:block}
+#theme{width:40px;padding:10px 0;font-size:16px}
+.brand span{font:15px/1.05 var(--display);text-transform:uppercase}
+.brand small{display:block;font:600 12px var(--text);color:var(--mute);text-transform:none}
+.head-r{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#saved{font:600 12px var(--mono);color:var(--mute);margin-right:6px}
+#saved.warn{color:var(--red-hi)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:999px;font-weight:800;font-size:14px;transition:transform .15s;text-decoration:none;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn.gold{background:var(--gold);color:var(--on-gold);box-shadow:0 4px 0 var(--gold-d)}
+.btn.line{border:1px solid var(--line);background:var(--ink3)}
+#auto.on{background:var(--gold);border-color:var(--gold);color:var(--on-gold)}
+#auto.warn{border-color:var(--red-hi);color:var(--red-hi)}
+#auto small{font:600 11px var(--mono);opacity:.85}
+.btn.danger{border:1px solid var(--red);color:var(--danger-txt);background:rgba(167,27,28,.18)}
+.chip{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--ink2);font-weight:700;font-size:13px;white-space:nowrap}
+.chip:hover:not(:disabled){border-color:var(--cream)}
+.chip[aria-pressed="true"]{background:var(--gold);color:var(--on-gold);border-color:var(--gold)}
+.chip small{font:700 11px var(--mono);opacity:.75}
+
+/* ---------- Mise en page : deux colonnes côte à côte, chacune défile seule ----------
+   Gauche : toutes les miniatures. Droite : les catégories (la plus large par défaut).
+   La séparation se glisse ; la largeur choisie est gardée (S.split, en % de la largeur). */
+body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.app{flex:1;min-height:0;display:grid;grid-template-columns:var(--split,36%) 16px minmax(0,1fr)}
+.col{min-height:0;overflow:auto;scrollbar-width:thin;padding:0 6px 60px var(--pad)}
+#right{padding:0 var(--pad) 60px 6px}
+#left{transition:background .15s,box-shadow .15s}
+#left.drop-out{background:var(--drop-no);box-shadow:inset 0 0 0 3px var(--red-hi)}
+.split{position:relative;cursor:col-resize;touch-action:none}
+.split::before{content:'';position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--line);transform:translateX(-50%);transition:width .15s,background .15s}
+.split::after{content:'⋮';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:16px;height:52px;border-radius:999px;
+  background:var(--ink3);border:1px solid var(--line);display:grid;place-items:center;color:var(--mute);font-weight:800;font-size:15px}
+.split:hover::before,.split.on::before,.split:focus-visible::before{width:3px;background:var(--gold)}
+.split:hover::after,.split.on::after{border-color:var(--gold);color:var(--cream)}
+.split:focus-visible{outline:none}
+body.resizing{cursor:col-resize;user-select:none}
+body.resizing .col{pointer-events:none}
+@media (max-width:900px){body{height:auto;overflow:visible}.app{display:block}.split{display:none}.col,#right{overflow:visible;padding:0 var(--pad) 40px}}
+
+/* ---------- Haut de chaque colonne (reste visible quand on fait défiler) ---------- */
+.col-top{position:sticky;top:0;z-index:5;padding:12px 0 10px;margin-bottom:12px;background:var(--glass);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.col-title{display:flex;align-items:center;gap:10px;margin-bottom:8px;min-height:40px}
+.col-title h2{margin:0;font:18px var(--display);text-transform:uppercase}
+.col-title .n{font:700 12px var(--mono);color:var(--mute)}
+.col-title .btn{margin-left:auto}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.group{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.group > span{font:700 11px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin-right:2px}
+.col .chip{padding:6px 11px;font-size:12px}
+input[type=range]{accent-color:var(--gold);width:110px}
+.help{margin:8px 0 0;font-size:12px;line-height:1.45;color:var(--mute)}
+.help b{color:var(--cream)}
+.out-hint{margin:8px 0 0;padding:8px 12px;border-radius:8px;background:var(--red-hi);color:#fff;font-weight:800;font-size:13px}
+
+/* ---------- Une miniature (à gauche comme dans les catégories) ---------- */
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(var(--lsize,150px),100%),1fr));gap:10px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(var(--csize,150px),100%),1fr));gap:6px}
+.card{position:relative;cursor:grab;user-select:none;transition:transform .15s,opacity .2s}
+.card:active{cursor:grabbing}
+.card[hidden]{display:none}
+.card.dragging{opacity:.3}
+.card.pop{animation:pop .45s}
+@keyframes pop{0%{transform:scale(.88)}60%{transform:scale(1.04)}}
+.pic{position:relative;aspect-ratio:16/9;background:var(--ink3);border-radius:8px;overflow:hidden;transition:box-shadow .15s}
+.sq .pic{aspect-ratio:1}
+.cgrid .pic{border-radius:6px}
+.pic img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.card:hover .pic{box-shadow:0 0 0 2px var(--hover-line)}
+.lab{position:absolute;left:5px;bottom:5px;padding:1px 6px;border-radius:4px;background:var(--over);color:#fff;font:700 11px var(--mono);pointer-events:none}
+.badges{position:absolute;right:5px;bottom:5px;display:flex;gap:2px;font-size:13px;padding:1px 4px;border-radius:4px;background:var(--over);pointer-events:none}
+.badges:empty{display:none}
+.nosq{display:none;position:absolute;left:5px;top:5px;padding:2px 6px;border-radius:4px;background:var(--over);font:700 10px var(--mono);color:#d8d0c8}
+#grid.sq .nosq{display:block}
+.rank{position:absolute;top:5px;left:5px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--gold);color:var(--on-gold);display:grid;place-items:center;font:800 12px var(--mono);box-shadow:0 2px 8px rgba(0,0,0,.5);pointer-events:none}
+.bx{position:absolute;top:5px;right:5px;width:26px;height:26px;border-radius:50%;background:var(--over);color:#fff;font-size:16px;opacity:0;transition:opacity .15s;backdrop-filter:blur(4px)}
+.card:hover .bx,.bx:focus-visible{opacity:1}
+@media (hover:none){.bx{opacity:1}}
+.card.ins-before .pic{box-shadow:-5px 0 0 var(--gold)}
+.card.ins-after .pic{box-shadow:5px 0 0 var(--gold)}
+.card.gone{cursor:default}
+.card.gone .pic{display:grid;place-items:center;border:1px dashed var(--line);font:700 10px/1.2 var(--mono);color:var(--mute);text-align:center}
+#gridEmpty{color:var(--mute);padding:30px 0;margin:0}
+
+/* ---------- Catégories (colonne de droite) : un titre, un filet, les miniatures serrées ----------
+   Pendant qu'on glisse une miniature, chaque catégorie se dessine en pointillés : on voit où la lâcher. */
+#cats{display:flex;flex-direction:column;gap:10px}
+.cat{padding:4px 8px 10px;border:2px dashed transparent;border-radius:12px;transition:background .15s,border-color .15s,box-shadow .15s}
+body.dragging-thumb .cat{border-color:var(--line)}
+.cat.drop-ok{background:var(--drop-ok);border-color:var(--gold)}
+.cat.drop-no{background:var(--drop-no);border-color:var(--red-hi)}
+.cat.drop-before{box-shadow:0 -4px 0 var(--gold)}
+.cat.drop-after{box-shadow:0 4px 0 var(--gold)}
+.cat.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.cat-head{user-select:none;display:flex;align-items:center;gap:8px;padding:0 0 5px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.grip{cursor:grab;color:var(--mute);font-size:16px;padding:4px 2px;user-select:none}
+.grip:active{cursor:grabbing}
+.cat-head .emo{font-size:18px;line-height:1}
+.cat-head h3{margin:0;min-width:0;font:16px/1.1 var(--display);text-transform:uppercase;overflow-wrap:anywhere}
+.cnt{flex:none;font:700 11px var(--mono);padding:2px 7px;border-radius:999px;background:var(--ink3);color:var(--cream)}
+.cat.full .cnt{background:var(--red);color:#fff}
+.tools{margin-left:auto;display:flex;gap:2px;opacity:.35;transition:opacity .15s}
+.cat-head:hover .tools,.tools:focus-within{opacity:1}
+@media (hover:none){.tools{opacity:1}}
+.ic{width:27px;height:28px;border-radius:8px;font-size:14px;font-weight:800;color:var(--mute)}
+.ic:hover:not(:disabled){background:var(--ink3);color:var(--cream)}
+.drop-here{margin:0;padding:16px 12px;border:1px dashed var(--line);border-radius:8px;text-align:center;font-size:13px;color:var(--mute)}
+.side-foot{margin-top:20px}
+.linkbtn{font-size:12px;color:var(--mute);text-decoration:underline;text-underline-offset:3px;padding:2px 0}
+.linkbtn:hover{color:var(--cream)}
+
+/* ---------- Agrandissement ---------- */
+dialog{border:0;padding:0;background:none;color:inherit}
+dialog::backdrop{background:rgba(8,8,8,.88);backdrop-filter:blur(6px)}
+#lb{width:100vw;height:100vh;max-width:none;max-height:none;color:var(--cream)}
+.lb-in{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px clamp(12px,5vw,80px)}
+.lb-row{position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-height:0;flex:1}
+#lbImg{max-width:100%;max-height:100%;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.8);object-fit:contain}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;background:rgba(16,16,16,.75);font-size:26px;font-weight:800}
+.lb-nav:hover{background:var(--gold);color:var(--on-gold)}
+.lb-nav.prev{left:0}.lb-nav.next{right:0}
+.lb-close{position:fixed;top:14px;right:18px;width:44px;height:44px;border-radius:50%;background:var(--ink3);font-size:24px}
+.lb-info{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;justify-content:center}
+.lb-info b{font:22px var(--display);text-transform:uppercase}
+.lb-info span{font:600 12px var(--mono);color:var(--mute)}
+.lb-cats{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:1100px}
+.lb-help{font-size:12px;color:var(--mute);margin:0}
+
+/* ---------- Fenêtre catégorie ---------- */
+#ed{background:var(--ink2);border:1px solid var(--line);border-radius:18px;padding:22px;width:min(440px,92vw);color:var(--cream)}
+#ed h2{margin:0 0 16px;font:22px var(--display);text-transform:uppercase}
+.field{display:block;margin-bottom:14px}
+.field > span{display:block;font:700 12px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.field input{width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:var(--ink);color:var(--cream);font:600 16px var(--text)}
+.field input:focus{outline:none;border-color:var(--gold)}
+.emo-row{display:flex;gap:8px;align-items:center}
+.emo-row input{width:70px;text-align:center;font-size:22px}
+.emo-pick{display:flex;flex-wrap:wrap;gap:2px}
+.emo-pick button{width:32px;height:32px;border-radius:8px;font-size:18px}
+.emo-pick button:hover{background:var(--ink3)}
+.hint{font-size:12px;color:var(--mute);margin:6px 0 0}
+#edErr{color:var(--err);font-size:13px;min-height:18px;margin:0 0 10px}
+.ed-actions{display:flex;gap:8px;align-items:center}
+.ed-actions .sp{flex:1}
+
+/* ---------- Message ---------- */
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;pointer-events:none;z-index:60;display:flex;align-items:center;gap:12px;
+  padding:12px 18px;border-radius:12px;background:var(--cream);color:var(--ink);font-weight:700;font-size:14px;box-shadow:0 14px 40px var(--shadow);transition:.25s;max-width:92vw}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast.warn{background:var(--red-hi);color:#fff}
+.toast button{font-weight:800;text-decoration:underline;text-underline-offset:3px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand"><img class="logo-dark" src="logos/logo_LRC_yellow.svg" alt="Le Racing Club"><img class="logo-light" src="logos/logo_LRC_red.svg" alt="Le Racing Club"><span>Tri des miniatures<small>Outil interne · rien n'est publié</small></span></div>
+  <div class="head-r">
+    <span id="saved">—</span>
+    <button class="btn line" id="theme"></button>
+    <button class="btn line" id="export" title="Enregistre toutes tes catégories dans un fichier JSON">💾 Enregistrer</button>
+    <button class="btn line" id="saveAs" style="display:none" title="Choisir un autre dossier ou un autre nom pour le fichier JSON">Enregistrer sous…</button>
+    <button class="btn line" id="auto" hidden></button>
+    <button class="btn line" id="pack" title="Crée un fichier .zip prêt à envoyer : l'outil, les miniatures et ton tri">📦 Créer le paquet</button>
+    <button class="btn line" id="importBtn" title="Recharge un fichier enregistré (remplace le tri actuel, annulable)">⬆ Importer</button>
+    <input type="file" id="importFile" accept="application/json,.json" hidden>
+  </div>
+</header>
+
+<div class="app" id="app">
+  <section class="col" id="left" aria-label="Toutes les miniatures">
+    <div class="col-top">
+      <div class="col-title"><h2>Miniatures</h2><span class="n"><span id="nbAll">0</span> épisodes</span></div>
+      <div class="bar" id="leftBar">
+        <div class="group" id="filters"></div>
+        <div class="group"><span>Ordre</span>
+          <button class="chip" data-sort="asc" title="Plus anciennes d'abord">Anciennes</button>
+          <button class="chip" data-sort="desc" title="Plus récentes d'abord">Récentes</button>
+        </div>
+        <div class="group"><span>Format</span>
+          <button class="chip" data-fmt="yt">▭ YouTube</button>
+          <button class="chip" data-fmt="sq">◻ Carré</button>
+        </div>
+        <div class="group"><span>Taille</span><input type="range" id="lsize" min="100" max="480" step="10" aria-label="Taille des miniatures de gauche"></div>
+      </div>
+      <p class="out-hint" id="outHint" hidden></p>
+    </div>
+    <div id="grid"></div>
+    <p id="gridEmpty" hidden>Tout est rangé 🎉</p>
+  </section>
+
+  <div class="split" id="split" role="separator" aria-orientation="vertical" aria-valuemin="20" aria-valuemax="65" tabindex="0"
+       aria-label="Largeur des deux colonnes" title="Glisser pour changer la largeur des colonnes · double-clic : revenir au réglage de départ"></div>
+
+  <section class="col" id="right" aria-label="Catégories">
+    <div class="col-top">
+      <div class="col-title"><h2>Catégories</h2><span class="n" id="nbIn"></span><button class="btn gold" id="newCat">+ Nouvelle</button></div>
+      <div class="bar">
+        <div class="group"><span>Taille</span><input type="range" id="csize" min="80" max="360" step="10" aria-label="Taille des miniatures dans les catégories"></div>
+      </div>
+      <p class="help"><b>Glisse</b> une miniature de gauche sur une catégorie pour l'y ranger · d'une catégorie à une autre pour la <b>déplacer</b> · vers la gauche pour la <b>retirer</b> · <b>clic</b> = agrandir · <span aria-hidden="true">⠿</span> = changer l'ordre des catégories.</p>
+    </div>
+    <div id="cats"></div>
+    <div class="side-foot"><button class="linkbtn" id="reset">Repartir des 5 catégories de départ (vide le tri)</button></div>
+  </section>
+</div>
+
+<!-- Agrandissement -->
+<dialog id="lb" aria-label="Miniature agrandie">
+  <div class="lb-in">
+    <button class="lb-close" id="lbClose" aria-label="Fermer">×</button>
+    <div class="lb-row">
+      <button class="lb-nav prev" id="lbPrev" aria-label="Précédente">‹</button>
+      <img id="lbImg" alt="">
+      <button class="lb-nav next" id="lbNext" aria-label="Suivante">›</button>
+    </div>
+    <div class="lb-info"><b id="lbTitle"></b><span id="lbPos"></span><span id="lbFile"></span></div>
+    <div class="lb-cats" id="lbCats"></div>
+    <p class="lb-help"><kbd>←</kbd> <kbd>→</kbd> pour passer d'une miniature à l'autre · <kbd>1</kbd> à <kbd>9</kbd> pour la ranger ou la retirer · <kbd>Échap</kbd> pour fermer</p>
+  </div>
+</dialog>
+
+<!-- Créer / modifier une catégorie -->
+<dialog id="ed">
+  <form id="edForm" method="dialog" novalidate>
+    <h2 id="edTitle">Nouvelle catégorie</h2>
+    <label class="field"><span>Emoji</span>
+      <div class="emo-row"><input id="edEmo" maxlength="8" aria-label="Emoji"><div class="emo-pick" id="emoPick"></div></div>
+    </label>
+    <label class="field"><span>Nom</span><input id="edName" maxlength="60" autocomplete="off" placeholder="Ex. : La plus drôle"></label>
+    <label class="field"><span>Nombre maximum de miniatures</span><input id="edMax" type="number" min="1" step="1" inputmode="numeric" placeholder="Sans limite">
+      <p class="hint">Laisse vide pour « sans limite ». Avec 1, déposer une autre miniature remplace la précédente.</p></label>
+    <p id="edErr" role="alert"></p>
+    <div class="ed-actions">
+      <button type="button" class="btn danger" id="edDel">Supprimer</button>
+      <span class="sp"></span>
+      <button type="button" class="btn line" id="edCancel">Annuler</button>
+      <button type="submit" class="btn gold">Enregistrer</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* =========================================================================
+   Liste des fichiers du dossier miniatures/ — voir le commentaire en tête
+   du fichier pour la régénérer. Générée le 11/12/2026 (36 épisodes).
+   ========================================================================= */
+const FILES = [
+  "720x720_thumbnail_Ep04.webp","720x720_thumbnail_Ep06.webp","720x720_thumbnail_Ep07 - 2.webp","720x720_thumbnail_Ep08.webp",
+  "720x720_thumbnail_Ep09.webp","720x720_thumbnail_Ep10.webp","720x720_thumbnail_Ep11.webp","720x720_thumbnail_Ep13.webp",
+  "720x720_thumbnail_Ep14.webp","720x720_thumbnail_Ep15.webp","720x720_thumbnail_Ep16.webp","720x720_thumbnail_Ep17.webp",
+  "720x720_thumbnail_Ep18.webp","720x720_thumbnail_Ep19.webp","720x720_thumbnail_Ep20.webp","720x720_thumbnail_Ep21.webp",
+  "720x720_thumbnail_Ep23.webp","720x720_thumbnail_Ep24.webp","720x720_thumbnail_Ep25.webp","720x720_thumbnail_Ep26.webp",
+  "720x720_thumbnail_Ep27.webp","720x720_thumbnail_Ep28.webp","720x720_thumbnail_Ep29.webp","720x720_thumbnail_Ep30.webp",
+  "720x720_thumbnail_Ep31.webp","720x720_thumbnail_Ep32.webp","720x720_thumbnail_Ep33.webp","720x720_thumbnail_Ep34.webp",
+  "720x720_thumbnail_Ep35.webp","720x720_thumbnail_Ep36.webp","720x720_thumbnail_Ep37.webp","720x720_thumbnail_Ep38.webp",
+  "720x720_thumbnail_Ep39.webp","720x720_thumbnail_Ep40.webp","720x720_thumbnail_Ep41.webp",
+  "Youtube_Thumbnail_Ep04.webp","Youtube_Thumbnail_Ep06.webp","Youtube_Thumbnail_Ep07.webp","Youtube_Thumbnail_Ep08.webp",
+  "Youtube_Thumbnail_Ep09.webp","Youtube_Thumbnail_Ep10.webp","Youtube_Thumbnail_Ep11.webp","Youtube_Thumbnail_Ep13.webp",
+  "Youtube_Thumbnail_Ep14.webp","Youtube_Thumbnail_Ep15.webp","Youtube_Thumbnail_Ep16.webp","Youtube_Thumbnail_Ep17.webp",
+  "Youtube_Thumbnail_Ep18.webp","Youtube_Thumbnail_Ep19.webp","Youtube_Thumbnail_Ep20.webp","Youtube_Thumbnail_Ep21.webp",
+  "Youtube_Thumbnail_Ep22.webp","Youtube_Thumbnail_Ep23.webp","Youtube_Thumbnail_Ep24.webp","Youtube_Thumbnail_Ep25.webp",
+  "Youtube_Thumbnail_Ep26.webp","Youtube_Thumbnail_Ep27.webp","Youtube_Thumbnail_Ep28.webp","Youtube_Thumbnail_Ep29.webp",
+  "Youtube_Thumbnail_Ep30.webp","Youtube_Thumbnail_Ep31.webp","Youtube_Thumbnail_Ep32.webp","Youtube_Thumbnail_Ep33.webp",
+  "Youtube_Thumbnail_Ep34.webp","Youtube_Thumbnail_Ep35.webp","Youtube_Thumbnail_Ep36.webp","Youtube_Thumbnail_Ep37.webp",
+  "Youtube_Thumbnail_Ep38.webp","Youtube_Thumbnail_Ep39.webp","Youtube_Thumbnail_Ep40.webp","Youtube_Thumbnail_Ep41.webp"
+];
+
+/* Catégories de départ, choisies par Guillaume le 11/12/2026 */
+const DEFAULT_CATS = [
+  { emo:'🐐', name:'GOAT',              max:1 },
+  { emo:'😂', name:'La plus drôle',     max:null },
+  { emo:'💔', name:'Le plus beau seum', max:null },
+  { emo:'🎬', name:'Meilleure réf',     max:null },
+  { emo:'🎣', name:'Meilleur titre',    max:null },
+];
+const EMOJIS = ['🐐','😂','💔','🎬','🎣','🔥','⭐','🏆','👑','🎨','❤️','😱','🤯','💀','🧠','⚽','🦁','🟡','🔴','👀'];
+
+const DIR = 'miniatures/';
+const KEY = 'rc-tri-v1';
+const DEPART = null;   /* vide ici ; le paquet à envoyer y met le tri de départ (voir « Créer le paquet ») */
+
+/* ---------- Outils ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const src = f => DIR + encodeURIComponent(f);
+const uid = () => 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+/* ---------- Les miniatures : un épisode = une version YouTube + une version carrée ---------- */
+const THUMBS = (() => {
+  const map = new Map();
+  for (const f of FILES) {
+    const m = f.match(/^(Youtube_Thumbnail|720x720_thumbnail)_(.+?)(?: - \d+)?\.(png|jpe?g|webp)$/i);
+    const key = m ? m[2] : f.replace(/\.\w+$/, '');
+    const fmt = m && /^720/.test(m[1]) ? 'sq' : 'yt';
+    const t = map.get(key) || { id:key, yt:null, sq:null };
+    t[fmt] = f; map.set(key, t);
+  }
+  const list = [...map.values()];
+  for (const t of list) {
+    const m = t.id.match(/^Ep0*(\d+)$/i);
+    t.n = m ? +m[1] : 9999;
+    t.label = m ? 'Épisode ' + m[1] : t.id.replace(/_/g, ' ');
+    t.short = m ? 'Ép. ' + m[1] : t.label;
+  }
+  return list.sort((a, b) => a.n - b.n || a.id.localeCompare(b.id));
+})();
+const byId = new Map(THUMBS.map(t => [t.id, t]));
+const imgOf = (t, fmt) => t[fmt] || t.yt || t.sq;
+const labelOf = id => byId.get(id)?.label || id;
+
+/* ---------- État, enregistré dans le navigateur ---------- */
+const SPLIT0 = 36;      /* largeur de départ de la colonne des miniatures, en % : les catégories ont le reste */
+const clampNum = (v, lo, hi, step, def) => v !== null && v !== '' && Number.isFinite(+v) ? Math.min(hi, Math.max(lo, Math.round(+v / step) * step)) : def;
+function fresh() {
+  // theme : null = suivre le système ; 'light' ou 'dark' dès que Guillaume clique ☀ / ☾
+  // lsize / csize : taille des miniatures à gauche / dans les catégories ; split : largeur de la colonne de gauche (%)
+  return { v:2, format:'yt', lsize:150, csize:150, sort:'asc', filter:'all', split:SPLIT0, theme:null,
+           cats: DEFAULT_CATS.map(c => ({ id:uid(), ...c, items:[] })) };
+}
+function normalize(o) {
+  if (!o || typeof o !== 'object' || !Array.isArray(o.cats)) throw new Error('ce fichier ne contient pas de liste de catégories.');
+  const ids = new Set();
+  const cats = o.cats.map(c => {
+    if (!c || typeof c.name !== 'string' || !c.name.trim()) throw new Error('une catégorie n\'a pas de nom.');
+    const id = typeof c.id === 'string' && c.id && !ids.has(c.id) ? c.id : uid();
+    ids.add(id);
+    const max = Number.isInteger(c.max) && c.max > 0 ? c.max : null;
+    const items = [...new Set((Array.isArray(c.items) ? c.items : []).filter(x => typeof x === 'string' && x))];
+    return { id, emo: typeof c.emo === 'string' && c.emo.trim() ? c.emo.trim() : '🏷️', name: c.name.trim().slice(0, 60),
+             max, items: max ? items.slice(0, max) : items };
+  });
+  return { v:2, format: o.format === 'sq' ? 'sq' : 'yt', sort: o.sort === 'desc' ? 'desc' : 'asc',
+           lsize: clampNum(o.lsize, 100, 480, 10, 150), csize: clampNum(o.csize, 80, 360, 10, 150),
+           filter: o.filter === 'free' ? 'free' : 'all', split: clampNum(o.split, 20, 65, .5, SPLIT0),
+           theme: o.theme === 'light' || o.theme === 'dark' ? o.theme : null, cats };
+}
+function load() {
+  try { const raw = localStorage.getItem(KEY); if (raw) return normalize(JSON.parse(raw)); if (DEPART) return normalize(DEPART); }
+  catch (e) { console.warn('Tri illisible, on repart des catégories de départ', e); }
+  return fresh();
+}
+function save() {
+  const el = $('#saved');
+  try {
+    localStorage.setItem(KEY, JSON.stringify(S));
+    el.textContent = '✓ Enregistré à ' + new Date().toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit', second:'2-digit' });
+    el.classList.remove('warn');
+    scheduleAuto();
+  } catch (e) {
+    el.textContent = '⚠ Non enregistré : exporte ton tri !';
+    el.classList.add('warn');
+  }
+}
+let S = load();
+/* ---------- Thème clair / sombre ---------- */
+const sysLight = matchMedia('(prefers-color-scheme: light)');
+const curTheme = () => S.theme || (sysLight.matches ? 'light' : 'dark');
+function applyTheme() {
+  const t = curTheme(), b = $('#theme');
+  document.documentElement.dataset.theme = t;
+  b.textContent = t === 'light' ? '☾' : '☀';
+  b.title = t === 'light' ? 'Passer en version sombre' : 'Passer en version claire';
+  b.setAttribute('aria-label', b.title);
+}
+sysLight.addEventListener('change', () => { if (!S.theme) applyTheme(); });
+const catById = id => S.cats.find(c => c.id === id);
+function commit() { save(); render(); }
+const isFull = c => !!(c.max && c.items.length >= c.max);
+
+/* ---------- Ranger ---------- */
+/* at : place dans la catégorie (null = à la fin) */
+function add(catId, id, at = null) {
+  const c = catById(catId); if (!c) return false;
+  const k = c.items.indexOf(id);
+  if (k >= 0) {                                   // déjà rangée : on ne fait que la déplacer dans la catégorie
+    if (at === null) return true;
+    c.items.splice(k, 1); if (k < at) at--;
+    c.items.splice(Math.min(at, c.items.length), 0, id); commit(); pop(catId, id); return true;
+  }
+  if (isFull(c)) {
+    if (c.max === 1) {                            // un seul choix : la nouvelle remplace l'ancienne
+      const before = JSON.stringify(S), old = c.items[0]; c.items = [id]; commit(); pop(catId, id);
+      toast(`${c.emo} ${c.name} : ${labelOf(id)} remplace ${labelOf(old)}`, { undo:before });
+      return true;
+    }
+    toast(`${c.emo} ${c.name} est complète (${c.max} / ${c.max}) : retire d'abord une miniature.`, { warn:true });
+    shake(c.id); return false;
+  }
+  if (at === null || at > c.items.length) c.items.push(id); else c.items.splice(at, 0, id);
+  commit(); pop(catId, id); return true;
+}
+/* D'une catégorie à une autre : la miniature quitte la première. (Pour l'avoir dans les deux, on la reprend à gauche.) */
+function move(fromId, toId, id, at = null) {
+  const f = catById(fromId), c = catById(toId); if (!f || !c) return;
+  const before = JSON.stringify(S);
+  f.items = f.items.filter(x => x !== id);
+  let old = null;
+  if (c.items.includes(id)) {                     // elle y était déjà : il ne reste qu'à la retirer de la première
+    if (at !== null) { const k = c.items.indexOf(id); c.items.splice(k, 1); if (k < at) at--; c.items.splice(Math.min(at, c.items.length), 0, id); }
+  } else {
+    if (c.max === 1 && c.items.length) { old = c.items[0]; c.items = []; }
+    if (at === null || at > c.items.length) c.items.push(id); else c.items.splice(at, 0, id);
+  }
+  commit(); pop(toId, id);
+  toast(`${labelOf(id)} : ${f.emo} → ${c.emo} ${c.name}${old ? ` (remplace ${labelOf(old)})` : ''}`, { undo:before });
+}
+function remove(catId, id) {
+  const c = catById(catId); if (!c) return;
+  const before = JSON.stringify(S);
+  c.items = c.items.filter(x => x !== id); commit();
+  toast(`${labelOf(id)} retirée de ${c.emo} ${c.name}.`, { undo:before });
+}
+function toggle(catId, id) {
+  const c = catById(catId); if (!c) return;
+  if (c.items.includes(id)) remove(catId, id); else add(catId, id);
+}
+function moveCat(id, to) {
+  const from = S.cats.findIndex(c => c.id === id); if (from < 0) return;
+  const [c] = S.cats.splice(from, 1);
+  if (from < to) to--;
+  S.cats.splice(Math.max(0, Math.min(to, S.cats.length)), 0, c);
+  commit();
+}
+
+/* ---------- Affichage : colonne de gauche, toutes les miniatures (construite une fois, mise à jour ensuite) ---------- */
+function buildGrid() {
+  $('#grid').innerHTML = THUMBS.map(t => `<div class="card" data-id="${esc(t.id)}" draggable="true" tabindex="0" role="button" aria-label="Agrandir ${esc(t.label)}" title="${esc(t.label)} — glisser vers une catégorie, clic pour agrandir">
+    <div class="pic"><img alt="" loading="lazy" decoding="async"><span class="lab">${esc(t.short)}</span><span class="badges"></span>${t.sq ? '' : '<span class="nosq">pas de version carrée</span>'}</div></div>`).join('');
+  $('#nbAll').textContent = THUMBS.length;
+}
+function setImages() {
+  $('#grid').classList.toggle('sq', S.format === 'sq');
+  $$('#grid .card').forEach(el => { el.querySelector('img').src = src(imgOf(byId.get(el.dataset.id), S.format)); });
+}
+const ordered = () => S.sort === 'desc' ? [...THUMBS].reverse() : THUMBS;
+const freeIds = () => ordered().filter(t => !S.cats.some(c => c.items.includes(t.id))).map(t => t.id);
+function updateGrid() {
+  const rank = new Map(ordered().map((t, i) => [t.id, i]));
+  let shown = 0;
+  $$('#grid .card').forEach(el => {
+    const id = el.dataset.id, cats = S.cats.filter(c => c.items.includes(id));
+    el.style.order = rank.get(id);
+    el.querySelector('.badges').innerHTML = cats.map(c => `<span title="${esc(c.name)}">${esc(c.emo)}</span>`).join('');
+    const vis = S.filter === 'all' || !cats.length;
+    el.hidden = !vis; if (vis) shown++;
+  });
+  $('#gridEmpty').hidden = shown > 0;
+}
+function renderBar() {
+  const free = freeIds().length;
+  $('#filters').innerHTML = `<span>Voir</span>
+    <button class="chip" data-filter="all" aria-pressed="${S.filter === 'all'}">Toutes <small>${THUMBS.length}</small></button>
+    <button class="chip" data-filter="free" aria-pressed="${S.filter === 'free'}">Pas encore rangées <small>${free}</small></button>`;
+  $$('[data-fmt]').forEach(b => b.setAttribute('aria-pressed', b.dataset.fmt === S.format));
+  $$('[data-sort]').forEach(b => b.setAttribute('aria-pressed', b.dataset.sort === S.sort));
+  $('#lsize').value = S.lsize; $('#csize').value = S.csize;
+  const r = document.documentElement.style;
+  r.setProperty('--lsize', S.lsize + 'px'); r.setProperty('--csize', S.csize + 'px');
+  $('#nbIn').textContent = `${THUMBS.length - free} / ${THUMBS.length} rangées`;
+  setSplit(S.split);
+}
+
+/* ---------- Affichage : colonne de droite, les catégories ---------- */
+function renderCats() {
+  const sq = S.format === 'sq' ? ' sq' : '';
+  $('#cats').innerHTML = S.cats.map((c, i) => {
+    const n = c.items.length;
+    const cards = c.items.map((id, k) => {
+      const t = byId.get(id);
+      if (!t) return `<div class="card gone" data-id="${esc(id)}" title="Ce fichier n'est plus dans le dossier miniatures/"><div class="pic"><span>${esc(id)}<br>absente</span>
+        <button class="bx" data-bx="${esc(id)}" aria-label="Retirer ${esc(id)}" title="Retirer">×</button></div></div>`;
+      const others = S.cats.filter(o => o.id !== c.id && o.items.includes(id));
+      return `<div class="card" data-id="${esc(id)}" draggable="true" tabindex="0" role="button" aria-label="Agrandir ${esc(t.label)}" title="${esc(t.label)} — glisser pour changer sa place ou la déplacer, clic pour agrandir">
+        <div class="pic"><img src="${src(imgOf(t, S.format))}" alt="" loading="lazy" decoding="async">${n > 1 ? `<span class="rank">${k + 1}</span>` : ''}
+          <button class="bx" data-bx="${esc(id)}" title="Retirer de ${esc(c.name)}" aria-label="Retirer ${esc(t.label)} de ${esc(c.name)}">×</button>
+          <span class="lab">${esc(t.short)}</span><span class="badges">${others.map(o => `<span title="Aussi dans ${esc(o.name)}">${esc(o.emo)}</span>`).join('')}</span></div></div>`;
+    }).join('');
+    return `<section class="cat${isFull(c) ? ' full' : ''}" data-cat="${c.id}">
+      <div class="cat-head">
+        <span class="grip" draggable="true" title="Glisser pour changer l'ordre des catégories" aria-hidden="true">⠿</span>
+        <span class="emo">${esc(c.emo)}</span><h3>${esc(c.name)}</h3><span class="cnt" title="${c.max ? 'Rangées / maximum' : 'Rangées'}">${n}${c.max ? ' / ' + c.max : ''}</span>
+        <span class="tools">
+          <button class="ic" data-up="1" ${i === 0 ? 'disabled' : ''} title="Monter" aria-label="Monter ${esc(c.name)}">↑</button>
+          <button class="ic" data-down="1" ${i === S.cats.length - 1 ? 'disabled' : ''} title="Descendre" aria-label="Descendre ${esc(c.name)}">↓</button>
+          <button class="ic" data-edit="1" title="Renommer, changer le maximum ou supprimer" aria-label="Modifier ${esc(c.name)}">✎</button>
+        </span>
+      </div>
+      ${cards ? `<div class="cgrid${sq}">${cards}</div>` : `<p class="drop-here">${c.max === 1 ? 'Un seul choix · ' : ''}Glisse une miniature ici</p>`}
+    </section>`;
+  }).join('') || '<p class="drop-here">Aucune catégorie : crée-en une avec « + Nouvelle ».</p>';
+}
+function render() {
+  renderCats(); updateGrid(); renderBar();
+  if ($('#lb').open) showLb();
+}
+/* La miniature qui vient d'arriver dans une catégorie fait un petit saut, pour qu'on la repère */
+function pop(catId, id) {
+  const el = $(`.cat[data-cat="${CSS.escape(catId)}"] .card[data-id="${CSS.escape(id)}"]`);
+  if (el) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); el.scrollIntoView({ block:'nearest' }); }
+}
+function shake(catId) {
+  const el = $(`.cat[data-cat="${CSS.escape(catId)}"]`);
+  if (el) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
+}
+
+/* ---------- Largeur des deux colonnes ---------- */
+function setSplit(p) {
+  S.split = clampNum(p, 20, 65, .5, SPLIT0);
+  $('#app').style.setProperty('--split', S.split + '%');
+  $('#split').setAttribute('aria-valuenow', Math.round(S.split));
+}
+/* ---------- Message (avec « Annuler » quand il le faut) ---------- */
+function toast(msg, { warn = false, undo = null } = {}) {
+  const t = $('#toast');
+  t.innerHTML = `<span>${esc(msg)}</span>` + (undo ? '<button id="undo">Annuler</button>' : '');
+  t.className = 'toast show' + (warn ? ' warn' : '');
+  if (undo) $('#undo').onclick = () => { S = normalize(JSON.parse(undo)); setImages(); commit(); toast('C\'est annulé.'); };
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), undo ? 8000 : 3200);
+}
+
+/* ---------- Agrandissement ---------- */
+let lbId = null, lbIdx = 0, lbCat = null;     // lbCat : ouverte depuis une catégorie, on ne feuillette qu'elle
+function visibleIds() {
+  const c = lbCat && catById(lbCat);
+  if (c) return c.items.filter(id => byId.has(id));
+  return $$('#grid .card').filter(el => !el.hidden).sort((a, b) => a.style.order - b.style.order).map(el => el.dataset.id);
+}
+function openLb(id, cat = null) { lbId = id; lbCat = cat; showLb(); if (!$('#lb').open) $('#lb').showModal(); }
+function showLb() {
+  const t = byId.get(lbId); if (!t) return;
+  const f = imgOf(t, S.format);
+  $('#lbImg').src = src(f); $('#lbImg').alt = 'Miniature ' + t.label;
+  $('#lbTitle').textContent = t.label; $('#lbFile').textContent = f;
+  const list = visibleIds(), i = list.indexOf(lbId);
+  if (i >= 0) lbIdx = i;
+  const lc = lbCat && catById(lbCat);
+  $('#lbPos').textContent = (lc ? `${lc.emo} ${lc.name} · ` : S.filter === 'free' ? '📥 Pas encore rangées · ' : '') + (i >= 0 ? `${i + 1} / ${list.length}` : 'retirée');
+  $('#lbCats').innerHTML = S.cats.map((c, k) => {
+    const on = c.items.includes(lbId);
+    return `<button class="chip" data-lbcat="${c.id}" aria-pressed="${on}">${k < 9 ? `<kbd>${k + 1}</kbd> ` : ''}${esc(c.emo)} ${esc(c.name)} <small>${c.items.length}${c.max ? ' / ' + c.max : ''}</small></button>`;
+  }).join('');
+}
+function stepLb(d) {
+  const list = visibleIds(); if (!list.length) return;
+  let i = list.indexOf(lbId);
+  if (i < 0) i = d > 0 ? lbIdx - 1 : lbIdx;     // la miniature vient de sortir de la liste : on repart de sa place
+  lbId = list[((i + d) % list.length + list.length) % list.length];
+  showLb();
+}
+
+/* ---------- Fenêtre catégorie ---------- */
+let edId = null;
+function openEditor(id = null) {
+  edId = id; const c = id ? catById(id) : null;
+  $('#edTitle').textContent = c ? 'Modifier la catégorie' : 'Nouvelle catégorie';
+  $('#edEmo').value = c ? c.emo : '⭐';
+  $('#edName').value = c ? c.name : '';
+  $('#edMax').value = c && c.max ? c.max : '';
+  $('#edDel').hidden = !c;
+  $('#edErr').textContent = '';
+  $('#ed').showModal(); $('#edName').focus(); $('#edName').select();
+}
+$('#emoPick').innerHTML = EMOJIS.map(e => `<button type="button" data-emo="${e}" aria-label="Choisir ${e}">${e}</button>`).join('');
+$('#emoPick').addEventListener('click', e => { const b = e.target.closest('[data-emo]'); if (b) $('#edEmo').value = b.dataset.emo; });
+$('#edCancel').addEventListener('click', () => $('#ed').close());
+$('#edForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const err = m => { $('#edErr').textContent = m; };
+  const name = $('#edName').value.trim(), emo = $('#edEmo').value.trim() || '🏷️', raw = $('#edMax').value.trim();
+  const max = raw ? Number(raw) : null;
+  if (!name) return err('Donne un nom à la catégorie.');
+  if (raw && !(Number.isInteger(max) && max >= 1)) return err('Le maximum doit être un nombre entier à partir de 1, ou vide pour « sans limite ».');
+  if (edId) {
+    const c = catById(edId);
+    if (max && c.items.length > max) return err(`Il y a déjà ${c.items.length} miniatures dans cette catégorie : retires-en d'abord, ou mets un maximum d'au moins ${c.items.length}.`);
+    Object.assign(c, { name, emo, max });
+    $('#ed').close(); commit(); toast(`Catégorie ${emo} ${name} modifiée.`);
+  } else {
+    const c = { id:uid(), emo, name, max, items:[] };
+    S.cats.push(c);
+    $('#ed').close(); commit(); toast(`Catégorie ${emo} ${name} créée : glisse des miniatures dessus pour la remplir.`);
+    $(`.cat[data-cat="${CSS.escape(c.id)}"]`)?.scrollIntoView({ behavior:'smooth', block:'nearest' });
+  }
+});
+$('#edDel').addEventListener('click', () => {
+  const c = catById(edId); if (!c) return;
+  const before = JSON.stringify(S);
+  S.cats = S.cats.filter(x => x.id !== c.id);
+  $('#ed').close(); commit();
+  toast(`Catégorie ${c.emo} ${c.name} supprimée.`, { undo:before });
+});
+
+/* ---------- Exporter / importer ---------- */
+function exportData() {
+  return {
+    app:'racing-club-tri', version:1, exporte_le:new Date().toISOString(),
+    format:S.format, sort:S.sort,
+    cats:S.cats.map(c => ({ id:c.id, emo:c.emo, name:c.name, max:c.max, items:[...c.items],
+      episodes:c.items.map(labelOf) })),
+  };
+}
+/* Téléchargement simple : le fichier arrive dans les Téléchargements (repli quand on ne peut pas choisir l'endroit) */
+function download(name, data, type = 'application/json') {
+  const url = URL.createObjectURL(new Blob([data], { type }));
+  const a = Object.assign(document.createElement('a'), { href:url, download:name });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 3000);
+}
+
+/* Choisir où enregistrer (Chrome et Edge). Le fichier choisi est gardé dans le navigateur (IndexedDB)
+   pour qu'un clic suivant le remette à jour sans redemander, même après avoir fermé la page. */
+const canPick = () => typeof window.showSaveFilePicker === 'function';
+const JSON_TYPES = [{ description:'Fichier JSON', accept:{ 'application/json':['.json'] } }];
+let fileHandle = null;
+/* Écriture auto : off (arrêtée) | on | pause (le navigateur redemande l'autorisation) | lost (fichier introuvable) */
+let autoState = 'off', autoAt = '', autoTimer = null, autoBusy = false, autoAgain = false;
+function idbOpen() {
+  return new Promise((ok, ko) => {
+    const r = indexedDB.open('rc-tri-fichier', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('kv');
+    r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error);
+  });
+}
+async function idbGet(key = 'handle') {
+  try {
+    const db = await idbOpen();
+    return await new Promise((ok, ko) => { const q = db.transaction('kv').objectStore('kv').get(key); q.onsuccess = () => ok(q.result ?? null); q.onerror = () => ko(q.error); });
+  } catch (e) { return null; }
+}
+async function idbSet(h, key = 'handle') {
+  try {
+    const db = await idbOpen();
+    await new Promise((ok, ko) => { const tx = db.transaction('kv', 'readwrite'); h ? tx.objectStore('kv').put(h, key) : tx.objectStore('kv').delete(key); tx.oncomplete = ok; tx.onerror = () => ko(tx.error); });
+  } catch (e) { /* tant pis : le fichier ne sera simplement pas retenu après fermeture de la page */ }
+}
+function showSaveTarget() {
+  $('#export').title = fileHandle ? `Remet à jour le fichier « ${fileHandle.name} »` : 'Enregistre toutes tes catégories dans un fichier JSON';
+  showAuto();
+}
+async function canWrite(h) {
+  const o = { mode:'readwrite' };
+  if (await h.queryPermission(o) === 'granted') return true;
+  return await h.requestPermission(o) === 'granted';
+}
+async function writeTo(h, text) {
+  const w = await h.createWritable();
+  try { await w.write(text); } finally { await w.close(); }
+}
+/* choose = true : « Enregistrer sous… », on redemande toujours où mettre le fichier */
+async function doExport(choose = false) {
+  const name = `racing-club-tri-${new Date().toISOString().slice(0, 10)}.json`;
+  const text = JSON.stringify(exportData(), null, 2);
+  if (!canPick()) { download(name, text); toast(`Enregistré : ${name} (dans tes Téléchargements).`); return; }
+  try {
+    let h = choose ? null : (fileHandle || (fileHandle = await idbGet()));
+    if (h) {
+      if (!await canWrite(h)) {
+        download(name, text);
+        toast(`Autorisation refusée : ${name} est dans tes Téléchargements. « Enregistrer sous… » pour choisir un autre endroit.`, { warn:true });
+        return;
+      }
+      try { await writeTo(h, text); fileHandle = h; showSaveTarget(); toast(`Enregistré dans « ${h.name} ».`); return; }
+      catch (e) { if (e.name === 'AbortError') return; h = null; fileHandle = null; idbSet(null); showSaveTarget(); }   // fichier déplacé ou supprimé : on redemande
+    }
+    h = await showSaveFilePicker({ suggestedName:name, types:JSON_TYPES });
+    await writeTo(h, text);
+    fileHandle = h; idbSet(h); showSaveTarget();
+    toast(`Enregistré dans « ${h.name} ».`);
+  } catch (e) {
+    if (e.name === 'AbortError') return;                 // fenêtre fermée : on ne fait rien
+    download(name, text);
+    toast(`Impossible d'écrire à l'endroit choisi : ${name} est dans tes Téléchargements.`, { warn:true });
+  }
+}
+/* ---------- Écriture automatique dans le fichier choisi (Chrome et Edge) ----------
+   Une fois allumée, chaque changement du tri est réécrit dans le fichier, une demi-seconde après le dernier
+   geste. Elle suit le fichier de « Enregistrer » / « Enregistrer sous… ». Après fermeture de la page, le
+   navigateur peut redemander l'autorisation d'écrire : le bouton passe en pause, un clic la redonne. */
+function showAuto() {
+  const b = $('#auto'); if (!b) return;
+  if (autoState === 'on' && !fileHandle) autoState = 'lost';
+  const n = fileHandle ? esc(fileHandle.name) : '';
+  const v = {
+    off:   ['🔄 Écriture auto', fileHandle ? `Écrit chaque changement du tri dans « ${fileHandle.name} » (« Enregistrer sous… » pour changer de fichier)` : 'Choisis un fichier : chaque changement du tri y sera écrit tout seul', ''],
+    on:    [`🔄 Auto · ${n}${autoAt ? ` <small>${autoAt}</small>` : ''}`, `Chaque changement est écrit dans « ${fileHandle && fileHandle.name} ». Clique pour arrêter l'écriture auto.`, 'on'],
+    pause: ['⏸ Auto en pause', `Le navigateur redemande l'autorisation d'écrire dans « ${fileHandle && fileHandle.name} » : clique pour reprendre.`, 'warn'],
+    lost:  ['⚠ Auto : fichier introuvable', 'Le fichier a été déplacé ou supprimé : clique pour en choisir un autre.', 'warn'],
+  }[autoState];
+  b.innerHTML = v[0]; b.title = v[1]; b.setAttribute('aria-label', v[1]);
+  b.classList.toggle('on', v[2] === 'on'); b.classList.toggle('warn', v[2] === 'warn');
+}
+function scheduleAuto() {
+  if (autoState !== 'on') return;
+  clearTimeout(autoTimer); autoTimer = setTimeout(autoWrite, 500);
+}
+async function autoWrite() {
+  clearTimeout(autoTimer); autoTimer = null;
+  if (autoState !== 'on' || !fileHandle) return;
+  if (autoBusy) { autoAgain = true; return; }         // une écriture à la fois : la suivante repart du tri le plus récent
+  autoBusy = true;
+  try {
+    if (await fileHandle.queryPermission({ mode:'readwrite' }) !== 'granted') { autoState = 'pause'; return; }
+    await writeTo(fileHandle, JSON.stringify(exportData(), null, 2));
+    autoAt = new Date().toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit', second:'2-digit' });
+  } catch (e) {
+    autoState = 'lost';
+    toast(`Écriture auto impossible dans « ${fileHandle.name} ». Ton tri reste gardé dans le navigateur ; clique le bouton rouge pour choisir un fichier.`, { warn:true });
+  } finally {
+    autoBusy = false; showAuto();
+    if (autoAgain) { autoAgain = false; autoWrite(); }
+  }
+}
+async function autoStart() {        // appelée par un clic : le navigateur n'autorise le choix du fichier qu'ainsi
+  try {
+    if (!fileHandle || autoState === 'lost') {
+      const h = await showSaveFilePicker({ suggestedName:'racing-club-tri.json', types:JSON_TYPES });
+      fileHandle = h; idbSet(h);
+    }
+    if (!await canWrite(fileHandle)) { autoState = 'pause'; showAuto(); toast('Autorisation refusée : l\'écriture auto reste en pause.', { warn:true }); return; }
+    autoState = 'on'; idbSet(true, 'auto'); showSaveTarget();
+    await autoWrite();
+    if (autoState === 'on') toast(`Écriture auto allumée : chaque changement est écrit dans « ${fileHandle.name} ».`);
+  } catch (e) {
+    if (e.name !== 'AbortError') toast('Impossible d\'utiliser ce fichier pour l\'écriture auto.', { warn:true });
+  }
+}
+$('#auto').addEventListener('click', () => {
+  if (autoState === 'on') {
+    if (autoTimer) autoWrite();                   // un changement attendait encore : on l'écrit avant d'arrêter
+    autoState = 'off'; autoAt = ''; idbSet(null, 'auto'); showAuto();
+    toast(`Écriture auto arrêtée. « ${fileHandle.name} » garde la dernière version.`);
+    return;
+  }
+  autoStart();
+});
+/* Page cachée ou fermée : écrire tout de suite ce qui attendait */
+addEventListener('visibilitychange', () => { if (document.hidden && autoTimer) autoWrite(); });
+addEventListener('pagehide', () => { if (autoTimer) autoWrite(); });
+if (canPick()) {
+  $('#saveAs').style.display = ''; $('#auto').hidden = false; showAuto();
+  Promise.all([idbGet(), idbGet('auto')]).then(async ([h, on]) => {
+    if (h && !fileHandle) fileHandle = h;
+    if (on && fileHandle) {
+      let ok = false;
+      try { ok = await fileHandle.queryPermission({ mode:'readwrite' }) === 'granted'; } catch (e) {}
+      autoState = ok ? 'on' : 'pause';
+    }
+    showSaveTarget();
+  });
+}
+/* ---------- Créer le paquet à envoyer (un .zip : l'outil + les miniatures + le tri) ---------- */
+const CRC_TAB = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(u8) { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = CRC_TAB[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+/* Zip « stocké » (sans compression : les PNG ne se compressent presque pas). files = [{ name, data:Uint8Array }] */
+function zipBlob(files) {
+  const enc = new TextEncoder(), parts = [], central = [], d = new Date();
+  const time = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1);
+  const date = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+  let offset = 0;
+  for (const f of files) {
+    const nm = enc.encode(f.name), crc = crc32(f.data), size = f.data.length;
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true);   // 0x0800 = noms en UTF-8 (accents, espaces)
+    h.setUint16(10, time, true); h.setUint16(12, date, true); h.setUint32(14, crc, true);
+    h.setUint32(18, size, true); h.setUint32(22, size, true); h.setUint16(26, nm.length, true);
+    parts.push(h.buffer, nm, f.data);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true);
+    c.setUint16(12, time, true); c.setUint16(14, date, true); c.setUint32(16, crc, true);
+    c.setUint32(20, size, true); c.setUint32(24, size, true); c.setUint16(28, nm.length, true); c.setUint32(42, offset, true);
+    central.push(c.buffer, nm);
+    offset += 30 + nm.length + size;
+  }
+  const cdSize = central.reduce((a, b) => a + b.byteLength, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true);
+  e.setUint32(12, cdSize, true); e.setUint32(16, offset, true);
+  return new Blob([...parts, ...central, e.buffer], { type:'application/zip' });
+}
+let packing = false;
+async function doPack() {
+  if (packing) return;
+  if (location.protocol === 'file:') { toast('Le paquet se crée depuis le serveur local : le navigateur ne laisse pas lire les miniatures d\'un fichier ouvert directement.', { warn:true }); return; }
+  const stamp = new Date().toISOString().slice(0, 10), zipName = `racing-club-tri-paquet-${stamp}.zip`, root = 'racing-club-tri/';
+  let h = null;
+  if (canPick()) {       // la fenêtre doit s'ouvrir tout de suite, avant la préparation (qui est longue)
+    try { h = await showSaveFilePicker({ suggestedName:zipName, types:[{ description:'Fichier zip', accept:{ 'application/zip':['.zip'] } }] }); }
+    catch (e) { if (e.name === 'AbortError') return; h = null; }
+  }
+  packing = true; $('#pack').disabled = true;
+  try {
+    const getBytes = async url => { const r = await fetch(url); if (!r.ok) throw new Error(url); return new Uint8Array(await r.arrayBuffer()); };
+    const enc = new TextEncoder(), files = [];
+    const data = exportData();
+    // l'outil lui-même, avec ton tri en point de départ (celui qui l'ouvre voit ton tri ; ce qu'il change ensuite reste chez lui)
+    let page = await (await fetch(location.pathname)).text();
+    const marker = 'const DEPART = ' + 'null;';
+    if (!page.includes(marker)) throw new Error('page');
+    page = page.replace(marker, () => 'const DEPART = ' + JSON.stringify(data).replace(/</g, '\\u003c') + ';');
+    files.push({ name:root + 'tri.html', data:enc.encode(page) });
+    files.push({ name:root + 'mon-tri.json', data:enc.encode(JSON.stringify(data, null, 2)) });
+    files.push({ name:root + 'LISEZ-MOI.txt', data:enc.encode(
+      'Tri des miniatures — Le Racing Club\r\n\r\n' +
+      '1. Dézipper ce fichier (clic droit > Extraire tout).\r\n' +
+      '2. Ouvrir le dossier racing-club-tri et double-cliquer sur tri.html (de préférence avec Chrome ou Edge).\r\n' +
+      '3. Le tri de départ est déjà rangé. Tout ce que tu changes s\'enregistre tout seul dans ton navigateur.\r\n' +
+      '4. « Enregistrer » sauvegarde ton tri dans un fichier JSON, à l\'endroit que tu choisis.\r\n\r\n' +
+      'mon-tri.json = le tri tel qu\'il était à l\'envoi (« Importer » permet de le recharger).\r\n') });
+    const logos = [...new Set(page.match(/logos\/[\w.\-]+/g) || [])];
+    const todo = [...logos.map(p => [p, p]), ...FILES.map(f => [DIR + f, DIR + f])];
+    let i = 0;
+    for (const [from, to] of todo) {
+      toast(`Préparation du paquet… ${++i} / ${todo.length}`);
+      files.push({ name:root + to, data:await getBytes(from.split('/').map(encodeURIComponent).join('/')) });
+    }
+    const blob = zipBlob(files);
+    if (h) { await writeTo(h, blob); toast(`Paquet prêt : « ${h.name} » (${(blob.size / 1048576).toFixed(0)} Mo). Il n'y a plus qu'à l'envoyer.`); }
+    else { download(zipName, blob, 'application/zip'); toast(`Paquet prêt : ${zipName} (dans tes Téléchargements, ${(blob.size / 1048576).toFixed(0)} Mo).`); }
+  } catch (e) {
+    if (e.name !== 'AbortError') toast('Le paquet n\'a pas pu être créé : ' + (e.message || e), { warn:true });
+  } finally { packing = false; $('#pack').disabled = false; }
+}
+$('#pack').addEventListener('click', doPack);
+
+function importText(text) {
+  let next;
+  try { next = normalize(JSON.parse(text)); }
+  catch (e) { toast('Import impossible : ' + (e instanceof SyntaxError ? 'ce fichier n\'est pas un JSON lisible.' : e.message), { warn:true }); return false; }
+  const before = JSON.stringify(S);
+  // le thème, la largeur des colonnes et les tailles sont des réglages d'affichage : l'import ne les change pas
+  Object.assign(next, { theme:S.theme, split:S.split, lsize:S.lsize, csize:S.csize, filter:S.filter });
+  S = next; setImages(); commit();
+  const n = S.cats.reduce((a, c) => a + c.items.length, 0);
+  toast(`Import réussi : ${S.cats.length} catégories, ${n} miniature${n > 1 ? 's' : ''} rangée${n > 1 ? 's' : ''}.`, { undo:before });
+  return true;
+}
+$('#export').addEventListener('click', () => doExport());
+$('#saveAs').addEventListener('click', () => doExport(true));
+$('#importBtn').addEventListener('click', async () => {
+  if (typeof window.showOpenFilePicker === 'function') {
+    try {
+      const [h] = await showOpenFilePicker({ types:JSON_TYPES, multiple:false });
+      importText(await (await h.getFile()).text());
+      return;
+    } catch (e) { if (e.name === 'AbortError') return; }   // fenêtre fermée : rien ; autre souci : champ fichier classique
+  }
+  $('#importFile').click();
+});
+$('#importFile').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  importText(await f.text()); e.target.value = '';
+});
+$('#reset').addEventListener('click', () => {
+  const before = JSON.stringify(S), keep = { format:S.format, lsize:S.lsize, csize:S.csize, sort:S.sort, filter:S.filter, theme:S.theme, split:S.split };
+  S = Object.assign(fresh(), keep); commit();
+  toast('Retour aux 5 catégories de départ, toutes vides.', { undo:before });
+});
+$('#newCat').addEventListener('click', () => openEditor());
+
+/* ---------- Clics : un clic agrandit, toujours. Ranger se fait en glissant. ---------- */
+$('#cats').addEventListener('click', e => {
+  const sec = e.target.closest('.cat'); if (!sec) return;
+  const cid = sec.dataset.cat, b = e.target.closest('button');
+  if (b?.dataset.bx) return remove(cid, b.dataset.bx);
+  if (b?.dataset.up) return moveCat(cid, S.cats.findIndex(c => c.id === cid) - 1);
+  if (b?.dataset.down) return moveCat(cid, S.cats.findIndex(c => c.id === cid) + 2);
+  if (b?.dataset.edit) return openEditor(cid);
+  const card = e.target.closest('.card');
+  if (card && byId.has(card.dataset.id)) openLb(card.dataset.id, cid);
+});
+$('#grid').addEventListener('click', e => { const card = e.target.closest('.card'); if (card) openLb(card.dataset.id); });
+for (const zone of ['#grid', '#cats']) $(zone).addEventListener('keydown', e => {
+  const card = e.target.closest('.card');
+  if (card && e.target === card && byId.has(card.dataset.id) && (e.key === 'Enter' || e.key === ' ')) {
+    e.preventDefault(); openLb(card.dataset.id, card.closest('.cat')?.dataset.cat || null);
+  }
+});
+$('#leftBar').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  if (b.dataset.fmt) { S.format = b.dataset.fmt; setImages(); commit(); }
+  else if (b.dataset.sort) { S.sort = b.dataset.sort; commit(); }
+  else if (b.dataset.filter) { S.filter = b.dataset.filter; commit(); $('#left').scrollTop = 0; }
+});
+$('#theme').addEventListener('click', () => { S.theme = curTheme() === 'light' ? 'dark' : 'light'; applyTheme(); save(); });
+let sizeT;
+for (const [sel, key, lo, hi, def] of [['#lsize', 'lsize', 100, 480, 150], ['#csize', 'csize', 80, 360, 150]]) {
+  $(sel).addEventListener('input', e => {
+    S[key] = clampNum(e.target.value, lo, hi, 10, def);
+    document.documentElement.style.setProperty('--' + key, S[key] + 'px');
+    clearTimeout(sizeT); sizeT = setTimeout(save, 300);
+  });
+}
+$('#lbCats').addEventListener('click', e => { const b = e.target.closest('[data-lbcat]'); if (b) toggle(b.dataset.lbcat, lbId); });
+$('#lbPrev').addEventListener('click', () => stepLb(-1));
+$('#lbNext').addEventListener('click', () => stepLb(1));
+$('#lbClose').addEventListener('click', () => $('#lb').close());
+$('#lb').addEventListener('click', e => { if (e.target === e.currentTarget || e.target.classList.contains('lb-in') || e.target.classList.contains('lb-row')) $('#lb').close(); });
+
+/* ---------- Clavier : seulement dans l'agrandissement (← → pour feuilleter, 1 à 9 pour ranger ou retirer) ---------- */
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input,textarea,select') || $('#ed').open || !$('#lb').open) return;
+  const num = /^[1-9]$/.test(e.key) ? S.cats[+e.key - 1] : null;
+  if (e.key === 'ArrowRight') { e.preventDefault(); stepLb(1); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); stepLb(-1); }
+  else if (num) toggle(num.id, lbId);
+});
+
+/* ---------- La séparation entre les deux colonnes : glisser, flèches, double-clic ---------- */
+$('#split').addEventListener('pointerdown', e => {
+  if (e.button !== 0) return;
+  const bar = e.currentTarget, r = $('#app').getBoundingClientRect();
+  e.preventDefault(); bar.setPointerCapture(e.pointerId);
+  bar.classList.add('on'); document.body.classList.add('resizing');
+  const mv = ev => setSplit((ev.clientX - r.left) / r.width * 100);
+  const up = () => {
+    bar.removeEventListener('pointermove', mv); bar.removeEventListener('pointerup', up); bar.removeEventListener('pointercancel', up);
+    bar.classList.remove('on'); document.body.classList.remove('resizing'); save();
+  };
+  bar.addEventListener('pointermove', mv); bar.addEventListener('pointerup', up); bar.addEventListener('pointercancel', up);
+});
+$('#split').addEventListener('dblclick', () => { setSplit(SPLIT0); save(); toast('Colonnes remises au réglage de départ.'); });
+$('#split').addEventListener('keydown', e => {
+  const d = { ArrowLeft:-2, ArrowRight:2 }[e.key];
+  if (d) { e.preventDefault(); setSplit(S.split + d); save(); }
+});
+
+/* ---------- Glisser-déposer ----------
+   Miniature de gauche → catégorie : elle y est ajoutée (elle reste à gauche, et peut aller dans plusieurs catégories).
+   Miniature d'une catégorie → même catégorie : elle change de place ; → autre catégorie : elle y est déplacée ;
+   → colonne de gauche : elle est retirée de sa catégorie. ⠿ d'une catégorie : change l'ordre des catégories. */
+let drag = null;
+/* L'élément visé (un texte sélectionné qu'on glisse a pour cible un nœud texte, sans closest) */
+const elOf = e => e.target?.nodeType === 1 ? e.target : e.target?.parentElement || document.body;
+function clearMarks() {
+  $$('.cat.drop-ok,.cat.drop-no,.cat.drop-before,.cat.drop-after').forEach(s => s.classList.remove('drop-ok', 'drop-no', 'drop-before', 'drop-after'));
+  $$('.card.ins-before,.card.ins-after').forEach(m => m.classList.remove('ins-before', 'ins-after'));
+}
+function leftOff() { $('#left').classList.remove('drop-out'); $('#outHint').hidden = true; }
+/* Appelée au lâcher : l'affichage est refait juste après, et l'élément glissé disparaît avant son « dragend » */
+function endDrag() {
+  drag = null; clearMarks(); leftOff();
+  document.body.classList.remove('dragging-thumb', 'dragging-cat');
+  $$('.card.dragging').forEach(c => c.classList.remove('dragging'));
+}
+function startThumb(e, card, from) {
+  drag = { type:'thumb', id:card.dataset.id, from };
+  e.dataTransfer.effectAllowed = from ? 'copyMove' : 'copy';
+  e.dataTransfer.setData('text/plain', card.dataset.id);
+  document.body.classList.add('dragging-thumb');
+  requestAnimationFrame(() => card.classList.add('dragging'));     // après la capture de l'image qui suit la souris
+  if (from) { const c = catById(from); $('#outHint').textContent = `Lâche ici pour retirer ${labelOf(card.dataset.id)} de ${c.emo} ${c.name}`; }
+}
+$('#grid').addEventListener('dragstart', e => { const card = elOf(e).closest('.card'); if (card) startThumb(e, card, null); });
+$('#cats').addEventListener('dragstart', e => {
+  const el = elOf(e), sec = el.closest('.cat'); if (!sec) return e.preventDefault();
+  if (el.classList.contains('grip')) {
+    drag = { type:'cat', id:sec.dataset.cat };
+    e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', sec.dataset.cat);
+    e.dataTransfer.setDragImage(sec, 20, 20);
+    document.body.classList.add('dragging-cat');
+    return;
+  }
+  const card = el.closest('.card');
+  if (card && !card.classList.contains('gone')) startThumb(e, card, sec.dataset.cat); else e.preventDefault();
+});
+document.addEventListener('dragend', endDrag);
+/* En dehors d'une catégorie ou de la colonne de gauche, plus rien n'est surligné */
+document.addEventListener('dragover', e => {
+  if (!drag) return;
+  const el = elOf(e);
+  if (!el.closest('.cat')) clearMarks();
+  if (!el.closest('#left')) leftOff();
+});
+function catTarget(e) {
+  const el = elOf(e), sec = el.closest('.cat'); if (!drag || !sec) return null;
+  const c = catById(sec.dataset.cat); if (!c) return null;
+  if (drag.type === 'cat') {
+    const r = sec.getBoundingClientRect(), after = e.clientY > r.top + r.height / 2;
+    return { sec, c, cat:true, after, to: S.cats.indexOf(c) + (after ? 1 : 0) };
+  }
+  const card = el.closest('.card:not(.gone)');
+  let at = null, after = false;
+  if (card) { const r = card.getBoundingClientRect(); after = e.clientX > r.left + r.width / 2; at = c.items.indexOf(card.dataset.id) + (after ? 1 : 0); }
+  const has = c.items.includes(drag.id);
+  const can = drag.from && drag.from !== c.id ? (has || !isFull(c) || c.max === 1)       // depuis une autre catégorie
+            : has ? at !== null                                                         // déjà dedans : seulement changer sa place
+            : !isFull(c) || c.max === 1;                                                // depuis la gauche
+  return { sec, c, card, at, after, can, has };
+}
+$('#cats').addEventListener('dragover', e => {
+  const t = catTarget(e); if (!t) return;
+  e.preventDefault(); clearMarks();
+  if (t.cat) { if (t.c.id !== drag.id) t.sec.classList.add(t.after ? 'drop-after' : 'drop-before'); e.dataTransfer.dropEffect = 'move'; return; }
+  t.sec.classList.add(t.can ? 'drop-ok' : 'drop-no');
+  if (t.can && t.card && t.card.dataset.id !== drag.id) t.card.classList.add(t.after ? 'ins-after' : 'ins-before');
+  e.dataTransfer.dropEffect = !t.can ? 'none' : drag.from ? 'move' : 'copy';
+});
+$('#cats').addEventListener('drop', e => {
+  const t = catTarget(e); if (!t) return;
+  e.preventDefault();
+  const d = drag; endDrag();
+  if (t.cat) { if (t.c.id !== d.id) moveCat(d.id, t.to); return; }
+  if (!t.can) {
+    if (t.has) { if (!d.from) toast(`${labelOf(d.id)} est déjà dans ${t.c.emo} ${t.c.name}.`); }
+    else { toast(`${t.c.emo} ${t.c.name} est complète (${t.c.max} / ${t.c.max}) : retire d'abord une miniature.`, { warn:true }); shake(t.c.id); }
+    return;
+  }
+  if (d.from && d.from !== t.c.id) move(d.from, t.c.id, d.id, t.at); else add(t.c.id, d.id, t.at);
+});
+/* Colonne de gauche : on y lâche une miniature venue d'une catégorie pour l'en retirer */
+$('#left').addEventListener('dragover', e => {
+  if (!drag || drag.type !== 'thumb' || !drag.from) return;
+  e.preventDefault(); e.dataTransfer.dropEffect = 'move';
+  $('#left').classList.add('drop-out'); $('#outHint').hidden = false;
+});
+$('#left').addEventListener('drop', e => {
+  if (!drag || drag.type !== 'thumb' || !drag.from) return;
+  e.preventDefault();
+  const d = drag; endDrag(); remove(d.from, d.id);
+});
+
+/* ---------- Démarrage ---------- */
+applyTheme(); buildGrid(); setImages(); render(); save();
+</script>
+</body>
+</html>

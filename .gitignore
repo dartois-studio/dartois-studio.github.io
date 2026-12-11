@@ -1,0 +1,13 @@
+
+
+# Suivi projet
+.claude/suivi-captures/
+.claude/suivi.backup-*.json
+.claude/worktrees/
+
+# Maquettes : les PNG d'origine restent sur le disque, seuls les WebP allégés partent
+# sur le dépôt public (décision du 11/12/2026, lot L-miniatures-racing-club).
+maquettes/**/*.png
+# Exports d'essai de l'outil de tri (JSON, paquet zip)
+maquettes/racing-club-tri-*.json
+maquettes/racing-club-tri-paquet-*.zip
