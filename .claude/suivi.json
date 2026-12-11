@@ -5,33 +5,33 @@
       "n": 1,
       "created": "2026-12-11T10:49:15.757Z",
       "title": "Repenser les catégories de trophées",
-      "desc": "GOAT et « la plus belle » se recoupent ; « meilleure réf » entrerait en collision avec « meilleur titre ». Trouver 3 ou 4 catégories nettement distinctes. Maquetté le 11/12 dans v2.html, à faire valider par Guillaume : 3 trophées, un par élément de la miniature (🎨 La plus belle image, 🎣 Le meilleur titre, ❤️ Le plus beau souvenir) ; boutons, Racing Awards, classements et story passés à 3. Le 11/12, Guillaume ne tranche pas encore la clôture (ni Fait ni Parké) : il veut refaire un brainstorming pour trouver la meilleure version. Brainstorming du 11/12 : principe des nominés retenu (voir décisions). Reste ouvert : quelles catégories — Guillaume en veut moins que les 7 de son tri (Coupe de France, seum, réf, titre, belle image, (Pas) Visionnaire, détournement), sans trancher le nombre (pistes : 3, 4 ou 5). Le choix des catégories et des nominés reviendrait sans doute à la rédaction du podcast, avec l'outil de tri (une miniature dans plusieurs catégories possible ; « Créer le paquet » pour le leur envoyer). Idée de Guillaume le 11/12 : après ses 10 duels, l'auditeur remet ses propres prix et les partage — 🐐 Mon GOAT, 🎨 La plus belle image, 😂 La plus drôle, 💔 Le plus grand seum, 🎣 Le meilleur titre, 🎬 La meilleure réf. Maquetté le 11/12 dans duel.html, à faire valider : prix facultatifs, une miniature par prix (la même peut en avoir plusieurs), choisie parmi celles de ses duels (les autres à un clic), image story « Mes Racing Awards » ; sans effet sur le classement. Les Racing Awards du public additionnent ces prix, sauf le GOAT : celui du club reste la 1re du championnat. Revu le 11/12 dans duel.html (voir décisions) : « Mon GOAT » remplacé par « Mon podium » 🥇🥈🥉, 5 prix facultatifs avec une phrase d'explication chacun, image story avec podium et prix plus grands, crédit Dartois Studio ; à faire valider par Guillaume.",
+      "desc": "GOAT et « la plus belle » se recoupent ; « meilleure réf » entrerait en collision avec « meilleur titre ». Trouver 3 ou 4 catégories nettement distinctes. Maquetté le 11/12 dans v2.html, à faire valider par Guillaume : 3 trophées, un par élément de la miniature (🎨 La plus belle image, 🎣 Le meilleur titre, ❤️ Le plus beau souvenir) ; boutons, Racing Awards, classements et story passés à 3. Le 11/12, Guillaume ne tranche pas encore la clôture (ni Fait ni Parké) : il veut refaire un brainstorming pour trouver la meilleure version. Brainstorming du 11/12 : principe des nominés retenu (voir décisions). Reste ouvert : quelles catégories — Guillaume en veut moins que les 7 de son tri (Coupe de France, seum, réf, titre, belle image, (Pas) Visionnaire, détournement), sans trancher le nombre (pistes : 3, 4 ou 5). Le choix des catégories et des nominés reviendrait sans doute à la rédaction du podcast, avec l'outil de tri (une miniature dans plusieurs catégories possible ; « Créer le paquet » pour le leur envoyer). Idée de Guillaume le 11/12 : après ses 10 duels, l'auditeur remet ses propres prix et les partage — 🐐 Mon GOAT, 🎨 La plus belle image, 😂 La plus drôle, 💔 Le plus grand seum, 🎣 Le meilleur titre, 🎬 La meilleure réf. Maquetté le 11/12 dans duel.html, à faire valider : prix facultatifs, une miniature par prix (la même peut en avoir plusieurs), choisie parmi celles de ses duels (les autres à un clic), image story « Mes Racing Awards » ; sans effet sur le classement. Les Racing Awards du public additionnent ces prix, sauf le GOAT : celui du club reste la 1re du championnat. Revu le 11/12 dans duel.html (voir décisions) : « Mon GOAT » remplacé par « Mon podium » 🥇🥈🥉, 5 prix facultatifs avec une phrase d'explication chacun, image story avec podium et prix plus grands, crédit Dartois Studio ; à faire valider par Guillaume. Validé par Guillaume le 11/12 après ses retours sur duel.html, tous faits : image story remise en page (prix deux par ligne), partage en trois formats (story, post Instagram, post X), logo Dartois Studio dans l'en-tête. Clos avec la maquette.",
       "type": "Idée",
       "dom": "Maquettes",
       "lot": "L-miniatures-racing-club",
       "prio": "P2",
-      "stat": "En cours",
+      "stat": "Fait",
       "codedWith": "Claude Code",
       "model": "Opus 5.5",
       "difficulty": "Facile",
       "captures": [],
-      "updated": "2026-12-11T18:43:55.007Z"
+      "updated": "2026-12-11T19:46:30.487Z"
     },
     {
       "n": 2,
       "created": "2026-12-11T10:49:15.939Z",
       "title": "Hiérarchie entre miniatures : les trophées libres les mettent toutes à égalité",
-      "desc": "Guillaume juge que certaines sont meilleures que d'autres. Pistes : GOAT rare (un seul ou quelques-uns par votant), note, ou tier list. Maquetté le 11/12 dans v2.html, à faire valider par Guillaume : ligne « Sur ton podium ? » 🥇🥈🥉 sous les trophées (3 médailles pour toute la collection, une par miniature, une médaille redonnée change de miniature), « Classement général » en points podium ouvert par défaut dans les Racing Awards et dans la fiche, story « Mon podium » ; tier list S/A/B/C en option (bouton sous la frise, toucher puis ranger, ou glisser), sans effet sur le classement. Le 11/12, Guillaume ne tranche pas encore la clôture (ni Fait ni Parké) : il veut refaire un brainstorming pour trouver la meilleure version. Brainstorming du 11/12 : réglé par le principe des nominés — un gagnant par catégorie, puis une finale entre les gagnants de l'auditeur pour son GOAT (voir décisions). Le podium 🥇🥈🥉 et la tier list de v2 ne sont pas repris. Remplacé le même jour : le classement vient d'un duel court (10 duels par visite, duels de tous les auditeurs additionnés), les Racing Awards à part n'y comptent pas (voir décisions). Maquetté le 11/12 dans duel.html (v3), à faire valider par Guillaume : 10 duels par visite (gauche/droite au sort, « Impossible de choisir » = nul, jamais deux fois le même duel, la nouvelle miniature joue en priorité, niveaux proches ensuite) ; après chaque vote, rang des deux miniatures et « Ép. 33 : +2 places » ; exploit à 5 places d'écart (+1 pt, animation) ; bilan des 10 duels (choix, places gagnées, GOAT du club) ; classement général en tableau de championnat (J, V, N, D, %, Pts ; victoire 3, nul 1), podium et GOAT = 1re. Résultats factices, tirés du tri de Guillaume. Revu le 11/12 dans duel.html (voir décisions) : journée de 18 duels, leader puis GOAT en fin de saison ; à faire valider par Guillaume.",
+      "desc": "Guillaume juge que certaines sont meilleures que d'autres. Pistes : GOAT rare (un seul ou quelques-uns par votant), note, ou tier list. Maquetté le 11/12 dans v2.html, à faire valider par Guillaume : ligne « Sur ton podium ? » 🥇🥈🥉 sous les trophées (3 médailles pour toute la collection, une par miniature, une médaille redonnée change de miniature), « Classement général » en points podium ouvert par défaut dans les Racing Awards et dans la fiche, story « Mon podium » ; tier list S/A/B/C en option (bouton sous la frise, toucher puis ranger, ou glisser), sans effet sur le classement. Le 11/12, Guillaume ne tranche pas encore la clôture (ni Fait ni Parké) : il veut refaire un brainstorming pour trouver la meilleure version. Brainstorming du 11/12 : réglé par le principe des nominés — un gagnant par catégorie, puis une finale entre les gagnants de l'auditeur pour son GOAT (voir décisions). Le podium 🥇🥈🥉 et la tier list de v2 ne sont pas repris. Remplacé le même jour : le classement vient d'un duel court (10 duels par visite, duels de tous les auditeurs additionnés), les Racing Awards à part n'y comptent pas (voir décisions). Maquetté le 11/12 dans duel.html (v3), à faire valider par Guillaume : 10 duels par visite (gauche/droite au sort, « Impossible de choisir » = nul, jamais deux fois le même duel, la nouvelle miniature joue en priorité, niveaux proches ensuite) ; après chaque vote, rang des deux miniatures et « Ép. 33 : +2 places » ; exploit à 5 places d'écart (+1 pt, animation) ; bilan des 10 duels (choix, places gagnées, GOAT du club) ; classement général en tableau de championnat (J, V, N, D, %, Pts ; victoire 3, nul 1), podium et GOAT = 1re. Résultats factices, tirés du tri de Guillaume. Revu le 11/12 dans duel.html (voir décisions) : journée de 18 duels, leader puis GOAT en fin de saison ; à faire valider par Guillaume. Validé par Guillaume le 11/12 après ses retours sur duel.html, tous faits : indications « Ép. 14 : +1 place » gardées pendant tout le duel suivant (atténuées, « Ton dernier vote »), actions de fin de journée hiérarchisées (« Faire mon podium » en grand bouton doré, « Une autre journée » en secondaire, « Voir tout le classement » en simple lien).",
       "type": "UI & UX",
       "dom": "Maquettes",
       "lot": "L-miniatures-racing-club",
       "prio": "P2",
-      "stat": "En cours",
+      "stat": "Fait",
       "codedWith": "Claude Code",
       "model": "Opus 5.5",
       "difficulty": "Moyen",
       "captures": [],
-      "updated": "2026-12-11T18:43:55.008Z"
+      "updated": "2026-12-11T19:46:30.487Z"
     },
     {
       "n": 3,
@@ -42,12 +42,12 @@
       "dom": "Maquettes",
       "lot": "L-miniatures-racing-club",
       "prio": "P2",
-      "stat": "En cours",
+      "stat": "Fait",
       "codedWith": "Claude Code",
       "model": "Opus 5.5",
       "difficulty": "Facile",
       "captures": [],
-      "updated": "2026-12-11T12:30:00.000Z"
+      "updated": "2026-12-11T19:46:30.487Z"
     },
     {
       "n": 4,
@@ -58,12 +58,12 @@
       "dom": "Maquettes",
       "lot": "L-miniatures-racing-club",
       "prio": "P2",
-      "stat": "En cours",
+      "stat": "Fait",
       "codedWith": "Claude Code",
       "model": "Opus 5.5",
       "difficulty": "Moyen",
       "captures": [],
-      "updated": "2026-12-11T16:17:15.709Z"
+      "updated": "2026-12-11T19:46:30.487Z"
     }
   ],
   "categories": [
@@ -85,7 +85,7 @@
       "name": "Miniatures Racing Club",
       "goal": "Une page du site dartois.studio qui met en avant les miniatures YouTube du Racing Club Podcast, fait voter les auditeurs et renvoie vers les épisodes, pour faire du trafic et des vues. Le lot se clôt quand la maquette est validée par Guillaume ; le vrai code sera un lot à part.",
       "order": 1,
-      "status": "En cours",
+      "status": "Mergé — à déployer",
       "difficulty": "Moyen",
       "branch": "lot/miniatures-racing-club",
       "decisions": [
@@ -144,8 +144,8 @@
       ],
       "reprise": {
         "date": "2026-12-11",
-        "arret": "Retours 1 et 2 de Guillaume faits dans maquettes/racing-club/duel.html (DS-001, DS-002), validés par lui, rangés en local, pas envoyés : image story refaite, prix deux par ligne (8e58611) ; partage en trois formats story, post Instagram, post X (3b55526), décision inscrite. Mesuré au navigateur dans tous les cas (0 à 5 prix, avec ou sans podium), à 1024 et 375 px.",
-        "reste": "Retours restants, dans l'ordre : 3) Dartois Studio dans le header (images/dar-studio_transparent.png sur disque crème) ; 4) indications « Ép. 14 : +1 place » sous le duel à garder plus longtemps ; 5) après la journée, hiérarchiser « Faire mon podium » et « Une autre journée », « Voir le classement » en simple lien. Premier geste : servir la racine du dépôt (port 8765, /maquettes/racing-club/duel.html) et mettre le logo Dartois Studio dans le header. Puis faire valider, clore DS-001 et DS-002 dans le dernier commit de la PR #1, envoyer avec l'accord de Guillaume."
+        "arret": "Lot soldé le 11/12 : les 5 retours de Guillaume sur maquettes/racing-club/duel.html faits, mesurés au navigateur (1024 et 375 px) et validés — image story et partage en trois formats (8e58611, 3b55526), logo Dartois Studio dans l'en-tête (ad76e8c), indications du vote gardées pendant le duel suivant (ebb91a5), actions de fin de journée hiérarchisées (d591571). DS-001 à DS-004 passés à Fait, lot à Mergé — à déployer, dans le commit de clôture de la PR #1.",
+        "reste": "Guillaume intègre la PR #1 (merge), ce qui publie la maquette sur dartois.studio/maquettes/racing-club/, puis marque le lot Déployé. Le vrai code de la page sera un lot à part."
       },
       "pr": 1,
       "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/1",
