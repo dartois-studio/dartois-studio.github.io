@@ -168,6 +168,12 @@ nav.links a:hover{color:var(--cream);background:var(--ink3)}
 .goatline b{display:block;font:16px/1 var(--display);text-transform:uppercase;color:var(--red)}
 .goatline small{font-weight:700;font-size:13px}
 .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+/* après la journée, trois rangs : le podium d'abord, une autre journée ensuite, le classement en simple lien */
+.cta-done{align-items:center;gap:14px}
+.btn.big{padding:19px 32px;font-size:19px}
+.cta-link{margin-left:8px;color:var(--mute);font-weight:700;font-size:15px;text-underline-offset:4px;transition:color .2s}
+.cta-link:hover{color:var(--cream)}
+@media (max-width:600px){.cta-done .btn{flex:1 1 100%}.cta-link{margin:4px auto 0}}
 
 /* ---------- Tes prix ---------- */
 .prizes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
@@ -449,10 +455,10 @@ dialog::backdrop{background:rgba(8,6,6,.85);backdrop-filter:blur(6px)}
         <div class="goatline" id="goatline"></div>
       </div>
     </div>
-    <div class="cta">
-      <button class="btn gold" id="toPrix">🥇 Faire mon podium →</button>
-      <button class="btn line" data-again>Une autre journée</button>
-      <a class="btn line" href="#classement">Voir tout le classement</a>
+    <div class="cta cta-done">
+      <button class="btn gold big" id="toPrix">🥇 Faire mon podium →</button>
+      <button class="btn line" data-again>↻ Une autre journée</button>
+      <a class="cta-link" href="#classement">Voir tout le classement</a>
     </div>
   </div>
 
