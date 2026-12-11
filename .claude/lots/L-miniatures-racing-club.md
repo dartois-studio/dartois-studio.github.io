@@ -1,6 +1,6 @@
 # L-miniatures-racing-club · Miniatures Racing Club
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 11/12/2026 16:26. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 11/12/2026 16:42. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
 _En cours · Moyen · branche `lot/miniatures-racing-club` · PR #1 (ouverte) · 4 ticket(s) ouvert(s) · 0 % fait (0/6 points)_
 
@@ -8,8 +8,8 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → **[ P
 
 ## Reprise (2026-12-11)
 
-- **Arrêt** — Outil maquettes/racing-club/tri.html rangé sur lot/miniatures-racing-club : ec9106a (Enregistrer / Enregistrer sous… avec fenêtre de choix du dossier, repli téléchargement, Importer) et 72fa52f (bouton « Créer le paquet » = zip racing-club-tri/ : tri.html avec tri de départ, miniatures, logos, mon-tri.json, LISEZ-MOI). Essayé pour de bon par Guillaume (16:09) : un JSON et un zip de 77 fichiers sont apparus dans maquettes/, zip lisible. Maquettes v2/index rangées en b370984. Rien envoyé sur GitHub.
-- **Reste** — 1) Envoyer la branche (push), puis proposer le lot. 2) Fichiers d'essai non rangés dans maquettes/ (racing-club-tri-2026-12-11.json, racing-club-tri-paquet-2026-12-11.zip, 97 Mo) : à supprimer ou à sortir du dépôt, ne pas les ranger. 3) Option non faite : écriture automatique du JSON dans un fichier choisi. 4) DS-003 story du pop-up de partage v2.html (bande d'adresse coupée) ; DS-001 3-4 catégories distinctes ; DS-002 hiérarchie (GOAT limité, note ou tier). Le paquet ne se crée que depuis un serveur (node serve-rc.js <port>, scratchpad), pas en file://.
+- **Arrêt** — Branche lot/miniatures-racing-club envoyée, PR #1 en brouillon. Les 92 miniatures sont en WebP (127 Mo -> 11,6 Mo), les trois commits du lot refaits sans PNG (d6f3241, f6624da, 4319739), suivi rangé (jusqu'à 503596c). Vérifié dans le navigateur : les 71 miniatures de tri.html et v2.html se chargent en WebP. PNG d'origine sur le disque, ignorés par git ; ancienne version en local sur sauvegarde/miniatures-png, jamais envoyée.
+- **Reste** — 1) Guillaume finit son tri avec maquettes/racing-club/tri.html (exports d'essai gardés dans maquettes/, ignorés). 2) Premier geste : lui faire valider DS-001 à DS-004 (tri.html, v2.html), puis refaire la maquette publique en vote à la manière des Oscars (décision du 11/12). 3) Option non faite : écriture automatique du JSON dans un fichier choisi. 4) Clôture : dernier commit de la PR #1 (tickets à Fait avec codedWith, model, difficulty), puis retirer le brouillon.
 
 ## But
 
