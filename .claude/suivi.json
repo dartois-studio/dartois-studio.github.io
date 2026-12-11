@@ -1,5 +1,5 @@
 {
-  "nextId": 5,
+  "nextId": 12,
   "entries": [
     {
       "n": 1,
@@ -64,6 +64,97 @@
       "difficulty": "Moyen",
       "captures": [],
       "updated": "2026-12-11T19:46:30.487Z"
+    },
+    {
+      "n": 5,
+      "created": "2026-12-11T20:17:31.516Z",
+      "title": "Choisir où garder les votes et le brancher à la page",
+      "desc": "Le site est statique (GitHub Pages) : il ne peut pas garder les votes de tous les auditeurs. Comparer les solutions possibles (service de base de données hébergé, petite fonction en ligne…), coût, limites gratuites, protection contre les abus ; Guillaume choisit. Puis brancher la page racing-club-podcast/ dessus. Ce choix conditionne tous les autres tickets du lot, y compris le back-office.",
+      "type": "Feature",
+      "dom": "",
+      "lot": "L-racing-club-podcast",
+      "prio": "P2",
+      "stat": "En cours",
+      "captures": [],
+      "updated": "2026-12-11T20:40:00.000Z"
+    },
+    {
+      "n": 6,
+      "created": "2026-12-11T20:17:31.785Z",
+      "title": "Demander un nom avant de voter, sans inscription",
+      "desc": "Demandé par Guillaume le 11/12 : un nom avant de voter, sans inscription (pas de compte, pas de mot de passe, pas d'e-mail). Principe : au premier vote, la page demande un pseudo ; le navigateur garde ce pseudo et un identifiant tiré au sort, pour ne plus le redemander ; chaque vote part avec les deux. Limites assumées : rien ne prouve qui est la personne, un autre navigateur ou une fenêtre privée donne un nouvel identifiant — le back-office sert à nettoyer ces cas.",
+      "type": "Feature",
+      "dom": "",
+      "lot": "L-racing-club-podcast",
+      "prio": "P2",
+      "stat": "À faire",
+      "captures": [],
+      "updated": "2026-12-11T20:17:31.785Z"
+    },
+    {
+      "n": 7,
+      "created": "2026-12-11T20:17:32.051Z",
+      "title": "Enregistrer les votes : duels, podium, prix",
+      "desc": "Les duels de la journée, le podium 🥇🥈🥉 et les 5 prix facultatifs, tels que la maquette retenue les présente, partent vers le stockage choisi, avec le pseudo et l'identifiant du votant. Chaque vote compte tout de suite, comme dans la maquette.",
+      "type": "Feature",
+      "dom": "",
+      "lot": "L-racing-club-podcast",
+      "prio": "P2",
+      "stat": "À faire",
+      "captures": [],
+      "updated": "2026-12-11T20:17:32.051Z"
+    },
+    {
+      "n": 8,
+      "created": "2026-12-11T20:17:32.328Z",
+      "title": "Calculer et afficher le vrai classement et les vrais Racing Awards",
+      "desc": "Remplacer les résultats factices de la maquette : classement du championnat (J, V, N, D, %, Pts ; victoire 3, nul 1, exploit +1), leader puis GOAT en fin de saison, Racing Awards (prix de tous les auditeurs additionnés), tout calculé sur les vrais votes, sans compter ceux supprimés dans le back-office.",
+      "type": "Feature",
+      "dom": "",
+      "lot": "L-racing-club-podcast",
+      "prio": "P2",
+      "stat": "À faire",
+      "captures": [],
+      "updated": "2026-12-11T20:17:32.328Z"
+    },
+    {
+      "n": 9,
+      "created": "2026-12-11T20:17:32.595Z",
+      "title": "Back-office : voir qui a voté, supprimer spams et doublons",
+      "desc": "Demandé par Guillaume le 11/12 : une page réservée (Guillaume seul y accède) pour voir qui a voté — pseudo, date, votes — et supprimer les spams et les doublons. Une suppression retire ces votes du classement et des Racing Awards.",
+      "type": "Feature",
+      "dom": "",
+      "lot": "L-racing-club-podcast",
+      "prio": "P2",
+      "stat": "À faire",
+      "captures": [],
+      "updated": "2026-12-11T20:17:32.595Z"
+    },
+    {
+      "n": 10,
+      "created": "2026-12-11T20:17:32.862Z",
+      "title": "Back-office : gérer les miniatures et les liens d'épisodes du site",
+      "desc": "Demandé par Guillaume le 11/12 : dans le back-office, choisir les miniatures incluses dans le site, ajouter celle de la semaine, avec son numéro d'épisode et le lien vers l'épisode, en retirer une. Remplace la liste écrite en dur dans la maquette. Images allégées (WebP), comme décidé au lot Miniatures Racing Club.",
+      "type": "Feature",
+      "dom": "",
+      "lot": "L-racing-club-podcast",
+      "prio": "P2",
+      "stat": "À faire",
+      "captures": [],
+      "updated": "2026-12-11T20:17:32.862Z"
+    },
+    {
+      "n": 11,
+      "created": "2026-12-11T20:17:33.120Z",
+      "title": "Finitions : retirer les mentions de maquette, limiter les votes abusifs",
+      "desc": "Retirer de la page les mentions de maquette (« résultats factices », « votes factices », « maquette v3 »), limiter les votes abusifs côté stockage (nombre de votes par identifiant et par période), vérifier la page en ligne sur ordinateur et téléphone.",
+      "type": "UI & UX",
+      "dom": "",
+      "lot": "L-racing-club-podcast",
+      "prio": "P2",
+      "stat": "À faire",
+      "captures": [],
+      "updated": "2026-12-11T20:17:33.120Z"
     }
   ],
   "categories": [
@@ -85,7 +176,7 @@
       "name": "Miniatures Racing Club",
       "goal": "Une page du site dartois.studio qui met en avant les miniatures YouTube du Racing Club Podcast, fait voter les auditeurs et renvoie vers les épisodes, pour faire du trafic et des vues. Le lot se clôt quand la maquette est validée par Guillaume ; le vrai code sera un lot à part.",
       "order": 1,
-      "status": "Mergé — à déployer",
+      "status": "Déployé",
       "difficulty": "Moyen",
       "branch": "lot/miniatures-racing-club",
       "decisions": [
@@ -148,12 +239,35 @@
       ],
       "reprise": {
         "date": "2026-12-11",
-        "arret": "Lot soldé le 11/12 : les 5 retours de Guillaume sur maquettes/racing-club/duel.html faits, mesurés au navigateur (1024 et 375 px) et validés — image story et partage en trois formats (8e58611, 3b55526), logo Dartois Studio dans l'en-tête (ad76e8c), indications du vote gardées pendant le duel suivant (ebb91a5), actions de fin de journée hiérarchisées (d591571). DS-001 à DS-004 passés à Fait, lot à Mergé — à déployer, dans le commit de clôture de la PR #1.",
-        "reste": "Guillaume intègre la PR #1 (merge), ce qui publie la maquette sur dartois.studio/maquettes/racing-club/, puis marque le lot Déployé. Le vrai code de la page sera un lot à part."
+        "arret": "Lot clos le 11/12 : PR #1 intégrée (58ad555), maquette retenue publiée à dartois.studio/racing-club-podcast/ (racing-club-podcast/index.html, ex duel.html ; images restées dans maquettes/racing-club/), vérifiée en ligne (28 images). Lot marqué Déployé dans suivi.json, sur main.",
+        "reste": "1) Le changement du suivi (statut Déployé, PR merged) est modifié sur main, non rangé : il part avec le premier commit du prochain lot, choix de Guillaume. 2) Le vrai code de la page racing-club-podcast est un lot à part, à ouvrir dans le tracker."
       },
       "pr": 1,
       "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/1",
-      "prState": "open"
+      "prState": "merged",
+      "merged": "2026-12-11"
+    },
+    {
+      "id": "L-racing-club-podcast",
+      "name": "Racing Club Podcast — vrai code",
+      "goal": "Faire de dartois.studio/racing-club-podcast/ une vraie page, à partir de la maquette retenue (lot Miniatures Racing Club) : votes réels des auditeurs — duels de la journée, podium, prix —, classement du championnat et Racing Awards calculés sur les votes de tous, miniatures et liens d'épisodes réels, plus de « résultats factices ». Le site est statique (GitHub Pages) : où garder les votes de tous les auditeurs est la première décision du lot. Le lot se clôt quand la page en ligne enregistre et affiche les vrais votes.",
+      "order": 2,
+      "status": "En cours",
+      "branch": "lot/racing-club-podcast",
+      "decisions": [
+        {
+          "date": "2026-12-11",
+          "txt": "Découpage du lot validé par Guillaume : DS-005 à DS-011, une seule PR. Ajouts de Guillaume : un back-office réservé pour voir qui a voté, supprimer spams et doublons (DS-009) et gérer les miniatures du site (DS-010, remplace « mettre les vraies miniatures et liens d'épisodes »)."
+        },
+        {
+          "date": "2026-12-11",
+          "txt": "Pas d'inscription, choisi par Guillaume : un nom est demandé avant de voter (DS-006), sans compte, mot de passe ni e-mail. Le navigateur garde le pseudo et un identifiant tiré au sort ; rien ne prouve qui vote, un autre navigateur ou une fenêtre privée repart de zéro — le back-office (DS-009) nettoie les doublons."
+        },
+        {
+          "date": "2026-12-11",
+          "txt": "Les votes sont gardés sur Cloudflare (Workers + base D1), choisi par Guillaume, qui a déjà un compte Cloudflare (DS-005) : chaque vote passe par un petit programme en ligne qui vérifie et limite (meilleure protection contre le spam sans inscription), pas de mise en pause, 100 000 enregistrements gratuits par jour (environ 4 000 visites complètes). Accès réservé au back-office par code reçu par e-mail (Cloudflare Access). Écartés : Supabase (mis en pause après 7 jours sans activité, gênant pour un vote ponctuel), Firebase (20 000 enregistrements par jour, trop juste le jour d'un épisode)."
+        }
+      ]
     }
   ],
   "defaults": {

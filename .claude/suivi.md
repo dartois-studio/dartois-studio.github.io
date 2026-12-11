@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 11/12/2026 20:51:47 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 11/12/2026 21:22:00 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -8,21 +8,21 @@ _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticke
 
 | Statut | P0 | P1 | P2 | P3 | Total |
 |---|---:|---:|---:|---:|---:|
-| À faire | 0 | 0 | 0 | 0 | 0 |
-| En cours | 0 | 0 | 0 | 0 | 0 |
+| À faire | 0 | 0 | 6 | 0 | 6 |
+| En cours | 0 | 0 | 1 | 0 | 1 |
 | En PR | 0 | 0 | 0 | 0 | 0 |
 | Fait | 0 | 0 | 4 | 0 | 4 |
 | Parké | 0 | 0 | 0 | 0 | 0 |
 | Abandonné | 0 | 0 | 0 | 0 | 0 |
-| **Total** | 0 | 0 | 4 | 0 | **4** |
+| **Total** | 0 | 0 | 11 | 0 | **11** |
 
 ## Par lot
 
 ### Miniatures Racing Club — 4
 _Objectif : Une page du site dartois.studio qui met en avant les miniatures YouTube du Racing Club Podcast, fait voter les auditeurs et renvoie vers les épisodes, pour faire du trafic et des vues. Le lot se clôt quand la maquette est validée par Guillaume ; le vrai code sera un lot à part._
-_statut : Mergé — à déployer · PR #1 (ouverte) · branche `lot/miniatures-racing-club`_
-Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → **[ Intégré (merge) ]** → Déployé (déploiement) → Terminé
-> ↩ **Reprise** 2026-12-11 — arrêt : Lot soldé le 11/12 : les 5 retours de Guillaume sur maquettes/racing-club/duel.html faits, mesurés au navigateur (1024 et 375 px) et validés — image story et partage en trois formats (8e58611, 3b55526), logo Dartois Studio dans l'en-tête (ad76e8c), indications du vote gardées pendant le duel suivant (ebb91a5), actions de fin de journée hiérarchisées (d591571). DS-001 à DS-004 passés à Fait, lot à Mergé — à déployer, dans le commit de clôture de la PR #1. · reste : Guillaume intègre la PR #1 (merge), ce qui publie la maquette sur dartois.studio/maquettes/racing-club/, puis marque le lot Déployé. Le vrai code de la page sera un lot à part.
+_statut : Déployé · PR #1 (mergée le 2026-12-11) · branche `lot/miniatures-racing-club`_
+Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → ~~Intégré (merge)~~ → ~~Déployé (déploiement)~~ → **[ Terminé ]**
+> ↩ **Reprise** 2026-12-11 — arrêt : Lot clos le 11/12 : PR #1 intégrée (58ad555), maquette retenue publiée à dartois.studio/racing-club-podcast/ (racing-club-podcast/index.html, ex duel.html ; images restées dans maquettes/racing-club/), vérifiée en ligne (28 images). Lot marqué Déployé dans suivi.json, sur main. · reste : 1) Le changement du suivi (statut Déployé, PR merged) est modifié sur main, non rangé : il part avec le premier commit du prochain lot, choix de Guillaume. 2) Le vrai code de la page racing-club-podcast est un lot à part, à ouvrir dans le tracker.
 > 📌 2026-12-11 — Un seul parcours, évident dès l'arrivée : voter, puis le classement, puis la collection. Écartés après essai : le paquet à ouvrir, les onglets Album / Arène, les raretés Rare / Légendaire (« on ne comprend pas ce qu'il faut faire »).
 > 📌 2026-12-11 — Le duel (v1, maquettes/racing-club/index.html) est écarté, même avec catégories : trop contraint, catégories en petit et rotation imposée. On poursuit la v2 (v2.html) : une miniature à la fois, trophées libres en gros boutons.
 > 📌 2026-12-11 — Les maquettes et leurs images (PNG, 125 Mo) restent hors du site en ligne et ne sont pas rangées : images à alléger (WebP ~100 Ko) avant tout envoi sur le dépôt public.
@@ -42,7 +42,75 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Pro
 - DS-003 · P2 · **Fait** · _Bug_ — Pop-up « Tes Racing Awards » : bande d'adresse coupée en bas de la story · Codé avec **Claude Code** · Modèle **Opus 5.5** · Difficulté **Facile** · Conseillé **Haiku 4.5**
 - DS-004 · P2 · **Fait** · _Feature_ — Outil de tri des miniatures (back-office) : grille, catégories, rangement · Codé avec **Claude Code** · Modèle **Opus 5.5** · Difficulté **Moyen** · Conseillé **Sonnet 5.5**
 
+### Racing Club Podcast — vrai code — 7
+_Objectif : Faire de dartois.studio/racing-club-podcast/ une vraie page, à partir de la maquette retenue (lot Miniatures Racing Club) : votes réels des auditeurs — duels de la journée, podium, prix —, classement du championnat et Racing Awards calculés sur les votes de tous, miniatures et liens d'épisodes réels, plus de « résultats factices ». Le site est statique (GitHub Pages) : où garder les votes de tous les auditeurs est la première décision du lot. Le lot se clôt quand la page en ligne enregistre et affiche les vrais votes._
+_statut : En cours · branche `lot/racing-club-podcast`_
+Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé (PR) → Intégré (merge) → Déployé (déploiement) → Terminé
+> 📌 2026-12-11 — Découpage du lot validé par Guillaume : DS-005 à DS-011, une seule PR. Ajouts de Guillaume : un back-office réservé pour voir qui a voté, supprimer spams et doublons (DS-009) et gérer les miniatures du site (DS-010, remplace « mettre les vraies miniatures et liens d'épisodes »).
+> 📌 2026-12-11 — Pas d'inscription, choisi par Guillaume : un nom est demandé avant de voter (DS-006), sans compte, mot de passe ni e-mail. Le navigateur garde le pseudo et un identifiant tiré au sort ; rien ne prouve qui vote, un autre navigateur ou une fenêtre privée repart de zéro — le back-office (DS-009) nettoie les doublons.
+> 📌 2026-12-11 — Les votes sont gardés sur Cloudflare (Workers + base D1), choisi par Guillaume, qui a déjà un compte Cloudflare (DS-005) : chaque vote passe par un petit programme en ligne qui vérifie et limite (meilleure protection contre le spam sans inscription), pas de mise en pause, 100 000 enregistrements gratuits par jour (environ 4 000 visites complètes). Accès réservé au back-office par code reçu par e-mail (Cloudflare Access). Écartés : Supabase (mis en pause après 7 jours sans activité, gênant pour un vote ponctuel), Firebase (20 000 enregistrements par jour, trop juste le jour d'un épisode).
+- DS-005 · P2 · **En cours** · _Feature_ — Choisir où garder les votes et le brancher à la page
+- DS-006 · P2 · **À faire** · _Feature_ — Demander un nom avant de voter, sans inscription
+- DS-007 · P2 · **À faire** · _Feature_ — Enregistrer les votes : duels, podium, prix
+- DS-008 · P2 · **À faire** · _Feature_ — Calculer et afficher le vrai classement et les vrais Racing Awards
+- DS-009 · P2 · **À faire** · _Feature_ — Back-office : voir qui a voté, supprimer spams et doublons
+- DS-010 · P2 · **À faire** · _Feature_ — Back-office : gérer les miniatures et les liens d'épisodes du site
+- DS-011 · P2 · **À faire** · _UI & UX_ — Finitions : retirer les mentions de maquette, limiter les votes abusifs
+
 ## Détail par statut
+
+### À faire (6)
+
+#### DS-006 · Feature · P2 · 
+**Demander un nom avant de voter, sans inscription**
+
+Demandé par Guillaume le 11/12 : un nom avant de voter, sans inscription (pas de compte, pas de mot de passe, pas d'e-mail). Principe : au premier vote, la page demande un pseudo ; le navigateur garde ce pseudo et un identifiant tiré au sort, pour ne plus le redemander ; chaque vote part avec les deux. Limites assumées : rien ne prouve qui est la personne, un autre navigateur ou une fenêtre privée donne un nouvel identifiant — le back-office sert à nettoyer ces cas.
+
+<sub>créé le 2026-12-11T20:17:31.785Z</sub>
+
+#### DS-007 · Feature · P2 · 
+**Enregistrer les votes : duels, podium, prix**
+
+Les duels de la journée, le podium 🥇🥈🥉 et les 5 prix facultatifs, tels que la maquette retenue les présente, partent vers le stockage choisi, avec le pseudo et l'identifiant du votant. Chaque vote compte tout de suite, comme dans la maquette.
+
+<sub>créé le 2026-12-11T20:17:32.051Z</sub>
+
+#### DS-008 · Feature · P2 · 
+**Calculer et afficher le vrai classement et les vrais Racing Awards**
+
+Remplacer les résultats factices de la maquette : classement du championnat (J, V, N, D, %, Pts ; victoire 3, nul 1, exploit +1), leader puis GOAT en fin de saison, Racing Awards (prix de tous les auditeurs additionnés), tout calculé sur les vrais votes, sans compter ceux supprimés dans le back-office.
+
+<sub>créé le 2026-12-11T20:17:32.328Z</sub>
+
+#### DS-009 · Feature · P2 · 
+**Back-office : voir qui a voté, supprimer spams et doublons**
+
+Demandé par Guillaume le 11/12 : une page réservée (Guillaume seul y accède) pour voir qui a voté — pseudo, date, votes — et supprimer les spams et les doublons. Une suppression retire ces votes du classement et des Racing Awards.
+
+<sub>créé le 2026-12-11T20:17:32.595Z</sub>
+
+#### DS-010 · Feature · P2 · 
+**Back-office : gérer les miniatures et les liens d'épisodes du site**
+
+Demandé par Guillaume le 11/12 : dans le back-office, choisir les miniatures incluses dans le site, ajouter celle de la semaine, avec son numéro d'épisode et le lien vers l'épisode, en retirer une. Remplace la liste écrite en dur dans la maquette. Images allégées (WebP), comme décidé au lot Miniatures Racing Club.
+
+<sub>créé le 2026-12-11T20:17:32.862Z</sub>
+
+#### DS-011 · UI & UX · P2 · 
+**Finitions : retirer les mentions de maquette, limiter les votes abusifs**
+
+Retirer de la page les mentions de maquette (« résultats factices », « votes factices », « maquette v3 »), limiter les votes abusifs côté stockage (nombre de votes par identifiant et par période), vérifier la page en ligne sur ordinateur et téléphone.
+
+<sub>créé le 2026-12-11T20:17:33.120Z</sub>
+
+### En cours (1)
+
+#### DS-005 · Feature · P2 · 
+**Choisir où garder les votes et le brancher à la page**
+
+Le site est statique (GitHub Pages) : il ne peut pas garder les votes de tous les auditeurs. Comparer les solutions possibles (service de base de données hébergé, petite fonction en ligne…), coût, limites gratuites, protection contre les abus ; Guillaume choisit. Puis brancher la page racing-club-podcast/ dessus. Ce choix conditionne tous les autres tickets du lot, y compris le back-office.
+
+<sub>créé le 2026-12-11T20:17:31.516Z · maj 2026-12-11T20:40:00.000Z</sub>
 
 ### Fait (4)
 
