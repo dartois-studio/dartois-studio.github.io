@@ -1,13 +1,13 @@
 # dartois-studio — suivi actif
 
-_Sommaire dérivé de `suivi.json` le 11/12/2026 21:37. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
+_Sommaire dérivé de `suivi.json` le 11/12/2026 21:42. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
 
 **Résumé** — 7 ouverts · 1 lots non clos · en cours : L-racing-club-podcast · branche : lot/racing-club-podcast
 **Avancement** — 30 % (6 points faits sur 20, pondéré par la difficulté ; 7 ticket(s) sans difficulté, comptés Moyen)
 
 ## Reprise
 
-- **L-racing-club-podcast** (2026-12-11) — DS-005 en cours : programme des votes écrit dans worker/ (Cloudflare Workers + D1 : migrations/0001_tables.sql et 0002_miniatures.sql, src/index.js, […] → `.claude/lots/L-racing-club-podcast.md`
+- **L-racing-club-podcast** (2026-12-11) — DS-005 : programme des votes en ligne sur Cloudflare (11/12) — base D1 racing-club-votes (36 miniatures), secret SEL posé, programme à […] → `.claude/lots/L-racing-club-podcast.md`
 
 ## Lots non clos (1)
 
