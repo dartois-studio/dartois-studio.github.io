@@ -267,7 +267,12 @@
           "date": "2026-12-11",
           "txt": "Les votes sont gardés sur Cloudflare (Workers + base D1), choisi par Guillaume, qui a déjà un compte Cloudflare (DS-005) : chaque vote passe par un petit programme en ligne qui vérifie et limite (meilleure protection contre le spam sans inscription), pas de mise en pause, 100 000 lignes écrites gratuites par jour, soit environ 800 visites complètes (mesuré le 11/12 sur la base d'essai : un duel écrit 5 lignes, index compris, une visite complète environ 125 ; l'estimation de départ, 4 000 visites, oubliait les index) ; au-delà, l'offre payante de Cloudflare. Accès réservé au back-office par code reçu par e-mail (Cloudflare Access). Écartés : Supabase (mis en pause après 7 jours sans activité, gênant pour un vote ponctuel), Firebase (20 000 enregistrements par jour, trop juste le jour d'un épisode)."
         }
-      ]
+      ],
+      "reprise": {
+        "date": "2026-12-11",
+        "arret": "DS-005 en cours : programme des votes écrit dans worker/ (Cloudflare Workers + D1 : migrations/0001_tables.sql et 0002_miniatures.sql, src/index.js, wrangler.toml), vérifié en local par worker/test/essai.mjs (50/50). Rangé sur lot/racing-club-podcast (65b071b), non envoyé. Rien en ligne, page pas encore branchée. Guillaume a dit oui à la mise en ligne.",
+        "reste": "1) Guillaume lance « npx wrangler login » dans worker/ (autorisation à lui). 2) wrangler d1 create racing-club-votes, reporter database_id dans wrangler.toml, d1 migrations apply --remote, secret put SEL, deploy ; route dartois.studio/api/* si le domaine passe par le proxy Cloudflare (sinon adresse workers.dev) ; vérifier GET /api/etat. 3) Brancher racing-club-podcast/index.html (fin de DS-005, puis DS-006 à DS-008). Retirer les adresses localhost de ORIGINES en ligne (DS-011)."
+      }
     }
   ],
   "defaults": {

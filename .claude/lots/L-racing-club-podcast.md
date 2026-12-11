@@ -1,10 +1,15 @@
 # L-racing-club-podcast · Racing Club Podcast — vrai code
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 11/12/2026 21:30. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 11/12/2026 21:32. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
 _En cours · branche `lot/racing-club-podcast` · 7 ticket(s) ouvert(s) · 0 % fait (0/14 points)_
 
 Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé (PR) → Intégré (merge) → Déployé (déploiement) → Terminé
+
+## Reprise (2026-12-11)
+
+- **Arrêt** — DS-005 en cours : programme des votes écrit dans worker/ (Cloudflare Workers + D1 : migrations/0001_tables.sql et 0002_miniatures.sql, src/index.js, wrangler.toml), vérifié en local par worker/test/essai.mjs (50/50). Rangé sur lot/racing-club-podcast (65b071b), non envoyé. Rien en ligne, page pas encore branchée. Guillaume a dit oui à la mise en ligne.
+- **Reste** — 1) Guillaume lance « npx wrangler login » dans worker/ (autorisation à lui). 2) wrangler d1 create racing-club-votes, reporter database_id dans wrangler.toml, d1 migrations apply --remote, secret put SEL, deploy ; route dartois.studio/api/* si le domaine passe par le proxy Cloudflare (sinon adresse workers.dev) ; vérifier GET /api/etat. 3) Brancher racing-club-podcast/index.html (fin de DS-005, puis DS-006 à DS-008). Retirer les adresses localhost de ORIGINES en ligne (DS-011).
 
 ## But
 
