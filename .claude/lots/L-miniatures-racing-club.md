@@ -1,10 +1,10 @@
 # L-miniatures-racing-club · Miniatures Racing Club
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 11/12/2026 16:20. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 11/12/2026 16:21. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
-_En cours · Moyen · branche `lot/miniatures-racing-club` · 4 ticket(s) ouvert(s) · 0 % fait (0/6 points)_
+_En cours · Moyen · branche `lot/miniatures-racing-club` · PR #1 (ouverte) · 4 ticket(s) ouvert(s) · 0 % fait (0/6 points)_
 
-Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé (PR) → Intégré (merge) → Déployé (déploiement) → Terminé
+Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → **[ Proposé (PR) ]** → Intégré (merge) → Déployé (déploiement) → Terminé
 
 ## Reprise (2026-12-11)
 

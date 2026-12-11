@@ -122,7 +122,10 @@
         "date": "2026-12-11",
         "arret": "Outil maquettes/racing-club/tri.html rangé sur lot/miniatures-racing-club : ec9106a (Enregistrer / Enregistrer sous… avec fenêtre de choix du dossier, repli téléchargement, Importer) et 72fa52f (bouton « Créer le paquet » = zip racing-club-tri/ : tri.html avec tri de départ, miniatures, logos, mon-tri.json, LISEZ-MOI). Essayé pour de bon par Guillaume (16:09) : un JSON et un zip de 77 fichiers sont apparus dans maquettes/, zip lisible. Maquettes v2/index rangées en b370984. Rien envoyé sur GitHub.",
         "reste": "1) Envoyer la branche (push), puis proposer le lot. 2) Fichiers d'essai non rangés dans maquettes/ (racing-club-tri-2026-12-11.json, racing-club-tri-paquet-2026-12-11.zip, 97 Mo) : à supprimer ou à sortir du dépôt, ne pas les ranger. 3) Option non faite : écriture automatique du JSON dans un fichier choisi. 4) DS-003 story du pop-up de partage v2.html (bande d'adresse coupée) ; DS-001 3-4 catégories distinctes ; DS-002 hiérarchie (GOAT limité, note ou tier). Le paquet ne se crée que depuis un serveur (node serve-rc.js <port>, scratchpad), pas en file://."
-      }
+      },
+      "pr": 1,
+      "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/1",
+      "prState": "open"
     }
   ],
   "defaults": {

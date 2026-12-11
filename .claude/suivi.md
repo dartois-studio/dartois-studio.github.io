@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 11/12/2026 16:20:35 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 11/12/2026 16:21:14 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -20,8 +20,8 @@ _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticke
 
 ### Miniatures Racing Club — 4
 _Objectif : Une page du site dartois.studio qui met en avant les miniatures YouTube du Racing Club Podcast, fait voter les auditeurs et renvoie vers les épisodes, pour faire du trafic et des vues. Le lot se clôt quand la maquette est validée par Guillaume ; le vrai code sera un lot à part._
-_statut : En cours · branche `lot/miniatures-racing-club`_
-Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé (PR) → Intégré (merge) → Déployé (déploiement) → Terminé
+_statut : En cours · PR #1 (ouverte) · branche `lot/miniatures-racing-club`_
+Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → **[ Proposé (PR) ]** → Intégré (merge) → Déployé (déploiement) → Terminé
 > ↩ **Reprise** 2026-12-11 — arrêt : Outil maquettes/racing-club/tri.html rangé sur lot/miniatures-racing-club : ec9106a (Enregistrer / Enregistrer sous… avec fenêtre de choix du dossier, repli téléchargement, Importer) et 72fa52f (bouton « Créer le paquet » = zip racing-club-tri/ : tri.html avec tri de départ, miniatures, logos, mon-tri.json, LISEZ-MOI). Essayé pour de bon par Guillaume (16:09) : un JSON et un zip de 77 fichiers sont apparus dans maquettes/, zip lisible. Maquettes v2/index rangées en b370984. Rien envoyé sur GitHub. · reste : 1) Envoyer la branche (push), puis proposer le lot. 2) Fichiers d'essai non rangés dans maquettes/ (racing-club-tri-2026-12-11.json, racing-club-tri-paquet-2026-12-11.zip, 97 Mo) : à supprimer ou à sortir du dépôt, ne pas les ranger. 3) Option non faite : écriture automatique du JSON dans un fichier choisi. 4) DS-003 story du pop-up de partage v2.html (bande d'adresse coupée) ; DS-001 3-4 catégories distinctes ; DS-002 hiérarchie (GOAT limité, note ou tier). Le paquet ne se crée que depuis un serveur (node serve-rc.js <port>, scratchpad), pas en file://.
 > 📌 2026-12-11 — Un seul parcours, évident dès l'arrivée : voter, puis le classement, puis la collection. Écartés après essai : le paquet à ouvrir, les onglets Album / Arène, les raretés Rare / Légendaire (« on ne comprend pas ce qu'il faut faire »).
 > 📌 2026-12-11 — Le duel (v1, maquettes/racing-club/index.html) est écarté, même avec catégories : trop contraint, catégories en petit et rotation imposée. On poursuit la v2 (v2.html) : une miniature à la fois, trophées libres en gros boutons.
