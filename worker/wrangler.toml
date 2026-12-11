@@ -1,0 +1,20 @@
+# Programme des votes du Racing Club Podcast (lot L-racing-club-podcast).
+# Essai sur l'ordinateur : npm run base:locale, puis npm run dev, puis npm run essai.
+name = "racing-club-votes"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "racing-club-votes"
+# À remplacer par l'identifiant donné par Cloudflare à la création de la base en ligne
+# (wrangler d1 create racing-club-votes). La base d'essai locale n'en a pas besoin.
+database_id = "a-remplir-a-la-mise-en-ligne"
+migrations_dir = "migrations"
+
+[vars]
+# Les pages autorisées à envoyer des votes. Les adresses locales servent aux essais.
+ORIGINES = "https://dartois.studio,https://www.dartois.studio,http://localhost:8080,http://127.0.0.1:8080"
+
+# Secret SEL (empreinte des adresses) : en local dans .dev.vars (ignoré par git),
+# en ligne par « wrangler secret put SEL ». Jamais écrit dans ce fichier.

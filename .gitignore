@@ -8,6 +8,11 @@
 # Maquettes : les PNG d'origine restent sur le disque, seuls les WebP allégés partent
 # sur le dépôt public (décision du 11/12/2026, lot L-miniatures-racing-club).
 maquettes/**/*.png
+# Programme des votes (worker/) : outils installés, base d'essai locale, secret local
+worker/node_modules/
+worker/.wrangler/
+worker/.dev.vars
+
 # Exports d'essai de l'outil de tri (JSON, paquet zip)
 maquettes/racing-club-tri-*.json
 maquettes/racing-club-tri-paquet-*.zip

@@ -1,0 +1,14 @@
+{
+  "name": "racing-club-votes",
+  "private": true,
+  "description": "Programme des votes de dartois.studio/racing-club-podcast/ (Cloudflare Workers + D1)",
+  "type": "module",
+  "scripts": {
+    "base:locale": "wrangler d1 migrations apply racing-club-votes --local",
+    "dev": "wrangler dev --port 8787",
+    "essai": "node test/essai.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.172.1"
+  }
+}
