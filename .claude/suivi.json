@@ -289,8 +289,8 @@
       ],
       "reprise": {
         "date": "2026-12-11",
-        "arret": "DS-005 à DS-007 faits le 11/12, rangés sur lot/racing-club-podcast (b96a8b3, 7d33cc7, 4c59993), six commits non envoyés : racing-club-podcast/index.html lit /api/etat en ligne, demande un pseudo au premier vote, envoie duels, podium et prix au programme. Essayé contre le programme local (?api=), base en ligne toujours vide.",
-        "reste": "1) DS-008 : Racing Awards du public depuis etat.awards (encore factices : PUBLIC et TRI dans index.html), classement et leader lisibles tant qu'il y a peu de votes. 2) DS-009 et DS-010 (back-office, Cloudflare Access). 3) DS-011 : mentions de maquette, adresses localhost de ORIGINES en ligne, essai sur téléphone (le rappel du pseudo ajoute une ligne). 4) Adresse dartois.studio/api/… seulement si Guillaume fait passer le site par le relais Cloudflare (sinon garder workers.dev)."
+        "arret": "DS-008 et DS-009 faits le 11/12, rangés sur lot/racing-club-podcast (7149930, b6a1a23), huit commits non envoyés. Back-office = programme à part worker/src/admin.js + admin.html (wrangler.admin.toml, même base), essayé en local seulement (npm run admin:dev, port 8788) : ni déployé ni derrière Access. Le programme des votes en ligne n'a pas encore la règle d'égalité de DS-008.",
+        "reste": "1) DS-010 : gérer les miniatures dans le back-office (ajouter, retirer, numéro et lien d'épisode) ; premier geste : décider avec Guillaume où ranger les images ajoutées (le site est statique), puis les routes miniatures dans src/admin.js. 2) DS-011 : mentions de maquette, adresses localhost de ORIGINES en ligne, essai sur téléphone. 3) Mise en ligne avec Guillaume : redéployer les votes, déployer le back-office, régler Access (étapes dans wrangler.admin.toml). 4) Adresse dartois.studio/api/… seulement si le site passe par le relais Cloudflare."
       }
     }
   ],
