@@ -1,6 +1,6 @@
 # L-miniatures-racing-club · Miniatures Racing Club
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 11/12/2026 19:43. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 11/12/2026 19:56. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
 _En cours · Moyen · branche `lot/miniatures-racing-club` · PR #1 (ouverte) · 4 ticket(s) ouvert(s) · 0 % fait (0/6 points)_
 
@@ -8,8 +8,8 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → **[ P
 
 ## Reprise (2026-12-11)
 
-- **Arrêt** — tri.html (DS-004) refait en deux colonnes à glisser-déposer, validé par Guillaume, envoyé sur la PR #1 (e2125c1). Brainstorming DS-001/DS-002 fait, inscrit en décisions : duel court (10 duels par visite, duels de tous additionnés = classement, GOAT, podium) et Racing Awards à part ; règles du duel retenues. 4 commits du suivi rangés en local, pas envoyés (e25a806, f62d387, f0ea08f, a80c4b3).
-- **Reste** — 1) Envoyer (push) les 4 commits sur la PR #1, avec l'accord de Guillaume. 2) Premier vrai geste : maquetter le duel court et le classement en championnat selon les décisions du lot (nouvelle page dans maquettes/racing-club/), Racing Awards à part avec les catégories du tri actuel en attendant la rédaction. 3) Faire valider la maquette, puis trancher la clôture de DS-001 (catégories : moins de 7, nombre ouvert, choix sans doute par la rédaction) et DS-002. 4) Clôture : dernier commit de la PR #1 (tickets à Fait avec codedWith, model, difficulty).
+- **Arrêt** — maquettes/racing-club/duel.html (DS-001, DS-002) écrite et revue avec Guillaume, envoyée sur la PR #1 (bf40953) : journée de 18 duels, Mon podium + 5 prix expliqués, leader puis GOAT en fin de saison, crédit Dartois Studio ; vérifiée dans le navigateur à 1024 et 375 px ; décisions inscrites. Ce point d'arrêt est rangé en local, pas envoyé.
+- **Reste** — Retours de Guillaume sur bf40953, rien de commencé : 1) image story mal équilibrée, podium trop petit (2e et 3e surtout) ; 2) proposer le partage X, Instagram et story, en montrant les formats (résolutions à décider) ; 3) Dartois Studio dans le header (images/dar-studio_transparent.png sur disque crème) ; 4) indications « Ép. 14 : +1 place » sous le duel trop éphémères : les garder plus longtemps ; 5) après la journée, hiérarchiser « Faire mon podium » et « Une autre journée », « Voir le classement » en simple lien. Premier geste : servir la racine du dépôt (port 8765, /maquettes/racing-club/duel.html) et refaire l'image story. Puis faire valider, clore DS-001 et DS-002 dans le dernier commit de la PR #1, envoyer avec l'accord de Guillaume.
 
 ## But
 
