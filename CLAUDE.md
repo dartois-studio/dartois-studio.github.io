@@ -13,6 +13,16 @@
 > minimum que le socle demande — un ordre de lecture et le bloc ci-dessous. Ce que fait l'app,
 > où vit son code et comment la lancer restent à écrire : cette table est faite pour s'allonger.
 
+## Maquettes — essayer `maquettes/racing-club/tri.html`
+
+- Le tri vit dans le navigateur (localStorage), **séparément pour chaque adresse** : sur un serveur
+  d'essai, la page démarre vide. Recharger le tri de Guillaume avec « Importer » (son export JSON est
+  dans `maquettes/`, ignoré par git), et le lui dire.
+- L'écriture dans un fichier (« Enregistrer », « Écriture auto ») passe par `showSaveFilePicker`, absent
+  du navigateur intégré de Claude : là, les boutons sont cachés. Tester la logique avec un faux fichier
+  (objet à `queryPermission`, `requestPermission`, `createWritable`), puis faire essayer Guillaume dans
+  Chrome ou Edge.
+
 ## Suivi projet (tickets & roadmap)
 
 <!-- suiviRegles:debut — bloc posé par tools/propager-suivi.js, ne pas éditer ici -->

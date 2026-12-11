@@ -1,6 +1,6 @@
 # L-miniatures-racing-club · Miniatures Racing Club
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 11/12/2026 16:59. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 11/12/2026 17:02. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
 _En cours · Moyen · branche `lot/miniatures-racing-club` · PR #1 (ouverte) · 4 ticket(s) ouvert(s) · 0 % fait (0/6 points)_
 
@@ -8,8 +8,8 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → **[ P
 
 ## Reprise (2026-12-11)
 
-- **Arrêt** — Branche lot/miniatures-racing-club envoyée, PR #1 en brouillon. Les 92 miniatures sont en WebP (127 Mo -> 11,6 Mo), les trois commits du lot refaits sans PNG (d6f3241, f6624da, 4319739), suivi rangé (jusqu'à 503596c). Vérifié dans le navigateur : les 71 miniatures de tri.html et v2.html se chargent en WebP. PNG d'origine sur le disque, ignorés par git ; ancienne version en local sur sauvegarde/miniatures-png, jamais envoyée.
-- **Reste** — 1) Guillaume finit son tri avec maquettes/racing-club/tri.html (exports d'essai gardés dans maquettes/, ignorés). 2) Premier geste : lui faire valider DS-001 à DS-004 (tri.html, v2.html), puis refaire la maquette publique en vote à la manière des Oscars (décision du 11/12). 3) Option non faite : écriture automatique du JSON dans un fichier choisi. 4) Clôture : dernier commit de la PR #1 (tickets à Fait avec codedWith, model, difficulty), puis retirer le brouillon.
+- **Arrêt** — tri.html (DS-004) : écriture auto dans un fichier choisi (cfe6e0f, Chrome/Edge, testée avec un fichier simulé) et section « 📥 Pas encore rangées » en bas de la vue Par catégorie (1fc1ffc, testée). Rangés en local, pas envoyés. DS-003 reconfirmé validé par Guillaume. DS-001/DS-002 : clôture pas tranchée, Guillaume veut refaire un brainstorming. Son tri à jour : maquettes/racing-club-tri-2026-12-11.json.
+- **Reste** — 1) Premier geste : refaire tri.html en deux colonnes, vignettes à gauche, catégories à droite, la colonne des catégories la plus large (demande de Guillaume, pas commencée). 2) Envoyer (push) les commits sur la PR #1, avec son accord. 3) Faire valider DS-004 dans Chrome ou Edge. 4) Brainstorming DS-001/DS-002, puis maquette publique en vote à la Oscars. 5) Clôture : dernier commit de la PR #1 (tickets à Fait avec codedWith, model, difficulty), puis retirer le brouillon.
 
 ## But
 
