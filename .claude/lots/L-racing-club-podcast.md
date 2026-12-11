@@ -1,8 +1,8 @@
 # L-racing-club-podcast · Racing Club Podcast — vrai code
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 11/12/2026 21:42. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 11/12/2026 21:47. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
-_En cours · branche `lot/racing-club-podcast` · 7 ticket(s) ouvert(s) · 0 % fait (0/14 points)_
+_En cours · branche `lot/racing-club-podcast` · 6 ticket(s) ouvert(s) · 14 % fait (2/14 points)_
 
 Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé (PR) → Intégré (merge) → Déployé (déploiement) → Terminé
 
@@ -15,11 +15,7 @@ Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé 
 
 Faire de dartois.studio/racing-club-podcast/ une vraie page, à partir de la maquette retenue (lot Miniatures Racing Club) : votes réels des auditeurs — duels de la journée, podium, prix —, classement du championnat et Racing Awards calculés sur les votes de tous, miniatures et liens d'épisodes réels, plus de « résultats factices ». Le site est statique (GitHub Pages) : où garder les votes de tous les auditeurs est la première décision du lot. Le lot se clôt quand la page en ligne enregistre et affiche les vrais votes.
 
-## Tickets ouverts (7)
-
-- DS-005 · P2 · En cours · L-racing-club-podcast — Choisir où garder les votes et le brancher à la page
-
-  Le site est statique (GitHub Pages) : il ne peut pas garder les votes de tous les auditeurs. Comparer les solutions possibles (service de base de données hébergé, petite fonction en ligne…), coût, limites gratuites, protection contre les abus ; Guillaume choisit. Puis brancher la page racing-club-podcast/ dessus. Ce choix conditionne tous les autres tickets du lot, y compris le back-office. Choisi le 11/12 : Cloudflare (Workers + D1), voir décisions. Écrit le 11/12, dossier worker/ : base (tables miniatures, scores, votants, duels, choix, palmares ; les 36 miniatures de la maquette), programme à trois adresses — GET /api/etat (miniatures, championnat, Racing Awards), POST /api/duel, POST /api/prix — avec les règles de la maquette (victoire 3, nul 1, exploit +1 à 5 places d'écart, seulement entre miniatures à 12 matchs ou plus) ; classement et awards tenus dans des compteurs, pas recomptés à chaque visite. Contre les abus : votes acceptés seulement depuis dartois.studio, jamais deux fois le même duel par votant, par heure 20 nouveaux votants et 300 duels par adresse, 100 duels par votant, votant bloqué refusé ; adresse jamais gardée en clair (empreinte avec un secret). Vérifié en local (wrangler dev) par worker/test/essai.mjs : 50 vérifications réussies. Mis en ligne le 11/12 sur le compte Cloudflare de Guillaume : base D1 racing-club-votes (région Europe de l'Ouest, identifiant dans wrangler.toml, tables et 36 miniatures posées), secret SEL tiré au sort et gardé chez Cloudflare seulement, programme à l'adresse https://racing-club-votes.plaisantguillaume.workers.dev. Le domaine dartois.studio a ses serveurs de noms chez Cloudflare mais le site va en direct vers GitHub, sans le relais Cloudflare : pas d'adresse dartois.studio/api/… sans changer ce réglage, d'où l'adresse workers.dev. Vérifié en ligne sans écrire de vote : GET /api/etat répond 200 avec les 36 miniatures, vote venu d'un autre site refusé (403), demande mal formée refusée (400), autorisation du navigateur (CORS) accordée à dartois.studio, adresse inconnue 404. Reste : brancher la page dessus.
+## Tickets ouverts (6)
 
 - DS-006 · P2 · À faire · L-racing-club-podcast — Demander un nom avant de voter, sans inscription
 
@@ -45,6 +41,10 @@ Faire de dartois.studio/racing-club-podcast/ une vraie page, à partir de la maq
 
   Retirer de la page les mentions de maquette (« résultats factices », « votes factices », « maquette v3 »), limiter les votes abusifs côté stockage (nombre de votes par identifiant et par période), vérifier la page en ligne sur ordinateur et téléphone.
 
+
+## Livrés (1)
+
+- DS-005 · Fait — Choisir où garder les votes et le brancher à la page
 
 ## Décisions (3)
 
