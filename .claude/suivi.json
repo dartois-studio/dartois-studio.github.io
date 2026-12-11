@@ -21,7 +21,7 @@
       "n": 2,
       "created": "2026-12-11T10:49:15.939Z",
       "title": "Hiérarchie entre miniatures : les trophées libres les mettent toutes à égalité",
-      "desc": "Guillaume juge que certaines sont meilleures que d'autres. Pistes : GOAT rare (un seul ou quelques-uns par votant), note, ou tier list. Maquetté le 11/12 dans v2.html, à faire valider par Guillaume : ligne « Sur ton podium ? » 🥇🥈🥉 sous les trophées (3 médailles pour toute la collection, une par miniature, une médaille redonnée change de miniature), « Classement général » en points podium ouvert par défaut dans les Racing Awards et dans la fiche, story « Mon podium » ; tier list S/A/B/C en option (bouton sous la frise, toucher puis ranger, ou glisser), sans effet sur le classement. Le 11/12, Guillaume ne tranche pas encore la clôture (ni Fait ni Parké) : il veut refaire un brainstorming pour trouver la meilleure version. Brainstorming du 11/12 : réglé par le principe des nominés — un gagnant par catégorie, puis une finale entre les gagnants de l'auditeur pour son GOAT (voir décisions). Le podium 🥇🥈🥉 et la tier list de v2 ne sont pas repris.",
+      "desc": "Guillaume juge que certaines sont meilleures que d'autres. Pistes : GOAT rare (un seul ou quelques-uns par votant), note, ou tier list. Maquetté le 11/12 dans v2.html, à faire valider par Guillaume : ligne « Sur ton podium ? » 🥇🥈🥉 sous les trophées (3 médailles pour toute la collection, une par miniature, une médaille redonnée change de miniature), « Classement général » en points podium ouvert par défaut dans les Racing Awards et dans la fiche, story « Mon podium » ; tier list S/A/B/C en option (bouton sous la frise, toucher puis ranger, ou glisser), sans effet sur le classement. Le 11/12, Guillaume ne tranche pas encore la clôture (ni Fait ni Parké) : il veut refaire un brainstorming pour trouver la meilleure version. Brainstorming du 11/12 : réglé par le principe des nominés — un gagnant par catégorie, puis une finale entre les gagnants de l'auditeur pour son GOAT (voir décisions). Le podium 🥇🥈🥉 et la tier list de v2 ne sont pas repris. Remplacé le même jour : le classement vient d'un duel court (10 duels par visite, duels de tous les auditeurs additionnés), les Racing Awards à part n'y comptent pas (voir décisions).",
       "type": "UI & UX",
       "dom": "Maquettes",
       "lot": "L-miniatures-racing-club",
@@ -31,7 +31,7 @@
       "model": "Opus 5.5",
       "difficulty": "Moyen",
       "captures": [],
-      "updated": "2026-12-11T16:22:30.315Z"
+      "updated": "2026-12-11T16:35:03.060Z"
     },
     {
       "n": 3,
@@ -124,6 +124,10 @@
         {
           "date": "2026-12-11",
           "txt": "Brainstorming DS-001/DS-002, choisi par Guillaume : le vote public se fait par « nominés », à la manière des Oscars — un écran par catégorie, l'auditeur choisit 1 miniature parmi les nominés de la catégorie, puis passe à la suivante ; à la fin, ses gagnants de chaque catégorie s'affrontent en finale et il en garde un seul, son GOAT. La hiérarchie (DS-002) en découle : un gagnant par catégorie, un seul GOAT au-dessus. Une miniature peut être nominée dans plusieurs catégories (sinon une miniature forte à la fois en image et en titre serait éliminée de l'une des deux). Écartés : toutes les miniatures en concurrence dans chaque catégorie (36 à départager à chaque fois), la tier list seule, un GOAT choisi parmi les 36."
+        },
+        {
+          "date": "2026-12-11",
+          "txt": "Le vote se fait en deux temps séparés, choisi par Guillaume (remplace la finale GOAT entre gagnants de la décision précédente, et revient sur le duel écarté de la v1) : 1) un duel court — deux miniatures, « laquelle est la meilleure ? », 10 duels par visite (et « encore 10 » au choix) ; ce sont les duels de tous les auditeurs additionnés qui font le classement général, le GOAT et le podium ; sans catégories dans le duel. 2) les Racing Awards, à part et pour le plaisir — catégories et nominés (une miniature peut être nominée dans plusieurs), choisis sans doute par la rédaction, un choix par catégorie, sans effet sur le classement ni sur le GOAT. Raison : les meilleures miniatures sont presque toutes dans « image » et « réf », des catégories déséquilibrées ne doivent pas désigner le GOAT. Écartés : la finale entre gagnants de catégories, le tournoi « 1 parmi 4 » (GOAT personnel en 13 écrans)."
         }
       ],
       "reprise": {
