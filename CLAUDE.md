@@ -23,6 +23,16 @@
   (objet à `queryPermission`, `requestPermission`, `createWritable`), puis faire essayer Guillaume dans
   Chrome ou Edge.
 
+## Essayer `racing-club-podcast/` sans écrire de vote en ligne
+
+- La page parle au programme des votes en ligne (base D1 réelle) : un clic de vote y écrit vraiment.
+  Pour essayer, lancer le programme sur l'ordinateur (`worker/` : `npm run base:locale`, puis
+  `npm run dev`, port 8787), servir le dépôt sur `http://localhost:8080` (adresse autorisée par
+  `ORIGINES`), puis ouvrir `racing-club-podcast/?api=http://127.0.0.1:8787` — le paramètre `api`
+  n'est lu que sur localhost.
+- Le navigateur garde votant, duels joués et podium (`localStorage`, clés `racing-club-*`) : les
+  effacer pour rejouer en nouveau votant.
+
 ## Suivi projet (tickets & roadmap)
 
 <!-- suiviRegles:debut — bloc posé par tools/propager-suivi.js, ne pas éditer ici -->

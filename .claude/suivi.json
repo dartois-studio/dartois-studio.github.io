@@ -279,8 +279,8 @@
       ],
       "reprise": {
         "date": "2026-12-11",
-        "arret": "DS-005 : programme des votes en ligne sur Cloudflare (11/12) — base D1 racing-club-votes (36 miniatures), secret SEL posé, programme à https://racing-club-votes.plaisantguillaume.workers.dev ; vérifié en ligne sans écrire de vote (/api/etat 200, autre site 403, demande mal formée 400, CORS dartois.studio). Rangé sur lot/racing-club-podcast (c1fe7e4), trois commits non envoyés. Page pas encore branchée.",
-        "reste": "1) Brancher racing-club-podcast/index.html sur https://racing-club-votes.plaisantguillaume.workers.dev (fin de DS-005), puis DS-006 à DS-008. 2) Retirer les adresses localhost de ORIGINES en ligne (DS-011). 3) Adresse dartois.studio/api/… seulement si Guillaume fait passer le site par le relais Cloudflare (sinon garder workers.dev)."
+        "arret": "DS-005 à DS-007 faits le 11/12, rangés sur lot/racing-club-podcast (b96a8b3, 7d33cc7, 4c59993), six commits non envoyés : racing-club-podcast/index.html lit /api/etat en ligne, demande un pseudo au premier vote, envoie duels, podium et prix au programme. Essayé contre le programme local (?api=), base en ligne toujours vide.",
+        "reste": "1) DS-008 : Racing Awards du public depuis etat.awards (encore factices : PUBLIC et TRI dans index.html), classement et leader lisibles tant qu'il y a peu de votes. 2) DS-009 et DS-010 (back-office, Cloudflare Access). 3) DS-011 : mentions de maquette, adresses localhost de ORIGINES en ligne, essai sur téléphone (le rappel du pseudo ajoute une ligne). 4) Adresse dartois.studio/api/… seulement si Guillaume fait passer le site par le relais Cloudflare (sinon garder workers.dev)."
       }
     }
   ],
