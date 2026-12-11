@@ -284,34 +284,41 @@ dialog::backdrop{background:rgba(8,6,6,.85);backdrop-filter:blur(6px)}
    et ne dépasse jamais la hauteur de la fenêtre (leçon de DS-003). */
 .story{container-type:inline-size;width:min(100%,280px,calc((100dvh - 110px) * 9 / 16));aspect-ratio:9/16;margin:0 auto;border-radius:20px;
   background:var(--red);box-shadow:0 30px 60px -20px rgba(0,0,0,.8);overflow:hidden}
-.story .si{height:100%;padding:4.6cqw 5.7cqw;display:flex;flex-direction:column;gap:2.6cqw}
-.story .cr{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:2.2cqw;font:600 2.9cqw/1.25 var(--text);color:var(--cream)}
-.story .cr img{flex:none;width:8.5cqw;height:8.5cqw;border-radius:50%;background:var(--cream);padding:.4cqw}
+/* Trois étages : en-tête compact, puis le podium et les prix, qui se partagent la hauteur libre
+   sans laisser de vide, puis le crédit et l'adresse collés en bas.
+   Place comptée en cqw (story = 100 × 178) : à trois par ligne, une image ne dépasse pas 29 de large ;
+   les prix vont donc deux par ligne (44 de large), comme la 2e et la 3e, et la 1re prend ce qui reste. */
+.story .si{height:100%;padding:4cqw 4cqw 4.4cqw;display:flex;flex-direction:column;gap:2.6cqw}
+.story .mid{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;gap:2.4cqw}
+.story .sh{display:flex;align-items:center;justify-content:center;gap:3cqw}
+.story .sl{width:11cqw}
+.story .st{font:5.4cqw/.95 var(--display);color:var(--gold);text-transform:uppercase}
+.story .st em{display:inline-block;font:3.8cqw var(--marker);color:var(--ink);background:var(--gold);padding:0 2cqw;transform:rotate(-2deg);margin-top:1cqw;text-transform:none}
+/* une vignette : l'image, son nom posé dessus en bas ; le cadre prend la couleur de la médaille */
+.story .tl{position:relative;margin:0;grid-column:span 2;--c:rgba(0,0,0,.35)}
+.story .tl img,.story .tl .empty{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:2cqw;box-shadow:0 0 0 .7cqw var(--c)}
+.story .tl .empty{box-shadow:none;border:.5cqw dashed rgba(255,255,255,.35)}
+.story .tl span{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:1.4cqw;padding:3.4cqw 2cqw 1.4cqw;border-radius:0 0 2cqw 2cqw;
+  background:linear-gradient(transparent,rgba(16,16,16,.92) 55%);font:2.9cqw/1.05 var(--display);text-transform:uppercase;color:var(--gold)}
+.story .tl span i{font-style:normal;font-size:4.4cqw;flex:none}
+/* le podium : la 1re au-dessus, la 2e et la 3e côte à côte ; médaille en gros dans le coin */
+.story .sp,.story .sg{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4cqw 3cqw;width:var(--gw,100%);margin-inline:auto}
+.story .sp .m1{--c:var(--gold);grid-column:1/-1;justify-self:center;width:var(--w1,56%)}
+.story .sp .m2{--c:var(--silver)}
+.story .sp .m3{--c:#cd8a52}
+.story .sp .tl{box-shadow:none}
+.story .sp .tl img{box-shadow:0 0 0 .9cqw var(--c)}
+.story .sp b{position:absolute;top:-2.6cqw;left:-2.2cqw;font:400 8cqw/1 var(--text);filter:drop-shadow(0 .6cqw .8cqw rgba(0,0,0,.5))}
+.story .sp .m1 b{font-size:11cqw;top:-3.6cqw;left:-3.6cqw}
+.story .sp .m1 span{font-size:3.8cqw;padding-left:3cqw}
+.story .sp span{padding-left:2.4cqw}
+/* une vignette seule sur sa ligne est centrée */
+.story .tl.solo{grid-column:2/4}
+.story .ft{display:flex;flex-direction:column;gap:1.8cqw}
+.story .cr{display:flex;align-items:center;justify-content:center;gap:1.8cqw;font:600 2.6cqw/1.2 var(--text);color:var(--cream)}
+.story .cr img{flex:none;width:6.6cqw;height:6.6cqw;border-radius:50%;background:var(--cream);padding:.3cqw}
 .story .cr b{color:var(--gold)}
-.story .cr + .url{margin-top:0}
-/* en-tête : logo à gauche, titre à droite, pour laisser la place au podium et aux prix */
-.story .sh{display:flex;align-items:center;justify-content:center;gap:3.6cqw}
-.story .sl{width:13cqw}
-.story .st{font:6.6cqw/.9 var(--display);color:var(--gold);text-transform:uppercase}
-.story .st em{display:inline-block;font:4.6cqw var(--marker);color:var(--ink);background:var(--gold);padding:0 2.2cqw;transform:rotate(-3deg);margin-top:1.4cqw;text-transform:none}
-/* le podium : 2e à gauche, 1re au centre plus grande, 3e à droite, sur leurs marches */
-.story .sp{display:grid;grid-template-columns:1fr 1.6fr 1fr;align-items:end;gap:1.8cqw}
-.story .sp figure{margin:0;position:relative}
-.story .sp img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:1.8cqw;box-shadow:0 0 0 .7cqw rgba(0,0,0,.35)}
-.story .sp .empty{aspect-ratio:16/9;border-radius:1.8cqw;border:.5cqw dashed rgba(255,255,255,.3)}
-.story .sp i{position:absolute;top:-2.6cqw;right:-1.6cqw;font-style:normal;font-size:6cqw;line-height:1}
-.story .sp b{display:grid;place-items:center;margin-top:1.4cqw;border-radius:1.4cqw 1.4cqw 0 0;font:4.6cqw/1 var(--display)}
-.story .sp .m1 b{height:8.5cqw;background:var(--gold);color:var(--red)}
-.story .sp .m2 b{height:6cqw;background:var(--silver);color:var(--ink)}
-.story .sp .m3 b{height:4.2cqw;background:#b9733f;color:var(--ink);font-size:3.6cqw}
-/* les prix : deux par ligne, le nom posé sur l'image */
-.story .sg{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5cqw;padding:0 4cqw}
-.story .sg div{grid-column:span 2;position:relative;border-radius:2.2cqw;overflow:hidden;box-shadow:0 0 0 .7cqw rgba(0,0,0,.3)}
-.story .sg div.solo{grid-column:2/4}
-.story .sg img{width:100%;aspect-ratio:16/9;object-fit:cover}
-.story .sg span{position:absolute;left:0;right:0;bottom:0;padding:4cqw 1.8cqw 1.4cqw;background:linear-gradient(transparent,rgba(16,16,16,.92));
-  font:3.1cqw/1.05 var(--display);text-transform:uppercase;color:var(--gold)}
-.story .url{margin-top:auto;font:700 3.9cqw var(--mono);background:var(--gold);color:var(--ink);padding:2.5cqw 3.6cqw;border-radius:2.9cqw;text-align:center}
+.story .url{font:700 3.9cqw var(--mono);background:var(--gold);color:var(--ink);padding:2.2cqw 3.6cqw;border-radius:2.9cqw;text-align:center}
 
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,140px);background:var(--gold);color:var(--ink);font-weight:800;padding:14px 22px;border-radius:999px;
   transition:transform .35s cubic-bezier(.2,.8,.2,1.3);z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:90vw;text-align:center}
@@ -727,20 +734,25 @@ pickDlg.addEventListener('click', ev => {
 $('#pkClear').addEventListener('click', () => { delete myPrizes[picking.id]; pickDlg.close(); renderPrizes(); renderAwards(); });
 
 $('#shareBtn').addEventListener('click', () => {
-  // le podium : 2e à gauche, 1re au centre, 3e à droite ; une marche vide reste en pointillé
+  // toutes les vignettes vont deux par ligne, même taille pour la 2e, la 3e et les prix ;
+  // une vignette seule sur sa ligne est centrée ; une marche vide du podium reste en pointillé
+  const given = PRIZES.filter(p => myPrizes[p.id]), n = given.length;
   const step = (m, k) => { const e = myPrizes[m.id] && byId(myPrizes[m.id]);
-    return `<figure class="m${k}">${e ? `<img src="${img(e.yt)}" alt=""><i>${m.emo}</i>` : '<div class="empty"></div>'}<b>${k}</b></figure>`; };
-  const podium = MEDALS.some(m => myPrizes[m.id])
-    ? `<div class="sp">${step(MEDALS[1], 2)}${step(MEDALS[0], 1)}${step(MEDALS[2], 3)}</div>` : '';
-  // les prix : deux par ligne ; s'il en reste un seul sur la dernière ligne, il est centré
-  const given = PRIZES.filter(p => myPrizes[p.id]);
-  const cell = (p, i) => `<div class="${given.length % 2 && i === given.length - 1 ? 'solo' : ''}"><img src="${img(byId(myPrizes[p.id]).yt)}" alt=""><span>${p.emo} ${p.name}</span></div>`;
+    return `<figure class="tl m${k}">${e ? `<img src="${img(e.yt)}" alt=""><span>${e.short}</span>` : '<div class="empty"></div>'}<b>${m.emo}</b></figure>`; };
+  // la 1re prend la hauteur que les prix laissent libre ; avec le podium et 5 prix (5 lignes), toute la
+  // grille passe à 92 % de la largeur pour tenir (mesuré au navigateur, 11/12/2026)
+  const hasPodium = MEDALS.some(m => myPrizes[m.id]);
+  const w1 = ['92%', '88%', '72%', '58%'][Math.ceil(n / 2)];
+  $('#story').style.setProperty('--gw', hasPodium && n === 5 ? '92%' : '100%');
+  const podium = hasPodium
+    ? `<div class="sp" style="--w1:${w1}">${step(MEDALS[0], 1)}${step(MEDALS[1], 2)}${step(MEDALS[2], 3)}</div>` : '';
+  const cell = (p, i) => `<div class="tl${n % 2 && i === n - 1 ? ' solo' : ''}"><img src="${img(byId(myPrizes[p.id]).yt)}" alt=""><span><i>${p.emo}</i>${p.name}</span></div>`;
   $('#story').innerHTML = `<div class="si">
-    <div class="sh"><img class="sl" src="logos/logo_LRC_yellow.svg" alt=""><div class="st">Mes Racing<br>Awards<br><em>${total} duels joués</em></div></div>
-    ${podium}
-    ${given.length ? `<div class="sg">${given.map(cell).join('')}</div>` : ''}
-    <div class="cr"><img src="../../images/dar-studio_transparent.png" alt=""><span>Miniatures réalisées <b>chaque semaine</b><br>par <b>Dartois Studio</b></span></div>
-    <div class="url">dartois.studio/racing-club</div></div>`;
+    <div class="sh"><img class="sl" src="logos/logo_LRC_yellow.svg" alt=""><div class="st">Mes Racing Awards<br><em>${total} duels joués</em></div></div>
+    <div class="mid">${podium}
+    ${n ? `<div class="sg">${given.map(cell).join('')}</div>` : ''}</div>
+    <div class="ft"><div class="cr"><img src="../../images/dar-studio_transparent.png" alt=""><span>Miniatures réalisées <b>chaque semaine</b> par <b>Dartois Studio</b></span></div>
+    <div class="url">dartois.studio/racing-club</div></div></div>`;
   shareDlg.showModal();
 });
 
