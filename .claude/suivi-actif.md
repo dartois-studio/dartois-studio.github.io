@@ -1,6 +1,6 @@
 # dartois-studio — suivi actif
 
-_Sommaire dérivé de `suivi.json` le 11/12/2026 20:47. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
+_Sommaire dérivé de `suivi.json` le 11/12/2026 20:51. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
 
 **Résumé** — 0 ouverts · 1 lots non clos · en cours : L-miniatures-racing-club · branche : lot/miniatures-racing-club
 **Avancement** — 100 % (6 points faits sur 6, pondéré par la difficulté)

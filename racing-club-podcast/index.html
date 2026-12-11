@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maquette v3 — Le championnat des miniatures · Le Racing Club</title>
-<link rel="icon" href="logos/fav_blason_colors_round.svg" type="image/svg+xml">
+<link rel="icon" href="../maquettes/racing-club/logos/fav_blason_colors_round.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Permanent+Marker&family=Plus+Jakarta+Sans:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -401,9 +401,9 @@ dialog::backdrop{background:rgba(8,6,6,.85);backdrop-filter:blur(6px)}
 <body>
 
 <header>
-  <a class="brand" href="#jouer"><img src="logos/logo_LRC_yellow.svg" alt="Le Racing Club"><span>Le Racing Club<small>Le championnat des miniatures</small></span></a>
+  <a class="brand" href="#jouer"><img src="../maquettes/racing-club/logos/logo_LRC_yellow.svg" alt="Le Racing Club"><span>Le Racing Club<small>Le championnat des miniatures</small></span></a>
   <a class="hd-studio" href="#" data-toast="Maquette : renvoie vers le portfolio dartois.studio">
-    <img src="../../images/dar-studio_transparent.png" alt="Dartois Studio"><span>Miniatures par<b>Dartois Studio</b></span></a>
+    <img src="../images/dar-studio_transparent.png" alt="Dartois Studio"><span>Miniatures par<b>Dartois Studio</b></span></a>
   <nav class="links">
     <a href="#jouer">Jouer</a>
     <a href="#classement">Classement</a>
@@ -503,15 +503,15 @@ dialog::backdrop{background:rgba(8,6,6,.85);backdrop-filter:blur(6px)}
 </section>
 
 <div class="next-ep">
-  <img src="logos/logo_LRC_yellow.svg" alt="">
+  <img src="../maquettes/racing-club/logos/logo_LRC_yellow.svg" alt="">
   <h2>Un nouvel épisode chaque semaine.<small>Et une nouvelle miniature qui entre dans le championnat : elle joue ses premiers matchs tout de suite. Abonne-toi pour ne pas la rater.</small></h2>
   <a class="btn gold" href="#" data-toast="Maquette : ouvre la chaîne YouTube avec la fenêtre d'abonnement">S'abonner à la chaîne ▶</a>
 </div>
 
 <footer>
-  <img src="logos/logo_blason_LRC_white.svg" alt="Le Racing Club">
+  <img src="../maquettes/racing-club/logos/logo_blason_LRC_white.svg" alt="Le Racing Club">
   <a class="studio" href="#" data-toast="Maquette : renvoie vers le portfolio dartois.studio">
-    <img src="../../images/dar-studio_transparent.png" alt="Dartois Studio">
+    <img src="../images/dar-studio_transparent.png" alt="Dartois Studio">
     <span>Les miniatures du Racing Club sont réalisées <b>chaque semaine</b> par <b>Dartois Studio</b><small>maquette v3 (duel court), résultats factices</small></span>
   </a>
 </footer>
@@ -564,7 +564,7 @@ dialog::backdrop{background:rgba(8,6,6,.85);backdrop-filter:blur(6px)}
    ===================================================================== */
 
 /* ---------- Les 36 miniatures (même liste que v2.html) ---------- */
-const DIR = 'miniatures/';
+const DIR = '../maquettes/racing-club/miniatures/';
 const p2 = n => String(n).padStart(2,'0');
 const NUMS = [4, ...Array.from({length:36}, (_,i) => i + 6)].filter(n => n !== 12);
 const NEW_EP = 41;            // la dernière sortie : elle joue en priorité
@@ -824,8 +824,8 @@ const FORMATS = {
     txt:"Pour un post X (ou Bluesky, LinkedIn) : le format paysage s'affiche en entier dans le fil. Le texte du post est prêt, avec le lien du jeu." },
 };
 let shareFmt = 'story';
-const LOGO = `<img class="sl" src="logos/logo_LRC_yellow.svg" alt="">`;
-const CREDIT = `<div class="cr"><img src="../../images/dar-studio_transparent.png" alt=""><span>Miniatures réalisées <b>chaque semaine</b> par <b>Dartois Studio</b></span></div>`;
+const LOGO = `<img class="sl" src="../maquettes/racing-club/logos/logo_LRC_yellow.svg" alt="">`;
+const CREDIT = `<div class="cr"><img src="../images/dar-studio_transparent.png" alt=""><span>Miniatures réalisées <b>chaque semaine</b> par <b>Dartois Studio</b></span></div>`;
 const URL_BAR = `<div class="url">dartois.studio/<wbr>racing-club</div>`;
 
 function renderShare(fmt){

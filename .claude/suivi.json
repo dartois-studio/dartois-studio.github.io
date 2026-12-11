@@ -140,6 +140,10 @@
         {
           "date": "2026-12-11",
           "txt": "Partage de « Mes Racing Awards » en trois formats, retenus par Guillaume dans duel.html : story 1080×1920 (9:16), post Instagram 1080×1350 (4:5), post X 1600×900 (16:9), un onglet chacun dans la fenêtre de partage. Story : la 2e, la 3e et les prix à la même taille, deux par ligne, la 1re prend la hauteur libre. Instagram et X : mosaïque, la 1re sur 2 × 2 cases, prix trois (Instagram) ou quatre (X) par ligne, limités par la largeur. Écartés : les prix trois par ligne dans la story (trop petits, refusé par Guillaume) ; Instagram carré 1080×1080 ou 3:4 1080×1440, X 1200×675."
+        },
+        {
+          "date": "2026-12-11",
+          "txt": "Adresse publique de la maquette retenue, choisie par Guillaume : dartois.studio/racing-club-podcast/. duel.html devient racing-club-podcast/index.html ; ses images et logos restent dans maquettes/racing-club/ (chemins en ../maquettes/racing-club/), pour ne pas déplacer les PNG d'origine ni casser l'outil de tri. Les autres maquettes (v1, v2, tri, palette) restent en ligne sous dartois.studio/maquettes/racing-club/."
         }
       ],
       "reprise": {
