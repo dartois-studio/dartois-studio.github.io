@@ -274,16 +274,27 @@ dialog::backdrop{background:rgba(8,6,6,.85);backdrop-filter:blur(6px)}
 .pk span{position:absolute;left:4px;bottom:4px;font:700 11px var(--mono);background:rgba(16,16,16,.8);padding:2px 6px;border-radius:5px}
 .pk-acts{display:flex;gap:10px;flex-wrap:wrap}
 
-.share{background:var(--ink2);border:1px solid var(--line);border-radius:24px;padding:26px;display:grid;grid-template-columns:1fr 280px;gap:30px;align-items:center;position:relative;max-width:820px;margin:auto}
+.share{background:var(--ink2);border:1px solid var(--line);border-radius:24px;padding:26px;display:grid;grid-template-columns:1fr 380px;gap:30px;align-items:center;position:relative;max-width:900px;margin:auto}
 @media (max-width:760px){.share{grid-template-columns:1fr}}
 .share h3{margin:0 0 8px;font:clamp(28px,3.4vw,44px)/.95 var(--display);text-transform:uppercase}
-.share p{color:var(--mute);margin:0 0 20px}
+.share p{color:var(--mute);margin:0 0 16px}
 .share .acts{display:flex;flex-direction:column;gap:10px}
 .share .acts .btn{padding:13px 18px;font-size:15px}
-/* Aperçu de l'image story 1080×1920 : tout est en cqw (1 % de sa largeur), elle se réduit d'un bloc
-   et ne dépasse jamais la hauteur de la fenêtre (leçon de DS-003). */
+/* les trois formats : un onglet chacun, sa résolution dessous ; l'aperçu à droite change avec */
+.fmts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+.fmts button{display:flex;flex-direction:column;gap:3px;text-align:left;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--ink3);color:var(--cream)}
+.fmts button b{font-size:14px;line-height:1.15}
+.fmts button small{font:12px var(--mono);color:var(--mute)}
+.fmts button[aria-selected="true"]{border-color:var(--gold);background:rgba(246,212,12,.1)}
+.fmts button[aria-selected="true"] small{color:var(--gold)}
+.share .ftxt{min-height:3em;font-size:14px}
+.pv{display:grid;place-items:center}
+/* Aperçu de l'image : tout est en cqw (1 % de sa largeur), elle se réduit d'un bloc
+   et ne dépasse jamais la hauteur de la fenêtre (leçon de DS-003). Story 9:16, post Instagram 4:5, X 16:9. */
 .story{container-type:inline-size;width:min(100%,280px,calc((100dvh - 110px) * 9 / 16));aspect-ratio:9/16;margin:0 auto;border-radius:20px;
   background:var(--red);box-shadow:0 30px 60px -20px rgba(0,0,0,.8);overflow:hidden}
+.story.f-ig{width:min(100%,360px,calc((100dvh - 110px) * 4 / 5));aspect-ratio:4/5;border-radius:14px}
+.story.f-x{width:min(100%,380px);aspect-ratio:16/9;border-radius:12px}
 /* Trois étages : en-tête compact, puis le podium et les prix, qui se partagent la hauteur libre
    sans laisser de vide, puis le crédit et l'adresse collés en bas.
    Place comptée en cqw (story = 100 × 178) : à trois par ligne, une image ne dépasse pas 29 de large ;
@@ -303,15 +314,16 @@ dialog::backdrop{background:rgba(8,6,6,.85);backdrop-filter:blur(6px)}
 .story .tl span i{font-style:normal;font-size:4.4cqw;flex:none}
 /* le podium : la 1re au-dessus, la 2e et la 3e côte à côte ; médaille en gros dans le coin */
 .story .sp,.story .sg{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4cqw 3cqw;width:var(--gw,100%);margin-inline:auto}
-.story .sp .m1{--c:var(--gold);grid-column:1/-1;justify-self:center;width:var(--w1,56%)}
-.story .sp .m2{--c:var(--silver)}
-.story .sp .m3{--c:#cd8a52}
-.story .sp .tl{box-shadow:none}
-.story .sp .tl img{box-shadow:0 0 0 .9cqw var(--c)}
-.story .sp b{position:absolute;top:-2.6cqw;left:-2.2cqw;font:400 8cqw/1 var(--text);filter:drop-shadow(0 .6cqw .8cqw rgba(0,0,0,.5))}
-.story .sp .m1 b{font-size:11cqw;top:-3.6cqw;left:-3.6cqw}
-.story .sp .m1 span{font-size:3.8cqw;padding-left:3cqw}
-.story .sp span{padding-left:2.4cqw}
+.story .sp .m1{grid-column:1/-1;justify-self:center;width:var(--w1,56%)}
+/* une médaille (.md), dans les trois formats : cadre à sa couleur, médaille en gros dans le coin */
+.story .md.m1{--c:var(--gold)}
+.story .md.m2{--c:var(--silver)}
+.story .md.m3{--c:#cd8a52}
+.story .md img{box-shadow:0 0 0 .9cqw var(--c)}
+.story .md b{position:absolute;top:-2.6cqw;left:-2.2cqw;font:400 8cqw/1 var(--text);filter:drop-shadow(0 .6cqw .8cqw rgba(0,0,0,.5))}
+.story .md.m1 b{font-size:11cqw;top:-3.6cqw;left:-3.6cqw}
+.story .md.m1 span{font-size:3.8cqw;padding-left:3cqw}
+.story .md span{padding-left:2.4cqw}
 /* une vignette seule sur sa ligne est centrée */
 .story .tl.solo{grid-column:2/4}
 .story .ft{display:flex;flex-direction:column;gap:1.8cqw}
@@ -319,6 +331,48 @@ dialog::backdrop{background:rgba(8,6,6,.85);backdrop-filter:blur(6px)}
 .story .cr img{flex:none;width:6.6cqw;height:6.6cqw;border-radius:50%;background:var(--cream);padding:.3cqw}
 .story .cr b{color:var(--gold)}
 .story .url{font:700 3.9cqw var(--mono);background:var(--gold);color:var(--ink);padding:2.2cqw 3.6cqw;border-radius:2.9cqw;text-align:center}
+
+/* Post Instagram 4:5 (100 × 125 cqw) et post X 16:9 (100 × 56 cqw) : une mosaïque. La 1re occupe
+   un bloc de 2 × 2 cases, la 2e et la 3e à sa droite, les prix dessous. Moins haut que la story :
+   les vignettes sont limitées par la largeur, trois par ligne (Instagram) ou quatre (X). */
+.story .bento{display:grid;gap:2.4cqw}
+.story .bento .tl{grid-column:auto}
+.story .bento .md.m1{align-self:center}
+/* Instagram : 6 colonnes, une vignette = 2 colonnes ; la 1re = 4 colonnes × 2 lignes */
+.f-ig .si{padding:4.4cqw 4cqw 4cqw;gap:3cqw}
+.f-ig .bento{grid-template-columns:repeat(6,minmax(0,1fr))}
+.f-ig .bento .tl{grid-column:span 2}
+.f-ig .bento .md.m1{grid-column:1/5;grid-row:1/3}
+.f-ig .bento .tl.c2{grid-column:2/4}.f-ig .bento .tl.c3{grid-column:3/5}.f-ig .bento .tl.c4{grid-column:4/6}
+.f-ig .tl span{font-size:2.3cqw;padding:2.6cqw 1.4cqw 1.1cqw}
+.f-ig .tl span i{font-size:3.4cqw}
+.f-ig .md b{font-size:6cqw;top:-2cqw;left:-1.8cqw}
+.f-ig .md.m1 b{font-size:9cqw;top:-3cqw;left:-3cqw}
+.f-ig .md.m1 span{font-size:3.4cqw;padding-left:2.6cqw}
+.f-ig .md span{padding-left:1.8cqw}
+.f-ig .ft{gap:2cqw}
+.f-ig .url{font-size:3.6cqw;padding:2cqw 3cqw}
+/* X : 4 colonnes × 3 lignes ; la 1re = 2 × 2 ; la dernière case porte le crédit et l'adresse */
+.f-x .si{padding:2.8cqw 3.4cqw;gap:2cqw}
+.f-x .sh{justify-content:flex-start;gap:2cqw}
+.f-x .sl{width:5.6cqw}
+.f-x .st{font-size:3.6cqw}
+.f-x .st br{display:none}
+.f-x .st em{font-size:2.4cqw;margin:0 0 0 2cqw;vertical-align:.3cqw}
+.f-x .bento{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,auto);gap:1.6cqw}
+.f-x .bento .md.m1{grid-column:1/3;grid-row:1/3}
+.f-x .tl img,.f-x .tl .empty{border-radius:1.2cqw}
+.f-x .md img{box-shadow:0 0 0 .6cqw var(--c)}
+.f-x .tl span{font-size:1.5cqw;gap:.8cqw;padding:1.8cqw 1cqw .8cqw;border-radius:0 0 1.2cqw 1.2cqw}
+.f-x .tl span i{font-size:2.2cqw}
+.f-x .md b{font-size:3.8cqw;top:-1.2cqw;left:-1.2cqw}
+.f-x .md.m1 b{font-size:5.6cqw;top:-1.8cqw;left:-1.8cqw}
+.f-x .md.m1 span{font-size:2.4cqw;padding-left:1.8cqw}
+.f-x .md span{padding-left:1.4cqw}
+.f-x .xu{grid-column:4/5;grid-row:3/4;display:flex;flex-direction:column;justify-content:center;gap:1.2cqw}
+.f-x .xu .cr{font-size:1.3cqw;gap:1cqw;justify-content:flex-start}
+.f-x .xu .cr img{width:3.4cqw;height:3.4cqw}
+.f-x .xu .url{font-size:1.9cqw;line-height:1.15;padding:1cqw .8cqw;border-radius:1.2cqw}
 
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,140px);background:var(--gold);color:var(--ink);font-weight:800;padding:14px 22px;border-radius:999px;
   transition:transform .35s cubic-bezier(.2,.8,.2,1.3);z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:90vw;text-align:center}
@@ -457,14 +511,16 @@ dialog::backdrop{background:rgba(8,6,6,.85);backdrop-filter:blur(6px)}
   <button class="close" onclick="shareDlg.close()" aria-label="Fermer">×</button>
   <div>
     <h3>Mes Racing Awards</h3>
-    <p>Une image au format story (1080×1920) avec ton podium, tes prix et l'adresse du site. Publie-la et identifie le podcast : chaque partage ramène des joueurs.</p>
-    <div class="acts">
-      <button class="btn gold" data-toast="Maquette : télécharge l'image story 1080×1920">⬇ Télécharger l'image</button>
-      <button class="btn line" data-toast="Lien copié : dartois.studio/racing-club">↗ Copier le lien du jeu</button>
-      <button class="btn line" onclick="shareDlg.close()">Fermer</button>
+    <p class="lead">Ton podium et tes prix en image, avec l'adresse du site. Choisis où tu la publies : chaque partage ramène des joueurs.</p>
+    <div class="fmts" role="tablist" aria-label="Format de l'image">
+      <button role="tab" data-f="story"><b>Story</b><small>1080 × 1920</small></button>
+      <button role="tab" data-f="ig"><b>Post Instagram</b><small>1080 × 1350</small></button>
+      <button role="tab" data-f="x"><b>𝕏 Post X</b><small>1600 × 900</small></button>
     </div>
+    <p class="ftxt" id="fmtTxt"></p>
+    <div class="acts" id="shareActs"></div>
   </div>
-  <div class="story" id="story"></div>
+  <div class="pv"><div class="story" id="story"></div></div>
 </div></dialog>
 
 <div class="toast" id="toast"></div>
@@ -536,6 +592,7 @@ const myPrizes = {};   // id de la médaille ou du prix → id de la miniature
 
 /* ---------- Outils ---------- */
 const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
 const img = f => DIR + encodeURIComponent(f);
 const byId = id => EP.find(e => e.id === id);
 const pts = e => 3 * e.V + e.N + e.X;
@@ -733,28 +790,68 @@ pickDlg.addEventListener('click', ev => {
 });
 $('#pkClear').addEventListener('click', () => { delete myPrizes[picking.id]; pickDlg.close(); renderPrizes(); renderAwards(); });
 
-$('#shareBtn').addEventListener('click', () => {
-  // toutes les vignettes vont deux par ligne, même taille pour la 2e, la 3e et les prix ;
-  // une vignette seule sur sa ligne est centrée ; une marche vide du podium reste en pointillé
+/* Partage en trois formats (retour de Guillaume du 11/12 : proposer X, Instagram et story, en montrant
+   les formats ; résolutions à décider). Proposées : story 1080×1920 (9:16), post Instagram 1080×1350
+   (4:5, le portrait qui prend le plus de place dans le fil), post X 1600×900 (16:9, affiché en entier). */
+const FORMATS = {
+  story: { name:'image story', res:'1080×1920',
+    txt:"Pour ta story Instagram, Facebook ou WhatsApp. Identifie le podcast : ses auditeurs verront ton podium." },
+  ig:    { name:'image du post Instagram', res:'1080×1350',
+    txt:"Pour un post Instagram ou Facebook : le format portrait est celui qui prend le plus de place dans le fil." },
+  x:     { name:'image du post X', res:'1600×900',
+    txt:"Pour un post X (ou Bluesky, LinkedIn) : le format paysage s'affiche en entier dans le fil. Le texte du post est prêt, avec le lien du jeu." },
+};
+let shareFmt = 'story';
+const LOGO = `<img class="sl" src="logos/logo_LRC_yellow.svg" alt="">`;
+const CREDIT = `<div class="cr"><img src="../../images/dar-studio_transparent.png" alt=""><span>Miniatures réalisées <b>chaque semaine</b> par <b>Dartois Studio</b></span></div>`;
+const URL_BAR = `<div class="url">dartois.studio/<wbr>racing-club</div>`;
+
+function renderShare(fmt){
+  shareFmt = fmt;
   const given = PRIZES.filter(p => myPrizes[p.id]), n = given.length;
-  const step = (m, k) => { const e = myPrizes[m.id] && byId(myPrizes[m.id]);
-    return `<figure class="tl m${k}">${e ? `<img src="${img(e.yt)}" alt=""><span>${e.short}</span>` : '<div class="empty"></div>'}<b>${m.emo}</b></figure>`; };
-  // la 1re prend la hauteur que les prix laissent libre ; avec le podium et 5 prix (5 lignes), toute la
-  // grille passe à 92 % de la largeur pour tenir (mesuré au navigateur, 11/12/2026)
   const hasPodium = MEDALS.some(m => myPrizes[m.id]);
-  const w1 = ['92%', '88%', '72%', '58%'][Math.ceil(n / 2)];
-  $('#story').style.setProperty('--gw', hasPodium && n === 5 ? '92%' : '100%');
-  const podium = hasPodium
-    ? `<div class="sp" style="--w1:${w1}">${step(MEDALS[0], 1)}${step(MEDALS[1], 2)}${step(MEDALS[2], 3)}</div>` : '';
-  const cell = (p, i) => `<div class="tl${n % 2 && i === n - 1 ? ' solo' : ''}"><img src="${img(byId(myPrizes[p.id]).yt)}" alt=""><span><i>${p.emo}</i>${p.name}</span></div>`;
-  $('#story').innerHTML = `<div class="si">
-    <div class="sh"><img class="sl" src="logos/logo_LRC_yellow.svg" alt=""><div class="st">Mes Racing Awards<br><em>${total} duels joués</em></div></div>
-    <div class="mid">${podium}
-    ${n ? `<div class="sg">${given.map(cell).join('')}</div>` : ''}</div>
-    <div class="ft"><div class="cr"><img src="../../images/dar-studio_transparent.png" alt=""><span>Miniatures réalisées <b>chaque semaine</b> par <b>Dartois Studio</b></span></div>
-    <div class="url">dartois.studio/racing-club</div></div></div>`;
-  shareDlg.showModal();
-});
+  // une médaille : cadre à sa couleur ; une marche vide du podium reste en pointillé
+  const step = (m, k) => { const e = myPrizes[m.id] && byId(myPrizes[m.id]);
+    return `<figure class="tl md m${k}">${e ? `<img src="${img(e.yt)}" alt=""><span>${e.short}</span>` : '<div class="empty"></div>'}<b>${m.emo}</b></figure>`; };
+  const medals = hasPodium ? step(MEDALS[0], 1) + step(MEDALS[1], 2) + step(MEDALS[2], 3) : '';
+  const prize = (p, cls) => `<div class="tl${cls ? ' ' + cls : ''}"><img src="${img(byId(myPrizes[p.id]).yt)}" alt=""><span><i>${p.emo}</i>${p.name}</span></div>`;
+  const head = `<div class="sh">${LOGO}<div class="st">Mes Racing Awards<br><em>${total} duels joués</em></div></div>`;
+  const s = $('#story');
+  s.className = 'story f-' + fmt;
+  s.style.removeProperty('--gw');
+  if (fmt === 'story'){
+    // toutes les vignettes vont deux par ligne, même taille pour la 2e, la 3e et les prix ;
+    // la 1re prend la hauteur que les prix laissent libre ; avec le podium et 5 prix (5 lignes), toute la
+    // grille passe à 92 % de la largeur pour tenir (mesuré au navigateur, 11/12/2026)
+    const w1 = ['92%', '88%', '72%', '58%'][Math.ceil(n / 2)];
+    if (hasPodium && n === 5) s.style.setProperty('--gw', '92%');
+    s.innerHTML = `<div class="si">${head}
+      <div class="mid">${medals ? `<div class="sp" style="--w1:${w1}">${medals}</div>` : ''}
+      ${n ? `<div class="sg">${given.map((p, i) => prize(p, n % 2 && i === n - 1 ? 'solo' : '')).join('')}</div>` : ''}</div>
+      <div class="ft">${CREDIT}${URL_BAR}</div></div>`;
+  } else if (fmt === 'ig'){
+    // trois prix par ligne, la dernière ligne centrée
+    const place = i => n === 1 ? 'c3' : n === 2 ? (i ? 'c4' : 'c2') : n === 4 && i === 3 ? 'c3' : n === 5 && i >= 3 ? (i === 3 ? 'c2' : 'c4') : '';
+    s.innerHTML = `<div class="si">${head}
+      <div class="mid"><div class="bento">${medals}${given.map((p, i) => prize(p, place(i))).join('')}</div></div>
+      <div class="ft">${CREDIT}${URL_BAR}</div></div>`;
+  } else {
+    s.innerHTML = `<div class="si">${head}
+      <div class="mid"><div class="bento">${medals}${given.map(p => prize(p)).join('')}<div class="xu">${CREDIT}${URL_BAR}</div></div></div></div>`;
+  }
+  $$('.fmts button').forEach(b => b.setAttribute('aria-selected', b.dataset.f === fmt));
+  const F = FORMATS[fmt];
+  $('#fmtTxt').textContent = F.txt;
+  $('#shareActs').innerHTML = `
+    <button class="btn gold" data-toast="Maquette : télécharge l'${F.name} ${F.res}">⬇ Télécharger l'image</button>
+    ${fmt === 'x'
+      ? `<button class="btn line" data-toast="Maquette : ouvre X avec le texte et le lien du jeu prêts ; l'image téléchargée est à joindre">𝕏 Publier sur X</button>`
+      : `<button class="btn line" data-toast="Maquette : sur téléphone, ouvre le menu de partage (Instagram, WhatsApp…) avec l'image prête">↗ Partager depuis mon téléphone</button>`}
+    <button class="btn line" data-toast="Lien copié : dartois.studio/racing-club">↗ Copier le lien du jeu</button>
+    <button class="btn line" onclick="shareDlg.close()">Fermer</button>`;
+}
+$$('.fmts button').forEach(b => b.addEventListener('click', () => renderShare(b.dataset.f)));
+$('#shareBtn').addEventListener('click', () => { renderShare(shareFmt); shareDlg.showModal(); });
 
 /* ---------- 2. Classement général ---------- */
 let showAll = false;
