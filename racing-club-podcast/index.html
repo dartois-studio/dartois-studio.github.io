@@ -1027,8 +1027,8 @@ function renderShare(fmt){
       : `<button class="btn line" data-act="partager">↗ Partager depuis mon téléphone</button>`}
     <button class="btn line" data-act="copier">↗ Copier le lien du jeu</button>
     <button class="btn line" onclick="shareDlg.close()">Fermer</button>`;
-  imagePrete = fabriquerImage(fmt);    // prête avant le clic : le partage du téléphone exige un geste récent
-  imagePrete.catch(() => {});          // l'erreur est dite au clic
+  imagePrete = preparer(fmt);          // prête avant le clic : partage et presse-papiers exigent un geste récent
+  if (fmt === 'x' && !mobile()) imagePrete.png();   // sur ordinateur, X reçoit l'image par le presse-papiers
 }
 $$('.fmts button').forEach(b => b.addEventListener('click', () => renderShare(b.dataset.f)));
 $('#shareBtn').addEventListener('click', () => { renderShare(shareFmt); shareDlg.showModal(); });
@@ -1040,6 +1040,18 @@ $('#shareBtn').addEventListener('click', () => { renderShare(shareFmt); shareDlg
    un effet ajouté à son CSS (bordure pleine, ombre floue…) est à ajouter ici aussi. */
 let imagePrete = null;
 const TEXTE_PARTAGE = 'Mes Racing Awards du championnat des miniatures du Racing Club 🏁';
+const mobile = () => matchMedia('(pointer:coarse)').matches;
+
+// une image par format, en JPEG (fichier léger à télécharger ou partager) et, à la demande, en PNG
+// (seul format d'image que le presse-papiers accepte partout) ; les erreurs sont dites au clic
+function preparer(fmt){
+  const cv = fabriquerImage(fmt);
+  const enBlob = (type, q) => cv.then(c => new Promise((ok, ko) => c.toBlob(b => b ? ok(b) : ko(new Error('image vide')), type, q)));
+  let png = null;
+  const p = { fmt, jpeg: enBlob('image/jpeg', .92), png: () => png ||= enBlob('image/png') };
+  p.jpeg.catch(() => {});
+  return p;
+}
 
 async function fabriquerImage(fmt){
   const F = FORMATS[fmt];
@@ -1062,14 +1074,19 @@ async function fabriquerImage(fmt){
     await Promise.all(familles.map(f => document.fonts.load(`400 20px "${f}"`).catch(() => {})));
     const images = new Map();
     await Promise.all([...s.querySelectorAll('img')].map(async el => {
-      const im = new Image(); im.crossOrigin = 'anonymous'; im.src = el.currentSrc || el.src;
-      await im.decode(); images.set(el, im);
+      // une image d'un autre site se recopie seulement si sa réponse l'autorise ; un navigateur qui l'a gardée
+      // d'avant l'autorisation (gardée un an) ressert l'ancienne : « ?partage » en demande une neuve
+      const u = new URL(el.currentSrc || el.src, location.href);
+      if (u.origin !== location.origin) u.searchParams.set('partage', '1');
+      const im = new Image(); im.crossOrigin = 'anonymous'; im.src = u.href;
+      try { await im.decode(); } catch { throw new Error('image illisible : ' + u.pathname); }
+      images.set(el, im);
     }));
     const cv = document.createElement('canvas'); cv.width = F.w; cv.height = F.h;
     const ctx = cv.getContext('2d');
     const o = s.getBoundingClientRect();
     dessiner(ctx, s, o, angles, images);
-    return await new Promise((ok, ko) => cv.toBlob(b => b ? ok(b) : ko(new Error('image vide')), 'image/jpeg', .92));
+    return cv;
   } finally { hors.remove(); }
 }
 
@@ -1147,26 +1164,43 @@ function telecharger(blob){
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 60000);
 }
+function echec(e){
+  console.error(e);
+  toast('Image impossible à créer (' + (e.message || e.name) + ') : réessaie dans un instant', 6000);
+  imagePrete = preparer(shareFmt);
+  return null;
+}
 async function image(){
-  try { return await imagePrete; }
-  catch (e){ console.error(e); toast('Image impossible à créer : réessaie dans un instant'); imagePrete = fabriquerImage(shareFmt); imagePrete.catch(() => {}); return null; }
+  try { return await imagePrete.jpeg; } catch (e){ return echec(e); }
+}
+// le menu de partage du téléphone, image jointe : Instagram, WhatsApp, X… la reçoivent telle quelle
+async function partager(){
+  const b = await image(); if (!b) return;
+  const f = new File([b], nomImage(), { type: 'image/jpeg' });
+  if (navigator.canShare?.({ files: [f] })){
+    try { await navigator.share({ files: [f], text: TEXTE_PARTAGE + ' ' + LIEN }); }
+    catch (e){ if (e.name === 'NotAllowedError') toast('Image prête : touche encore « Partager »'); }   // AbortError : partage annulé
+  } else { telecharger(b); toast('Partage direct impossible ici : image téléchargée'); }
 }
 $('#shareActs').addEventListener('click', async ev => {
   const act = ev.target.closest('[data-act]')?.dataset.act;
   if (act === 'telecharger'){ const b = await image(); if (b){ telecharger(b); toast('Image téléchargée'); } }
   else if (act === 'x'){
-    // la fenêtre de X s'ouvre tout de suite (sinon le navigateur la bloque) ; X ne prend pas d'image : on la télécharge pour la joindre
-    open('https://x.com/intent/post?' + new URLSearchParams({ text: TEXTE_PARTAGE, url: LIEN }), '_blank', 'noopener');
-    const b = await image(); if (b){ telecharger(b); toast('Image téléchargée : joins-la à ton post'); }
+    // X ne prend pas d'image par son adresse de partage. Sur téléphone, le menu de partage la joint à l'appli X ;
+    // sur ordinateur, on la met dans le presse-papiers avant d'ouvrir X (après, la page n'a plus la main) : à coller
+    if (mobile()) return partager();
+    const coller = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘V' : 'Ctrl+V';
+    const ouvrirX = () => { const w = open('https://x.com/intent/post?' + new URLSearchParams({ text: TEXTE_PARTAGE, url: LIEN }), '_blank'); if (w) w.opener = null; };
+    try {
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': imagePrete.png() })]);
+      ouvrirX(); toast(`Image copiée : colle-la dans ton post X (${coller})`, 8000);
+    } catch (e){
+      console.error(e);
+      const b = await image(); if (!b) return;          // l'image elle-même n'a pas pu se faire : déjà dit
+      telecharger(b); ouvrirX(); toast('Image téléchargée : ajoute-la à ton post X', 8000);
+    }
   }
-  else if (act === 'partager'){
-    const b = await image(); if (!b) return;
-    const f = new File([b], nomImage(), { type: 'image/jpeg' });
-    if (navigator.canShare?.({ files: [f] })){
-      try { await navigator.share({ files: [f], text: TEXTE_PARTAGE + ' ' + LIEN }); }
-      catch (e){ if (e.name === 'NotAllowedError') toast('Image prête : touche encore « Partager »'); }   // AbortError : partage annulé
-    } else { telecharger(b); toast('Partage direct impossible ici : image téléchargée'); }
-  }
+  else if (act === 'partager') partager();
   else if (act === 'copier'){
     navigator.clipboard.writeText(LIEN).then(() => toast('Lien copié : dartois.studio/racing-club'),
       () => toast('Copie impossible : dartois.studio/racing-club'));
@@ -1230,7 +1264,14 @@ function renderAwards(){
 
 /* ---------- Divers ---------- */
 let tt;
-function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2600); }
+// une fenêtre ouverte (partage, pseudo…) passe au-dessus de tout le reste de la page, flou compris :
+// le bandeau va dans la fenêtre ouverte pour rester visible, puis revient dans la page
+function toast(msg, duree = 2600){
+  const t = $('#toast'), ici = document.querySelector('dialog[open]') || document.body;
+  if (t.parentNode !== ici){ t.classList.remove('show'); ici.append(t); void t.offsetWidth; }   // repart d'en bas
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), duree);
+}
 shareDlg.addEventListener('click', ev => { if (ev.target === shareDlg) shareDlg.close(); });
 
 /* ---------- Le votant, sans inscription (DS-006) ----------

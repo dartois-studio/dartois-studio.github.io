@@ -1,6 +1,6 @@
 # L-racing-club-podcast · Racing Club Podcast — vrai code
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 11/12/2026 23:20. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 11/12/2026 23:45. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
 _En cours · branche `lot/racing-club-podcast` · 1 ticket(s) ouvert(s) · 85 % fait (11/13 points)_
 
@@ -8,8 +8,9 @@ Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé 
 
 ## Reprise (2026-12-11)
 
-- **Arrêt** — DS-010 fait le 11/12, rangé (440ccda, 07d34d8) ; dix commits non envoyés. Images des miniatures dans la base (migration 0003, src/images.js, /img/… servi par les deux programmes), onglet Miniatures du back-office (ajout, modification, retrait, image, import groupé), lien d'épisode dans le classement et les Racing Awards. Essais locaux verts (admin 73, votes 51, accès 11) ; migration 0003 appliquée en local seulement. Rien de déployé : les votes en ligne n'ont ni la règle d'égalité de DS-008 ni /img.
-- **Reste** — 1) DS-011 : premier geste, retirer de racing-club-podcast/index.html les mentions de maquette (titre « Maquette v3 », « résultats factices », toasts « Maquette : »), puis limite des votes par identifiant et période, adresses localhost de ORIGINES en ligne, essai sur téléphone. 2) Mise en ligne avec Guillaume, étapes 1 à 4 de worker/wrangler.admin.toml : migration 0003 en ligne, redéployer les votes, déployer le back-office, régler Access, importer les 36 images AVANT l'intégration de la page. 3) Adresse dartois.studio/api/… seulement si le site passe par le relais Cloudflare.
+- **Arrêt** — DS-011 en cours. Rangé (48fa082) : plus de mentions de maquette dans racing-club-podcast/index.html, image de partage fabriquée en canvas (fabriquerImage, dessiner), page racing-club/, CORS * sur /img (worker/src/images.js). Non rangé : correction après l'essai de Guillaume dans Chrome (?partage contre les images gardées sans autorisation, bandeau dans la fenêtre ouverte, X : image au presse-papiers sur ordinateur, menu de partage sur téléphone), vérifiée dans le navigateur intégré seulement. Essais worker verts (admin 72, votes 51, accès 11).
+- **Reste** — 1) Guillaume veut l'image automatiquement dans le post X : lui soumettre la seule voie depuis un ordinateur, une adresse par podium dont l'aperçu de lien (og:image) montre l'image, servie par le programme des votes, images gardées en D1 avec garde-fous anti-spam ; ou garder le presse-papiers (sur téléphone, déjà automatique). 2) Limite des votes par identifiant et période, adresses localhost hors de ORIGINES en ligne, essai sur téléphone. 3) Mise en ligne, étapes de worker/wrangler.admin.toml : redéployer les votes AVANT d'intégrer la page. 4) dartois.studio/api/… seulement si le site passe par le relais Cloudflare.
+- **Tenté sans succès** — Joindre l'image par le lien d'ouverture de X (x.com/intent/post) : il ne prend que texte et adresse ; téléchargement puis presse-papiers jugés insuffisants par Guillaume (« sinon ça sert à rien »).
 
 ## But
 
@@ -19,7 +20,7 @@ Faire de dartois.studio/racing-club-podcast/ une vraie page, à partir de la maq
 
 - DS-011 · P2 · En cours · L-racing-club-podcast — Finitions : retirer les mentions de maquette, limiter les votes abusifs
 
-  Retirer de la page les mentions de maquette (« résultats factices », « votes factices », « maquette v3 »), limiter les votes abusifs côté stockage (nombre de votes par identifiant et par période), vérifier la page en ligne sur ordinateur et téléphone. Fait le 11/12 : plus aucune mention de maquette dans la page (titre, pied de page, commentaire, toasts « Maquette : ») ; liens réels vers le portfolio et la chaîne YouTube ; « Partager mon podium » fabrique la vraie image (story, post Instagram, post X), la télécharge, la partage depuis le téléphone, ouvre X avec texte et lien, copie le lien ; page racing-club/ qui renvoie à la page du podcast ; images /img servies avec Access-Control-Allow-Origin « * » (programme des votes à redéployer). Reste : limite des votes par identifiant et période, adresses localhost de ORIGINES en ligne, essai sur téléphone.
+  Retirer de la page les mentions de maquette (« résultats factices », « votes factices », « maquette v3 »), limiter les votes abusifs côté stockage (nombre de votes par identifiant et par période), vérifier la page en ligne sur ordinateur et téléphone. Fait le 11/12 : plus aucune mention de maquette dans la page (titre, pied de page, commentaire, toasts « Maquette : ») ; liens réels vers le portfolio et la chaîne YouTube ; « Partager mon podium » fabrique la vraie image (story, post Instagram, post X), la télécharge, la partage depuis le téléphone, ouvre X avec texte et lien, copie le lien ; page racing-club/ qui renvoie à la page du podcast ; images /img servies avec Access-Control-Allow-Origin « * » (programme des votes à redéployer). Corrigé après l'essai de Guillaume le 11/12 : un navigateur qui gardait les images d'avant l'autorisation refusait de fabriquer l'image (elles sont redemandées avec « ?partage ») ; les messages passent au-dessus du flou de la fenêtre ouverte ; sur ordinateur, « Publier sur X » met l'image dans le presse-papiers avant d'ouvrir X (à coller), sur téléphone il passe par le menu de partage. Reste : limite des votes par identifiant et période, adresses localhost de ORIGINES en ligne, essai sur téléphone.
 
 
 ## Livrés (6)
