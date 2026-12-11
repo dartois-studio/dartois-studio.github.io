@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 11/12/2026 21:47:13 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 11/12/2026 21:52:35 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -8,10 +8,10 @@ _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticke
 
 | Statut | P0 | P1 | P2 | P3 | Total |
 |---|---:|---:|---:|---:|---:|
-| À faire | 0 | 0 | 6 | 0 | 6 |
+| À faire | 0 | 0 | 5 | 0 | 5 |
 | En cours | 0 | 0 | 0 | 0 | 0 |
 | En PR | 0 | 0 | 0 | 0 | 0 |
-| Fait | 0 | 0 | 5 | 0 | 5 |
+| Fait | 0 | 0 | 6 | 0 | 6 |
 | Parké | 0 | 0 | 0 | 0 | 0 |
 | Abandonné | 0 | 0 | 0 | 0 | 0 |
 | **Total** | 0 | 0 | 11 | 0 | **11** |
@@ -51,7 +51,7 @@ Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé 
 > 📌 2026-12-11 — Pas d'inscription, choisi par Guillaume : un nom est demandé avant de voter (DS-006), sans compte, mot de passe ni e-mail. Le navigateur garde le pseudo et un identifiant tiré au sort ; rien ne prouve qui vote, un autre navigateur ou une fenêtre privée repart de zéro — le back-office (DS-009) nettoie les doublons.
 > 📌 2026-12-11 — Les votes sont gardés sur Cloudflare (Workers + base D1), choisi par Guillaume, qui a déjà un compte Cloudflare (DS-005) : chaque vote passe par un petit programme en ligne qui vérifie et limite (meilleure protection contre le spam sans inscription), pas de mise en pause, 100 000 lignes écrites gratuites par jour, soit environ 800 visites complètes (mesuré le 11/12 sur la base d'essai : un duel écrit 5 lignes, index compris, une visite complète environ 125 ; l'estimation de départ, 4 000 visites, oubliait les index) ; au-delà, l'offre payante de Cloudflare. Accès réservé au back-office par code reçu par e-mail (Cloudflare Access). Écartés : Supabase (mis en pause après 7 jours sans activité, gênant pour un vote ponctuel), Firebase (20 000 enregistrements par jour, trop juste le jour d'un épisode).
 - DS-005 · P2 · **Fait** · _Feature_ — Choisir où garder les votes et le brancher à la page · Codé avec **Claude Code** · Modèle **Opus 5.5** · Difficulté **Moyen** · Conseillé **Sonnet 5.5**
-- DS-006 · P2 · **À faire** · _Feature_ — Demander un nom avant de voter, sans inscription
+- DS-006 · P2 · **Fait** · _Feature_ — Demander un nom avant de voter, sans inscription · Codé avec **Claude Code** · Modèle **Opus 5.5** · Difficulté **Facile** · Conseillé **Haiku 4.5**
 - DS-007 · P2 · **À faire** · _Feature_ — Enregistrer les votes : duels, podium, prix
 - DS-008 · P2 · **À faire** · _Feature_ — Calculer et afficher le vrai classement et les vrais Racing Awards
 - DS-009 · P2 · **À faire** · _Feature_ — Back-office : voir qui a voté, supprimer spams et doublons
@@ -60,14 +60,7 @@ Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé 
 
 ## Détail par statut
 
-### À faire (6)
-
-#### DS-006 · Feature · P2 · 
-**Demander un nom avant de voter, sans inscription**
-
-Demandé par Guillaume le 11/12 : un nom avant de voter, sans inscription (pas de compte, pas de mot de passe, pas d'e-mail). Principe : au premier vote, la page demande un pseudo ; le navigateur garde ce pseudo et un identifiant tiré au sort, pour ne plus le redemander ; chaque vote part avec les deux. Limites assumées : rien ne prouve qui est la personne, un autre navigateur ou une fenêtre privée donne un nouvel identifiant — le back-office sert à nettoyer ces cas.
-
-<sub>créé le 2026-12-11T20:17:31.785Z</sub>
+### À faire (5)
 
 #### DS-007 · Feature · P2 · 
 **Enregistrer les votes : duels, podium, prix**
@@ -104,7 +97,7 @@ Retirer de la page les mentions de maquette (« résultats factices », « votes
 
 <sub>créé le 2026-12-11T20:17:33.120Z</sub>
 
-### Fait (5)
+### Fait (6)
 
 #### DS-001 · Idée · P2 · Maquettes
 **Repenser les catégories de trophées**
@@ -140,3 +133,10 @@ Avant de refaire la maquette publique en vote « à la Oscars », Guillaume veut
 Le site est statique (GitHub Pages) : il ne peut pas garder les votes de tous les auditeurs. Comparer les solutions possibles (service de base de données hébergé, petite fonction en ligne…), coût, limites gratuites, protection contre les abus ; Guillaume choisit. Puis brancher la page racing-club-podcast/ dessus. Ce choix conditionne tous les autres tickets du lot, y compris le back-office. Choisi le 11/12 : Cloudflare (Workers + D1), voir décisions. Écrit le 11/12, dossier worker/ : base (tables miniatures, scores, votants, duels, choix, palmares ; les 36 miniatures de la maquette), programme à trois adresses — GET /api/etat (miniatures, championnat, Racing Awards), POST /api/duel, POST /api/prix — avec les règles de la maquette (victoire 3, nul 1, exploit +1 à 5 places d'écart, seulement entre miniatures à 12 matchs ou plus) ; classement et awards tenus dans des compteurs, pas recomptés à chaque visite. Contre les abus : votes acceptés seulement depuis dartois.studio, jamais deux fois le même duel par votant, par heure 20 nouveaux votants et 300 duels par adresse, 100 duels par votant, votant bloqué refusé ; adresse jamais gardée en clair (empreinte avec un secret). Vérifié en local (wrangler dev) par worker/test/essai.mjs : 50 vérifications réussies. Mis en ligne le 11/12 sur le compte Cloudflare de Guillaume : base D1 racing-club-votes (région Europe de l'Ouest, identifiant dans wrangler.toml, tables et 36 miniatures posées), secret SEL tiré au sort et gardé chez Cloudflare seulement, programme à l'adresse https://racing-club-votes.plaisantguillaume.workers.dev. Le domaine dartois.studio a ses serveurs de noms chez Cloudflare mais le site va en direct vers GitHub, sans le relais Cloudflare : pas d'adresse dartois.studio/api/… sans changer ce réglage, d'où l'adresse workers.dev. Vérifié en ligne sans écrire de vote : GET /api/etat répond 200 avec les 36 miniatures, vote venu d'un autre site refusé (403), demande mal formée refusée (400), autorisation du navigateur (CORS) accordée à dartois.studio, adresse inconnue 404. Page branchée le 11/12 : au chargement, racing-club-podcast/index.html lit GET /api/etat sur https://racing-club-votes.plaisantguillaume.workers.dev et en tire la liste des miniatures (la dernière ajoutée est la « Nouvelle ») et le championnat de tous les auditeurs ; les résultats factices du classement sont retirés. Si le programme ne répond pas, la page le dit et propose « Réessayer ». Une fonction api() est prête pour POST /api/duel et /api/prix (DS-006, DS-007). Vérifié sur un serveur d'essai (localhost:8080) : 36 miniatures reçues, toutes à 0 match, programme injoignable → message puis reprise. Restent hors DS-005 : les votes ne partent pas encore (DS-007), les Racing Awards du public sont encore factices (DS-008).
 
 <sub>créé le 2026-12-11T20:17:31.516Z · maj 2026-12-11T22:15:00.000Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Moyen · Conseillé Sonnet 5.5</sub>
+
+#### DS-006 · Feature · P2 · 
+**Demander un nom avant de voter, sans inscription**
+
+Demandé par Guillaume le 11/12 : un nom avant de voter, sans inscription (pas de compte, pas de mot de passe, pas d'e-mail). Principe : au premier vote, la page demande un pseudo ; le navigateur garde ce pseudo et un identifiant tiré au sort, pour ne plus le redemander ; chaque vote part avec les deux. Limites assumées : rien ne prouve qui est la personne, un autre navigateur ou une fenêtre privée donne un nouvel identifiant — le back-office sert à nettoyer ces cas. Fait le 11/12 : au premier clic de vote, une fenêtre « Ton pseudo » s'ouvre (2 à 24 caractères, espaces resserrés, mêmes règles que le programme des votes) ; le vote attendu compte dès que le pseudo est validé, rien n'est compté si on ferme la fenêtre. Le navigateur garde le pseudo et un identifiant tiré au sort (localStorage, clé racing-club-votant) ; le pseudo est rappelé sous le compteur des duels, avec « changer » (même identifiant, nouveau pseudo). Vérifié sur le serveur d'essai : pseudo trop court refusé, vote compté après validation, pas de nouvelle demande après rechargement, changement de pseudo, fermeture sans vote. Le pseudo et l'identifiant partiront avec les votes à DS-007.
+
+<sub>créé le 2026-12-11T20:17:31.785Z · maj 2026-12-11T22:45:00.000Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Facile · Conseillé Haiku 4.5</sub>

@@ -77,6 +77,10 @@ nav.links a:hover{color:var(--cream);background:var(--ink3)}
 .count strong{font:clamp(22px,2.4vw,30px) var(--display);color:var(--gold)}
 .dots{display:flex;gap:4px}
 .stop{font-weight:700;font-size:13px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+/* le pseudo du votant (DS-006), rappelé sous le compteur, avec de quoi le changer */
+.moi{font:600 12px var(--text);color:var(--mute)}
+.moi b{color:var(--cream)}
+.moi button{color:var(--mute);text-decoration:underline;text-underline-offset:3px;font-weight:700}
 .stop:hover{color:var(--cream)}
 .dots i{width:11px;height:11px;border-radius:50%;background:var(--ink3);border:1px solid var(--line);transition:background .3s}
 .dots i.done{background:var(--gold);border-color:var(--gold)}
@@ -122,6 +126,7 @@ nav.links a:hover{color:var(--cream);background:var(--ink3)}
   .dots{gap:3px}
   .dots i{width:8px;height:8px}
   .stop{flex-basis:100%;text-align:left}
+  .moi{margin-left:auto}
   .arena{grid-template-columns:1fr;gap:8px;margin-top:14px}
   .vs{flex-direction:row;justify-content:center}
   .nul{flex-direction:row;max-width:none;padding:8px 14px}
@@ -292,6 +297,14 @@ dialog::backdrop{background:rgba(8,6,6,.85);backdrop-filter:blur(6px)}
 .pk span{position:absolute;left:4px;bottom:4px;font:700 11px var(--mono);background:rgba(16,16,16,.8);padding:2px 6px;border-radius:5px}
 .pk-acts{display:flex;gap:10px;flex-wrap:wrap}
 
+/* Le pseudo, demandé au premier vote (DS-006) */
+#nomDlg{max-width:min(520px,94vw)}
+.nom label{display:block;font:700 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-bottom:6px}
+.nom input{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--ink);color:var(--cream);font:600 18px var(--text)}
+.nom input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.nom .err{min-height:20px;margin:8px 0 14px;color:var(--red-hi);font-size:14px;font-weight:600}
+.nom small{display:block;margin-top:14px;color:var(--mute);font-size:13px}
+
 .share{background:var(--ink2);border:1px solid var(--line);border-radius:24px;padding:26px;display:grid;grid-template-columns:1fr 380px;gap:30px;align-items:center;position:relative;max-width:900px;margin:auto}
 @media (max-width:760px){.share{grid-template-columns:1fr}}
 .share h3{margin:0 0 8px;font:clamp(28px,3.4vw,44px)/.95 var(--display);text-transform:uppercase}
@@ -424,7 +437,8 @@ dialog::backdrop{background:rgba(8,6,6,.85);backdrop-filter:blur(6px)}
         <p><b>Une journée de championnat : 18 duels, chaque miniature joue une fois.</b> Tes choix s'ajoutent à ceux de tous les auditeurs : c'est ça qui fait le classement… et le GOAT de la saison.</p>
       </div>
       <div class="count"><span>Duel <strong id="duelN">1</strong> / <span id="duelOf">18</span></span><div class="dots" id="dots"></div>
-        <button class="stop" id="stop" hidden>Arrêter là · mes votes comptent déjà</button></div>
+        <button class="stop" id="stop" hidden>Arrêter là · mes votes comptent déjà</button>
+        <span class="moi" id="moi" hidden>Pseudo : <b></b> ·<button type="button" id="moiChanger">changer</button></span></div>
     </div>
 
     <div class="arena" id="arena">
@@ -526,6 +540,17 @@ dialog::backdrop{background:rgba(8,6,6,.85);backdrop-filter:blur(6px)}
   <div class="pk-grid" id="pkOthers" hidden></div>
   <div class="pk-acts"><button class="btn line" id="pkClear">Ne pas donner ce prix</button></div>
 </div></dialog>
+
+<dialog id="nomDlg"><form class="picker nom" id="nomForm" method="dialog" novalidate>
+  <button type="button" class="close" onclick="nomDlg.close()" aria-label="Fermer">×</button>
+  <h3>Ton pseudo</h3>
+  <p>Pas d'inscription, pas de mot de passe : juste un nom pour signer tes votes. Ton navigateur s'en souviendra.</p>
+  <label for="nomInput">Pseudo · 2 à 24 caractères</label>
+  <input id="nomInput" name="pseudo" autocomplete="nickname" maxlength="40" spellcheck="false">
+  <div class="err" id="nomErr" role="alert"></div>
+  <button class="btn gold" id="nomOk">Voter</button>
+  <small>Un autre navigateur ou une fenêtre privée te redemandera ton pseudo.</small>
+</form></dialog>
 
 <dialog id="shareDlg"><div class="share">
   <button class="close" onclick="shareDlg.close()" aria-label="Fermer">×</button>
@@ -683,6 +708,7 @@ function showDuel(){
 function vote(w){                    // 0 = gauche, 1 = droite, -1 = impossible de choisir
   if (!pair) return;                 // championnat pas encore chargé
   if (locked){ advance(); return; }
+  if (!votant){ demanderNom(() => vote(w)); return; }   // premier vote : d'abord le pseudo
   locked = true;
   const before = rankMap();
   const [L,R] = pair;
@@ -918,6 +944,67 @@ let tt;
 function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2600); }
 document.addEventListener('click', ev => { const a = ev.target.closest('[data-toast]'); if (a){ ev.preventDefault(); toast(a.dataset.toast); } });
 shareDlg.addEventListener('click', ev => { if (ev.target === shareDlg) shareDlg.close(); });
+
+/* ---------- Le votant, sans inscription (DS-006) ----------
+   Au premier vote, la page demande un pseudo ; le navigateur le garde avec un identifiant tiré au sort,
+   et chaque vote partira avec les deux. Rien ne prouve qui vote : un autre navigateur ou une fenêtre
+   privée repart de zéro, le back-office (DS-009) nettoie les doublons. Mêmes règles que le programme
+   (worker/src/index.js, verifierPseudo et verifierVotant). */
+const CLE_VOTANT = 'racing-club-votant';
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+let votant = lireVotant();         // { id, pseudo } ou null
+
+function lireVotant(){
+  try {
+    const v = JSON.parse(localStorage.getItem(CLE_VOTANT));
+    if (v && UUID.test(v.id) && nettoyerPseudo(v.pseudo)) return { id: v.id, pseudo: nettoyerPseudo(v.pseudo) };
+  } catch { /* stockage absent ou illisible : on redemandera */ }
+  return null;
+}
+function nouvelId(){
+  if (crypto.randomUUID) return crypto.randomUUID();
+  const b = crypto.getRandomValues(new Uint8Array(16));
+  b[6] = b[6] & 0x0f | 0x40; b[8] = b[8] & 0x3f | 0x80;
+  const h = [...b].map(x => x.toString(16).padStart(2, '0')).join('');
+  return `${h.slice(0,8)}-${h.slice(8,12)}-${h.slice(12,16)}-${h.slice(16,20)}-${h.slice(20)}`;
+}
+// Un pseudo : 2 à 24 caractères visibles, espaces resserrés ; null s'il ne convient pas.
+function nettoyerPseudo(p){
+  if (typeof p !== 'string') return null;
+  const s = p.replace(/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/gu, '').replace(/\s+/g, ' ').trim();
+  const n = [...s].length;
+  return n >= 2 && n <= 24 ? s : null;
+}
+function afficherMoi(){
+  $('#moi').hidden = !votant;
+  if (votant) $('#moi b').textContent = votant.pseudo;
+}
+
+let apresNom = null;               // le vote qui attendait le pseudo
+function demanderNom(suite){
+  apresNom = suite || null;
+  $('#nomInput').value = votant ? votant.pseudo : '';
+  $('#nomErr').textContent = '';
+  $('#nomOk').textContent = suite ? 'Voter' : 'Enregistrer';
+  nomDlg.showModal();
+  $('#nomInput').focus();
+}
+$('#nomForm').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const pseudo = nettoyerPseudo($('#nomInput').value);
+  if (!pseudo){ $('#nomErr').textContent = 'Entre 2 et 24 caractères, s\'il te plaît.'; $('#nomInput').focus(); return; }
+  votant = { id: votant ? votant.id : nouvelId(), pseudo };
+  try { localStorage.setItem(CLE_VOTANT, JSON.stringify(votant)); } catch { /* gardé pour cette visite seulement */ }
+  afficherMoi();
+  const suite = apresNom; apresNom = null;
+  nomDlg.close();
+  if (suite) suite();
+});
+$('#nomInput').addEventListener('input', () => { $('#nomErr').textContent = ''; });
+nomDlg.addEventListener('close', () => { apresNom = null; });
+nomDlg.addEventListener('click', ev => { if (ev.target === nomDlg) nomDlg.close(); });
+$('#moiChanger').addEventListener('click', () => demanderNom());
+afficherMoi();
 
 /* ---------- Démarrage : lire le championnat de tous les auditeurs ---------- */
 async function demarrer(){

@@ -1,8 +1,8 @@
 # L-racing-club-podcast · Racing Club Podcast — vrai code
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 11/12/2026 21:47. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 11/12/2026 21:52. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
-_En cours · branche `lot/racing-club-podcast` · 6 ticket(s) ouvert(s) · 14 % fait (2/14 points)_
+_En cours · branche `lot/racing-club-podcast` · 5 ticket(s) ouvert(s) · 23 % fait (3/13 points)_
 
 Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé (PR) → Intégré (merge) → Déployé (déploiement) → Terminé
 
@@ -15,11 +15,7 @@ Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé 
 
 Faire de dartois.studio/racing-club-podcast/ une vraie page, à partir de la maquette retenue (lot Miniatures Racing Club) : votes réels des auditeurs — duels de la journée, podium, prix —, classement du championnat et Racing Awards calculés sur les votes de tous, miniatures et liens d'épisodes réels, plus de « résultats factices ». Le site est statique (GitHub Pages) : où garder les votes de tous les auditeurs est la première décision du lot. Le lot se clôt quand la page en ligne enregistre et affiche les vrais votes.
 
-## Tickets ouverts (6)
-
-- DS-006 · P2 · À faire · L-racing-club-podcast — Demander un nom avant de voter, sans inscription
-
-  Demandé par Guillaume le 11/12 : un nom avant de voter, sans inscription (pas de compte, pas de mot de passe, pas d'e-mail). Principe : au premier vote, la page demande un pseudo ; le navigateur garde ce pseudo et un identifiant tiré au sort, pour ne plus le redemander ; chaque vote part avec les deux. Limites assumées : rien ne prouve qui est la personne, un autre navigateur ou une fenêtre privée donne un nouvel identifiant — le back-office sert à nettoyer ces cas.
+## Tickets ouverts (5)
 
 - DS-007 · P2 · À faire · L-racing-club-podcast — Enregistrer les votes : duels, podium, prix
 
@@ -42,9 +38,10 @@ Faire de dartois.studio/racing-club-podcast/ une vraie page, à partir de la maq
   Retirer de la page les mentions de maquette (« résultats factices », « votes factices », « maquette v3 »), limiter les votes abusifs côté stockage (nombre de votes par identifiant et par période), vérifier la page en ligne sur ordinateur et téléphone.
 
 
-## Livrés (1)
+## Livrés (2)
 
 - DS-005 · Fait — Choisir où garder les votes et le brancher à la page
+- DS-006 · Fait — Demander un nom avant de voter, sans inscription
 
 ## Décisions (3)
 

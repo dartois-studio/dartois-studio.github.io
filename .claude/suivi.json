@@ -85,14 +85,17 @@
       "n": 6,
       "created": "2026-12-11T20:17:31.785Z",
       "title": "Demander un nom avant de voter, sans inscription",
-      "desc": "Demandé par Guillaume le 11/12 : un nom avant de voter, sans inscription (pas de compte, pas de mot de passe, pas d'e-mail). Principe : au premier vote, la page demande un pseudo ; le navigateur garde ce pseudo et un identifiant tiré au sort, pour ne plus le redemander ; chaque vote part avec les deux. Limites assumées : rien ne prouve qui est la personne, un autre navigateur ou une fenêtre privée donne un nouvel identifiant — le back-office sert à nettoyer ces cas.",
+      "desc": "Demandé par Guillaume le 11/12 : un nom avant de voter, sans inscription (pas de compte, pas de mot de passe, pas d'e-mail). Principe : au premier vote, la page demande un pseudo ; le navigateur garde ce pseudo et un identifiant tiré au sort, pour ne plus le redemander ; chaque vote part avec les deux. Limites assumées : rien ne prouve qui est la personne, un autre navigateur ou une fenêtre privée donne un nouvel identifiant — le back-office sert à nettoyer ces cas. Fait le 11/12 : au premier clic de vote, une fenêtre « Ton pseudo » s'ouvre (2 à 24 caractères, espaces resserrés, mêmes règles que le programme des votes) ; le vote attendu compte dès que le pseudo est validé, rien n'est compté si on ferme la fenêtre. Le navigateur garde le pseudo et un identifiant tiré au sort (localStorage, clé racing-club-votant) ; le pseudo est rappelé sous le compteur des duels, avec « changer » (même identifiant, nouveau pseudo). Vérifié sur le serveur d'essai : pseudo trop court refusé, vote compté après validation, pas de nouvelle demande après rechargement, changement de pseudo, fermeture sans vote. Le pseudo et l'identifiant partiront avec les votes à DS-007.",
       "type": "Feature",
       "dom": "",
       "lot": "L-racing-club-podcast",
       "prio": "P2",
-      "stat": "À faire",
+      "stat": "Fait",
+      "codedWith": "Claude Code",
+      "model": "Opus 5.5",
+      "difficulty": "Facile",
       "captures": [],
-      "updated": "2026-12-11T20:17:31.785Z"
+      "updated": "2026-12-11T22:45:00.000Z"
     },
     {
       "n": 7,
