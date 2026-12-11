@@ -154,9 +154,9 @@
       "dom": "",
       "lot": "L-racing-club-podcast",
       "prio": "P2",
-      "stat": "À faire",
+      "stat": "En cours",
       "captures": [],
-      "updated": "2026-12-11T20:17:32.862Z"
+      "updated": "2026-12-11T23:30:00.000Z"
     },
     {
       "n": 11,
@@ -285,6 +285,10 @@
         {
           "date": "2026-12-11",
           "txt": "Le back-office est un programme à part du programme des votes (racing-club-admin, même base D1, DS-009) : Cloudflare Access se pose alors devant toute son adresse workers.dev, sans jamais toucher la page publique ni /api/etat. Le programme vérifie en plus lui-même le jeton signé par Access et refuse tout tant qu'Access n'est pas réglé (ACCESS_EQUIPE, ACCESS_AUD dans wrangler.admin.toml). Choix technique de Claude, dans le cadre de la décision « code reçu par e-mail (Cloudflare Access) »."
+        },
+        {
+          "date": "2026-12-11",
+          "txt": "Les images des miniatures sont rangées dans la base des votes (D1), choisi par Guillaume (DS-010) : le back-office les y envoie, le programme des votes les sert à la page (adresse /img/…, gardée par le navigateur). Rien de nouveau à ouvrir chez Cloudflare ; chaque image affichée compte dans les 100 000 demandes gratuites par jour du programme (environ 2 500 visites, au-dessus des ~800 permises par les votes). Les 36 images actuelles y sont copiées une fois, par l'import groupé du back-office (une instruction SQL est limitée à 100 Ko, trop peu pour une image). Écartés : Cloudflare R2 (activation avec moyen de paiement), envoi au dépôt GitHub (clé d'écriture sur tout le site confiée au back-office), images à la main (Guillaume ne peut pas ajouter seul)."
         }
       ],
       "reprise": {

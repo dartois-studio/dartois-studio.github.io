@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 11/12/2026 22:35:35 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 11/12/2026 22:46:40 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -8,8 +8,8 @@ _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticke
 
 | Statut | P0 | P1 | P2 | P3 | Total |
 |---|---:|---:|---:|---:|---:|
-| À faire | 0 | 0 | 2 | 0 | 2 |
-| En cours | 0 | 0 | 0 | 0 | 0 |
+| À faire | 0 | 0 | 1 | 0 | 1 |
+| En cours | 0 | 0 | 1 | 0 | 1 |
 | En PR | 0 | 0 | 0 | 0 | 0 |
 | Fait | 0 | 0 | 9 | 0 | 9 |
 | Parké | 0 | 0 | 0 | 0 | 0 |
@@ -51,24 +51,18 @@ Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé 
 > 📌 2026-12-11 — Pas d'inscription, choisi par Guillaume : un nom est demandé avant de voter (DS-006), sans compte, mot de passe ni e-mail. Le navigateur garde le pseudo et un identifiant tiré au sort ; rien ne prouve qui vote, un autre navigateur ou une fenêtre privée repart de zéro — le back-office (DS-009) nettoie les doublons.
 > 📌 2026-12-11 — Les votes sont gardés sur Cloudflare (Workers + base D1), choisi par Guillaume, qui a déjà un compte Cloudflare (DS-005) : chaque vote passe par un petit programme en ligne qui vérifie et limite (meilleure protection contre le spam sans inscription), pas de mise en pause, 100 000 lignes écrites gratuites par jour, soit environ 800 visites complètes (mesuré le 11/12 sur la base d'essai : un duel écrit 5 lignes, index compris, une visite complète environ 125 ; l'estimation de départ, 4 000 visites, oubliait les index) ; au-delà, l'offre payante de Cloudflare. Accès réservé au back-office par code reçu par e-mail (Cloudflare Access). Écartés : Supabase (mis en pause après 7 jours sans activité, gênant pour un vote ponctuel), Firebase (20 000 enregistrements par jour, trop juste le jour d'un épisode).
 > 📌 2026-12-11 — Le back-office est un programme à part du programme des votes (racing-club-admin, même base D1, DS-009) : Cloudflare Access se pose alors devant toute son adresse workers.dev, sans jamais toucher la page publique ni /api/etat. Le programme vérifie en plus lui-même le jeton signé par Access et refuse tout tant qu'Access n'est pas réglé (ACCESS_EQUIPE, ACCESS_AUD dans wrangler.admin.toml). Choix technique de Claude, dans le cadre de la décision « code reçu par e-mail (Cloudflare Access) ».
+> 📌 2026-12-11 — Les images des miniatures sont rangées dans la base des votes (D1), choisi par Guillaume (DS-010) : le back-office les y envoie, le programme des votes les sert à la page (adresse /img/…, gardée par le navigateur). Rien de nouveau à ouvrir chez Cloudflare ; chaque image affichée compte dans les 100 000 demandes gratuites par jour du programme (environ 2 500 visites, au-dessus des ~800 permises par les votes). Les 36 images actuelles y sont copiées une fois, par l'import groupé du back-office (une instruction SQL est limitée à 100 Ko, trop peu pour une image). Écartés : Cloudflare R2 (activation avec moyen de paiement), envoi au dépôt GitHub (clé d'écriture sur tout le site confiée au back-office), images à la main (Guillaume ne peut pas ajouter seul).
 - DS-005 · P2 · **Fait** · _Feature_ — Choisir où garder les votes et le brancher à la page · Codé avec **Claude Code** · Modèle **Opus 5.5** · Difficulté **Moyen** · Conseillé **Sonnet 5.5**
 - DS-006 · P2 · **Fait** · _Feature_ — Demander un nom avant de voter, sans inscription · Codé avec **Claude Code** · Modèle **Opus 5.5** · Difficulté **Facile** · Conseillé **Haiku 4.5**
 - DS-007 · P2 · **Fait** · _Feature_ — Enregistrer les votes : duels, podium, prix · Codé avec **Claude Code** · Modèle **Opus 5.5** · Difficulté **Moyen** · Conseillé **Sonnet 5.5**
 - DS-008 · P2 · **Fait** · _Feature_ — Calculer et afficher le vrai classement et les vrais Racing Awards · Codé avec **Claude Code** · Modèle **Opus 5.5** · Difficulté **Moyen** · Conseillé **Sonnet 5.5**
 - DS-009 · P2 · **Fait** · _Feature_ — Back-office : voir qui a voté, supprimer spams et doublons · Codé avec **Claude Code** · Modèle **Opus 5.5** · Difficulté **Moyen** · Conseillé **Sonnet 5.5**
-- DS-010 · P2 · **À faire** · _Feature_ — Back-office : gérer les miniatures et les liens d'épisodes du site
+- DS-010 · P2 · **En cours** · _Feature_ — Back-office : gérer les miniatures et les liens d'épisodes du site
 - DS-011 · P2 · **À faire** · _UI & UX_ — Finitions : retirer les mentions de maquette, limiter les votes abusifs
 
 ## Détail par statut
 
-### À faire (2)
-
-#### DS-010 · Feature · P2 · 
-**Back-office : gérer les miniatures et les liens d'épisodes du site**
-
-Demandé par Guillaume le 11/12 : dans le back-office, choisir les miniatures incluses dans le site, ajouter celle de la semaine, avec son numéro d'épisode et le lien vers l'épisode, en retirer une. Remplace la liste écrite en dur dans la maquette. Images allégées (WebP), comme décidé au lot Miniatures Racing Club.
-
-<sub>créé le 2026-12-11T20:17:32.862Z</sub>
+### À faire (1)
 
 #### DS-011 · UI & UX · P2 · 
 **Finitions : retirer les mentions de maquette, limiter les votes abusifs**
@@ -76,6 +70,15 @@ Demandé par Guillaume le 11/12 : dans le back-office, choisir les miniatures in
 Retirer de la page les mentions de maquette (« résultats factices », « votes factices », « maquette v3 »), limiter les votes abusifs côté stockage (nombre de votes par identifiant et par période), vérifier la page en ligne sur ordinateur et téléphone.
 
 <sub>créé le 2026-12-11T20:17:33.120Z</sub>
+
+### En cours (1)
+
+#### DS-010 · Feature · P2 · 
+**Back-office : gérer les miniatures et les liens d'épisodes du site**
+
+Demandé par Guillaume le 11/12 : dans le back-office, choisir les miniatures incluses dans le site, ajouter celle de la semaine, avec son numéro d'épisode et le lien vers l'épisode, en retirer une. Remplace la liste écrite en dur dans la maquette. Images allégées (WebP), comme décidé au lot Miniatures Racing Club.
+
+<sub>créé le 2026-12-11T20:17:32.862Z · maj 2026-12-11T23:30:00.000Z</sub>
 
 ### Fait (9)
 

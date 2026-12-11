@@ -8,7 +8,8 @@
     "dev": "wrangler dev --port 8787",
     "essai": "node test/essai.mjs",
     "admin:dev": "wrangler dev -c wrangler.admin.toml --port 8788 --var ADMIN_LOCAL:oui",
-    "admin:essai": "node test/admin.mjs"
+    "admin:essai": "node test/admin.mjs",
+    "images:locales": "node test/images-locales.mjs"
   },
   "devDependencies": {
     "wrangler": "^4.172.1"

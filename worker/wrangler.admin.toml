@@ -10,6 +10,11 @@
 #     l'application créée : seule l'adresse e-mail de Guillaume, connexion par code reçu par e-mail.
 #  3. Recopier ici le nom d'équipe Zero Trust (ACCESS_EQUIPE, ce qui précède .cloudflareaccess.com) et
 #     l'« Application Audience (AUD) Tag » de l'application (ACCESS_AUD), puis redéployer (étape 1).
+#  4. Images (DS-010) : appliquer la migration 0003 à la base en ligne
+#     (npx wrangler d1 migrations apply racing-club-votes --remote), redéployer le programme des votes
+#     (il sert /img/…), puis, dans le back-office, onglet Miniatures, « Importer des images… » avec les 36
+#     fichiers Youtube_Thumbnail_EpNN.webp de maquettes/racing-club/miniatures/. À faire AVANT que la page
+#     modifiée arrive sur dartois.studio (intégration dans main) : sans cela, elle n'aurait pas d'images.
 name = "racing-club-admin"
 main = "src/admin.js"
 compatibility_date = "2026-12-01"

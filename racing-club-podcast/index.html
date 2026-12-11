@@ -611,7 +611,6 @@ async function api(chemin, corps){
 }
 
 /* ---------- Les miniatures : celles que le programme déclare actives ---------- */
-const DIR = '../maquettes/racing-club/miniatures/';
 const NEW_MIN = 12;           // la dernière sortie joue en priorité jusqu'à ce nombre de matchs
 const EXPLOIT_GAP = 5;       // places d'écart pour parler d'exploit
 let EP = [];                  // rempli par demarrer(), depuis /api/etat
@@ -649,7 +648,8 @@ const myPrizes = {};   // id de la médaille ou du prix → id de la miniature
 /* ---------- Outils ---------- */
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
-const img = f => DIR + encodeURIComponent(f);
+// Les images sont rangées dans la base des votes (DS-010) et servies par le programme : /img/<nom>.
+const img = f => API + '/img/' + encodeURIComponent(f);
 const byId = id => EP.find(e => e.id === id);
 const pts = e => 3 * e.V + e.N + e.X;
 const pct = e => e.J ? Math.round(100 * e.V / e.J) : 0;

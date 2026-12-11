@@ -109,6 +109,92 @@ verifier('débloquer le spam', (await admin('/api/debloquer', { votant: spam }))
 verifier('… qui peut revoter', (await duel(spam, 'Spam', 'ep11', 'ep13', 'gauche', '203.0.113.1')).status === 200);
 verifier('débloquer un inconnu (404)', (await admin('/api/debloquer', { votant: randomUUID() })).status === 404);
 
+/* ------------------------------------------------------------------ */
+// DS-010 : les miniatures. Une vraie image de la maquette sert d'image envoyée.
+console.log('\nMiniatures');
+const WEBP = readFileSync(new URL('../../maquettes/racing-club/miniatures/Youtube_Thumbnail_Ep41.webp', import.meta.url));
+const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0, 0, 0, 0, 0]);
+async function formulaire(chemin, champs, { origine = ADMIN } = {}) {
+  const fd = new FormData();
+  for (const [k, v] of Object.entries(champs)) Buffer.isBuffer(v) ? fd.append(k, new Blob([v]), 'image.webp') : fd.append(k, v);
+  const h = origine ? { Origin: origine } : {};
+  const r = await fetch(ADMIN + chemin, { method: 'POST', headers: h, body: fd });
+  let data = null; try { data = await r.json(); } catch { /* */ }
+  return { status: r.status, data };
+}
+const viderAjouts = () => sql(`DELETE FROM images WHERE miniature IN (SELECT id FROM miniatures WHERE ep >= 900);
+                               DELETE FROM miniatures WHERE ep >= 900; UPDATE miniatures SET active = 1 WHERE id = 'ep06'`);
+await viderAjouts();
+const minis = async () => (await admin('/api/miniatures')).data;
+const m0 = await minis();
+verifier('la liste des miniatures se lit (36, toutes dans le site)', m0.miniatures.length === 36 && m0.miniatures.every(m => m.active), m0.miniatures.length);
+
+const ajout = c => formulaire('/api/miniature/ajouter', { ep: '901', titre: 'Le grand test', lien: '', image: WEBP, ...c });
+verifier('ajout sans origine refusé (403)', (await formulaire('/api/miniature/ajouter', { ep: '901', titre: 'x', image: WEBP }, { origine: null })).status === 403);
+verifier('ajout depuis un autre site refusé (403)', (await formulaire('/api/miniature/ajouter', { ep: '901', titre: 'x', image: WEBP }, { origine: 'https://pirate.example' })).status === 403);
+verifier('ajout envoyé en JSON refusé (415)', (await admin('/api/miniature/ajouter', { ep: 901 })).status === 415);
+verifier('image PNG refusée (415)', (await ajout({ image: PNG })).status === 415);
+verifier('image manquante (400)', (await formulaire('/api/miniature/ajouter', { ep: '901', titre: 'x' })).status === 400);
+verifier('image trop lourde (413)', (await ajout({ image: Buffer.concat([WEBP, Buffer.alloc(600 * 1024)]) })).status === 413);
+verifier('numéro déjà pris (409)', (await ajout({ ep: '4' })).status === 409);
+verifier('numéro invalide (400)', (await ajout({ ep: '0' })).status === 400 && (await ajout({ ep: 'douze' })).status === 400);
+verifier('titre vide (400)', (await ajout({ titre: '   ' })).status === 400);
+verifier('lien http:// ou javascript: refusé (400)', (await ajout({ lien: 'http://youtu.be/x' })).status === 400 && (await ajout({ lien: 'javascript:alert(1)' })).status === 400);
+verifier('rien d\'ajouté par les refus', (await minis()).miniatures.length === 36);
+
+const a = await ajout({ lien: 'https://www.youtube.com/watch?v=abc' });
+verifier('ajout de l\'épisode 901', a.status === 200 && a.data.id === 'ep901' && /^ep901-[0-9a-f]{8}\.webp$/.test(a.data.image), a);
+const m1 = await minis();
+const neuve = m1.miniatures.find(m => m.id === 'ep901');
+verifier('… en tête de liste, dans le site, avec son lien et son image', m1.miniatures[0].id === 'ep901' && neuve.active && neuve.lien === 'https://www.youtube.com/watch?v=abc' && neuve.image === a.data.image, neuve);
+verifier('… et c\'est la « Nouvelle »', m1.nouvelle === 'ep901', m1.nouvelle);
+const e1 = await etat();
+verifier('la page la reçoit (/api/etat)', e1.miniatures.some(m => m.id === 'ep901' && m.image === a.data.image && m.titre === 'Le grand test'));
+const im = await fetch(VOTES + '/img/' + a.data.image);
+const octets = Buffer.from(await im.arrayBuffer());
+verifier('le programme des votes sert l\'image, à l\'octet près', im.status === 200 && im.headers.get('content-type') === 'image/webp' && octets.equals(WEBP));
+verifier('… gardée un an par le navigateur', /max-age=31536000/.test(im.headers.get('cache-control') || ''));
+verifier('le back-office la sert aussi (vignettes)', (await fetch(ADMIN + '/img/' + a.data.image)).status === 200);
+verifier('nom d\'image inconnu ou bizarre : 404', (await fetch(VOTES + '/img/ep901-00000000.webp')).status === 404 && (await fetch(VOTES + '/img/..%2Fwrangler.toml')).status === 404);
+verifier('deuxième ajout du même numéro refusé (409)', (await ajout({})).status === 409);
+
+const mod = c => admin('/api/miniature/modifier', { id: 'ep901', ...c });
+verifier('changer titre et lien', (await mod({ titre: '  Titre   corrigé ', lien: 'https://open.spotify.com/episode/x' })).status === 200);
+let n = (await minis()).miniatures.find(m => m.id === 'ep901');
+verifier('… titre nettoyé, lien gardé', n.titre === 'Titre corrigé' && n.lien === 'https://open.spotify.com/episode/x', n);
+verifier('effacer le lien', (await mod({ lien: '' })).status === 200 && (await minis()).miniatures.find(m => m.id === 'ep901').lien === null);
+verifier('changer le numéro (901 → 902)', (await mod({ ep: 902 })).status === 200 && (await etat()).miniatures.find(m => m.id === 'ep901').ep === 902);
+verifier('vers un numéro déjà pris (409)', (await mod({ ep: 4 })).status === 409);
+verifier('miniature inconnue (404) ou invalide (400)', (await admin('/api/miniature/modifier', { id: 'ep777', titre: 'x' })).status === 404
+  && (await admin('/api/miniature/modifier', { id: "ep4'; --", titre: 'x' })).status === 400);
+verifier('rien à modifier (400)', (await mod({})).status === 400);
+verifier('active doit être oui ou non (400)', (await mod({ active: 'non' })).status === 400);
+verifier('retirer du site', (await mod({ active: false })).status === 200);
+verifier('… la page ne la reçoit plus', !(await etat()).miniatures.some(m => m.id === 'ep901'));
+verifier('… la « Nouvelle » redevient la précédente', (await minis()).nouvelle !== 'ep901');
+verifier('la remettre', (await mod({ active: true })).status === 200 && (await etat()).miniatures.some(m => m.id === 'ep901'));
+
+const r = await formulaire('/api/miniature/image', { id: 'ep901', image: WEBP });
+verifier('changer l\'image : nom neuf', r.status === 200 && r.data.image !== a.data.image, r);
+verifier('… l\'ancienne est effacée (404)', (await fetch(VOTES + '/img/' + a.data.image)).status === 404);
+verifier('… la nouvelle est servie', (await fetch(VOTES + '/img/' + r.data.image)).status === 200);
+verifier('changer l\'image d\'une inconnue (404)', (await formulaire('/api/miniature/image', { id: 'ep777', image: WEBP })).status === 404);
+
+// Une miniature de départ, sans image dans la base tant que l'import groupé n'est pas fait.
+const sansImage = (await minis()).miniatures.find(m => m.id === 'ep06');
+if (!sansImage.image) {
+  verifier('une miniature de départ est « sans image »', sansImage.image === null);
+  await admin('/api/miniature/modifier', { id: 'ep06', active: false });
+  verifier('sans image, on ne la remet pas dans le site (409)', (await admin('/api/miniature/modifier', { id: 'ep06', active: true })).status === 409);
+}
+await sql(`UPDATE miniatures SET active = 0 WHERE ep < 900 AND id <> 'ep04'`);
+await sql(`UPDATE miniatures SET active = 0 WHERE id = 'ep901'`);
+verifier('jamais moins de 2 miniatures dans le site (409)', (await admin('/api/miniature/modifier', { id: 'ep04', active: false })).status === 409);
+await sql(`UPDATE miniatures SET active = 1`);
+
+await viderAjouts();
+verifier('base d\'essai remise comme avant', (await minis()).miniatures.length === 36);
+
 await viderVotes();
 console.log(`\n${ok} vérifications réussies, ${ko} en échec.`);
 process.exit(ko ? 1 : 0);

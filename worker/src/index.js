@@ -4,12 +4,15 @@
 //   GET  /api/etat   les miniatures, le championnat et les Racing Awards du public
 //   POST /api/duel   { votant, pseudo, gauche, droite, resultat: 'gauche' | 'droite' | 'nul' }
 //   POST /api/prix   { votant, pseudo, choix: { or, argent, bronze, image, drole, seum, titre, ref } }
+//   GET  /img/<nom>  l'image d'une miniature, rangée dans la base (DS-010, src/images.js)
 //
 // Pas d'inscription : le navigateur tire au sort un identifiant (votant) et garde le pseudo.
 // Rien ne prouve qui vote ; les limites ci-dessous freinent les abus, le back-office (DS-009) nettoie.
 // Les règles de points sont celles de la maquette : victoire 3, nul 1, exploit +1.
 
-const NOUVELLE_MIN = 12;        // sous ce nombre de matchs, une miniature n'a pas encore de vrai rang
+import { servirImage } from './images.js';
+
+const NOUVELLE_MIN = 12;       // sous ce nombre de matchs, une miniature n'a pas encore de vrai rang
 const ECART_EXPLOIT = 5;        // places d'écart pour qu'une victoire soit un exploit
 const MEDAILLES = ['or', 'argent', 'bronze'];
 const PRIX = [...MEDAILLES, 'image', 'drole', 'seum', 'titre', 'ref'];
@@ -35,6 +38,10 @@ export default {
       if (url.pathname === '/api/etat' && req.method === 'GET') return json(await etat(env), 200, cors);
       if (url.pathname === '/api/duel' && req.method === 'POST') return json(await duel(req, env), 200, cors);
       if (url.pathname === '/api/prix' && req.method === 'POST') return json(await prix(req, env), 200, cors);
+      if (url.pathname.startsWith('/img/') && req.method === 'GET') {
+        const r = await servirImage(env, url.pathname);
+        if (r) return r;
+      }
       throw new Refus(404, 'introuvable');
     } catch (e) {
       if (e instanceof Refus) return json({ erreur: e.message }, e.status, cors);

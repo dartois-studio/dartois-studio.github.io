@@ -7,6 +7,13 @@
 //   POST /api/supprimer    { votants: [id, …], bloquer: true|false } : retire leurs votes, recalcule
 //   POST /api/debloquer    { votant }
 //
+// DS-010 : les miniatures du site, leurs images (rangées dans la base, décision du 11/12/2026) et liens.
+//   GET  /api/miniatures           toutes, retirées comprises, la plus récente d'abord
+//   POST /api/miniature/ajouter    formulaire : ep, titre, lien, image (WebP) — entre dans le site
+//   POST /api/miniature/modifier   { id, ep?, titre?, lien?, active? } — active: false = retirée du site
+//   POST /api/miniature/image      formulaire : id, image (WebP) — remplace l'image
+//   GET  /img/<nom>                une image, pour les vignettes de cette page
+//
 // Réservé à Guillaume par Cloudflare Access (code reçu par e-mail, décision du 11/12/2026), posé devant
 // TOUTE l'adresse de ce programme. Un programme à part du programme des votes : ainsi la page publique
 // n'est jamais derrière Access. En plus, chaque demande doit porter le jeton signé par Access
@@ -15,8 +22,11 @@
 import PAGE from './admin.html';
 import { recalculer } from './compteurs.js';
 import { verifierJeton } from './acces.js';
+import { servirImage } from './images.js';
 
 const SUPPRESSION_MAX = 100;   // votants retirés en une fois (limite des paramètres d'une requête D1)
+const IMAGE_MAX = 600 * 1024;  // une miniature WebP pèse 50 à 250 Ko ; la base accepte 2 Mo par ligne
+const ACTIVES_MIN = 2;         // en dessous, la page n'a plus de duel à proposer
 
 class Refus extends Error {
   constructor(status, message) { super(message); this.status = status; }
@@ -35,6 +45,14 @@ export default {
       if (url.pathname === '/api/votant' && req.method === 'GET') return json(await votant(env, url.searchParams.get('id')));
       if (url.pathname === '/api/supprimer' && req.method === 'POST') return json(await supprimer(env, await lireCorps(req)));
       if (url.pathname === '/api/debloquer' && req.method === 'POST') return json(await debloquer(env, await lireCorps(req)));
+      if (url.pathname === '/api/miniatures' && req.method === 'GET') return json(await miniatures(env));
+      if (url.pathname === '/api/miniature/ajouter' && req.method === 'POST') return json(await ajouter(env, await lireFormulaire(req)));
+      if (url.pathname === '/api/miniature/modifier' && req.method === 'POST') return json(await modifier(env, await lireCorps(req)));
+      if (url.pathname === '/api/miniature/image' && req.method === 'POST') return json(await remplacerImage(env, await lireFormulaire(req)));
+      if (url.pathname.startsWith('/img/') && req.method === 'GET') {
+        const r = await servirImage(env, url.pathname);
+        if (r) return r;
+      }
       throw new Refus(404, 'introuvable');
     } catch (e) {
       if (e instanceof Refus) return json({ erreur: e.message }, e.status);
@@ -114,6 +132,130 @@ async function debloquer(env, b) {
   return { ok: true };
 }
 
+/* ---------- Les miniatures (DS-010) ---------- */
+
+// image = null quand la base n'a pas encore l'image (les 36 de départ, avant l'import groupé).
+// nouvelle = la dernière ajoutée parmi celles du site : la page la fait jouer en priorité.
+async function miniatures(env) {
+  const { results } = await env.DB.prepare(
+    `SELECT m.id, m.ep, m.titre, m.lien, m.active, m.ajoutee, CASE WHEN i.nom IS NULL THEN NULL ELSE m.image END AS image,
+            COALESCE(s.j, 0) AS matchs
+     FROM miniatures m LEFT JOIN images i ON i.nom = m.image LEFT JOIN scores s ON s.miniature = m.id
+     ORDER BY m.ep DESC`).all();
+  const actives = results.filter(m => m.active);
+  const nouvelle = actives.length ? actives.reduce((a, b) => (b.ajoutee > a.ajoutee ? b : a)).id : null;
+  return { miniatures: results.map(m => ({ ...m, active: !!m.active })), nouvelle };
+}
+
+// La miniature de la semaine : elle entre dans le site tout de suite, et devient la « Nouvelle ».
+async function ajouter(env, f) {
+  const ep = verifierEp(f.get('ep')), titre = verifierTitre(f.get('titre')), lien = verifierLien(f.get('lien'));
+  const donnees = await lireImage(f.get('image'));
+  if (await env.DB.prepare('SELECT 1 FROM miniatures WHERE ep = ?').bind(ep).first()) {
+    throw new Refus(409, `l'épisode ${ep} est déjà dans la liste`);
+  }
+  let id = 'ep' + String(ep).padStart(2, '0');
+  if (await env.DB.prepare('SELECT 1 FROM miniatures WHERE id = ?').bind(id).first()) id += '-' + hasard(3);
+  const nom = `${id}-${hasard(4)}.webp`, maintenant = Math.floor(Date.now() / 1000);
+  await sansDoublon(ep, env.DB.batch([
+    env.DB.prepare(`INSERT INTO miniatures (id, ep, titre, image, lien, active, ajoutee) VALUES (?, ?, ?, ?, ?, 1, ?)`)
+      .bind(id, ep, titre, nom, lien, maintenant),
+    env.DB.prepare('INSERT INTO images (nom, miniature, donnees, cree) VALUES (?, ?, ?, ?)').bind(nom, id, donnees, maintenant),
+  ]));
+  return { ok: true, id, image: nom };
+}
+
+// Numéro, titre, lien, et « dans le site / retirée ». Retirer garde ses votes : la remettre les retrouve.
+async function modifier(env, b) {
+  const id = verifierId(b.id);
+  const m = await env.DB.prepare(
+    `SELECT m.active, (i.nom IS NOT NULL) AS aImage FROM miniatures m LEFT JOIN images i ON i.nom = m.image WHERE m.id = ?`)
+    .bind(id).first();
+  if (!m) throw new Refus(404, 'miniature inconnue');
+  const champs = {};
+  if (b.ep !== undefined) champs.ep = verifierEp(b.ep);
+  if (b.titre !== undefined) champs.titre = verifierTitre(b.titre);
+  if (b.lien !== undefined) champs.lien = verifierLien(b.lien);
+  if (b.active !== undefined) {
+    if (typeof b.active !== 'boolean') throw new Refus(400, 'active : oui ou non');
+    champs.active = b.active ? 1 : 0;
+    if (b.active && !m.aImage) throw new Refus(409, 'pas encore d\'image : en envoyer une avant de la remettre dans le site');
+    if (!b.active && m.active) {
+      const { n } = await env.DB.prepare('SELECT COUNT(*) AS n FROM miniatures WHERE active = 1').first();
+      if (n - 1 < ACTIVES_MIN) throw new Refus(409, `il faut au moins ${ACTIVES_MIN} miniatures dans le site`);
+    }
+  }
+  const cles = Object.keys(champs);
+  if (!cles.length) throw new Refus(400, 'rien à modifier');
+  if (champs.ep !== undefined && await env.DB.prepare('SELECT 1 FROM miniatures WHERE ep = ? AND id <> ?').bind(champs.ep, id).first()) {
+    throw new Refus(409, `l'épisode ${champs.ep} est déjà dans la liste`);
+  }
+  await sansDoublon(champs.ep, env.DB.prepare(`UPDATE miniatures SET ${cles.map(k => k + ' = ?').join(', ')} WHERE id = ?`)
+    .bind(...cles.map(k => champs[k]), id).run());
+  return { ok: true };
+}
+
+// Une image neuve sous un nom neuf ; l'ancienne est effacée de la base dans le même lot.
+async function remplacerImage(env, f) {
+  const id = verifierId(f.get('id'));
+  const donnees = await lireImage(f.get('image'));
+  const m = await env.DB.prepare('SELECT image FROM miniatures WHERE id = ?').bind(id).first();
+  if (!m) throw new Refus(404, 'miniature inconnue');
+  const nom = `${id}-${hasard(4)}.webp`;
+  await env.DB.batch([
+    env.DB.prepare('INSERT INTO images (nom, miniature, donnees, cree) VALUES (?, ?, ?, ?)').bind(nom, id, donnees, Math.floor(Date.now() / 1000)),
+    env.DB.prepare('UPDATE miniatures SET image = ? WHERE id = ?').bind(nom, id),
+    env.DB.prepare('DELETE FROM images WHERE nom = ?').bind(m.image),
+  ]);
+  return { ok: true, image: nom };
+}
+
+function verifierId(v) {
+  if (typeof v !== 'string' || !/^ep[0-9]{1,3}(-[0-9a-f]{6})?$/.test(v)) throw new Refus(400, 'miniature invalide');
+  return v;
+}
+function verifierEp(v) {
+  const n = typeof v === 'string' && /^\s*\d+\s*$/.test(v) ? Number(v) : v;
+  if (!Number.isInteger(n) || n < 1 || n > 999) throw new Refus(400, 'numéro d\'épisode : un nombre de 1 à 999');
+  return n;
+}
+function verifierTitre(v) {
+  const t = typeof v === 'string' ? v.replace(/\s+/g, ' ').trim() : '';
+  if (!t || t.length > 80 || /[\u0000-\u001f\u007f]/.test(t)) throw new Refus(400, 'titre : de 1 à 80 caractères');
+  return t;
+}
+// Vide = pas de lien. Sinon une adresse https:// complète (YouTube, Spotify…).
+function verifierLien(v) {
+  if (v === null || v === undefined || (typeof v === 'string' && !v.trim())) return null;
+  let u;
+  try { u = new URL(String(v).trim()); } catch { throw new Refus(400, 'lien : une adresse commençant par https://'); }
+  if (u.protocol !== 'https:' || u.href.length > 300) throw new Refus(400, 'lien : une adresse commençant par https://');
+  return u.href;
+}
+
+// Une image WebP, reconnue à ses premiers octets (RIFF....WEBP), pas au nom de fichier.
+async function lireImage(f) {
+  if (!f || typeof f === 'string' || typeof f.arrayBuffer !== 'function') throw new Refus(400, 'image manquante');
+  if (f.size > IMAGE_MAX) throw new Refus(413, `image trop lourde (${Math.round(IMAGE_MAX / 1024)} Ko au plus)`);
+  const o = new Uint8Array(await f.arrayBuffer());
+  const txt = (a, b) => String.fromCharCode(...o.subarray(a, b));
+  if (o.length < 16 || txt(0, 4) !== 'RIFF' || txt(8, 12) !== 'WEBP') throw new Refus(415, 'image WebP attendue');
+  return o;
+}
+
+// Deux envois au même moment peuvent passer la vérification du numéro : la base tranche (ep est UNIQUE).
+async function sansDoublon(ep, promesse) {
+  try { return await promesse; }
+  catch (e) {
+    if (/UNIQUE/i.test(String(e && e.message))) throw new Refus(409, `l'épisode ${ep} est déjà dans la liste`);
+    throw e;
+  }
+}
+
+function hasard(octets) {
+  return [...crypto.getRandomValues(new Uint8Array(octets))].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
 /* ---------- Accès réservé ---------- */
 
 // Essai sur l'ordinateur : « npm run admin:dev » passe ADMIN_LOCAL=oui, et l'adresse est alors locale.
@@ -160,6 +302,12 @@ async function lireCorps(req) {
     if (b && typeof b === 'object' && !Array.isArray(b)) return b;
   } catch { /* plus bas */ }
   throw new Refus(400, 'demande illisible');
+}
+
+async function lireFormulaire(req) {
+  if (!/^multipart\/form-data\b/.test(req.headers.get('Content-Type') || '')) throw new Refus(415, 'formulaire attendu');
+  if (Number(req.headers.get('Content-Length') || 0) > IMAGE_MAX + 20000) throw new Refus(413, 'demande trop longue');
+  try { return await req.formData(); } catch { throw new Refus(400, 'formulaire illisible'); }
 }
 
 function json(data, status = 200) {
