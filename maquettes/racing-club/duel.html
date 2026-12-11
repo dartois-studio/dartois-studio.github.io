@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette v3 — Le championnat des miniatures · Le Racing Club</title>
+<link rel="icon" href="logos/fav_blason_colors_round.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Permanent+Marker&family=Plus+Jakarta+Sans:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Palette : « RC LENS - Colors.html » — Domicile (la même que v2.html) */
+:root{
+  --ink:#101010; --ink2:#1b1817; --ink3:#26211f; --line:#38302c;
+  --cream:#f7f1e6; --mute:#a99f96;
+  --gold:#F6D40C; --gold-d:#b59b00;
+  --red:#A71B1C; --red-hi:#d9262a;
+  --silver:#B1C1C1; --green:#007448; --up:#36d27a;
+  --display:'Bowlby One',Impact,sans-serif;
+  --text:'Plus Jakarta Sans',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --marker:'Permanent Marker',cursive;
+  --pad:clamp(16px,4vw,48px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--cream);font-family:var(--text);overflow-x:hidden;
+  background-image:radial-gradient(60vw 45vw at 95% -10%,rgba(167,27,28,.45),transparent 70%),
+                   radial-gradient(45vw 40vw at -10% 30%,rgba(246,212,12,.08),transparent 70%)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.09;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+img{display:block}
+a{color:inherit}
+[hidden]{display:none!important}
+kbd{font:700 11px var(--mono);border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 6px;color:var(--cream);background:var(--ink2)}
+
+/* ---------- En-tête ---------- */
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:10px var(--pad);
+  background:rgba(16,16,16,.8);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:46px;height:46px;transition:transform .6s}
+.brand:hover img{transform:rotate(-360deg)}
+.brand span{font:15px/1.05 var(--display);text-transform:uppercase}
+.brand small{display:block;font:600 12px var(--text);color:var(--mute);text-transform:none}
+nav.links{margin-left:auto;display:flex;gap:4px}
+nav.links a{text-decoration:none;font-weight:800;font-size:14px;padding:9px 14px;border-radius:999px;color:var(--mute);transition:color .2s,background .2s}
+nav.links a:hover{color:var(--cream);background:var(--ink3)}
+.sub{padding:10px 18px;border-radius:999px;background:var(--red-hi);font-weight:800;font-size:14px;white-space:nowrap;text-decoration:none}
+@media (max-width:820px){nav.links{display:none}.sub{margin-left:auto}}
+
+/* ---------- Boutons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;border-radius:999px;font-weight:800;font-size:16px;transition:transform .15s,opacity .2s;text-decoration:none}
+.btn:hover{transform:translateY(-2px)}
+.btn.gold{background:var(--gold);color:var(--ink);box-shadow:0 5px 0 var(--gold-d)}
+.btn.line{border:1px solid var(--line);background:var(--ink3)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.tag-maquette{font-size:12px;color:var(--ink);background:var(--silver);padding:3px 8px;border-radius:6px;font-weight:800}
+
+/* ---------- 1. Le duel ---------- */
+#jouer{padding:clamp(22px,3.5vw,40px) var(--pad) 48px;scroll-margin-top:70px}
+.kicker{margin:0 0 8px;font:700 13px var(--mono);color:var(--gold);text-transform:uppercase;letter-spacing:.08em}
+.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.intro h1{margin:0;font:clamp(34px,5vw,72px)/.92 var(--display);text-transform:uppercase}
+.intro h1 em{font-style:normal;color:var(--gold)}
+.intro p{margin:10px 0 0;color:var(--mute);font-size:clamp(15px,1.4vw,18px);max-width:600px}
+.intro p b{color:var(--cream)}
+.count{display:flex;flex-direction:column;align-items:flex-end;gap:8px;font:700 14px var(--mono)}
+.count strong{font:clamp(22px,2.4vw,30px) var(--display);color:var(--gold)}
+.dots{display:flex;gap:5px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--ink3);border:1px solid var(--line);transition:background .3s}
+.dots i.done{background:var(--gold);border-color:var(--gold)}
+.dots i.cur{border-color:var(--gold);box-shadow:0 0 0 3px rgba(246,212,12,.25)}
+
+.arena{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(12px,2vw,26px);align-items:center;margin-top:26px}
+.side{display:flex;flex-direction:column;gap:10px;text-align:left}
+.pic{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/9;background:var(--ink3);border:3px solid var(--line);
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.9);transition:transform .2s,border-color .2s,opacity .35s,filter .35s,box-shadow .3s}
+.pic img{width:100%;height:100%;object-fit:cover}
+.side:hover .pic{border-color:var(--gold);transform:translateY(-4px)}
+.side .lab{display:flex;align-items:center;gap:10px;font:clamp(16px,1.6vw,20px) var(--display);text-transform:uppercase;padding:0 4px}
+.side .lab kbd{margin-left:auto}
+.arena.in .pic img{animation:inPic .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes inPic{from{opacity:0;transform:scale(.96)}}
+.badge-new{position:absolute;left:12px;top:12px;font:800 11px var(--text);text-transform:uppercase;letter-spacing:.05em;padding:5px 9px;border-radius:6px;background:var(--green);color:#fff}
+.rk{position:absolute;right:12px;top:12px;font:700 14px var(--mono);background:rgba(16,16,16,.85);padding:6px 10px;border-radius:8px;animation:pop .4s cubic-bezier(.2,.8,.2,1.6)}
+.rk .up{color:var(--up)} .rk .dn{color:var(--red-hi)} .rk .eq{color:var(--mute)}
+.stamp{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.stamp b{font:clamp(18px,2.2vw,28px) var(--display);text-transform:uppercase;background:var(--gold);color:var(--ink);padding:8px 18px;border-radius:12px;box-shadow:0 5px 0 var(--gold-d);animation:pop .45s cubic-bezier(.2,.8,.2,1.6)}
+.stamp.nul b{background:var(--silver);box-shadow:0 5px 0 #7d8c8c}
+.side.win .pic{border-color:var(--gold);box-shadow:0 0 0 6px rgba(246,212,12,.25),0 30px 60px -30px rgba(0,0,0,.9)}
+.side.lose .pic{opacity:.35;filter:grayscale(.85)}
+.side.draw .pic{border-color:var(--silver)}
+.arena.locked .side{cursor:default}
+.arena.locked .side:hover .pic{transform:none}
+.arena.locked .side.lose:hover .pic,.arena.locked .side.draw:hover .pic{border-color:var(--line)}
+.arena.locked .side.draw:hover .pic{border-color:var(--silver)}
+.vs{display:flex;flex-direction:column;align-items:center;gap:14px}
+.vs span{font:clamp(28px,3vw,44px) var(--display);color:var(--gold)}
+.nul{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 14px;border-radius:16px;border:1px dashed var(--line);background:var(--ink2);
+  font-weight:800;font-size:13px;line-height:1.15;text-align:center;max-width:130px;transition:border-color .2s}
+.nul:hover{border-color:var(--cream)}
+.nul i{font-style:normal;font-size:22px}
+/* Téléphone : les deux miniatures l'une sous l'autre, et toutes deux visibles sans faire défiler */
+@media (max-width:760px){
+  #stDuel .kicker,.intro p,.vs span,.side .lab,.hint{display:none}
+  .intro h1{font-size:26px}
+  .count{flex-direction:row;align-items:center}
+  .arena{grid-template-columns:1fr;gap:8px;margin-top:14px}
+  .vs{flex-direction:row;justify-content:center}
+  .nul{flex-direction:row;max-width:none;padding:8px 14px}
+  .nul kbd{display:none}
+  .ticker{margin-top:10px}
+}
+.ticker{min-height:30px;margin-top:18px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.ticker span{font:700 13px var(--mono);padding:6px 12px;border-radius:999px;background:var(--ink2);border:1px solid var(--line);animation:pop .4s cubic-bezier(.2,.8,.2,1.6)}
+.ticker span b{color:var(--up)} .ticker span b.dn{color:var(--red-hi)}
+.hint{margin-top:6px;color:var(--mute);font-size:13px;text-align:center}
+@keyframes pop{50%{transform:scale(1.2)}}
+
+/* l'exploit */
+.exploit{position:fixed;left:50%;top:42%;z-index:70;pointer-events:none;text-align:center;transform:translate(-50%,-50%);animation:boom 1.7s cubic-bezier(.2,.8,.2,1) forwards}
+.exploit b{display:block;font:clamp(44px,7vw,96px)/1 var(--marker);color:var(--gold);-webkit-text-stroke:3px var(--ink);paint-order:stroke;transform:rotate(-6deg);text-shadow:0 10px 30px rgba(0,0,0,.6)}
+.exploit small{display:inline-block;margin-top:10px;font:800 16px var(--text);background:var(--red);color:var(--gold);padding:6px 14px;border-radius:999px}
+@keyframes boom{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}30%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-60%) scale(1)}}
+
+/* ---------- Bilan des 10 duels ---------- */
+.done h2,.prix h2{margin:0;font:clamp(30px,4.4vw,60px)/.92 var(--display);text-transform:uppercase}
+.done h2 em,.prix h2 em{font-style:normal;color:var(--gold)}
+.done > p,.prix > p{margin:10px 0 0;color:var(--mute);font-size:clamp(15px,1.4vw,18px);max-width:640px}
+.done > p b,.prix > p b{color:var(--cream)}
+.done-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;margin-top:26px;align-items:start}
+@media (max-width:900px){.done-grid{grid-template-columns:1fr}}
+.sub-h{margin:0 0 12px;font:700 13px var(--mono);color:var(--gold);text-transform:uppercase;letter-spacing:.08em}
+.recap{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.rc{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--ink2);border:1px solid var(--line);border-radius:12px;padding:5px}
+.rc img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+.rc img.l{opacity:.28;filter:grayscale(1)}
+.rc em{position:absolute;right:-6px;top:-8px;font-style:normal;font-size:12px;font-weight:800;background:var(--gold);color:var(--ink);padding:2px 7px;border-radius:999px}
+.rc em.n{background:var(--silver)}
+.moves{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.moves li{display:grid;grid-template-columns:70px 1fr auto;gap:12px;align-items:center;padding:6px 12px 6px 6px;border-radius:12px;background:var(--ink2);border:1px solid var(--line)}
+.moves img{width:70px;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+.moves b{font-weight:800}
+.moves span{font:700 14px var(--mono);color:var(--up)} .moves span.dn{color:var(--red-hi)}
+.moves .none{grid-template-columns:1fr;color:var(--mute);font-size:14px;padding:12px}
+.goatline{margin-top:14px;display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;background:var(--gold);color:var(--ink)}
+.goatline img{width:84px;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+.goatline b{display:block;font:16px/1 var(--display);text-transform:uppercase;color:var(--red)}
+.goatline small{font-weight:700;font-size:13px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+
+/* ---------- Tes prix ---------- */
+.prizes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+@media (max-width:900px){.prizes{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.prizes{grid-template-columns:1fr}}
+.prize{position:relative;text-align:left;border-radius:18px;padding:12px;background:var(--ink2);border:2px dashed var(--line);transition:transform .15s,border-color .2s}
+.prize:hover{transform:translateY(-3px);border-color:var(--gold)}
+.prize.on{border-style:solid;border-color:var(--gold)}
+.prize.goat{background:linear-gradient(var(--ink2),var(--ink2)) padding-box,linear-gradient(135deg,var(--gold),var(--red-hi)) border-box;border:2px solid transparent}
+.prize .pc{display:flex;align-items:center;gap:8px;font:15px/1.05 var(--display);text-transform:uppercase}
+.prize .pc i{font-style:normal;font-size:24px}
+.prize .ps{display:block;font:600 12px var(--text);color:var(--mute);margin-top:3px;min-height:15px}
+.prize .pimg{margin-top:10px;aspect-ratio:16/9;border-radius:10px;background:var(--ink3);display:grid;place-items:center;overflow:hidden;color:var(--mute);font-weight:800;font-size:14px}
+.prize .pimg img{width:100%;height:100%;object-fit:cover}
+.prize .pt{display:block;margin-top:8px;font-weight:800;font-size:14px;min-height:18px}
+.prize.flash{animation:flash 1s}
+@keyframes flash{0%{box-shadow:0 0 0 8px rgba(246,212,12,.35)}}
+
+/* ---------- 2. Classement général ---------- */
+section.block{padding:56px var(--pad);scroll-margin-top:70px;border-top:1px solid var(--line)}
+.h2{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:0 0 26px}
+.h2 h2{margin:0;font:clamp(30px,4.2vw,54px)/.95 var(--display);text-transform:uppercase}
+.h2 .note{color:var(--mute);font-size:14px}
+.live{display:inline-flex;align-items:center;gap:6px;font:700 12px var(--mono);color:var(--red-hi);text-transform:uppercase}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red-hi);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.2}}
+.ranking{display:grid;grid-template-columns:1fr 1.5fr;gap:32px;align-items:start}
+.ranking > *,.done-grid > *{min-width:0}   /* sinon le tableau élargit la page sur téléphone */
+@media (max-width:1050px){.ranking{grid-template-columns:1fr}}
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:12px;position:sticky;top:90px}
+@media (max-width:1050px){.podium{position:static}}
+.pod{text-align:center}
+.pod .tile{border-radius:14px;padding:6px;background:var(--ink2);border:2px solid var(--line);margin-bottom:-4px}
+.pod.p1 .tile{border-color:var(--gold)}
+.pod .tile img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:9px}
+.pod .tile span{display:block;font:13px/1.1 var(--display);text-transform:uppercase;margin:8px 2px 4px}
+.pod .tile em{font:700 12px var(--mono);font-style:normal;color:var(--mute)}
+.pod .step{border-radius:12px 12px 0 0;display:grid;place-items:center;font:clamp(30px,4vw,56px)/1 var(--display)}
+.p1 .step{height:120px;background:var(--gold);color:var(--red)}
+.p2 .step{height:84px;background:var(--silver);color:var(--ink)}
+.p3 .step{height:58px;background:var(--red);color:var(--gold)}
+.p1 .goat{display:inline-block;margin-bottom:8px;font:800 12px var(--text);text-transform:uppercase;letter-spacing:.06em;background:var(--red);color:var(--gold);padding:4px 10px;border-radius:999px}
+.tbl-wrap{overflow-x:auto}
+table.champ{width:100%;border-collapse:separate;border-spacing:0 5px;font-size:14px}
+.champ th{font:700 11px var(--mono);color:var(--mute);text-transform:uppercase;text-align:right;padding:0 8px 2px;white-space:nowrap}
+.champ th.l{text-align:left}
+.champ td{background:var(--ink2);border-block:1px solid var(--line);padding:5px 8px;text-align:right;font:700 14px var(--mono);white-space:nowrap}
+.champ td:first-child{border-left:1px solid var(--line);border-radius:10px 0 0 10px;text-align:center;font:18px var(--display);color:var(--mute);width:44px}
+.champ td:last-child{border-right:1px solid var(--line);border-radius:0 10px 10px 0}
+.champ td.m{text-align:left;font:800 14px var(--text);width:100%}
+.champ td.m div{display:flex;align-items:center;gap:10px}
+.champ td.m img{width:64px;aspect-ratio:16/9;object-fit:cover;border-radius:5px}
+.champ td.m small{font:800 10px var(--text);text-transform:uppercase;padding:2px 6px;border-radius:5px;background:var(--green);color:#fff}
+.champ td.pts{color:var(--gold)}
+.champ td.mv{width:52px;font-size:12px}
+.champ td.mv .up{color:var(--up)} .champ td.mv .dn{color:var(--red-hi)}
+.champ tr.top td:first-child{color:var(--gold)}
+.champ tr.me td{background:#2b2512}
+.champ tr.flash td{animation:rowflash 1.2s}
+@keyframes rowflash{0%{background:rgba(246,212,12,.35)}}
+.legend{margin-top:10px;color:var(--mute);font-size:13px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;background:#2b2512;border:1px solid var(--line);vertical-align:-1px;margin-right:4px}
+.more{margin-top:10px;font-weight:800;color:var(--gold);padding:6px 0}
+
+/* ---------- 3. Racing Awards du public ---------- */
+.awards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:900px){.awards{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.awards{grid-template-columns:1fr}}
+.award{position:relative;border-radius:18px;padding:14px;background:var(--ink2);border:2px solid var(--line)}
+.award.goat{background:linear-gradient(var(--ink2),var(--ink2)) padding-box,linear-gradient(135deg,var(--gold),var(--red-hi)) border-box;border:2px solid transparent}
+.award .aw-cat{display:flex;align-items:center;gap:8px;font:16px var(--display);text-transform:uppercase}
+.award .aw-cat i{font-style:normal;font-size:22px}
+.award .aw-img{position:relative;margin:12px 0 10px}
+.award .aw-img img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
+.award .aw-img::after{content:"🏆";position:absolute;right:-8px;top:-10px;width:40px;height:40px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-size:20px;box-shadow:0 0 0 3px var(--ink)}
+.award.goat .aw-img::after{content:"🐐"}
+.award .aw-t{font-weight:800}
+.award .aw-v{font:700 12px var(--mono);color:var(--mute)}
+.award .aw-me{display:inline-block;margin-top:6px;font:800 11px var(--text);text-transform:uppercase;background:var(--gold);color:var(--ink);padding:3px 8px;border-radius:6px}
+
+/* ---------- Pied ---------- */
+.next-ep{display:flex;align-items:center;gap:28px;flex-wrap:wrap;padding:36px var(--pad);background:var(--red);border-block:4px solid var(--gold)}
+.next-ep img{width:110px;animation:spin 30s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.next-ep h2{margin:0;font:clamp(24px,3vw,40px)/1 var(--display);text-transform:uppercase;color:var(--gold);flex:1;min-width:260px}
+.next-ep h2 small{display:block;font:600 16px var(--text);color:var(--cream);text-transform:none;margin-top:8px}
+footer{padding:36px var(--pad);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--mute);font-size:14px}
+footer img{height:44px}
+footer a{color:var(--gold);font-weight:800}
+
+/* ---------- Fenêtres ---------- */
+dialog{border:0;padding:0;background:transparent;color:var(--cream);max-width:min(1000px,94vw);width:100%}
+dialog::backdrop{background:rgba(8,6,6,.85);backdrop-filter:blur(6px)}
+.close{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;background:var(--ink3);font-size:20px;z-index:2}
+.picker{background:var(--ink2);border:1px solid var(--line);border-radius:24px;padding:24px;position:relative;max-height:calc(100dvh - 40px);overflow:auto}
+.picker h3{margin:0 0 4px;font:clamp(24px,3vw,38px)/1 var(--display);text-transform:uppercase;padding-right:50px}
+.picker > p{margin:0 0 18px;color:var(--mute)}
+.pk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+.pk{position:relative;border-radius:10px;overflow:hidden;border:3px solid transparent;transition:transform .15s,border-color .15s}
+.pk:hover{transform:translateY(-3px);border-color:var(--gold)}
+.pk.sel{border-color:var(--gold);box-shadow:0 0 0 4px rgba(246,212,12,.3)}
+.pk img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.pk span{position:absolute;left:4px;bottom:4px;font:700 11px var(--mono);background:rgba(16,16,16,.8);padding:2px 6px;border-radius:5px}
+.pk-acts{display:flex;gap:10px;flex-wrap:wrap}
+
+.share{background:var(--ink2);border:1px solid var(--line);border-radius:24px;padding:26px;display:grid;grid-template-columns:1fr 280px;gap:30px;align-items:center;position:relative;max-width:820px;margin:auto}
+@media (max-width:760px){.share{grid-template-columns:1fr}}
+.share h3{margin:0 0 8px;font:clamp(28px,3.4vw,44px)/.95 var(--display);text-transform:uppercase}
+.share p{color:var(--mute);margin:0 0 20px}
+.share .acts{display:flex;flex-direction:column;gap:10px}
+.share .acts .btn{padding:13px 18px;font-size:15px}
+/* Aperçu de l'image story 1080×1920 : tout est en cqw (1 % de sa largeur), elle se réduit d'un bloc
+   et ne dépasse jamais la hauteur de la fenêtre (leçon de DS-003). */
+.story{container-type:inline-size;width:min(100%,280px,calc((100dvh - 110px) * 9 / 16));aspect-ratio:9/16;margin:0 auto;border-radius:20px;
+  background:var(--red);box-shadow:0 30px 60px -20px rgba(0,0,0,.8);overflow:hidden}
+.story .si{height:100%;padding:6.4cqw 5.7cqw;display:flex;flex-direction:column;gap:3.6cqw}
+.story .sl{width:16cqw;align-self:center}
+.story .st{font:8.6cqw/.9 var(--display);color:var(--gold);text-align:center;text-transform:uppercase}
+.story .st em{display:inline-block;font:6.4cqw var(--marker);color:var(--ink);background:var(--gold);padding:0 2.9cqw;transform:rotate(-3deg);margin-top:2.1cqw;text-transform:none}
+.story .sg{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5cqw}
+.story .sg div{background:rgba(0,0,0,.25);border-radius:2.5cqw;padding:1.6cqw}
+.story .sg img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:1.4cqw}
+.story .sg span{display:block;margin-top:1.2cqw;font:2.9cqw/1.05 var(--display);text-transform:uppercase;color:var(--gold)}
+.story .sg div.big{grid-column:1/-1;display:grid;grid-template-columns:58% 1fr;gap:3cqw;align-items:center;background:var(--gold)}
+.story .sg div.big span{margin:0;font-size:5cqw;color:var(--red)}
+.story .sg div.big small{display:block;margin-top:1.5cqw;font:700 3.3cqw var(--mono);color:var(--ink);text-transform:none}
+.story .sc{font:700 3.3cqw var(--mono);color:var(--cream);text-align:center;opacity:.85}
+.story .url{margin-top:auto;font:700 3.9cqw var(--mono);background:var(--gold);color:var(--ink);padding:2.5cqw 3.6cqw;border-radius:2.9cqw;text-align:center}
+
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,140px);background:var(--gold);color:var(--ink);font-weight:800;padding:14px 22px;border-radius:999px;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1.3);z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:90vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="#jouer"><img src="logos/logo_LRC_yellow.svg" alt="Le Racing Club"><span>Le Racing Club<small>Le championnat des miniatures</small></span></a>
+  <nav class="links">
+    <a href="#jouer">Jouer</a>
+    <a href="#classement">Classement</a>
+    <a href="#awards">Racing Awards</a>
+  </nav>
+  <a class="sub" href="#" data-toast="Maquette : ouvre la chaîne YouTube avec la fenêtre d'abonnement">S'abonner ▶</a>
+</header>
+
+<!-- ================= 1. JOUER : duel → bilan → tes prix ================= -->
+<section id="jouer">
+
+  <!-- 1a. Le duel court -->
+  <div id="stDuel">
+    <div class="intro">
+      <div>
+        <p class="kicker">Le championnat des miniatures · <span id="nbAll">36</span> miniatures</p>
+        <h1>Laquelle est <em>la meilleure</em> ?</h1>
+        <p><b>10 duels, deux miniatures à chaque fois.</b> Tes choix s'ajoutent à ceux de tous les auditeurs : c'est ça qui fait le classement… et le GOAT.</p>
+      </div>
+      <div class="count"><span>Duel <strong id="duelN">1</strong> / 10</span><div class="dots" id="dots"></div></div>
+    </div>
+
+    <div class="arena" id="arena">
+      <button class="side" id="sideL" data-w="0"><div class="pic"><img alt=""></div><div class="lab"><span></span><kbd>←</kbd></div></button>
+      <div class="vs">
+        <span>VS</span>
+        <button class="nul" id="nul"><i>🤷</i>Impossible de choisir<kbd>↓</kbd></button>
+      </div>
+      <button class="side" id="sideR" data-w="1"><div class="pic"><img alt=""></div><div class="lab"><span></span><kbd>→</kbd></div></button>
+    </div>
+    <div class="ticker" id="ticker"></div>
+    <div class="hint">Clique la miniature que tu préfères. Au clavier : <kbd>←</kbd> <kbd>→</kbd>, et <kbd>↓</kbd> si tu ne peux pas choisir.</div>
+  </div>
+
+  <!-- 1b. Le bilan des 10 duels -->
+  <div class="done" id="stDone" hidden>
+    <p class="kicker">Duels joués : <span id="doneTotal">10</span></p>
+    <h2>Ton championnat <em>est joué</em></h2>
+    <p>Tes 10 choix sont comptés dans le classement général. <b>Et maintenant, à toi de remettre tes prix.</b></p>
+    <div class="done-grid">
+      <div>
+        <h3 class="sub-h">Tes 10 duels</h3>
+        <div class="recap" id="recap"></div>
+      </div>
+      <div>
+        <h3 class="sub-h">Ce que tes votes ont fait bouger</h3>
+        <ul class="moves" id="moves"></ul>
+        <div class="goatline" id="goatline"></div>
+      </div>
+    </div>
+    <div class="cta">
+      <button class="btn gold" id="toPrix">🏆 Remettre mes prix →</button>
+      <button class="btn line" data-again>Encore 10 duels</button>
+      <a class="btn line" href="#classement">Voir tout le classement</a>
+    </div>
+  </div>
+
+  <!-- 1c. Tes prix (idée de Guillaume, 11/12) -->
+  <div class="prix" id="stPrix" hidden>
+    <p class="kicker">Tes Racing Awards · pour le plaisir</p>
+    <h2>Et toi, <em>tu donnes quels prix ?</em></h2>
+    <p>Une miniature par prix, <b>autant de prix que tu veux</b> — la même peut en gagner plusieurs. Tes prix ne changent pas le classement : ils font <b>ton image à partager</b>.</p>
+    <div class="prizes" id="prizes"></div>
+    <div class="cta">
+      <button class="btn gold" id="shareBtn" disabled>Partager mes prix</button>
+      <button class="btn line" data-again>Encore 10 duels</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2. CLASSEMENT GÉNÉRAL ================= -->
+<section class="block" id="classement">
+  <div class="h2"><h2>Le classement général</h2><span class="live">En direct</span>
+    <span class="note">Les duels de tous les auditeurs additionnés · victoire 3 pts, nul 1, ⚡ exploit +1 · <span class="tag-maquette">résultats factices</span></span></div>
+  <div class="ranking">
+    <div class="podium" id="podium"></div>
+    <div>
+      <div class="tbl-wrap"><table class="champ">
+        <thead><tr><th>Rg</th><th></th><th class="l">Miniature</th><th title="Joués">J</th><th title="Victoires">V</th><th title="Nuls">N</th><th title="Défaites">D</th><th title="Victoires / joués">%</th><th>Pts</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table></div>
+      <div class="legend"><i></i>les miniatures de tes duels · ▲▼ = places gagnées ou perdues depuis ton arrivée</div>
+      <button class="more" id="more"></button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. RACING AWARDS DU PUBLIC ================= -->
+<section class="block" id="awards">
+  <div class="h2"><h2>Les Racing Awards du public</h2>
+    <span class="note">Les prix de tous les auditeurs additionnés · à part du championnat · <span class="tag-maquette">votes factices</span></span></div>
+  <div class="awards" id="awardCards"></div>
+</section>
+
+<div class="next-ep">
+  <img src="logos/logo_LRC_yellow.svg" alt="">
+  <h2>Un nouvel épisode chaque semaine.<small>Et une nouvelle miniature qui entre dans le championnat : elle joue ses premiers matchs tout de suite. Abonne-toi pour ne pas la rater.</small></h2>
+  <a class="btn gold" href="#" data-toast="Maquette : ouvre la chaîne YouTube avec la fenêtre d'abonnement">S'abonner à la chaîne ▶</a>
+</div>
+
+<footer>
+  <img src="logos/logo_blason_LRC_white.svg" alt="Le Racing Club">
+  <span>Miniatures conçues par <a href="#" data-toast="Maquette : renvoie vers le portfolio dartois.studio">Dartois Studio</a> · maquette v3 (duel court), résultats factices</span>
+</footer>
+
+<dialog id="pickDlg"><div class="picker">
+  <button class="close" onclick="pickDlg.close()" aria-label="Fermer">×</button>
+  <h3 id="pkTitle"></h3>
+  <p id="pkSub"></p>
+  <h4 class="sub-h">Dans tes duels</h4>
+  <div class="pk-grid" id="pkMine"></div>
+  <button class="more" id="pkMoreBtn"></button>
+  <div class="pk-grid" id="pkOthers" hidden></div>
+  <div class="pk-acts"><button class="btn line" id="pkClear">Ne pas donner ce prix</button></div>
+</div></dialog>
+
+<dialog id="shareDlg"><div class="share">
+  <button class="close" onclick="shareDlg.close()" aria-label="Fermer">×</button>
+  <div>
+    <h3>Mes Racing Awards</h3>
+    <p>Une image au format story (1080×1920) avec tes prix et l'adresse du site. Publie-la et identifie le podcast : chaque partage ramène des joueurs.</p>
+    <div class="acts">
+      <button class="btn gold" data-toast="Maquette : télécharge l'image story 1080×1920">⬇ Télécharger l'image</button>
+      <button class="btn line" data-toast="Lien copié : dartois.studio/racing-club">↗ Copier le lien du jeu</button>
+      <button class="btn line" onclick="shareDlg.close()">Fermer</button>
+    </div>
+  </div>
+  <div class="story" id="story"></div>
+</div></dialog>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   Maquette v3 — duel court (décisions du lot L-miniatures-racing-club, 11/12/2026)
+   - 10 duels par visite, « encore 10 » au choix ; sans catégories dans le duel.
+   - Chaque miniature joue à peu près le même nombre de matchs ; ensuite des duels entre niveaux proches.
+   - « Impossible de choisir » = match nul. Gauche/droite tirées au sort, même format des deux côtés,
+     jamais deux fois le même duel pour une personne. Une nouvelle miniature joue d'abord en priorité.
+   - L'exploit : une miniature mal classée bat une favorite → animation, +1 pt.
+   - Le classement qui bouge : « Ép. 33 : +2 places » juste après le vote.
+   - Puis (idée de Guillaume du 11/12) : bilan, puis « tes prix » à partager — sans effet sur le classement.
+   ===================================================================== */
+
+/* ---------- Les 36 miniatures (même liste que v2.html) ---------- */
+const DIR = 'miniatures/';
+const p2 = n => String(n).padStart(2,'0');
+const NUMS = [4, ...Array.from({length:36}, (_,i) => i + 6)].filter(n => n !== 12);
+const NEW_EP = 41;            // la dernière sortie : elle joue en priorité
+const NEW_MIN = 12;           // … jusqu'à ce nombre de matchs
+const EXPLOIT_GAP = 5;       // places d'écart pour parler d'exploit
+const BATCH = 10;
+
+/* Résultats factices, stables d'un chargement à l'autre. Les meilleures miniatures sont tirées
+   du tri de Guillaume (« La plus belle image » et « Meilleure réf ») pour que le classement ait l'air vrai. */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const rnd = mulberry32(20261211);
+const TRI = { image:[4,11,23,24,25,33,40], ref:[14,8,16,27,17,21,37], titre:[6,29,38,36,32], seum:[10,13,39,35,41], detour:[7,9,26] };
+const BOOST = new Set([...TRI.image, ...TRI.ref]);
+
+const EP = NUMS.map(n => ({ n, id:'ep'+p2(n), title:`Épisode ${n}`, short:`Ép. ${n}`,
+  yt:`Youtube_Thumbnail_Ep${p2(n)}.webp`, s: rnd() * .9 + (BOOST.has(n) ? .55 : 0), isNew: n === NEW_EP }));
+{
+  const lo = Math.min(...EP.map(e => e.s)), hi = Math.max(...EP.map(e => e.s));
+  EP.forEach(e => {
+    const J = e.isNew ? 3 : 40 + Math.floor(rnd() * 5);
+    const wr = .2 + .6 * (e.s - lo) / (hi - lo);
+    const N = Math.round(J * (.04 + rnd() * .07));
+    const V = Math.round((J - N) * wr);
+    Object.assign(e, { J, V, N, D: J - V - N, X: e.isNew ? 0 : Math.floor(rnd() * rnd() * 4) });
+  });
+}
+
+const PRIZES = [
+  { id:'goat',  emo:'🐐', name:'Mon GOAT',            sub:'la meilleure de toutes, pour toi' },
+  { id:'image', emo:'🎨', name:'La plus belle image', sub:"l'image seule" },
+  { id:'drole', emo:'😂', name:'La plus drôle',       sub:'' },
+  { id:'seum',  emo:'💔', name:'Le plus grand seum',  sub:'' },
+  { id:'titre', emo:'🎣', name:'Le meilleur titre',   sub:'' },
+  { id:'ref',   emo:'🎬', name:'La meilleure réf',    sub:'' },
+];
+const myPrizes = {};   // id du prix → id de la miniature
+
+/* ---------- Outils ---------- */
+const $ = s => document.querySelector(s);
+const img = f => DIR + encodeURIComponent(f);
+const byId = id => EP.find(e => e.id === id);
+const pts = e => 3 * e.V + e.N + e.X;
+const pct = e => e.J ? Math.round(100 * e.V / e.J) : 0;
+const standings = () => [...EP].sort((a,b) => pts(b) - pts(a) || pct(b) - pct(a) || a.J - b.J || a.n - b.n);
+const rankMap = () => new Map(standings().map((e,i) => [e.id, i + 1]));
+const places = d => `${d > 0 ? '+' : '−'}${Math.abs(d)} place${Math.abs(d) > 1 ? 's' : ''}`;
+const arrow = d => d > 0 ? `<span class="up">▲${d}</span>` : d < 0 ? `<span class="dn">▼${-d}</span>` : '<span class="eq">=</span>';
+const ord = n => n + (n === 1 ? '<sup>re</sup>' : '<sup>e</sup>');
+const pick = a => a[Math.floor(Math.random() * a.length)];
+
+/* ---------- État de l'auditeur ---------- */
+const met = new Set();            // duels déjà joués (jamais deux fois le même)
+const mine = new Set();           // miniatures vues dans ses duels
+const arrival = rankMap();        // classement à son arrivée, pour ▲▼
+let batch = [], batchSeen = new Set(), batchStart = arrival, total = 0;
+let pair = null, locked = false, nextTimer = 0;
+const key = (a,b) => [a.id, b.id].sort().join('|');
+
+/* Le tirage : d'abord une nouvelle en qualification, sinon une miniature parmi les moins jouées ;
+   en face, une adversaire de niveau proche, jamais déjà rencontrée par cet auditeur. */
+function drawPair(){
+  const R = rankMap();
+  const fresh = EP.filter(e => !batchSeen.has(e.id));
+  const pool = fresh.length >= 2 ? fresh : EP;
+  let A = pool.find(e => e.isNew && e.J < NEW_MIN);
+  if (!A){
+    const minJ = Math.min(...pool.map(e => e.J));
+    A = pick(pool.filter(e => e.J <= minJ + 1));
+  }
+  let cands = pool.filter(e => e !== A && !met.has(key(A,e)));
+  if (!cands.length) cands = EP.filter(e => e !== A && !met.has(key(A,e)));
+  if (!cands.length) return null;                       // il a tout joué (36 × 35 / 2 duels…)
+  let B;
+  if (A.isNew) B = pick(cands);                         // niveau encore inconnu : adversaire au hasard
+  else {
+    cands.sort((x,y) => Math.abs(R.get(x.id) - R.get(A.id)) - Math.abs(R.get(y.id) - R.get(A.id)));
+    B = pick(cands.slice(0, 8));
+  }
+  return Math.random() < .5 ? [A,B] : [B,A];            // gauche / droite au sort
+}
+
+/* ---------- 1a. Le duel ---------- */
+const sides = [$('#sideL'), $('#sideR')];
+function showDuel(){
+  clearTimeout(nextTimer);
+  pair = drawPair();
+  if (!pair){ endBatch(); return; }
+  locked = false;
+  $('#arena').classList.remove('locked','in'); void $('#arena').offsetWidth; $('#arena').classList.add('in');
+  pair.forEach((e,i) => {
+    const s = sides[i];
+    s.className = 'side';
+    const im = s.querySelector('img'); im.src = img(e.yt); im.alt = 'Miniature ' + e.title;
+    s.querySelector('.lab span').textContent = e.title;
+    s.querySelectorAll('.rk,.stamp,.badge-new').forEach(x => x.remove());
+    if (e.isNew && e.J < NEW_MIN) s.querySelector('.pic').insertAdjacentHTML('beforeend', '<span class="badge-new">Nouvelle</span>');
+  });
+  $('#ticker').innerHTML = '';
+  $('#duelN').textContent = batch.length + 1;
+  $('#dots').innerHTML = Array.from({length:BATCH}, (_,i) => `<i class="${i < batch.length ? 'done' : i === batch.length ? 'cur' : ''}"></i>`).join('');
+}
+
+function vote(w){                    // 0 = gauche, 1 = droite, -1 = impossible de choisir
+  if (locked){ advance(); return; }
+  locked = true;
+  const before = rankMap();
+  const [L,R] = pair;
+  L.J++; R.J++;
+  let exploit = false, W = null;
+  if (w < 0){ L.N++; R.N++; }
+  else {
+    W = pair[w]; const Lo = pair[1 - w];
+    W.V++; Lo.D++;
+    if (!W.isNew && before.get(W.id) - before.get(Lo.id) >= EXPLOIT_GAP){ W.X++; exploit = true; }
+  }
+  met.add(key(L,R)); batchSeen.add(L.id); batchSeen.add(R.id); mine.add(L.id); mine.add(R.id);
+  batch.push({ L, R, w, exploit }); total++;
+  const after = rankMap();
+
+  $('#arena').classList.add('locked');
+  pair.forEach((e,i) => {
+    const s = sides[i], d = before.get(e.id) - after.get(e.id);
+    s.classList.add(w < 0 ? 'draw' : i === w ? 'win' : 'lose');
+    const pic = s.querySelector('.pic');
+    pic.insertAdjacentHTML('beforeend', `<span class="rk">${ord(after.get(e.id))} ${arrow(d)}</span>`);
+    if (w < 0) pic.insertAdjacentHTML('beforeend', '<div class="stamp nul"><b>Match nul · +1</b></div>');
+    else if (i === w) pic.insertAdjacentHTML('beforeend', `<div class="stamp"><b>${exploit ? '⚡ +4 pts' : '+3 pts'}</b></div>`);
+  });
+  // le classement qui bouge
+  const inDuel = e => pair.includes(e) ? 1 : 0;   // les deux du duel d'abord, puis les voisines bousculées
+  const moved = EP.map(e => ({ e, d: before.get(e.id) - after.get(e.id) })).filter(x => x.d)
+    .sort((a,b) => inDuel(b.e) - inDuel(a.e) || Math.abs(b.d) - Math.abs(a.d)).slice(0,3);
+  $('#ticker').innerHTML = moved.length
+    ? moved.map(x => `<span>${x.e.short} : <b class="${x.d < 0 ? 'dn' : ''}">${places(x.d)}</b></span>`).join('')
+    : `<span>Le classement tient bon : ${(W || L).short} reste ${ord(after.get((W || L).id))}</span>`;
+  if (exploit) boom(W, before.get(W.id), before.get(pair[1 - w].id));
+  renderTable(new Set([L.id, R.id]));
+  nextTimer = setTimeout(advance, exploit ? 2100 : 1400);
+}
+function advance(){
+  clearTimeout(nextTimer);
+  if (batch.length >= BATCH) endBatch(); else showDuel();
+}
+function boom(W, rw, rl){
+  const b = document.createElement('div');
+  b.className = 'exploit';
+  b.innerHTML = `<b>Exploit !</b><small>${W.short}, ${ord(rw)}, bat la ${ord(rl)} · +1 pt bonus</small>`;
+  document.body.append(b); setTimeout(() => b.remove(), 1800);
+}
+sides.forEach(s => s.addEventListener('click', () => vote(+s.dataset.w)));
+$('#nul').addEventListener('click', () => vote(-1));
+document.addEventListener('keydown', ev => {
+  if ($('#stDuel').hidden || document.querySelector('dialog[open]')) return;
+  if (ev.key === 'ArrowLeft'){ ev.preventDefault(); vote(0); }
+  else if (ev.key === 'ArrowRight'){ ev.preventDefault(); vote(1); }
+  else if (ev.key === 'ArrowDown'){ ev.preventDefault(); vote(-1); }
+});
+
+/* ---------- 1b. Le bilan ---------- */
+function stage(id){
+  ['#stDuel','#stDone','#stPrix'].forEach(s => $(s).hidden = s !== id);
+  $('#jouer').scrollIntoView({ block:'start' });
+}
+function endBatch(){
+  const now = rankMap();
+  $('#doneTotal').textContent = total;
+  $('#recap').innerHTML = batch.map(b => {
+    const cl = i => b.w >= 0 && b.w !== i ? 'l' : '';
+    const tag = b.w < 0 ? '<em class="n">nul</em>' : b.exploit ? '<em>⚡</em>' : '';
+    return `<div class="rc" title="${b.L.title} contre ${b.R.title}"><img class="${cl(0)}" src="${img(b.L.yt)}" alt="${b.L.title}"><img class="${cl(1)}" src="${img(b.R.yt)}" alt="${b.R.title}">${tag}</div>`;
+  }).join('');
+  const moved = EP.map(e => ({ e, d: batchStart.get(e.id) - now.get(e.id) })).filter(x => x.d).sort((a,b) => b.d - a.d);
+  const shown = [...moved.filter(x => x.d > 0).slice(0,3), ...moved.filter(x => x.d < 0).slice(-2)];
+  $('#moves').innerHTML = shown.length
+    ? shown.map(x => `<li><img src="${img(x.e.yt)}" alt=""><b>${x.e.short} · ${ord(now.get(x.e.id))}</b><span class="${x.d < 0 ? 'dn' : ''}">${places(x.d)}</span></li>`).join('')
+    : '<li class="none">Aucune place n\'a changé cette fois : le haut du classement est serré.</li>';
+  const g = standings()[0];
+  $('#goatline').innerHTML = `<img src="${img(g.yt)}" alt=""><div><b>🐐 Le GOAT du club : ${g.short}</b><small>1<sup>re</sup> du classement · ${pts(g)} pts en ${g.J} matchs</small></div>`;
+  stage('#stDone');
+}
+function again(){
+  batch = []; batchSeen = new Set(); batchStart = rankMap();
+  stage('#stDuel'); showDuel();
+}
+document.querySelectorAll('[data-again]').forEach(b => b.addEventListener('click', again));
+$('#toPrix').addEventListener('click', () => { renderPrizes(); stage('#stPrix'); });
+
+/* ---------- 1c. Tes prix ---------- */
+function renderPrizes(flashId){
+  $('#prizes').innerHTML = PRIZES.map(p => {
+    const e = myPrizes[p.id] && byId(myPrizes[p.id]);
+    return `<button class="prize ${e ? 'on' : ''} ${p.id === 'goat' ? 'goat' : ''} ${p.id === flashId ? 'flash' : ''}" data-p="${p.id}">
+      <span class="pc"><i>${p.emo}</i>${p.name}</span><span class="ps">${p.sub}</span>
+      <span class="pimg">${e ? `<img src="${img(e.yt)}" alt="">` : '+ Choisir'}</span>
+      <span class="pt">${e ? e.title : ''}</span></button>`;
+  }).join('');
+  $('#shareBtn').disabled = !Object.keys(myPrizes).length;
+}
+let picking = null;
+$('#prizes').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-p]'); if (!b) return;
+  picking = PRIZES.find(p => p.id === b.dataset.p);
+  $('#pkTitle').textContent = `${picking.emo} ${picking.name}`;
+  $('#pkSub').textContent = 'Choisis parmi les miniatures de tes duels, ou ouvre toutes les autres.';
+  const tile = e => `<button class="pk ${myPrizes[picking.id] === e.id ? 'sel' : ''}" data-e="${e.id}"><img src="${img(e.yt)}" alt="${e.title}"><span>${e.short}</span></button>`;
+  const order = [...EP].sort((a,b) => b.n - a.n);
+  const others = order.filter(e => !mine.has(e.id));
+  $('#pkMine').innerHTML = order.filter(e => mine.has(e.id)).map(tile).join('');
+  $('#pkOthers').innerHTML = others.map(tile).join('');
+  $('#pkOthers').hidden = true;
+  $('#pkMoreBtn').hidden = !others.length;
+  $('#pkMoreBtn').textContent = `Voir les ${others.length} autres miniatures ↓`;
+  $('#pkClear').hidden = !myPrizes[picking.id];
+  pickDlg.showModal();
+});
+$('#pkMoreBtn').addEventListener('click', () => { $('#pkOthers').hidden = false; $('#pkMoreBtn').hidden = true; });
+pickDlg.addEventListener('click', ev => {
+  if (ev.target === pickDlg){ pickDlg.close(); return; }
+  const t = ev.target.closest('[data-e]'); if (!t) return;
+  myPrizes[picking.id] = t.dataset.e;
+  pickDlg.close(); renderPrizes(picking.id); renderAwards();
+});
+$('#pkClear').addEventListener('click', () => { delete myPrizes[picking.id]; pickDlg.close(); renderPrizes(); renderAwards(); });
+
+$('#shareBtn').addEventListener('click', () => {
+  const given = PRIZES.filter(p => myPrizes[p.id]);
+  const cell = p => { const e = byId(myPrizes[p.id]);
+    return p.id === 'goat'
+      ? `<div class="big"><img src="${img(e.yt)}" alt=""><span>${p.emo} ${p.name}<small>${e.title}</small></span></div>`
+      : `<div><img src="${img(e.yt)}" alt=""><span>${p.emo} ${p.name}</span></div>`; };
+  $('#story').innerHTML = `<div class="si">
+    <img class="sl" src="logos/logo_LRC_yellow.svg" alt="">
+    <div class="st">Mes Racing<br>Awards<br><em>${total} duels joués</em></div>
+    <div class="sg">${given.map(cell).join('')}</div>
+    <div class="sc">Et toi, laquelle est la meilleure ?</div>
+    <div class="url">dartois.studio/racing-club</div></div>`;
+  shareDlg.showModal();
+});
+
+/* ---------- 2. Classement général ---------- */
+let showAll = false;
+function renderTable(flash = new Set()){
+  const st = standings();
+  const R = new Map(st.map((e,i) => [e.id, i + 1]));
+  $('#podium').innerHTML = [1,0,2].map(i => { const e = st[i];
+    return `<div class="pod p${i + 1}">${i === 0 ? '<span class="goat">🐐 Le GOAT</span>' : ''}
+      <div class="tile"><img src="${img(e.yt)}" alt=""><span>${e.short}</span><em>${pts(e)} pts</em></div>
+      <div class="step">${i + 1}</div></div>`; }).join('');
+  const rows = showAll ? st : st.slice(0, 12);
+  $('#tbody').innerHTML = rows.map(e => {
+    const r = R.get(e.id), d = arrival.get(e.id) - r;
+    const cls = [r <= 3 ? 'top' : '', mine.has(e.id) ? 'me' : '', flash.has(e.id) ? 'flash' : ''].join(' ');
+    return `<tr class="${cls}"><td>${r}</td><td class="mv">${d ? arrow(d) : ''}</td>
+      <td class="m"><div><img src="${img(e.yt)}" alt="">${e.title}${e.isNew ? ' <small>Nouvelle</small>' : ''}${e.X ? ` <span title="Exploits">${'⚡'.repeat(Math.min(e.X,3))}</span>` : ''}</div></td>
+      <td>${e.J}</td><td>${e.V}</td><td>${e.N}</td><td>${e.D}</td><td>${pct(e)}</td><td class="pts">${pts(e)}</td></tr>`;
+  }).join('');
+  $('#more').textContent = showAll ? 'Réduire ↑' : `Voir les ${st.length - 12} autres ↓`;
+}
+$('#more').addEventListener('click', () => { showAll = !showAll; renderTable(); });
+
+/* ---------- 3. Racing Awards du public ---------- */
+// Votes factices : le gagnant de chaque prix vient du tri de Guillaume. Pas de prix GOAT ici :
+// le GOAT du club, c'est la 1re du championnat.
+const PUBLIC = { image:[TRI.image[4], 412], drole:[TRI.detour[1], 287], seum:[TRI.seum[0], 344], titre:[TRI.titre[1], 301], ref:[TRI.ref[0], 376] };
+function renderAwards(){
+  const g = standings()[0];
+  const card = (p, e, line, extra = '') => `<div class="award ${extra}"><div class="aw-cat"><i>${p.emo}</i>${p.name}</div>
+    <div class="aw-img"><img src="${img(e.yt)}" alt=""></div><div class="aw-t">${e.title}</div><div class="aw-v">${line}</div>
+    ${myPrizes[p.id] === e.id ? '<span class="aw-me">Ton choix aussi</span>' : ''}</div>`;
+  $('#awardCards').innerHTML =
+    card({ id:'goat', emo:'🐐', name:'Le GOAT du club' }, g, `1<sup>re</sup> du championnat · ${pts(g)} pts`, 'goat') +
+    PRIZES.filter(p => p.id !== 'goat').map(p => { const [n, v] = PUBLIC[p.id];
+      return card(p, byId('ep' + p2(n)), `${v.toLocaleString('fr-FR')} votes`); }).join('');
+}
+
+/* ---------- Divers ---------- */
+let tt;
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2600); }
+document.addEventListener('click', ev => { const a = ev.target.closest('[data-toast]'); if (a){ ev.preventDefault(); toast(a.dataset.toast); } });
+shareDlg.addEventListener('click', ev => { if (ev.target === shareDlg) shareDlg.close(); });
+
+$('#nbAll').textContent = EP.length;
+renderTable(); renderAwards(); showDuel();
+</script>
+</body>
+</html>
