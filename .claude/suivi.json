@@ -116,6 +116,10 @@
         {
           "date": "2026-12-11",
           "txt": "Images des maquettes allégées avant le premier envoi sur GitHub, choisi par Guillaume : les 92 miniatures passent en WebP (qualité 80, même taille, 127 Mo → 11,6 Mo, 126 Ko en moyenne) et seuls les WebP sont rangés ; les trois commits du lot ont été refaits pour qu'aucun PNG ne parte sur le dépôt public. Les PNG d'origine restent sur le disque, ignorés par git (.gitignore : maquettes/**/*.png), et l'ancienne version est gardée en local sur la branche sauvegarde/miniatures-png, jamais envoyée. Écartés : envoyer les PNG tels quels (contraire à la décision précédente, irréversible), envoyer le code sans les images."
+        },
+        {
+          "date": "2026-12-11",
+          "txt": "Les maquettes peuvent être en ligne, choisi par Guillaume : intégrer la PR du lot les publie sur dartois.studio/maquettes/racing-club/ (images en WebP). Remplace le « restent hors du site en ligne » de la décision sur les images PNG. Les fichiers d'essai de maquettes/ (JSON et paquet zip de l'outil de tri) restent sur le disque, ignorés par git : Guillaume n'a pas fini de s'en servir."
         }
       ],
       "reprise": {
