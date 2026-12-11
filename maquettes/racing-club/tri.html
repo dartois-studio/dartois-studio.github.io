@@ -281,6 +281,7 @@ dialog::backdrop{background:rgba(8,8,8,.88);backdrop-filter:blur(6px)}
     <button class="btn line" id="theme"></button>
     <button class="btn line" id="export" title="Enregistre toutes tes catégories dans un fichier JSON">💾 Enregistrer</button>
     <button class="btn line" id="saveAs" style="display:none" title="Choisir un autre dossier ou un autre nom pour le fichier JSON">Enregistrer sous…</button>
+    <button class="btn line" id="pack" title="Crée un fichier .zip prêt à envoyer : l'outil, les miniatures et ton tri">📦 Créer le paquet</button>
     <button class="btn line" id="importBtn" title="Recharge un fichier enregistré (remplace le tri actuel, annulable)">⬆ Importer</button>
     <input type="file" id="importFile" accept="application/json,.json" hidden>
   </div>
@@ -401,6 +402,7 @@ const EMOJIS = ['🐐','😂','💔','🎬','🎣','🔥','⭐','🏆','👑','�
 
 const DIR = 'miniatures/';
 const KEY = 'rc-tri-v1';
+const DEPART = null;   /* vide ici ; le paquet à envoyer y met le tri de départ (voir « Créer le paquet ») */
 
 /* ---------- Outils ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -458,7 +460,7 @@ function normalize(o) {
            theme: o.theme === 'light' || o.theme === 'dark' ? o.theme : null, wide: o.wide === true, cats };
 }
 function load() {
-  try { const raw = localStorage.getItem(KEY); if (raw) return normalize(JSON.parse(raw)); }
+  try { const raw = localStorage.getItem(KEY); if (raw) return normalize(JSON.parse(raw)); if (DEPART) return normalize(DEPART); }
   catch (e) { console.warn('Tri illisible, on repart des catégories de départ', e); }
   return fresh();
 }
@@ -742,8 +744,8 @@ function exportData() {
   };
 }
 /* Téléchargement simple : le fichier arrive dans les Téléchargements (repli quand on ne peut pas choisir l'endroit) */
-function download(name, text) {
-  const url = URL.createObjectURL(new Blob([text], { type:'application/json' }));
+function download(name, data, type = 'application/json') {
+  const url = URL.createObjectURL(new Blob([data], { type }));
   const a = Object.assign(document.createElement('a'), { href:url, download:name });
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 3000);
@@ -812,6 +814,79 @@ async function doExport(choose = false) {
   }
 }
 if (canPick()) { $('#saveAs').style.display = ''; idbGet().then(h => { if (h && !fileHandle) { fileHandle = h; showSaveTarget(); } }); }
+/* ---------- Créer le paquet à envoyer (un .zip : l'outil + les miniatures + le tri) ---------- */
+const CRC_TAB = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(u8) { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = CRC_TAB[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+/* Zip « stocké » (sans compression : les PNG ne se compressent presque pas). files = [{ name, data:Uint8Array }] */
+function zipBlob(files) {
+  const enc = new TextEncoder(), parts = [], central = [], d = new Date();
+  const time = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1);
+  const date = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+  let offset = 0;
+  for (const f of files) {
+    const nm = enc.encode(f.name), crc = crc32(f.data), size = f.data.length;
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true);   // 0x0800 = noms en UTF-8 (accents, espaces)
+    h.setUint16(10, time, true); h.setUint16(12, date, true); h.setUint32(14, crc, true);
+    h.setUint32(18, size, true); h.setUint32(22, size, true); h.setUint16(26, nm.length, true);
+    parts.push(h.buffer, nm, f.data);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true);
+    c.setUint16(12, time, true); c.setUint16(14, date, true); c.setUint32(16, crc, true);
+    c.setUint32(20, size, true); c.setUint32(24, size, true); c.setUint16(28, nm.length, true); c.setUint32(42, offset, true);
+    central.push(c.buffer, nm);
+    offset += 30 + nm.length + size;
+  }
+  const cdSize = central.reduce((a, b) => a + b.byteLength, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true);
+  e.setUint32(12, cdSize, true); e.setUint32(16, offset, true);
+  return new Blob([...parts, ...central, e.buffer], { type:'application/zip' });
+}
+let packing = false;
+async function doPack() {
+  if (packing) return;
+  if (location.protocol === 'file:') { toast('Le paquet se crée depuis le serveur local : le navigateur ne laisse pas lire les miniatures d\'un fichier ouvert directement.', { warn:true }); return; }
+  const stamp = new Date().toISOString().slice(0, 10), zipName = `racing-club-tri-paquet-${stamp}.zip`, root = 'racing-club-tri/';
+  let h = null;
+  if (canPick()) {       // la fenêtre doit s'ouvrir tout de suite, avant la préparation (qui est longue)
+    try { h = await showSaveFilePicker({ suggestedName:zipName, types:[{ description:'Fichier zip', accept:{ 'application/zip':['.zip'] } }] }); }
+    catch (e) { if (e.name === 'AbortError') return; h = null; }
+  }
+  packing = true; $('#pack').disabled = true;
+  try {
+    const getBytes = async url => { const r = await fetch(url); if (!r.ok) throw new Error(url); return new Uint8Array(await r.arrayBuffer()); };
+    const enc = new TextEncoder(), files = [];
+    const data = exportData();
+    // l'outil lui-même, avec ton tri en point de départ (celui qui l'ouvre voit ton tri ; ce qu'il change ensuite reste chez lui)
+    let page = await (await fetch(location.pathname)).text();
+    const marker = 'const DEPART = ' + 'null;';
+    if (!page.includes(marker)) throw new Error('page');
+    page = page.replace(marker, () => 'const DEPART = ' + JSON.stringify(data).replace(/</g, '\\u003c') + ';');
+    files.push({ name:root + 'tri.html', data:enc.encode(page) });
+    files.push({ name:root + 'mon-tri.json', data:enc.encode(JSON.stringify(data, null, 2)) });
+    files.push({ name:root + 'LISEZ-MOI.txt', data:enc.encode(
+      'Tri des miniatures — Le Racing Club\r\n\r\n' +
+      '1. Dézipper ce fichier (clic droit > Extraire tout).\r\n' +
+      '2. Ouvrir le dossier racing-club-tri et double-cliquer sur tri.html (de préférence avec Chrome ou Edge).\r\n' +
+      '3. Le tri de départ est déjà rangé. Tout ce que tu changes s\'enregistre tout seul dans ton navigateur.\r\n' +
+      '4. « Enregistrer » sauvegarde ton tri dans un fichier JSON, à l\'endroit que tu choisis.\r\n\r\n' +
+      'mon-tri.json = le tri tel qu\'il était à l\'envoi (« Importer » permet de le recharger).\r\n') });
+    const logos = [...new Set(page.match(/logos\/[\w.\-]+/g) || [])];
+    const todo = [...logos.map(p => [p, p]), ...FILES.map(f => [DIR + f, DIR + f])];
+    let i = 0;
+    for (const [from, to] of todo) {
+      toast(`Préparation du paquet… ${++i} / ${todo.length}`);
+      files.push({ name:root + to, data:await getBytes(from.split('/').map(encodeURIComponent).join('/')) });
+    }
+    const blob = zipBlob(files);
+    if (h) { await writeTo(h, blob); toast(`Paquet prêt : « ${h.name} » (${(blob.size / 1048576).toFixed(0)} Mo). Il n'y a plus qu'à l'envoyer.`); }
+    else { download(zipName, blob, 'application/zip'); toast(`Paquet prêt : ${zipName} (dans tes Téléchargements, ${(blob.size / 1048576).toFixed(0)} Mo).`); }
+  } catch (e) {
+    if (e.name !== 'AbortError') toast('Le paquet n\'a pas pu être créé : ' + (e.message || e), { warn:true });
+  } finally { packing = false; $('#pack').disabled = false; }
+}
+$('#pack').addEventListener('click', doPack);
+
 function importText(text) {
   let next;
   try { next = normalize(JSON.parse(text)); }
