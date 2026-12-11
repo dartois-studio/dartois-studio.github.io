@@ -1,13 +1,13 @@
 # dartois-studio — suivi actif
 
-_Sommaire dérivé de `suivi.json` le 11/12/2026 23:45. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
+_Sommaire dérivé de `suivi.json` le 11/12/2026 23:47. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
 
 **Résumé** — 1 ouverts · 1 lots non clos · en cours : L-racing-club-podcast · branche : lot/racing-club-podcast
 **Avancement** — 89 % (17 points faits sur 19, pondéré par la difficulté ; 1 ticket(s) sans difficulté, comptés Moyen)
 
 ## Reprise
 
-- **L-racing-club-podcast** (2026-12-11) — DS-011 en cours. → `.claude/lots/L-racing-club-podcast.md`
+- **L-racing-club-podcast** (2026-12-11) — DS-011 en cours, rangé (48fa082, 363a3a0), rien d'envoyé. → `.claude/lots/L-racing-club-podcast.md`
 
 ## Lots non clos (1)
 
