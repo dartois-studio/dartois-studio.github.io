@@ -42,11 +42,20 @@ header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px
 .brand:hover img{transform:rotate(-360deg)}
 .brand span{font:15px/1.05 var(--display);text-transform:uppercase}
 .brand small{display:block;font:600 12px var(--text);color:var(--mute);text-transform:none}
+/* Dartois Studio dans l'en-tête : même disque crème que le crédit du pied de page */
+.hd-studio{display:flex;align-items:center;gap:10px;padding-left:20px;border-left:1px solid var(--line);text-decoration:none;
+  font:600 12px/1.15 var(--text);color:var(--mute)}
+.hd-studio img{flex:none;width:38px;height:38px;border-radius:50%;background:var(--cream);padding:2px;transition:transform .6s}
+.hd-studio:hover img{transform:rotate(-360deg)}
+.hd-studio b{display:block;font-size:13px;font-weight:800;color:var(--cream)}
 nav.links{margin-left:auto;display:flex;gap:4px}
 nav.links a{text-decoration:none;font-weight:800;font-size:14px;padding:9px 14px;border-radius:999px;color:var(--mute);transition:color .2s,background .2s}
 nav.links a:hover{color:var(--cream);background:var(--ink3)}
 .sub{padding:10px 18px;border-radius:999px;background:var(--red-hi);font-weight:800;font-size:14px;white-space:nowrap;text-decoration:none}
 @media (max-width:820px){nav.links{display:none}.sub{margin-left:auto}}
+/* téléphone : le disque Dartois Studio seul ; le sous-titre du club est repris juste en dessous, dans le surtitre */
+@media (max-width:600px){header{gap:10px}.brand{gap:8px}.brand img{width:38px;height:38px}.brand span{font-size:13px}.brand small{display:none}
+  .hd-studio{padding-left:10px}.hd-studio img{width:34px;height:34px}.hd-studio span{display:none}.sub{padding:9px 12px}}
 
 /* ---------- Boutons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;border-radius:999px;font-weight:800;font-size:16px;transition:transform .15s,opacity .2s;text-decoration:none}
@@ -384,6 +393,8 @@ dialog::backdrop{background:rgba(8,6,6,.85);backdrop-filter:blur(6px)}
 
 <header>
   <a class="brand" href="#jouer"><img src="logos/logo_LRC_yellow.svg" alt="Le Racing Club"><span>Le Racing Club<small>Le championnat des miniatures</small></span></a>
+  <a class="hd-studio" href="#" data-toast="Maquette : renvoie vers le portfolio dartois.studio">
+    <img src="../../images/dar-studio_transparent.png" alt="Dartois Studio"><span>Miniatures par<b>Dartois Studio</b></span></a>
   <nav class="links">
     <a href="#jouer">Jouer</a>
     <a href="#classement">Classement</a>
