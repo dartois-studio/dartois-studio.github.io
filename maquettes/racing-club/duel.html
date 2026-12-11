@@ -131,6 +131,9 @@ nav.links a:hover{color:var(--cream);background:var(--ink3)}
 .ticker{min-height:30px;margin-top:18px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 .ticker span{font:700 13px var(--mono);padding:6px 12px;border-radius:999px;background:var(--ink2);border:1px solid var(--line);animation:pop .4s cubic-bezier(.2,.8,.2,1.6)}
 .ticker span b{color:var(--up)} .ticker span b.dn{color:var(--red-hi)}
+/* l'indication du vote d'avant reste pendant tout le duel suivant, atténuée, jusqu'au vote qui la remplace */
+.ticker.old::before{content:"Ton dernier vote";align-self:center;font:700 11px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.ticker.old span{opacity:.7;animation:none}
 .hint{margin-top:6px;color:var(--mute);font-size:13px;text-align:center}
 @keyframes pop{50%{transform:scale(1.2)}}
 
@@ -662,7 +665,8 @@ function showDuel(){
     s.querySelectorAll('.rk,.stamp,.badge-new').forEach(x => x.remove());
     if (e.isNew && e.J < NEW_MIN) s.querySelector('.pic').insertAdjacentHTML('beforeend', '<span class="badge-new">Nouvelle</span>');
   });
-  $('#ticker').innerHTML = '';
+  if (batch.length) $('#ticker').classList.add('old');      // on garde l'indication du vote d'avant
+  else { $('#ticker').innerHTML = ''; $('#ticker').classList.remove('old'); }
   $('#duelN').textContent = batch.length + 1;
   $('#duelOf').textContent = BATCH;
   $('#stop').hidden = !batch.length;
@@ -699,6 +703,7 @@ function vote(w){                    // 0 = gauche, 1 = droite, -1 = impossible 
   const inDuel = e => pair.includes(e) ? 1 : 0;   // les deux du duel d'abord, puis les voisines bousculées
   const moved = EP.map(e => ({ e, d: before.get(e.id) - after.get(e.id) })).filter(x => x.d)
     .sort((a,b) => inDuel(b.e) - inDuel(a.e) || Math.abs(b.d) - Math.abs(a.d)).slice(0,3);
+  $('#ticker').classList.remove('old');
   $('#ticker').innerHTML = moved.length
     ? moved.map(x => `<span>${x.e.short} : <b class="${x.d < 0 ? 'dn' : ''}">${places(x.d)}</b></span>`).join('')
     : `<span>Le classement tient bon : ${(W || L).short} reste ${ord(after.get((W || L).id))}</span>`;
