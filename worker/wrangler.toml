@@ -7,9 +7,8 @@ compatibility_date = "2026-12-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "racing-club-votes"
-# À remplacer par l'identifiant donné par Cloudflare à la création de la base en ligne
-# (wrangler d1 create racing-club-votes). La base d'essai locale n'en a pas besoin.
-database_id = "a-remplir-a-la-mise-en-ligne"
+# Identifiant donné par Cloudflare à la création de la base en ligne (11/12/2026, région WEUR).
+database_id = "d52a0a08-6ba7-4dcf-a0fb-a9a47f52b20c"
 migrations_dir = "migrations"
 
 [vars]
