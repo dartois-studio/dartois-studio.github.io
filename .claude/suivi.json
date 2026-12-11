@@ -101,14 +101,17 @@
       "n": 7,
       "created": "2026-12-11T20:17:32.051Z",
       "title": "Enregistrer les votes : duels, podium, prix",
-      "desc": "Les duels de la journée, le podium 🥇🥈🥉 et les 5 prix facultatifs, tels que la maquette retenue les présente, partent vers le stockage choisi, avec le pseudo et l'identifiant du votant. Chaque vote compte tout de suite, comme dans la maquette.",
+      "desc": "Les duels de la journée, le podium 🥇🥈🥉 et les 5 prix facultatifs, tels que la maquette retenue les présente, partent vers le stockage choisi, avec le pseudo et l'identifiant du votant. Chaque vote compte tout de suite, comme dans la maquette. Fait le 11/12 : chaque duel part vers POST /api/duel dès le clic (affiché tout de suite, retiré du classement avec un message si le programme le refuse ou ne répond pas, marqué « non compté » dans le bilan) ; l'exploit suit la règle du programme (les deux miniatures à 12 matchs ou plus), et la réponse du programme a le dernier mot. Chaque changement du podium ou d'un prix envoie TOUS les choix à POST /api/prix, un envoi après l'autre. Le navigateur garde les duels joués et les choix d'une visite à l'autre (localStorage) : un duel déjà joué n'est plus proposé, et le podium d'une visite précédente n'est pas effacé. Pour les essais, ?api=http://127.0.0.1:8787 (seulement sur localhost) fait parler la page au programme lancé sur l'ordinateur : rien n'a été écrit dans la vraie base. Vérifié ainsi : deux journées de 18 duels, classement de la page identique à celui du programme, quatre changements rapides du podium enregistrés dans le bon état final, duels et choix retrouvés après rechargement sans aucun duel rejoué, duel déjà joué (409) et réseau coupé retirés avec un message.",
       "type": "Feature",
       "dom": "",
       "lot": "L-racing-club-podcast",
       "prio": "P2",
-      "stat": "À faire",
+      "stat": "Fait",
+      "codedWith": "Claude Code",
+      "model": "Opus 5.5",
+      "difficulty": "Moyen",
       "captures": [],
-      "updated": "2026-12-11T20:17:32.051Z"
+      "updated": "2026-12-11T23:15:00.000Z"
     },
     {
       "n": 8,

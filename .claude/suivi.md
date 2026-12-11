@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 11/12/2026 21:52:35 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 11/12/2026 21:58:00 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -8,10 +8,10 @@ _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticke
 
 | Statut | P0 | P1 | P2 | P3 | Total |
 |---|---:|---:|---:|---:|---:|
-| À faire | 0 | 0 | 5 | 0 | 5 |
+| À faire | 0 | 0 | 4 | 0 | 4 |
 | En cours | 0 | 0 | 0 | 0 | 0 |
 | En PR | 0 | 0 | 0 | 0 | 0 |
-| Fait | 0 | 0 | 6 | 0 | 6 |
+| Fait | 0 | 0 | 7 | 0 | 7 |
 | Parké | 0 | 0 | 0 | 0 | 0 |
 | Abandonné | 0 | 0 | 0 | 0 | 0 |
 | **Total** | 0 | 0 | 11 | 0 | **11** |
@@ -52,7 +52,7 @@ Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé 
 > 📌 2026-12-11 — Les votes sont gardés sur Cloudflare (Workers + base D1), choisi par Guillaume, qui a déjà un compte Cloudflare (DS-005) : chaque vote passe par un petit programme en ligne qui vérifie et limite (meilleure protection contre le spam sans inscription), pas de mise en pause, 100 000 lignes écrites gratuites par jour, soit environ 800 visites complètes (mesuré le 11/12 sur la base d'essai : un duel écrit 5 lignes, index compris, une visite complète environ 125 ; l'estimation de départ, 4 000 visites, oubliait les index) ; au-delà, l'offre payante de Cloudflare. Accès réservé au back-office par code reçu par e-mail (Cloudflare Access). Écartés : Supabase (mis en pause après 7 jours sans activité, gênant pour un vote ponctuel), Firebase (20 000 enregistrements par jour, trop juste le jour d'un épisode).
 - DS-005 · P2 · **Fait** · _Feature_ — Choisir où garder les votes et le brancher à la page · Codé avec **Claude Code** · Modèle **Opus 5.5** · Difficulté **Moyen** · Conseillé **Sonnet 5.5**
 - DS-006 · P2 · **Fait** · _Feature_ — Demander un nom avant de voter, sans inscription · Codé avec **Claude Code** · Modèle **Opus 5.5** · Difficulté **Facile** · Conseillé **Haiku 4.5**
-- DS-007 · P2 · **À faire** · _Feature_ — Enregistrer les votes : duels, podium, prix
+- DS-007 · P2 · **Fait** · _Feature_ — Enregistrer les votes : duels, podium, prix · Codé avec **Claude Code** · Modèle **Opus 5.5** · Difficulté **Moyen** · Conseillé **Sonnet 5.5**
 - DS-008 · P2 · **À faire** · _Feature_ — Calculer et afficher le vrai classement et les vrais Racing Awards
 - DS-009 · P2 · **À faire** · _Feature_ — Back-office : voir qui a voté, supprimer spams et doublons
 - DS-010 · P2 · **À faire** · _Feature_ — Back-office : gérer les miniatures et les liens d'épisodes du site
@@ -60,14 +60,7 @@ Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé 
 
 ## Détail par statut
 
-### À faire (5)
-
-#### DS-007 · Feature · P2 · 
-**Enregistrer les votes : duels, podium, prix**
-
-Les duels de la journée, le podium 🥇🥈🥉 et les 5 prix facultatifs, tels que la maquette retenue les présente, partent vers le stockage choisi, avec le pseudo et l'identifiant du votant. Chaque vote compte tout de suite, comme dans la maquette.
-
-<sub>créé le 2026-12-11T20:17:32.051Z</sub>
+### À faire (4)
 
 #### DS-008 · Feature · P2 · 
 **Calculer et afficher le vrai classement et les vrais Racing Awards**
@@ -97,7 +90,7 @@ Retirer de la page les mentions de maquette (« résultats factices », « votes
 
 <sub>créé le 2026-12-11T20:17:33.120Z</sub>
 
-### Fait (6)
+### Fait (7)
 
 #### DS-001 · Idée · P2 · Maquettes
 **Repenser les catégories de trophées**
@@ -140,3 +133,10 @@ Le site est statique (GitHub Pages) : il ne peut pas garder les votes de tous le
 Demandé par Guillaume le 11/12 : un nom avant de voter, sans inscription (pas de compte, pas de mot de passe, pas d'e-mail). Principe : au premier vote, la page demande un pseudo ; le navigateur garde ce pseudo et un identifiant tiré au sort, pour ne plus le redemander ; chaque vote part avec les deux. Limites assumées : rien ne prouve qui est la personne, un autre navigateur ou une fenêtre privée donne un nouvel identifiant — le back-office sert à nettoyer ces cas. Fait le 11/12 : au premier clic de vote, une fenêtre « Ton pseudo » s'ouvre (2 à 24 caractères, espaces resserrés, mêmes règles que le programme des votes) ; le vote attendu compte dès que le pseudo est validé, rien n'est compté si on ferme la fenêtre. Le navigateur garde le pseudo et un identifiant tiré au sort (localStorage, clé racing-club-votant) ; le pseudo est rappelé sous le compteur des duels, avec « changer » (même identifiant, nouveau pseudo). Vérifié sur le serveur d'essai : pseudo trop court refusé, vote compté après validation, pas de nouvelle demande après rechargement, changement de pseudo, fermeture sans vote. Le pseudo et l'identifiant partiront avec les votes à DS-007.
 
 <sub>créé le 2026-12-11T20:17:31.785Z · maj 2026-12-11T22:45:00.000Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Facile · Conseillé Haiku 4.5</sub>
+
+#### DS-007 · Feature · P2 · 
+**Enregistrer les votes : duels, podium, prix**
+
+Les duels de la journée, le podium 🥇🥈🥉 et les 5 prix facultatifs, tels que la maquette retenue les présente, partent vers le stockage choisi, avec le pseudo et l'identifiant du votant. Chaque vote compte tout de suite, comme dans la maquette. Fait le 11/12 : chaque duel part vers POST /api/duel dès le clic (affiché tout de suite, retiré du classement avec un message si le programme le refuse ou ne répond pas, marqué « non compté » dans le bilan) ; l'exploit suit la règle du programme (les deux miniatures à 12 matchs ou plus), et la réponse du programme a le dernier mot. Chaque changement du podium ou d'un prix envoie TOUS les choix à POST /api/prix, un envoi après l'autre. Le navigateur garde les duels joués et les choix d'une visite à l'autre (localStorage) : un duel déjà joué n'est plus proposé, et le podium d'une visite précédente n'est pas effacé. Pour les essais, ?api=http://127.0.0.1:8787 (seulement sur localhost) fait parler la page au programme lancé sur l'ordinateur : rien n'a été écrit dans la vraie base. Vérifié ainsi : deux journées de 18 duels, classement de la page identique à celui du programme, quatre changements rapides du podium enregistrés dans le bon état final, duels et choix retrouvés après rechargement sans aucun duel rejoué, duel déjà joué (409) et réseau coupé retirés avec un message.
+
+<sub>créé le 2026-12-11T20:17:32.051Z · maj 2026-12-11T23:15:00.000Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Moyen · Conseillé Sonnet 5.5</sub>

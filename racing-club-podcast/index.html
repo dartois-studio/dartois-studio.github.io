@@ -591,7 +591,10 @@ dialog::backdrop{background:rgba(8,6,6,.85);backdrop-filter:blur(6px)}
 /* ---------- Le programme des votes (lot L-racing-club-podcast, DS-005) ----------
    Cloudflare Workers + D1, code dans worker/. GET /api/etat donne les miniatures du site et le championnat
    de tous les auditeurs ; POST /api/duel et POST /api/prix enregistrent les votes (DS-006, DS-007). */
-const API = 'https://racing-club-votes.plaisantguillaume.workers.dev';
+// Sur un serveur d'essai (localhost), ?api=http://127.0.0.1:8787 fait parler la page au programme lancé
+// sur l'ordinateur (npm run dev dans worker/) : les essais n'écrivent jamais dans la vraie base.
+const API = (['localhost', '127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).get('api'))
+  || 'https://racing-club-votes.plaisantguillaume.workers.dev';
 async function api(chemin, corps){
   const r = await fetch(API + chemin, corps === undefined ? { cache:'no-store' }
     : { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(corps) });
@@ -651,7 +654,14 @@ const ord = n => n + (n === 1 ? '<sup>re</sup>' : '<sup>e</sup>');
 const pick = a => a[Math.floor(Math.random() * a.length)];
 
 /* ---------- État de l'auditeur ---------- */
-const met = new Set();            // duels déjà joués (jamais deux fois le même)
+// Gardés par le navigateur d'une visite à l'autre (DS-007) : le programme refuse un duel déjà joué par ce
+// votant, et chaque envoi du podium porte TOUS ses choix (un prix absent serait retiré).
+const CLE_DUELS = 'racing-club-duels', CLE_PRIX = 'racing-club-prix';
+function lireGarde(cle, vide){ try { return JSON.parse(localStorage.getItem(cle)) || vide; } catch { return vide; } }
+function garder(cle, valeur){ try { localStorage.setItem(cle, JSON.stringify(valeur)); } catch { /* cette visite seulement */ } }
+const met = new Set(lireGarde(CLE_DUELS, []));   // duels déjà joués (jamais deux fois le même)
+const garderDuels = () => garder(CLE_DUELS, [...met]);
+Object.assign(myPrizes, lireGarde(CLE_PRIX, {}));
 const mine = new Set();           // miniatures vues dans ses duels
 let arrival = new Map();          // classement à son arrivée, pour ▲▼ (posé par demarrer)
 let batch = [], batchSeen = new Set(), batchStart = arrival, total = 0;
@@ -712,16 +722,19 @@ function vote(w){                    // 0 = gauche, 1 = droite, -1 = impossible 
   locked = true;
   const before = rankMap();
   const [L,R] = pair;
-  L.J++; R.J++;
+  // L'exploit, règle du programme : les deux miniatures ont déjà NEW_MIN matchs, 5 places d'écart avant le vote.
   let exploit = false, W = null;
-  if (w < 0){ L.N++; R.N++; }
-  else {
+  if (w >= 0){
     W = pair[w]; const Lo = pair[1 - w];
-    W.V++; Lo.D++;
-    if (!W.isNew && before.get(W.id) - before.get(Lo.id) >= EXPLOIT_GAP){ W.X++; exploit = true; }
+    exploit = W.J >= NEW_MIN && Lo.J >= NEW_MIN && before.get(W.id) - before.get(Lo.id) >= EXPLOIT_GAP;
   }
-  met.add(key(L,R)); batchSeen.add(L.id); batchSeen.add(R.id); mine.add(L.id); mine.add(R.id);
-  batch.push({ L, R, w, exploit }); total++;
+  L.J++; R.J++;
+  if (w < 0){ L.N++; R.N++; }
+  else { W.V++; pair[1 - w].D++; if (exploit) W.X++; }
+  met.add(key(L,R)); garderDuels(); batchSeen.add(L.id); batchSeen.add(R.id); mine.add(L.id); mine.add(R.id);
+  const b = { L, R, w, exploit };
+  batch.push(b); total++;
+  envoyerDuel(b);                    // compté tout de suite à l'écran, retiré si le programme le refuse
   const after = rankMap();
 
   $('#arena').classList.add('locked');
@@ -745,6 +758,57 @@ function vote(w){                    // 0 = gauche, 1 = droite, -1 = impossible 
   renderTable(new Set([L.id, R.id]));
   nextTimer = setTimeout(advance, exploit ? 2100 : 1400);
 }
+/* ---------- L'envoi des votes (DS-007) ---------- */
+const raison = e => e.status ? e.message : 'le championnat ne répond pas, vérifie ta connexion';
+const resultat = w => w < 0 ? 'nul' : w === 0 ? 'gauche' : 'droite';
+
+async function envoyerDuel(b){
+  try {
+    const r = await api('/api/duel', { votant: votant.id, pseudo: votant.pseudo,
+      gauche: b.L.id, droite: b.R.id, resultat: resultat(b.w) });
+    // un autre auditeur a pu voter entre-temps : le programme a le dernier mot sur l'exploit
+    if (b.w >= 0 && !!r.exploit !== b.exploit){
+      (b.w === 0 ? b.L : b.R).X += r.exploit ? 1 : -1;
+      b.exploit = !!r.exploit;
+      renderTable();
+    }
+  } catch (e) {
+    console.error(e);
+    annulerDuel(b, e.status === 409);
+    toast('Vote non compté : ' + raison(e));
+  }
+}
+// Un duel refusé sort du classement affiché. Déjà joué (409) : il reste parmi ceux à ne plus proposer.
+function annulerDuel(b, dejaJoue){
+  const { L, R, w } = b;
+  L.J--; R.J--;
+  if (w < 0){ L.N--; R.N--; }
+  else { const W = w === 0 ? L : R, Lo = w === 0 ? R : L; W.V--; Lo.D--; if (b.exploit) W.X--; }
+  b.refuse = true; total--;
+  if (!dejaJoue){ met.delete(key(L, R)); garderDuels(); }
+  renderTable();
+}
+
+// Le podium et les prix : chaque changement envoie TOUS les choix, l'un après l'autre (jamais deux
+// envois croisés, le dernier état fait foi).
+let prixEnCours = false, prixAEnvoyer = false;
+async function envoyerPrix(){
+  garder(CLE_PRIX, myPrizes);
+  if (!votant){ demanderNom(envoyerPrix); return; }
+  if (prixEnCours){ prixAEnvoyer = true; return; }
+  prixEnCours = true;
+  try {
+    do {
+      prixAEnvoyer = false;
+      const choix = Object.fromEntries(ALL_PICKS.map(p => [p.id, myPrizes[p.id] || null]));
+      await api('/api/prix', { votant: votant.id, pseudo: votant.pseudo, choix });
+    } while (prixAEnvoyer);
+  } catch (e) {
+    console.error(e);
+    toast('Podium non enregistré : ' + raison(e));
+  } finally { prixEnCours = false; }
+}
+
 function advance(){
   clearTimeout(nextTimer);
   if (batch.length >= BATCH) endBatch(); else showDuel();
@@ -775,11 +839,12 @@ function endBatch(){
   const now = rankMap(), full = batch.length >= BATCH;
   $('#doneTotal').textContent = total;
   $('#doneTitle').innerHTML = full ? 'Ta journée <em>est jouée</em>' : 'Tu t\'arrêtes là, <em>c\'est compté</em>';
-  $('#doneN').textContent = $('#doneN2').textContent = batch.length;
+  $('#doneN').textContent = batch.filter(b => !b.refuse).length;   // les refusés ne comptent pas
+  $('#doneN2').textContent = batch.length;
   $('#recap').innerHTML = batch.map(b => {
     const cl = i => b.w >= 0 && b.w !== i ? 'l' : '';
-    const tag = b.w < 0 ? '<em class="n">nul</em>' : b.exploit ? '<em>⚡</em>' : '';
-    return `<div class="rc" title="${b.L.title} contre ${b.R.title}"><img class="${cl(0)}" src="${img(b.L.yt)}" alt="${b.L.title}"><img class="${cl(1)}" src="${img(b.R.yt)}" alt="${b.R.title}">${tag}</div>`;
+    const tag = b.refuse ? '<em class="n">non compté</em>' : b.w < 0 ? '<em class="n">nul</em>' : b.exploit ? '<em>⚡</em>' : '';
+    return `<div class="rc" title="${b.L.title} contre ${b.R.title}${b.refuse ? ' · vote non compté' : ''}"><img class="${cl(0)}" src="${img(b.L.yt)}" alt="${b.L.title}"><img class="${cl(1)}" src="${img(b.R.yt)}" alt="${b.R.title}">${tag}</div>`;
   }).join('');
   const moved = EP.map(e => ({ e, d: batchStart.get(e.id) - now.get(e.id) })).filter(x => x.d).sort((a,b) => b.d - a.d);
   const shown = [...moved.filter(x => x.d > 0).slice(0,3), ...moved.filter(x => x.d < 0).slice(-2)];
@@ -836,9 +901,9 @@ pickDlg.addEventListener('click', ev => {
   const t = ev.target.closest('[data-e]'); if (!t) return;
   if (isMedal(picking)) MEDALS.forEach(m => { if (myPrizes[m.id] === t.dataset.e) delete myPrizes[m.id]; });
   myPrizes[picking.id] = t.dataset.e;
-  pickDlg.close(); renderPrizes(picking.id); renderAwards();
+  pickDlg.close(); renderPrizes(picking.id); renderAwards(); envoyerPrix();
 });
-$('#pkClear').addEventListener('click', () => { delete myPrizes[picking.id]; pickDlg.close(); renderPrizes(); renderAwards(); });
+$('#pkClear').addEventListener('click', () => { delete myPrizes[picking.id]; pickDlg.close(); renderPrizes(); renderAwards(); envoyerPrix(); });
 
 /* Partage en trois formats (retour de Guillaume du 11/12 : proposer X, Instagram et story, en montrant
    les formats ; résolutions à décider). Proposées : story 1080×1920 (9:16), post Instagram 1080×1350
@@ -1021,6 +1086,8 @@ async function demarrer(){
     return;
   }
   BATCH = Math.floor(EP.length / 2);
+  // un choix gardé pour une miniature retirée du site depuis ne s'affiche plus (le programme l'ignore aussi)
+  for (const [k, id] of Object.entries(myPrizes)) if (!byId(id)) delete myPrizes[k];
   arrival = batchStart = rankMap();
   $('#nbAll').textContent = EP.length;
   $('#arena').style.visibility = '';
