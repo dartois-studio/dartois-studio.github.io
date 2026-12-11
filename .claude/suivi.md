@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 11/12/2026 22:10:25 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 11/12/2026 22:26:09 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -8,10 +8,10 @@ _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticke
 
 | Statut | P0 | P1 | P2 | P3 | Total |
 |---|---:|---:|---:|---:|---:|
-| À faire | 0 | 0 | 3 | 0 | 3 |
+| À faire | 0 | 0 | 2 | 0 | 2 |
 | En cours | 0 | 0 | 0 | 0 | 0 |
 | En PR | 0 | 0 | 0 | 0 | 0 |
-| Fait | 0 | 0 | 8 | 0 | 8 |
+| Fait | 0 | 0 | 9 | 0 | 9 |
 | Parké | 0 | 0 | 0 | 0 | 0 |
 | Abandonné | 0 | 0 | 0 | 0 | 0 |
 | **Total** | 0 | 0 | 11 | 0 | **11** |
@@ -50,24 +50,18 @@ Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé 
 > 📌 2026-12-11 — Découpage du lot validé par Guillaume : DS-005 à DS-011, une seule PR. Ajouts de Guillaume : un back-office réservé pour voir qui a voté, supprimer spams et doublons (DS-009) et gérer les miniatures du site (DS-010, remplace « mettre les vraies miniatures et liens d'épisodes »).
 > 📌 2026-12-11 — Pas d'inscription, choisi par Guillaume : un nom est demandé avant de voter (DS-006), sans compte, mot de passe ni e-mail. Le navigateur garde le pseudo et un identifiant tiré au sort ; rien ne prouve qui vote, un autre navigateur ou une fenêtre privée repart de zéro — le back-office (DS-009) nettoie les doublons.
 > 📌 2026-12-11 — Les votes sont gardés sur Cloudflare (Workers + base D1), choisi par Guillaume, qui a déjà un compte Cloudflare (DS-005) : chaque vote passe par un petit programme en ligne qui vérifie et limite (meilleure protection contre le spam sans inscription), pas de mise en pause, 100 000 lignes écrites gratuites par jour, soit environ 800 visites complètes (mesuré le 11/12 sur la base d'essai : un duel écrit 5 lignes, index compris, une visite complète environ 125 ; l'estimation de départ, 4 000 visites, oubliait les index) ; au-delà, l'offre payante de Cloudflare. Accès réservé au back-office par code reçu par e-mail (Cloudflare Access). Écartés : Supabase (mis en pause après 7 jours sans activité, gênant pour un vote ponctuel), Firebase (20 000 enregistrements par jour, trop juste le jour d'un épisode).
+> 📌 2026-12-11 — Le back-office est un programme à part du programme des votes (racing-club-admin, même base D1, DS-009) : Cloudflare Access se pose alors devant toute son adresse workers.dev, sans jamais toucher la page publique ni /api/etat. Le programme vérifie en plus lui-même le jeton signé par Access et refuse tout tant qu'Access n'est pas réglé (ACCESS_EQUIPE, ACCESS_AUD dans wrangler.admin.toml). Choix technique de Claude, dans le cadre de la décision « code reçu par e-mail (Cloudflare Access) ».
 - DS-005 · P2 · **Fait** · _Feature_ — Choisir où garder les votes et le brancher à la page · Codé avec **Claude Code** · Modèle **Opus 5.5** · Difficulté **Moyen** · Conseillé **Sonnet 5.5**
 - DS-006 · P2 · **Fait** · _Feature_ — Demander un nom avant de voter, sans inscription · Codé avec **Claude Code** · Modèle **Opus 5.5** · Difficulté **Facile** · Conseillé **Haiku 4.5**
 - DS-007 · P2 · **Fait** · _Feature_ — Enregistrer les votes : duels, podium, prix · Codé avec **Claude Code** · Modèle **Opus 5.5** · Difficulté **Moyen** · Conseillé **Sonnet 5.5**
 - DS-008 · P2 · **Fait** · _Feature_ — Calculer et afficher le vrai classement et les vrais Racing Awards · Codé avec **Claude Code** · Modèle **Opus 5.5** · Difficulté **Moyen** · Conseillé **Sonnet 5.5**
-- DS-009 · P2 · **À faire** · _Feature_ — Back-office : voir qui a voté, supprimer spams et doublons
+- DS-009 · P2 · **Fait** · _Feature_ — Back-office : voir qui a voté, supprimer spams et doublons · Codé avec **Claude Code** · Modèle **Opus 5.5** · Difficulté **Moyen** · Conseillé **Sonnet 5.5**
 - DS-010 · P2 · **À faire** · _Feature_ — Back-office : gérer les miniatures et les liens d'épisodes du site
 - DS-011 · P2 · **À faire** · _UI & UX_ — Finitions : retirer les mentions de maquette, limiter les votes abusifs
 
 ## Détail par statut
 
-### À faire (3)
-
-#### DS-009 · Feature · P2 · 
-**Back-office : voir qui a voté, supprimer spams et doublons**
-
-Demandé par Guillaume le 11/12 : une page réservée (Guillaume seul y accède) pour voir qui a voté — pseudo, date, votes — et supprimer les spams et les doublons. Une suppression retire ces votes du classement et des Racing Awards.
-
-<sub>créé le 2026-12-11T20:17:32.595Z</sub>
+### À faire (2)
 
 #### DS-010 · Feature · P2 · 
 **Back-office : gérer les miniatures et les liens d'épisodes du site**
@@ -83,7 +77,7 @@ Retirer de la page les mentions de maquette (« résultats factices », « votes
 
 <sub>créé le 2026-12-11T20:17:33.120Z</sub>
 
-### Fait (8)
+### Fait (9)
 
 #### DS-001 · Idée · P2 · Maquettes
 **Repenser les catégories de trophées**
@@ -140,3 +134,10 @@ Les duels de la journée, le podium 🥇🥈🥉 et les 5 prix facultatifs, tels
 Remplacer les résultats factices de la maquette : classement du championnat (J, V, N, D, %, Pts ; victoire 3, nul 1, exploit +1), leader puis GOAT en fin de saison, Racing Awards (prix de tous les auditeurs additionnés), tout calculé sur les vrais votes, sans compter ceux supprimés dans le back-office. Fait le 11/12 : les Racing Awards du public viennent de /api/etat (awards), plus de gagnants factices (TRI et PUBLIC retirés, ainsi que les étiquettes « résultats factices » et « votes factices » des deux sections) ; un prix sans vote reste « À prendre », à égalité de voix la première par épisode est montrée et les autres nommées, un changement de choix compte tout de suite à l'écran. Lisible avec peu de votes : une miniature sans match n'a pas de rang (« — », en bas), à égalité parfaite (points, %, matchs) même rang, le podium garde ses marches vides « À prendre », « N leaders à égalité » au lieu d'un leader tiré par numéro d'épisode, « Pas encore de leader » avant le premier duel, nombre de duels comptés en tête du classement, « entre 3e » pour une miniature qui joue son premier match. Même règle de rang dans le programme (worker/src/index.js) : deux miniatures à égalité ne font plus d'exploit — à remettre en ligne avec le reste du programme. Les votes supprimés au back-office sortiront des compteurs quand DS-009 les recalculera. Corrigé au passage : npm run essai visait l'ancien nom de la base d'essai depuis la mise en ligne et vidait une base à côté ; il lit maintenant l'identifiant dans wrangler.toml. Vérifié : 51 vérifications du programme réussies (dont l'égalité sans exploit), page essayée contre le programme local à vide, après un puis deux duels (égalité en tête), bilan, prix choisi puis retrouvé après rechargement.
 
 <sub>créé le 2026-12-11T20:17:32.328Z · maj 2026-12-11T23:55:00.000Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Moyen · Conseillé Sonnet 5.5</sub>
+
+#### DS-009 · Feature · P2 · 
+**Back-office : voir qui a voté, supprimer spams et doublons**
+
+Demandé par Guillaume le 11/12 : une page réservée (Guillaume seul y accède) pour voir qui a voté — pseudo, date, votes — et supprimer les spams et les doublons. Une suppression retire ces votes du classement et des Racing Awards. Fait le 11/12 : programme à part worker/src/admin.js (wrangler.admin.toml, même base), qui sert sa page (src/admin.html). La page montre le résumé (votants, duels, podiums, bloqués), chaque votant avec pseudo, premier et dernier vote, nombre de duels et de choix, et une lettre commune aux votants venus de la même adresse internet (l'empreinte elle-même ne sort pas du programme) ; recherche par pseudo, filtres « adresses partagées » et « bloqués », fiche d'un votant (ses duels et son podium). Supprimer retire tous les duels et choix des votants cochés (jusqu'à 100 à la fois), au choix en les bloquant, après confirmation ; le classement et les Racing Awards sont recalculés depuis les votes restants dans le même lot d'écriture (src/compteurs.js), l'exploit de chaque duel gardé tel qu'au vote. Débloquer rend le vote possible. Accès : voir la décision du 11/12 (programme à part derrière Cloudflare Access, jeton vérifié par le programme). Reste à faire en ligne, avec Guillaume : déployer, activer Access sur son adresse, recopier les deux réglages (étapes dans wrangler.admin.toml). Vérifié : 32 vérifications du back-office (npm run admin:essai, contre les deux programmes lancés sur l'ordinateur), 11 sur le jeton Access (node test/acces.mjs), programme sans réglage Access qui refuse tout (503), page essayée : pseudo piégé affiché en texte, suppression de trois votants avec blocage, fiche, déblocage.
+
+<sub>créé le 2026-12-11T20:17:32.595Z · maj 2026-12-11T23:59:00.000Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Moyen · Conseillé Sonnet 5.5</sub>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Back-office · Racing Club Podcast</title>
+<!-- Lot L-racing-club-podcast, DS-009 : voir qui a voté, supprimer spams et doublons.
+     Servie par src/admin.js, derrière Cloudflare Access. Les pseudos sont écrits par les votants :
+     toujours passés par esc() avant d'entrer dans la page. -->
+<style>
+:root{--ink:#141212;--ink2:#1e1b1b;--ink3:#2a2626;--line:#3a3434;--cream:#f4ecdf;--mute:#a39a8f;--gold:#f6d40c;--red:#c8102e;--red-hi:#ff4d5e;--ok:#3ccf7a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--ink);color:var(--cream);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:20px 24px;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+h1{margin:0;font-size:22px} h1 em{color:var(--gold);font-style:normal}
+header p{margin:0;color:var(--mute)}
+main{padding:20px 24px;max-width:1200px}
+.resume{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.resume div{background:var(--ink2);border:1px solid var(--line);border-radius:12px;padding:10px 16px}
+.resume b{display:block;font-size:24px;color:var(--gold)}
+.resume span{color:var(--mute);font-size:13px}
+.outils{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+input[type=search]{background:var(--ink2);color:var(--cream);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:inherit;min-width:240px}
+label{color:var(--mute);display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+button{font:inherit;border-radius:8px;border:1px solid var(--line);background:var(--ink3);color:var(--cream);padding:7px 12px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--gold)}
+button:disabled{opacity:.4;cursor:default}
+button.danger{background:var(--red);border-color:var(--red)}
+button.lien{background:none;border:0;color:var(--gold);padding:2px 4px;text-decoration:underline}
+.selection{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 12px;background:var(--ink2);border:1px solid var(--line);border-radius:10px;margin-bottom:12px}
+.selection b{color:var(--gold)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.bloque td{color:var(--mute)}
+.pseudo{font-weight:700}
+.adr{display:inline-block;min-width:26px;text-align:center;border-radius:6px;padding:1px 6px;background:var(--ink3);border:1px solid var(--gold);color:var(--gold);font-weight:700;font-size:12px}
+.etat{font-size:12px;font-weight:700;border-radius:6px;padding:2px 7px}
+.etat.b{background:var(--red);color:#fff}
+.vide,.note{color:var(--mute)}
+.note{font-size:13px;margin-top:10px}
+#msg{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--gold);color:var(--ink);font-weight:700;padding:10px 18px;border-radius:10px;display:none;max-width:90vw}
+#msg.err{background:var(--red-hi);color:#fff}
+dialog{background:var(--ink2);color:var(--cream);border:1px solid var(--line);border-radius:16px;padding:22px;max-width:min(720px,94vw);width:100%}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog h2{margin:0 0 4px}
+dialog h3{margin:18px 0 6px;font-size:15px;color:var(--gold)}
+dialog ul{margin:0;padding-left:18px;max-height:40vh;overflow:auto}
+dialog li{margin:2px 0}
+.actes{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Back-office · <em>Racing Club Podcast</em></h1>
+  <p>Qui a voté, et retirer les votes des spams et des doublons. Une suppression retire ces votes du classement et des Racing Awards.</p>
+</header>
+<main>
+  <div class="resume" id="resume"></div>
+  <div class="outils">
+    <input type="search" id="q" placeholder="Chercher un pseudo…" aria-label="Chercher un pseudo">
+    <label><input type="checkbox" id="fAdresse"> seulement les adresses partagées</label>
+    <label><input type="checkbox" id="fBloques"> seulement les bloqués</label>
+    <button id="recharger">Recharger</button>
+  </div>
+  <div class="selection" id="selection" hidden>
+    <span><b id="nSel">0</b> votant(s) choisi(s)</span>
+    <button class="danger" id="supprSel">Supprimer leurs votes</button>
+    <button class="danger" id="bloqSel">Supprimer leurs votes et les bloquer</button>
+    <button id="viderSel">Tout décocher</button>
+  </div>
+  <table>
+    <thead><tr><th><input type="checkbox" id="tous" aria-label="Tout cocher"></th><th>Pseudo</th>
+      <th title="Les votants qui partagent la même lettre ont voté depuis la même adresse internet (même box, même réseau mobile… ou la même personne)">Adresse</th>
+      <th>Premier vote</th><th>Dernier vote</th><th class="n">Duels</th><th class="n">Podium et prix</th><th></th></tr></thead>
+    <tbody id="liste"><tr><td colspan="8" class="vide">Chargement…</td></tr></tbody>
+  </table>
+  <p class="note" id="note"></p>
+  <p class="note">Une même adresse n'est pas forcément un doublon : une famille, un bureau ou un réseau mobile partagent la leur.
+    « Bloquer » refuse ensuite tout vote venant de ce navigateur ; l'adresse internet elle-même n'est jamais gardée, seulement une empreinte.</p>
+</main>
+
+<dialog id="fiche"></dialog>
+<div id="msg" role="status"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const date = t => new Date(t * 1000).toLocaleString('fr-FR', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
+const PRIX = { or:'🥇 Or', argent:'🥈 Argent', bronze:'🥉 Bronze', image:'🎨 Plus belle image', drole:'😂 Plus drôle', seum:'💔 Plus grand seum', titre:'🎣 Meilleur titre', ref:'🎬 Meilleure réf' };
+
+let VOTANTS = [];
+const choisis = new Set();
+
+async function api(chemin, corps){
+  const r = await fetch(chemin, corps === undefined ? { cache:'no-store' }
+    : { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(corps) });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.erreur || `erreur ${r.status}`);
+  return data;
+}
+let tm;
+function message(txt, err){ const m = $('#msg'); m.textContent = txt; m.className = err ? 'err' : ''; m.style.display = 'block'; clearTimeout(tm); tm = setTimeout(() => m.style.display = 'none', 4000); }
+
+async function charger(){
+  try {
+    const d = await api('/api/votants' + ($('#q').value.trim() ? '?q=' + encodeURIComponent($('#q').value.trim()) : ''));
+    VOTANTS = d.votants;
+    const r = d.resume;
+    $('#resume').innerHTML = [[r.votants, 'votants'], [r.duels, 'duels comptés'], [r.podiums, 'podiums ou prix donnés'], [r.bloques, 'bloqués']]
+      .map(([n, t]) => `<div><b>${Number(n).toLocaleString('fr-FR')}</b><span>${t}</span></div>`).join('');
+    $('#note').textContent = VOTANTS.length >= d.limite ? `Seuls les ${d.limite} votants les plus récents sont montrés : cherche un pseudo pour retrouver les autres.` : '';
+    for (const id of [...choisis]) if (!VOTANTS.some(v => v.id === id)) choisis.delete(id);
+    afficher();
+  } catch (e) {
+    $('#liste').innerHTML = `<tr><td colspan="8" class="vide">Impossible de lire les votants : ${esc(e.message)}</td></tr>`;
+  }
+}
+
+function afficher(){
+  const l = VOTANTS.filter(v => (!$('#fAdresse').checked || v.adresse) && (!$('#fBloques').checked || v.bloque));
+  $('#liste').innerHTML = l.length ? l.map(v => `<tr class="${v.bloque ? 'bloque' : ''}">
+      <td><input type="checkbox" data-sel="${esc(v.id)}" ${choisis.has(v.id) ? 'checked' : ''} aria-label="Choisir ${esc(v.pseudo)}"></td>
+      <td><span class="pseudo">${esc(v.pseudo)}</span> ${v.bloque ? '<span class="etat b">bloqué</span>' : ''}</td>
+      <td>${v.adresse ? `<span class="adr" title="${v.memeAdresse} votants depuis cette adresse">${esc(v.adresse)}</span>` : ''}</td>
+      <td>${date(v.cree)}</td><td>${date(v.dernier)}</td>
+      <td class="n">${v.duels}</td><td class="n">${v.choix}</td>
+      <td><button class="lien" data-voir="${esc(v.id)}">Voir</button></td></tr>`).join('')
+    : '<tr><td colspan="8" class="vide">Aucun votant.</td></tr>';
+  $('#tous').checked = l.length > 0 && l.every(v => choisis.has(v.id));
+  $('#selection').hidden = !choisis.size;
+  $('#nSel').textContent = choisis.size;
+}
+
+$('#liste').addEventListener('change', ev => {
+  const c = ev.target.closest('[data-sel]'); if (!c) return;
+  c.checked ? choisis.add(c.dataset.sel) : choisis.delete(c.dataset.sel);
+  afficher();
+});
+$('#tous').addEventListener('change', ev => {
+  const l = VOTANTS.filter(v => (!$('#fAdresse').checked || v.adresse) && (!$('#fBloques').checked || v.bloque));
+  l.forEach(v => ev.target.checked ? choisis.add(v.id) : choisis.delete(v.id));
+  afficher();
+});
+$('#liste').addEventListener('click', ev => { const b = ev.target.closest('[data-voir]'); if (b) voir(b.dataset.voir); });
+$('#viderSel').addEventListener('click', () => { choisis.clear(); afficher(); });
+$('#supprSel').addEventListener('click', () => supprimer([...choisis], false));
+$('#bloqSel').addEventListener('click', () => supprimer([...choisis], true));
+['#fAdresse', '#fBloques'].forEach(s => $(s).addEventListener('change', afficher));
+$('#recharger').addEventListener('click', charger);
+let tq; $('#q').addEventListener('input', () => { clearTimeout(tq); tq = setTimeout(charger, 300); });
+
+async function supprimer(ids, bloquer){
+  if (!ids.length) return;
+  const noms = ids.map(id => (VOTANTS.find(v => v.id === id) || {}).pseudo || '?');
+  const qui = ids.length > 1 ? `${ids.length} votants (${noms.slice(0, 5).join(', ')}${ids.length > 5 ? '…' : ''})` : `« ${noms[0]} »`;
+  if (!confirm(`Retirer TOUS les votes de ${qui} — duels, podium et prix ?${bloquer ? '\nIls seront aussi bloqués : plus aucun vote accepté depuis ces navigateurs.' : ''}\n\nLe classement et les Racing Awards seront recalculés sans eux. On ne pourra pas revenir en arrière.`)) return;
+  try {
+    const r = await api('/api/supprimer', { votants: ids, bloquer });
+    message(`${r.duels} duel(s) et ${r.choix} choix retirés${bloquer ? `, ${r.bloques} votant(s) bloqué(s)` : ''}. Classement et Racing Awards recalculés.`);
+    ids.forEach(id => choisis.delete(id));
+    if ($('#fiche').open) $('#fiche').close();
+    charger();
+  } catch (e) { message('Rien n\'a été supprimé : ' + e.message, true); }
+}
+
+async function debloquer(id){
+  try { await api('/api/debloquer', { votant: id }); message('Votant débloqué : ses prochains votes seront acceptés.'); $('#fiche').close(); charger(); }
+  catch (e) { message('Pas débloqué : ' + e.message, true); }
+}
+
+async function voir(id){
+  const f = $('#fiche');
+  try {
+    const { votant: v, duels, choix } = await api('/api/votant?id=' + encodeURIComponent(id));
+    const ordre = Object.keys(PRIX); choix.sort((a, b) => ordre.indexOf(a.prix) - ordre.indexOf(b.prix));   // le podium d'abord
+    const res = d => d.resultat === 'nul' ? `Ép. ${d.gauche} et Ép. ${d.droite} : impossible de choisir`
+      : `Ép. ${d.resultat === 'gauche' ? d.gauche : d.droite} bat Ép. ${d.resultat === 'gauche' ? d.droite : d.gauche}${d.exploit ? ' ⚡' : ''}`;
+    f.innerHTML = `<h2>${esc(v.pseudo)} ${v.bloque ? '<span class="etat b">bloqué</span>' : ''}</h2>
+      <div class="note">Premier vote le ${date(v.cree)} · identifiant ${esc(v.id)}</div>
+      <h3>Podium et prix (${choix.length})</h3>
+      ${choix.length ? `<ul>${choix.map(c => `<li>${PRIX[c.prix] || esc(c.prix)} : Ép. ${c.ep}</li>`).join('')}</ul>` : '<div class="vide">Aucun.</div>'}
+      <h3>Duels (${duels.length})</h3>
+      ${duels.length ? `<ul>${duels.map(d => `<li>${date(d.cree)} · ${res(d)}</li>`).join('')}</ul>` : '<div class="vide">Aucun.</div>'}
+      <div class="actes">
+        <button class="danger" data-act="suppr">Supprimer ses votes</button>
+        ${v.bloque ? '<button data-act="debloq">Débloquer</button>' : '<button class="danger" data-act="bloq">Supprimer ses votes et le bloquer</button>'}
+        <button data-act="fermer">Fermer</button>
+      </div>`;
+    f.onclick = ev => {
+      if (ev.target === f) return f.close();
+      const a = ev.target.closest('[data-act]'); if (!a) return;
+      ({ suppr: () => supprimer([v.id], false), bloq: () => supprimer([v.id], true), debloq: () => debloquer(v.id), fermer: () => f.close() })[a.dataset.act]();
+    };
+    f.showModal();
+  } catch (e) { message('Fiche illisible : ' + e.message, true); }
+}
+
+charger();
+</script>
+</body>
+</html>

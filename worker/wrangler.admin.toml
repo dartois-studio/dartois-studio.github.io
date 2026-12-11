@@ -1,0 +1,25 @@
+# Back-office du Racing Club Podcast (lot L-racing-club-podcast, DS-009) : un programme à part du
+# programme des votes, sur la même base. Essai sur l'ordinateur : npm run admin:dev (port 8788).
+#
+# Mise en ligne, dans cet ordre :
+#  1. npx wrangler deploy -c wrangler.admin.toml
+#     (tant que les deux réglages ACCESS_* ci-dessous sont vides, le programme refuse tout : rien n'est
+#      visible avant l'étape 3)
+#  2. Tableau de bord Cloudflare > Workers > racing-club-admin > Paramètres > Domaines et routes >
+#     workers.dev > activer Cloudflare Access. Dans Zero Trust > Accès > Applications, régler la règle de
+#     l'application créée : seule l'adresse e-mail de Guillaume, connexion par code reçu par e-mail.
+#  3. Recopier ici le nom d'équipe Zero Trust (ACCESS_EQUIPE, ce qui précède .cloudflareaccess.com) et
+#     l'« Application Audience (AUD) Tag » de l'application (ACCESS_AUD), puis redéployer (étape 1).
+name = "racing-club-admin"
+main = "src/admin.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "racing-club-votes"
+database_id = "d52a0a08-6ba7-4dcf-a0fb-a9a47f52b20c"
+migrations_dir = "migrations"
+
+[vars]
+ACCESS_EQUIPE = ""
+ACCESS_AUD = ""

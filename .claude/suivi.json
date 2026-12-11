@@ -133,14 +133,17 @@
       "n": 9,
       "created": "2026-12-11T20:17:32.595Z",
       "title": "Back-office : voir qui a voté, supprimer spams et doublons",
-      "desc": "Demandé par Guillaume le 11/12 : une page réservée (Guillaume seul y accède) pour voir qui a voté — pseudo, date, votes — et supprimer les spams et les doublons. Une suppression retire ces votes du classement et des Racing Awards.",
+      "desc": "Demandé par Guillaume le 11/12 : une page réservée (Guillaume seul y accède) pour voir qui a voté — pseudo, date, votes — et supprimer les spams et les doublons. Une suppression retire ces votes du classement et des Racing Awards. Fait le 11/12 : programme à part worker/src/admin.js (wrangler.admin.toml, même base), qui sert sa page (src/admin.html). La page montre le résumé (votants, duels, podiums, bloqués), chaque votant avec pseudo, premier et dernier vote, nombre de duels et de choix, et une lettre commune aux votants venus de la même adresse internet (l'empreinte elle-même ne sort pas du programme) ; recherche par pseudo, filtres « adresses partagées » et « bloqués », fiche d'un votant (ses duels et son podium). Supprimer retire tous les duels et choix des votants cochés (jusqu'à 100 à la fois), au choix en les bloquant, après confirmation ; le classement et les Racing Awards sont recalculés depuis les votes restants dans le même lot d'écriture (src/compteurs.js), l'exploit de chaque duel gardé tel qu'au vote. Débloquer rend le vote possible. Accès : voir la décision du 11/12 (programme à part derrière Cloudflare Access, jeton vérifié par le programme). Reste à faire en ligne, avec Guillaume : déployer, activer Access sur son adresse, recopier les deux réglages (étapes dans wrangler.admin.toml). Vérifié : 32 vérifications du back-office (npm run admin:essai, contre les deux programmes lancés sur l'ordinateur), 11 sur le jeton Access (node test/acces.mjs), programme sans réglage Access qui refuse tout (503), page essayée : pseudo piégé affiché en texte, suppression de trois votants avec blocage, fiche, déblocage.",
       "type": "Feature",
       "dom": "",
       "lot": "L-racing-club-podcast",
       "prio": "P2",
-      "stat": "À faire",
+      "stat": "Fait",
+      "codedWith": "Claude Code",
+      "model": "Opus 5.5",
+      "difficulty": "Moyen",
       "captures": [],
-      "updated": "2026-12-11T20:17:32.595Z"
+      "updated": "2026-12-11T23:59:00.000Z"
     },
     {
       "n": 10,
@@ -278,6 +281,10 @@
         {
           "date": "2026-12-11",
           "txt": "Les votes sont gardés sur Cloudflare (Workers + base D1), choisi par Guillaume, qui a déjà un compte Cloudflare (DS-005) : chaque vote passe par un petit programme en ligne qui vérifie et limite (meilleure protection contre le spam sans inscription), pas de mise en pause, 100 000 lignes écrites gratuites par jour, soit environ 800 visites complètes (mesuré le 11/12 sur la base d'essai : un duel écrit 5 lignes, index compris, une visite complète environ 125 ; l'estimation de départ, 4 000 visites, oubliait les index) ; au-delà, l'offre payante de Cloudflare. Accès réservé au back-office par code reçu par e-mail (Cloudflare Access). Écartés : Supabase (mis en pause après 7 jours sans activité, gênant pour un vote ponctuel), Firebase (20 000 enregistrements par jour, trop juste le jour d'un épisode)."
+        },
+        {
+          "date": "2026-12-11",
+          "txt": "Le back-office est un programme à part du programme des votes (racing-club-admin, même base D1, DS-009) : Cloudflare Access se pose alors devant toute son adresse workers.dev, sans jamais toucher la page publique ni /api/etat. Le programme vérifie en plus lui-même le jeton signé par Access et refuse tout tant qu'Access n'est pas réglé (ACCESS_EQUIPE, ACCESS_AUD dans wrangler.admin.toml). Choix technique de Claude, dans le cadre de la décision « code reçu par e-mail (Cloudflare Access) »."
         }
       ],
       "reprise": {

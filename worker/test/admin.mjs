@@ -1,0 +1,114 @@
+// Essai du back-office sur l'ordinateur, contre « npm run dev » (votes, port 8787) et
+// « npm run admin:dev » (back-office, port 8788), qui partagent la base d'essai LOCALE.
+// Vide cette base avant et après. Usage : npm run admin:essai
+import { randomUUID } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+
+const VOTES = process.env.VOTES || 'http://127.0.0.1:8787';
+const ADMIN = process.env.ADMIN || 'http://127.0.0.1:8788';
+const ORIGINE = 'http://localhost:8080';
+let ok = 0, ko = 0;
+function verifier(nom, cond, detail) {
+  if (cond) { ok++; console.log('  ✔ ' + nom); }
+  else { ko++; console.log('  ✘ ' + nom + (detail !== undefined ? ' — ' + JSON.stringify(detail) : '')); }
+}
+
+async function appel(base, chemin, { corps, origine, type = 'application/json', ip } = {}) {
+  const h = {};
+  if (origine) h.Origin = origine;
+  if (ip) h['CF-Connecting-IP'] = ip;
+  if (corps !== undefined) h['Content-Type'] = type;
+  const r = await fetch(base + chemin, { method: corps === undefined ? 'GET' : 'POST', headers: h, body: corps === undefined ? undefined : JSON.stringify(corps) });
+  let data = null; try { data = await r.json(); } catch { /* page */ }
+  return { status: r.status, data };
+}
+const admin = (chemin, corps, opts = {}) => appel(ADMIN, chemin, { corps, origine: corps === undefined ? undefined : ADMIN, ...opts });
+const duel = (votant, pseudo, gauche, droite, resultat, ip) =>
+  appel(VOTES, '/api/duel', { corps: { votant, pseudo, gauche, droite, resultat }, origine: ORIGINE, ip });
+const prix = (votant, pseudo, choix, ip) => appel(VOTES, '/api/prix', { corps: { votant, pseudo, choix }, origine: ORIGINE, ip });
+const etat = async () => (await appel(VOTES, '/api/etat')).data;
+
+const BASE_ID = readFileSync(new URL('../wrangler.toml', import.meta.url), 'utf8').match(/^database_id\s*=\s*"([^"]+)"/m)[1];
+async function sql(commandes) {
+  const batch = commandes.split(';').map(s => s.trim()).filter(Boolean).map(sql => ({ sql }));
+  const r = await fetch(`${VOTES}/cdn-cgi/local/explorer/api/d1/database/${BASE_ID}/raw`,
+    { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ batch }) });
+  const j = await r.json();
+  if (!j.success) throw new Error('requête refusée : ' + JSON.stringify(j.errors));
+}
+const viderVotes = () => sql('DELETE FROM duels; DELETE FROM choix; DELETE FROM palmares; DELETE FROM scores; DELETE FROM votants;');
+// Le championnat et les prix, sous une forme comparable
+const photo = e => JSON.stringify({ m: e.miniatures.filter(m => m.J).map(m => [m.id, m.J, m.V, m.N, m.D, m.X]), a: e.awards });
+
+/* ------------------------------------------------------------------ */
+console.log('\nLa page et la porte');
+await viderVotes();
+const page = await fetch(ADMIN + '/');
+verifier('la page du back-office s\'ouvre', page.status === 200 && /Back-office/.test(await page.text()));
+verifier('suppression sans origine refusée (403)', (await admin('/api/supprimer', { votants: [] }, { origine: null })).status === 403);
+verifier('suppression depuis un autre site refusée (403)', (await admin('/api/supprimer', { votants: [] }, { origine: 'https://pirate.example' })).status === 403);
+verifier('suppression envoyée comme formulaire refusée (415)', (await admin('/api/supprimer', { votants: [] }, { type: 'text/plain' })).status === 415);
+verifier('identifiant invalide (400)', (await admin('/api/supprimer', { votants: ['pas-un-uuid'] })).status === 400);
+verifier('plus de 100 votants à la fois (400)', (await admin('/api/supprimer', { votants: Array.from({ length: 101 }, randomUUID) })).status === 400);
+
+/* ------------------------------------------------------------------ */
+console.log('\nQui a voté');
+const lea = randomUUID(), spam = randomUUID(), tom = randomUUID();
+await duel(lea, 'Léa', 'ep04', 'ep06', 'gauche', '203.0.113.1');
+await duel(lea, 'Léa', 'ep07', 'ep08', 'nul', '203.0.113.1');
+await prix(lea, 'Léa', { or: 'ep04', image: 'ep06' }, '203.0.113.1');
+for (const [g, d] of [['ep06', 'ep04'], ['ep06', 'ep07'], ['ep06', 'ep08']]) await duel(spam, '<b>Spam</b>', g, d, 'gauche', '203.0.113.1');
+await prix(spam, '<b>Spam</b>', { or: 'ep06', image: 'ep06', drole: 'ep06' }, '203.0.113.1');
+await duel(tom, 'Tom', 'ep09', 'ep10', 'droite', '203.0.113.2');
+const liste = (await admin('/api/votants')).data;
+verifier('3 votants, 6 duels, 2 podiums', liste.resume.votants === 3 && liste.resume.duels === 6 && liste.resume.podiums === 2, liste.resume);
+const fiche = id => liste.votants.find(v => v.id === id);
+verifier('Léa : 2 duels, 2 choix', fiche(lea).duels === 2 && fiche(lea).choix === 2, fiche(lea));
+verifier('le pseudo revient tel qu\'écrit (échappé par la page)', fiche(spam).pseudo === '<b>Spam</b>');
+verifier('même adresse : même lettre pour Léa et Spam', fiche(lea).adresse && fiche(lea).adresse === fiche(spam).adresse, [fiche(lea).adresse, fiche(spam).adresse]);
+verifier('Tom seul sur son adresse : pas de lettre', fiche(tom).adresse === null);
+verifier('l\'empreinte d\'adresse ne sort pas', !liste.votants.some(v => 'ip' in v));
+verifier('recherche d\'un pseudo (« lé »)', (await admin('/api/votants?q=l%C3%A9')).data.votants.map(v => v.id).join() === lea);
+verifier('recherche avec % : pas un joker', (await admin('/api/votants?q=%25')).data.votants.length === 0);
+const det = (await admin('/api/votant?id=' + spam)).data;
+verifier('fiche de Spam : 3 duels gagnés par l\'ép. 6, 3 choix', det.duels.length === 3 && det.duels.every(d => d.resultat === 'gauche' && d.gauche === 6) && det.choix.length === 3, det);
+verifier('fiche d\'un inconnu (404)', (await admin('/api/votant?id=' + randomUUID())).status === 404);
+
+/* ------------------------------------------------------------------ */
+console.log('\nRecalcul');
+const avant = await etat();
+const vide = await admin('/api/supprimer', { votants: [randomUUID()] });
+verifier('supprimer un votant sans vote : rien de retiré', vide.status === 200 && vide.data.duels === 0 && vide.data.choix === 0, vide);
+verifier('… et le recalcul retrouve exactement les mêmes compteurs', photo(await etat()) === photo(avant));
+// Un exploit gardé : le recalcul le recompte tel quel.
+await sql(`UPDATE duels SET exploit = 1 WHERE votant = '${tom}'; UPDATE scores SET x = 1 WHERE miniature = 'ep10'`);
+await admin('/api/supprimer', { votants: [randomUUID()] });
+verifier('un exploit gardé est recompté', (await etat()).miniatures.find(m => m.id === 'ep10').X === 1);
+
+/* ------------------------------------------------------------------ */
+console.log('\nSupprimer un spam');
+const s = await admin('/api/supprimer', { votants: [spam], bloquer: true });
+verifier('3 duels et 3 choix retirés, 1 bloqué', s.status === 200 && s.data.duels === 3 && s.data.choix === 3 && s.data.bloques === 1, s);
+const apres = await etat();
+const m = id => apres.miniatures.find(x => x.id === id);
+verifier('ép. 6 : il ne lui reste que la défaite contre Léa', m('ep06').J === 1 && m('ep06').V === 0 && m('ep06').D === 1, m('ep06'));
+verifier('ép. 4 : sa victoire est gardée', m('ep04').J === 1 && m('ep04').V === 1, m('ep04'));
+verifier('ép. 7 et 8 : seul le nul reste', m('ep07').J === 1 && m('ep07').N === 1 && m('ep08').J === 1 && m('ep08').N === 1, [m('ep07'), m('ep08')]);
+verifier('prix : la plus drôle n\'a plus de voix', !apres.awards.drole, apres.awards.drole);
+verifier('prix : l\'image de Léa reste (ép. 6, 1 voix)', apres.awards.image?.length === 1 && apres.awards.image[0].id === 'ep06' && apres.awards.image[0].voix === 1, apres.awards.image);
+verifier('le bloqué ne peut plus voter (403)', (await duel(spam, 'Spam', 'ep11', 'ep13', 'gauche', '203.0.113.1')).status === 403);
+const l2 = (await admin('/api/votants')).data;
+verifier('il reste dans la liste, marqué bloqué, sans vote', l2.votants.some(v => v.id === spam && v.bloque && v.duels === 0 && v.choix === 0) && l2.resume.bloques === 1);
+
+/* ------------------------------------------------------------------ */
+console.log('\nSupprimer un doublon sans bloquer, débloquer');
+const d = await admin('/api/supprimer', { votants: [lea, lea] });
+verifier('doublon retiré, pas bloqué', d.data.duels === 2 && d.data.choix === 2 && d.data.bloques === 0, d.data);
+verifier('il peut revoter', (await duel(lea, 'Léa', 'ep04', 'ep06', 'gauche', '203.0.113.1')).status === 200);
+verifier('débloquer le spam', (await admin('/api/debloquer', { votant: spam })).status === 200);
+verifier('… qui peut revoter', (await duel(spam, 'Spam', 'ep11', 'ep13', 'gauche', '203.0.113.1')).status === 200);
+verifier('débloquer un inconnu (404)', (await admin('/api/debloquer', { votant: randomUUID() })).status === 404);
+
+await viderVotes();
+console.log(`\n${ok} vérifications réussies, ${ko} en échec.`);
+process.exit(ko ? 1 : 0);

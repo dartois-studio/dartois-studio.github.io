@@ -32,6 +32,10 @@
   n'est lu que sur localhost.
 - Le navigateur garde votant, duels joués et podium (`localStorage`, clés `racing-club-*`) : les
   effacer pour rejouer en nouveau votant.
+- Le back-office (DS-009) est un second programme sur la même base : `npm run admin:dev` dans `worker/`
+  (port 8788, ouvert sans Cloudflare Access seulement sur l'ordinateur), puis `http://127.0.0.1:8788/`.
+  Vérifications : `npm run essai`, `npm run admin:essai` (les deux programmes lancés ; elles vident la
+  base d'essai locale), `node test/acces.mjs`.
 
 ## Suivi projet (tickets & roadmap)
 
