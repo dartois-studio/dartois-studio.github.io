@@ -1,6 +1,6 @@
 # L-racing-club-mobile · Racing Club Podcast — retouches téléphone
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 12/12/2026 21:46. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 12/12/2026 21:49. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
 _Mergé — à déployer · Facile · branche `lot/racing-club-mobile` · PR #3 (ouverte) · 0 ticket(s) ouvert(s) · 100 % fait (1/1 points)_
 
