@@ -28,7 +28,8 @@
 - La page parle au programme des votes en ligne (base D1 réelle) : un clic de vote y écrit vraiment.
   Pour essayer, lancer le programme sur l'ordinateur (`worker/` : `npm run base:locale`, puis
   `npm run dev`, port 8787), servir le dépôt sur `http://localhost:8080` (adresse autorisée par
-  `ORIGINES`), puis ouvrir `racing-club-podcast/?api=http://127.0.0.1:8787` — le paramètre `api`
+  `ORIGINES` de `worker/.dev.vars` seulement, pas en ligne — sur un nouvel ordinateur, recopier la
+  ligne donnée en commentaire dans `worker/wrangler.toml`), puis ouvrir `racing-club-podcast/?api=http://127.0.0.1:8787` — le paramètre `api`
   n'est lu que sur localhost.
 - Le navigateur garde votant, duels joués et podium (`localStorage`, clés `racing-club-*`) : les
   effacer pour rejouer en nouveau votant.
