@@ -12,6 +12,8 @@ maquettes/**/*.png
 worker/node_modules/
 worker/.wrangler/
 worker/.dev.vars
+# Mot de passe du back-office, gardé par Guillaume sur l'ordinateur : ne jamais l'envoyer (dépôt public)
+mdp_backoffice.txt
 
 # Exports d'essai de l'outil de tri (JSON, paquet zip)
 maquettes/racing-club-tri-*.json
