@@ -1,6 +1,6 @@
 # L-racing-club-podcast · Racing Club Podcast — vrai code
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 12/12/2026 15:05. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 12/12/2026 20:27. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
 _En cours · branche `lot/racing-club-podcast` · PR #2 (ouverte) · 2 ticket(s) ouvert(s) · 73 % fait (11/15 points)_
 
@@ -8,8 +8,9 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → **[ P
 
 ## Reprise (2026-12-12)
 
-- **Arrêt** — DS-011 et DS-009, rangé (b7e843f, 9304947, aeea6ea), rien d'envoyé. ORIGINES en ligne sans localhost (adresses locales dans worker/.dev.vars). En ligne : migrations 0003 à 0005 appliquées, votes redéployés, back-office racing-club-admin déployé avec connexion par mot de passe (src/connexion.js), fermé en 503 tant que le secret MOT_DE_PASSE n'est pas posé ; Guillaume était en train de le poser dans le tableau de bord. Essais verts : votes 63, admin 86, connexion 21.
-- **Reste** — 1) curl https://racing-club-admin.plaisantguillaume.workers.dev/ : 200 = mot de passe posé, 503 = guider Guillaume (étape 3 de worker/wrangler.admin.toml), sans jamais demander le mot de passe. 2) Guillaume importe les 36 images depuis l'ordinateur (onglet Miniatures, « Importer des images… ») ; vérifier qu'elles arrivent dans /api/etat. 3) Envoyer la branche et proposer la PR du lot. 4) Après intégration, essai sur téléphone, en ligne. 5) dartois.studio/api/… seulement si le site passe par le relais Cloudflare.
+- **Arrêt** — DS-011 et DS-012 faits, rangés et envoyés sur la PR #2 (brouillon, 3f44874). DS-012 : supprimer un votant, podium/prix en miniatures dans « Voir », bouton « Ajouter une nouvelle miniature », colonnes triables, liens YouTube proposés (src/youtube.js, route /api/youtube). Back-office redéployé en ligne (version 3fbc1fbd) : / 200, /api/* 401 sans session. Essais verts : admin 95, votes 63, connexion 21. 36 images en ligne, aucune n'a encore de lien.
+- **Reste** — 1) Faire essayer Guillaume en ligne : https://racing-club-admin.plaisantguillaume.workers.dev/ (onglets Votants et Miniatures). 2) Relier les 36 miniatures à leur vidéo : lui demander l'accord pour lire la liste complète de la chaîne, apparier par ressemblance d'image (sharp) puis écrire les liens en ligne là où lien est vide, après accord. 3) Avec son feu vert, commit de clôture (DS-011 et DS-012 à Fait, codedWith/model/difficulty, lot à Mergé — à déployer), sortir la PR #2 du brouillon ; il intègre. 4) Essai sur téléphone, en ligne.
+- **Tenté sans succès** — Lister toute la chaîne par l'interface interne youtubei/v1/browse (scratchpad yt-liste.mjs) : refusé par le mode auto, à redemander à Guillaume. Le flux public ne donne que les 15 dernières vidéos.
 
 ## But
 

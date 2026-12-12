@@ -42,6 +42,8 @@
   `cli.js dev`) et l'enfant `workerd.exe` gardent le port (8787, 8788). Relevé le 12/12/2026 : arrêter
   le `node.exe` parent par son numéro, puis vérifier le port, avant de relancer ou d'appliquer une
   migration locale.
+- Lancer `npm run dev` et `npm run admin:dev` l'un **après** l'autre, jamais ensemble : la base locale
+  se bloque (SQLITE_BUSY), le programme des votes s'arrête et le back-office se fige (relevé le 12/12/2026).
 
 ## Suivi projet (tickets & roadmap)
 
