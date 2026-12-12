@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Back-office · Racing Club Podcast</title>
 <!-- Lot L-racing-club-podcast, DS-009 : voir qui a voté, supprimer spams et doublons.
-     Servie par src/admin.js, derrière Cloudflare Access. Les pseudos sont écrits par les votants :
+     Servie par src/admin.js, après connexion par mot de passe. Les pseudos sont écrits par les votants :
      toujours passés par esc() avant d'entrer dans la page. -->
 <style>
 :root{--ink:#141212;--ink2:#1e1b1b;--ink3:#2a2626;--line:#3a3434;--cream:#f4ecdf;--mute:#a39a8f;--gold:#f6d40c;--red:#c8102e;--red-hi:#ff4d5e;--ok:#3ccf7a}
@@ -162,6 +162,12 @@ const choisis = new Set();
 async function api(chemin, corps){
   const r = await fetch(chemin, corps === undefined ? { cache:'no-store' }
     : { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(corps) });
+  return reponse(r);
+}
+
+// Session finie (30 jours, ou mot de passe changé) : recharger montre la page de connexion.
+async function reponse(r){
+  if (r.status === 401) { location.reload(); throw new Error('connexion requise'); }
   const data = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(data.erreur || `erreur ${r.status}`);
   return data;
@@ -282,10 +288,7 @@ let MINIS = null, NOUVELLE = null;
 const IMAGE_MAX = 600 * 1024;   // même limite que le programme (src/admin.js)
 
 async function envoyer(chemin, formulaire){
-  const r = await fetch(chemin, { method:'POST', body: formulaire });
-  const data = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(data.erreur || `erreur ${r.status}`);
-  return data;
+  return reponse(await fetch(chemin, { method:'POST', body: formulaire }));
 }
 
 // Toute image part en WebP, comme décidé au lot Miniatures Racing Club : un PNG ou un JPG est allégé ici,

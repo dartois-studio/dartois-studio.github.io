@@ -14,19 +14,24 @@
 //   POST /api/miniature/image      formulaire : id, image (WebP) — remplace l'image
 //   GET  /img/<nom>                une image, pour les vignettes de cette page
 //
-// Réservé à Guillaume par Cloudflare Access (code reçu par e-mail, décision du 11/12/2026), posé devant
-// TOUTE l'adresse de ce programme. Un programme à part du programme des votes : ainsi la page publique
-// n'est jamais derrière Access. En plus, chaque demande doit porter le jeton signé par Access
-// (Cf-Access-Jwt-Assertion), vérifié ici : sans réglage Access (ACCESS_EQUIPE, ACCESS_AUD), tout est refusé.
+// Réservé à Guillaume par mot de passe (décision du 12/12/2026, src/connexion.js) :
+//   POST /connexion        formulaire : mot_de_passe — pose le cookie de session, renvoie vers /
+// Sans session, / montre la page de connexion et tout le reste répond 401. Sans secret MOT_DE_PASSE
+// d'au moins 16 caractères, tout est refusé (503). Un programme à part du programme des votes : la page
+// publique et /api/etat ne passent jamais par ici.
 
 import PAGE from './admin.html';
 import { recalculer } from './compteurs.js';
-import { verifierJeton } from './acces.js';
 import { servirImage } from './images.js';
+import {
+  COOKIE, MOT_DE_PASSE_MIN, SESSION_DUREE,
+  creerSession, empreinteAdresse, lireCookie, motDePasseJuste, pageConnexion, sessionValide,
+} from './connexion.js';
 
 const SUPPRESSION_MAX = 100;   // votants retirés en une fois (limite des paramètres d'une requête D1)
 const IMAGE_MAX = 600 * 1024;  // une miniature WebP pèse 50 à 250 Ko ; la base accepte 2 Mo par ligne
 const ACTIVES_MIN = 2;         // en dessous, la page n'a plus de duel à proposer
+const ESSAIS_MAX = 10;         // essais de connexion ratés par heure et par adresse
 
 class Refus extends Error {
   constructor(status, message) { super(message); this.status = status; }
@@ -36,8 +41,15 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     try {
-      await verifierAcces(req, env, url);
+      if (!env.MOT_DE_PASSE || env.MOT_DE_PASSE.length < MOT_DE_PASSE_MIN) {
+        throw new Refus(503, `mot de passe du back-office pas encore réglé (secret MOT_DE_PASSE, ${MOT_DE_PASSE_MIN} caractères au moins)`);
+      }
       if (req.method === 'POST' && req.headers.get('Origin') !== url.origin) throw new Refus(403, 'origine refusée');
+      if (url.pathname === '/connexion' && req.method === 'POST') return await connexion(req, env);
+      if (!await sessionValide(env.MOT_DE_PASSE, lireCookie(req, COOKIE), maintenant())) {
+        if (url.pathname === '/' && req.method === 'GET') return page(pageConnexion(), 200);
+        throw new Refus(401, 'connexion requise');
+      }
       if (url.pathname === '/' && req.method === 'GET') {
         return new Response(PAGE, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
       }
@@ -258,31 +270,36 @@ function hasard(octets) {
 
 /* ---------- Accès réservé ---------- */
 
-// Essai sur l'ordinateur : « npm run admin:dev » passe ADMIN_LOCAL=oui, et l'adresse est alors locale.
-// En ligne, l'adresse n'est jamais locale : la porte est fermée même si la variable y était posée.
-async function verifierAcces(req, env, url) {
-  if (env.ADMIN_LOCAL === 'oui' && ['127.0.0.1', 'localhost'].includes(url.hostname)) return;
-  if (!env.ACCESS_EQUIPE || !env.ACCESS_AUD) throw new Refus(503, 'accès réservé pas encore réglé (Cloudflare Access)');
-  const jeton = req.headers.get('Cf-Access-Jwt-Assertion');
-  if (!jeton) throw new Refus(403, 'accès réservé');
-  const ok = await verifierJeton(jeton, {
-    iss: `https://${env.ACCESS_EQUIPE}.cloudflareaccess.com`,
-    aud: env.ACCESS_AUD,
-    cles: await clesAccess(env.ACCESS_EQUIPE),
+// Au-delà de ESSAIS_MAX essais ratés en une heure depuis une adresse, même le bon mot de passe est refusé :
+// deviner un mot de passe de 16 caractères à 10 essais par heure n'aboutit jamais.
+async function connexion(req, env) {
+  if (!/^application\/x-www-form-urlencoded\b/.test(req.headers.get('Content-Type') || '')) throw new Refus(415, 'formulaire attendu');
+  const texte = await req.text();
+  if (texte.length > 1000) throw new Refus(413, 'demande trop longue');
+  const propose = new URLSearchParams(texte).get('mot_de_passe');
+  const t = maintenant(), depuis = t - 3600;
+  const ip = await empreinteAdresse(env.MOT_DE_PASSE, req.headers.get('CF-Connecting-IP') || 'inconnue');
+  const { n } = await env.DB.prepare('SELECT COUNT(*) AS n FROM essais_connexion WHERE ip = ? AND cree > ?').bind(ip, depuis).first();
+  if (n >= ESSAIS_MAX) return page(pageConnexion('Trop d\'essais ratés depuis cette adresse : réessayez dans une heure.'), 429);
+  if (!await motDePasseJuste(env.MOT_DE_PASSE, propose)) {
+    await env.DB.batch([
+      env.DB.prepare('DELETE FROM essais_connexion WHERE cree <= ?').bind(depuis),
+      env.DB.prepare('INSERT INTO essais_connexion (ip, cree) VALUES (?, ?)').bind(ip, t),
+    ]);
+    return page(pageConnexion('Mot de passe incorrect.'), 401);
+  }
+  const session = await creerSession(env.MOT_DE_PASSE, t);
+  return new Response(null, {
+    status: 303,
+    headers: {
+      'Location': '/',
+      'Cache-Control': 'no-store',
+      'Set-Cookie': `${COOKIE}=${session}; Path=/; Max-Age=${SESSION_DUREE}; HttpOnly; Secure; SameSite=Lax`,
+    },
   });
-  if (!ok) throw new Refus(403, 'accès réservé');
 }
 
-// Les clés publiques d'Access, gardées une heure par ce programme.
-let cache = null;
-async function clesAccess(equipe) {
-  if (cache && cache.equipe === equipe && cache.jusqua > Date.now()) return cache.cles;
-  const r = await fetch(`https://${equipe}.cloudflareaccess.com/cdn-cgi/access/certs`);
-  if (!r.ok) throw new Error('clés Access illisibles : ' + r.status);
-  const { keys } = await r.json();
-  cache = { equipe, cles: keys, jusqua: Date.now() + 3600_000 };
-  return keys;
-}
+const maintenant = () => Math.floor(Date.now() / 1000);
 
 /* ---------- Outils ---------- */
 
@@ -308,6 +325,10 @@ async function lireFormulaire(req) {
   if (!/^multipart\/form-data\b/.test(req.headers.get('Content-Type') || '')) throw new Refus(415, 'formulaire attendu');
   if (Number(req.headers.get('Content-Length') || 0) > IMAGE_MAX + 20000) throw new Refus(413, 'demande trop longue');
   try { return await req.formData(); } catch { throw new Refus(400, 'formulaire illisible'); }
+}
+
+function page(html, status) {
+  return new Response(html, { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
 }
 
 function json(data, status = 200) {

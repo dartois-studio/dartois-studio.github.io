@@ -34,9 +34,10 @@
 - Le navigateur garde votant, duels joués et podium (`localStorage`, clés `racing-club-*`) : les
   effacer pour rejouer en nouveau votant.
 - Le back-office (DS-009) est un second programme sur la même base : `npm run admin:dev` dans `worker/`
-  (port 8788, ouvert sans Cloudflare Access seulement sur l'ordinateur), puis `http://127.0.0.1:8788/`.
+  (port 8788), puis `http://127.0.0.1:8788/`, mot de passe local `essai-local-du-back-office`. En ligne,
+  le mot de passe est le secret `MOT_DE_PASSE`, posé par Guillaume seul : ne jamais le demander.
   Vérifications : `npm run essai`, `npm run admin:essai` (les deux programmes lancés ; elles vident la
-  base d'essai locale), `node test/acces.mjs`.
+  base d'essai locale), `npm run connexion:essai`.
 - Arrêter la tâche de fond qui a lancé `npm run dev` ne tue pas wrangler : son `node.exe` (wrangler
   `cli.js dev`) et l'enfant `workerd.exe` gardent le port (8787, 8788). Relevé le 12/12/2026 : arrêter
   le `node.exe` parent par son numéro, puis vérifier le port, avant de relancer ou d'appliquer une

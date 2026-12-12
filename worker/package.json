@@ -7,7 +7,8 @@
     "base:locale": "wrangler d1 migrations apply racing-club-votes --local",
     "dev": "wrangler dev --port 8787",
     "essai": "node test/essai.mjs",
-    "admin:dev": "wrangler dev -c wrangler.admin.toml --port 8788 --var ADMIN_LOCAL:oui",
+    "admin:dev": "wrangler dev -c wrangler.admin.toml --port 8788 --var MOT_DE_PASSE:essai-local-du-back-office",
+    "connexion:essai": "node test/connexion.mjs",
     "admin:essai": "node test/admin.mjs",
     "images:locales": "node test/images-locales.mjs"
   },

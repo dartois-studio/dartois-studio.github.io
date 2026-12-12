@@ -3,6 +3,7 @@
 // Vide cette base avant et après. Usage : npm run admin:essai
 import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { MOT_DE_PASSE_LOCAL, seConnecter } from './outils-admin.mjs';
 
 const VOTES = process.env.VOTES || 'http://127.0.0.1:8787';
 const ADMIN = process.env.ADMIN || 'http://127.0.0.1:8788';
@@ -13,8 +14,10 @@ function verifier(nom, cond, detail) {
   else { ko++; console.log('  ✘ ' + nom + (detail !== undefined ? ' — ' + JSON.stringify(detail) : '')); }
 }
 
-async function appel(base, chemin, { corps, origine, type = 'application/json', ip } = {}) {
+let SESSION = '';   // en-tête Cookie du back-office, posé par la section « Connexion »
+async function appel(base, chemin, { corps, origine, type = 'application/json', ip, cookie = base === ADMIN ? SESSION : '' } = {}) {
   const h = {};
+  if (cookie) h.Cookie = cookie;
   if (origine) h.Origin = origine;
   if (ip) h['CF-Connecting-IP'] = ip;
   if (corps !== undefined) h['Content-Type'] = type;
@@ -36,15 +39,48 @@ async function sql(commandes) {
   const j = await r.json();
   if (!j.success) throw new Error('requête refusée : ' + JSON.stringify(j.errors));
 }
-const viderVotes = () => sql('DELETE FROM duels; DELETE FROM choix; DELETE FROM palmares; DELETE FROM scores; DELETE FROM votants;');
+const viderVotes = () => sql('DELETE FROM duels; DELETE FROM choix; DELETE FROM palmares; DELETE FROM scores; DELETE FROM votants; DELETE FROM essais_connexion;');
 // Le championnat et les prix, sous une forme comparable
 const photo = e => JSON.stringify({ m: e.miniatures.filter(m => m.J).map(m => [m.id, m.J, m.V, m.N, m.D, m.X]), a: e.awards });
 
 /* ------------------------------------------------------------------ */
+// Décision du 12/12/2026 : un mot de passe (secret MOT_DE_PASSE) au lieu de Cloudflare Access.
+console.log('\nConnexion');
+const IP = () => `198.51.100.${1 + Math.floor(Math.random() * 250)}`;   // une adresse neuve par essai
+const essai = (mdp, { ip = IP(), origine = ADMIN, type = 'application/x-www-form-urlencoded' } = {}) =>
+  fetch(ADMIN + '/connexion', {
+    method: 'POST', redirect: 'manual',
+    headers: { 'Content-Type': type, 'CF-Connecting-IP': ip, ...(origine ? { Origin: origine } : {}) },
+    body: new URLSearchParams({ utilisateur: 'guillaume', mot_de_passe: mdp }),
+  });
+const accueil = await fetch(ADMIN + '/');
+const accueilTexte = await accueil.text();
+verifier('sans session, / montre la page de connexion', accueil.status === 200 && /name="mot_de_passe"/.test(accueilTexte) && !/Qui a voté/.test(accueilTexte));
+verifier('sans session, les données sont refusées (401)', (await appel(ADMIN, '/api/votants', { cookie: '' })).status === 401);
+verifier('sans session, les images du back-office aussi (401)', (await fetch(ADMIN + '/img/nimporte.webp')).status === 401);
+verifier('sans session, une suppression aussi (401)', (await appel(ADMIN, '/api/supprimer', { corps: { votants: [] }, origine: ADMIN, cookie: '' })).status === 401);
+const faux = await essai('pas-le-bon-mot-de-passe');
+verifier('mauvais mot de passe : 401, page avec message, pas de cookie', faux.status === 401 && /incorrect/.test(await faux.text()) && !faux.headers.get('set-cookie'));
+verifier('connexion sans origine refusée (403)', (await essai(MOT_DE_PASSE_LOCAL, { origine: null })).status === 403);
+verifier('connexion depuis un autre site refusée (403)', (await essai(MOT_DE_PASSE_LOCAL, { origine: 'https://pirate.example' })).status === 403);
+verifier('connexion envoyée en JSON refusée (415)', (await essai(MOT_DE_PASSE_LOCAL, { type: 'application/json' })).status === 415);
+const bon = await essai(MOT_DE_PASSE_LOCAL);
+const cookie = bon.headers.get('set-cookie') || '';
+verifier('bon mot de passe : renvoi vers /, cookie de session', bon.status === 303 && bon.headers.get('location') === '/' && /^rc_session=\d{10}\.[0-9a-f]{64};/.test(cookie), [bon.status, cookie.split(';')[0]]);
+verifier('… cookie fermé aux scripts, réservé à https, 30 jours', /HttpOnly/.test(cookie) && /Secure/.test(cookie) && /SameSite=Lax/.test(cookie) && /Max-Age=2592000/.test(cookie));
+SESSION = await seConnecter(ADMIN);
+verifier('avec la session, les données se lisent', (await appel(ADMIN, '/api/votants')).status === 200);
+verifier('session fabriquée à la main refusée (401)', (await appel(ADMIN, '/api/votants', { cookie: 'rc_session=9999999999.' + '0'.repeat(64) })).status === 401);
+const ipBloquee = IP();
+for (let i = 0; i < 10; i++) await essai('mauvais-' + i, { ip: ipBloquee });
+const bloque = await essai(MOT_DE_PASSE_LOCAL, { ip: ipBloquee });
+verifier('après 10 essais ratés, même le bon mot de passe attend une heure (429)', bloque.status === 429 && /une heure/.test(await bloque.text()) && !bloque.headers.get('set-cookie'));
+verifier('… les autres adresses entrent toujours', (await essai(MOT_DE_PASSE_LOCAL)).status === 303);
+
 console.log('\nLa page et la porte');
 await viderVotes();
-const page = await fetch(ADMIN + '/');
-verifier('la page du back-office s\'ouvre', page.status === 200 && /Back-office/.test(await page.text()));
+const page = await fetch(ADMIN + '/', { headers: { Cookie: SESSION } });
+verifier('la page du back-office s\'ouvre', page.status === 200 && /Qui a voté/.test(await page.text()));
 verifier('suppression sans origine refusée (403)', (await admin('/api/supprimer', { votants: [] }, { origine: null })).status === 403);
 verifier('suppression depuis un autre site refusée (403)', (await admin('/api/supprimer', { votants: [] }, { origine: 'https://pirate.example' })).status === 403);
 verifier('suppression envoyée comme formulaire refusée (415)', (await admin('/api/supprimer', { votants: [] }, { type: 'text/plain' })).status === 415);
@@ -117,7 +153,7 @@ const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0
 async function formulaire(chemin, champs, { origine = ADMIN } = {}) {
   const fd = new FormData();
   for (const [k, v] of Object.entries(champs)) Buffer.isBuffer(v) ? fd.append(k, new Blob([v]), 'image.webp') : fd.append(k, v);
-  const h = origine ? { Origin: origine } : {};
+  const h = origine ? { Origin: origine, Cookie: SESSION } : { Cookie: SESSION };
   const r = await fetch(ADMIN + chemin, { method: 'POST', headers: h, body: fd });
   let data = null; try { data = await r.json(); } catch { /* */ }
   return { status: r.status, data };
@@ -155,7 +191,7 @@ const octets = Buffer.from(await im.arrayBuffer());
 verifier('le programme des votes sert l\'image, à l\'octet près', im.status === 200 && im.headers.get('content-type') === 'image/webp' && octets.equals(WEBP));
 verifier('… gardée un an par le navigateur', /max-age=31536000/.test(im.headers.get('cache-control') || ''));
 verifier('… et recopiable dans l\'image à partager (CORS « * », DS-011)', im.headers.get('access-control-allow-origin') === '*');
-verifier('le back-office la sert aussi (vignettes)', (await fetch(ADMIN + '/img/' + a.data.image)).status === 200);
+verifier('le back-office la sert aussi (vignettes)', (await fetch(ADMIN + '/img/' + a.data.image, { headers: { Cookie: SESSION } })).status === 200);
 verifier('nom d\'image inconnu ou bizarre : 404', (await fetch(VOTES + '/img/ep901-00000000.webp')).status === 404 && (await fetch(VOTES + '/img/..%2Fwrangler.toml')).status === 404);
 verifier('deuxième ajout du même numéro refusé (409)', (await ajout({})).status === 409);
 
