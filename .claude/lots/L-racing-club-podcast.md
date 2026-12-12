@@ -1,16 +1,15 @@
 # L-racing-club-podcast · Racing Club Podcast — vrai code
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 12/12/2026 12:38. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 12/12/2026 12:39. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
 _En cours · branche `lot/racing-club-podcast` · 1 ticket(s) ouvert(s) · 85 % fait (11/13 points)_
 
 Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé (PR) → Intégré (merge) → Déployé (déploiement) → Terminé
 
-## Reprise (2026-12-11)
+## Reprise (2026-12-12)
 
-- **Arrêt** — DS-011 en cours, rangé (48fa082, 363a3a0), rien d'envoyé. Plus de mentions de maquette dans racing-club-podcast/index.html ; image de partage fabriquée en canvas (fabriquerImage, dessiner) ; page racing-club/ ; CORS * sur /img (worker/src/images.js) ; images redemandées avec ?partage, bandeau dans la fenêtre ouverte, X : image au presse-papiers sur ordinateur, menu de partage sur téléphone. Correction vérifiée dans le navigateur intégré, pas encore dans Chrome. Essais worker verts (admin 72, votes 51, accès 11).
-- **Reste** — 1) Guillaume veut l'image automatiquement dans le post X : lui soumettre la seule voie depuis un ordinateur, une adresse par podium dont l'aperçu de lien (og:image) montre l'image, servie par le programme des votes, images gardées en D1 avec garde-fous anti-spam ; ou garder le presse-papiers (sur téléphone, déjà automatique). 2) Limite des votes par identifiant et période, adresses localhost hors de ORIGINES en ligne, essai sur téléphone. 3) Mise en ligne, étapes de worker/wrangler.admin.toml : redéployer les votes AVANT d'intégrer la page. 4) dartois.studio/api/… seulement si le site passe par le relais Cloudflare.
-- **Tenté sans succès** — Joindre l'image par le lien d'ouverture de X (x.com/intent/post) : il ne prend que texte et adresse ; téléchargement puis presse-papiers jugés insuffisants par Guillaume (« sinon ça sert à rien »).
+- **Arrêt** — DS-011 en cours, rangé (d01cef5, d775efa), rien d'envoyé. Bandeau « Dernier épisode » en haut de racing-club-podcast/index.html (montrerDernier ; vers les vidéos de la chaîne tant que l'ép. 41 n'a pas de lien au back-office), vu par Guillaume en local. Limites ajoutées dans worker/src/index.js : 1 000 duels/jour par adresse, podium et prix 60/h par votant et 300/h par adresse (table envois_prix, migration 0004). Essais verts : votes 63, admin 72, accès 11.
+- **Reste** — 1) Retirer localhost de ORIGINES en ligne : premier geste, sortir les adresses locales de [vars] de worker/wrangler.toml vers .dev.vars (ou --var de npm run dev), puis relancer npm run essai. 2) Mise en ligne, étapes de worker/wrangler.admin.toml (migrations --remote, dont 0004 ; redéployer les votes AVANT d'intégrer la page). 3) Essai sur téléphone, en ligne. 4) dartois.studio/api/… seulement si le site passe par le relais Cloudflare.
 
 ## But
 

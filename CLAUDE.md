@@ -36,6 +36,10 @@
   (port 8788, ouvert sans Cloudflare Access seulement sur l'ordinateur), puis `http://127.0.0.1:8788/`.
   Vérifications : `npm run essai`, `npm run admin:essai` (les deux programmes lancés ; elles vident la
   base d'essai locale), `node test/acces.mjs`.
+- Arrêter la tâche de fond qui a lancé `npm run dev` ne tue pas wrangler : son `node.exe` (wrangler
+  `cli.js dev`) et l'enfant `workerd.exe` gardent le port (8787, 8788). Relevé le 12/12/2026 : arrêter
+  le `node.exe` parent par son numéro, puis vérifier le port, avant de relancer ou d'appliquer une
+  migration locale.
 
 ## Suivi projet (tickets & roadmap)
 
