@@ -214,9 +214,12 @@
       "dom": "",
       "lot": "L-racing-club-mobile",
       "prio": "P2",
-      "stat": "En cours",
+      "stat": "Fait",
       "captures": [],
-      "updated": "2026-12-12T20:08:51.708Z"
+      "updated": "2026-12-12T20:30:00.000Z",
+      "codedWith": "Claude Code",
+      "model": "Opus 5.5",
+      "difficulty": "Facile"
     }
   ],
   "categories": [
@@ -372,9 +375,17 @@
       "name": "Racing Club Podcast — retouches téléphone",
       "goal": "Corriger ce que Guillaume a relevé le 12/12/2026 en essayant la page en ligne sur son téléphone : les deux miniatures du duel visibles sans faire défiler, et la liste d'un prix montrée entière, ses choix des duels en tête. Le lot se clôt quand la page en ligne le fait sur téléphone.",
       "order": 3,
-      "status": "En cours",
+      "status": "Mergé — à déployer",
       "difficulty": "Facile",
       "branch": "lot/racing-club-mobile",
+      "pr": 3,
+      "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/3",
+      "prState": "open",
+      "reprise": {
+        "date": "2026-12-12",
+        "arret": "Lot soldé dans la PR #3, sur le feu vert de Guillaume : DS-013 Fait, lot à Mergé — à déployer. Essayé en 360 × 603 sur la base locale, pas encore sur téléphone.",
+        "reste": "1) Guillaume intègre la PR #3 : GitHub Pages met la page en ligne. 2) Il essaie sur son téléphone : les deux miniatures du duel visibles sans défiler, la fenêtre d'un prix entière avec ses choix des duels en tête. 3) Il marque le lot Déployé."
+      },
       "decisions": [
         {
           "date": "2026-12-12",

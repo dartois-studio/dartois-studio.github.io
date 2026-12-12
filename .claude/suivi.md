@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 12/12/2026 21:09:03 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 12/12/2026 21:10:54 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -9,9 +9,9 @@ _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticke
 | Statut | P0 | P1 | P2 | P3 | Total |
 |---|---:|---:|---:|---:|---:|
 | À faire | 0 | 0 | 0 | 0 | 0 |
-| En cours | 0 | 0 | 1 | 0 | 1 |
+| En cours | 0 | 0 | 0 | 0 | 0 |
 | En PR | 0 | 0 | 0 | 0 | 0 |
-| Fait | 0 | 0 | 12 | 0 | 12 |
+| Fait | 0 | 0 | 13 | 0 | 13 |
 | Parké | 0 | 0 | 0 | 0 | 0 |
 | Abandonné | 0 | 0 | 0 | 0 | 0 |
 | **Total** | 0 | 0 | 13 | 0 | **13** |
@@ -67,24 +67,16 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Pro
 
 ### Racing Club Podcast — retouches téléphone — 1
 _Objectif : Corriger ce que Guillaume a relevé le 12/12/2026 en essayant la page en ligne sur son téléphone : les deux miniatures du duel visibles sans faire défiler, et la liste d'un prix montrée entière, ses choix des duels en tête. Le lot se clôt quand la page en ligne le fait sur téléphone._
-_statut : En cours · branche `lot/racing-club-mobile`_
-Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé (PR) → Intégré (merge) → Déployé (déploiement) → Terminé
+_statut : Mergé — à déployer · PR #3 (ouverte) · branche `lot/racing-club-mobile`_
+Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → **[ Intégré (merge) ]** → Déployé (déploiement) → Terminé
+> ↩ **Reprise** 2026-12-12 — arrêt : Lot soldé dans la PR #3, sur le feu vert de Guillaume : DS-013 Fait, lot à Mergé — à déployer. Essayé en 360 × 603 sur la base locale, pas encore sur téléphone. · reste : 1) Guillaume intègre la PR #3 : GitHub Pages met la page en ligne. 2) Il essaie sur son téléphone : les deux miniatures du duel visibles sans défiler, la fenêtre d'un prix entière avec ses choix des duels en tête. 3) Il marque le lot Déployé.
 > 📌 2026-12-12 — Téléphone : la largeur des deux miniatures du duel suit la hauteur d'écran qui reste sous le haut du duel (jamais moins de 62 % de la largeur), et le bandeau « Dernier épisode » est aminci. Rien ne change sur ordinateur.
 > 📌 2026-12-12 — Fenêtre d'un prix : plus de bouton « Voir les autres », toutes les miniatures montrées d'office, deux colonnes sur téléphone. En tête, celles que l'auditeur a choisies dans un duel (un match nul ne compte pas), gardées par le navigateur d'une visite à l'autre (clé racing-club-choisies).
-- DS-013 · P2 · **En cours** · _Bug_ — Page de vote sur téléphone : duel entier à l'écran, liste d'un prix dépliée, choix des duels en tête
+- DS-013 · P2 · **Fait** · _Bug_ — Page de vote sur téléphone : duel entier à l'écran, liste d'un prix dépliée, choix des duels en tête · Codé avec **Claude Code** · Modèle **Opus 5.5** · Difficulté **Facile** · Conseillé **Haiku 4.5**
 
 ## Détail par statut
 
-### En cours (1)
-
-#### DS-013 · Bug · P2 · 
-**Page de vote sur téléphone : duel entier à l'écran, liste d'un prix dépliée, choix des duels en tête**
-
-Relevé par Guillaume le 12/12/2026 sur son téléphone, page en ligne. (1) Duel : la seconde miniature sortait de l'écran — le bandeau « Dernier épisode » l'avait poussée. (2) Fenêtre d'un prix : le bouton « Voir les 32 autres miniatures » fait perdre du temps, tout montrer d'office. (3) Mettre en premier les miniatures choisies dans un duel. Fait : largeur des miniatures du duel calculée sur la hauteur d'écran restante, bandeau aminci, liste entière en deux colonnes, choix des duels en tête (gardés d'une visite à l'autre). Essayé en 360 × 603 sur la base locale.
-
-<sub>créé le 2026-12-12T20:08:51.708Z</sub>
-
-### Fait (12)
+### Fait (13)
 
 #### DS-001 · Idée · P2 · Maquettes
 **Repenser les catégories de trophées**
@@ -169,3 +161,10 @@ Retirer de la page les mentions de maquette (« résultats factices », « votes
 Retouches demandées par Guillaume le 12/12 après son essai du back-office en ligne. Votants : « Supprimer » efface le votant entier (sa fiche, ses duels, son podium, ses prix, ses envois), depuis sa ligne, la sélection ou sa fiche ; s'il revient voter, il repart de zéro. « Supprimer leurs votes et les bloquer » garde la fiche, marquée bloquée. La fiche « Voir » montre le podium et les prix en cartes avec la miniature de chaque épisode. Miniatures : le formulaire d'ajout s'ouvre par un bouton « ＋ Ajouter une nouvelle miniature ». Les colonnes des deux tableaux se trient d'un clic (un second clic inverse). Liens d'épisodes : le back-office lit le flux public de la chaîne YouTube (src/youtube.js, /api/youtube : dernières vidéos, Shorts écartés). À l'ouverture du formulaire d'ajout, le lien est pré-rempli avec la dernière vidéo pas encore reliée. Dans « Modifier », les vignettes des vidéos sont cliquables. Essais verts : back-office 95, votes 63, connexion 21 ; page vérifiée dans le navigateur, en local. Back-office redéployé en ligne le 12/12 (version 3fbc1fbd). Les 36 miniatures reliées à leur vidéo le 12/12 : liste des 49 vidéos de l'onglet « Vidéos » lue par youtubei/v1/browse, avec l'accord de Guillaume, lancée par lui dans son terminal (le mode auto refusait la commande) ; vignettes comparées aux miniatures par ressemblance (sharp, 32×18 niveaux de gris : écart de 2 à 13 pour la bonne vidéo, plus de 20 pour la suivante, aucune paire douteuse) ; paires validées par Guillaume, puis 36 liens écrits dans la base en ligne là où lien était vide (wrangler d1 execute --remote) et relus : 36 sur 36 conformes. Cinq anciennes vidéos sans miniature (sans doute les épisodes 1, 2, 3, 5 et 12), laissées de côté.
 
 <sub>créé le 2026-12-12T14:05:08.960Z · maj 2026-12-12T20:00:22.521Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Moyen · Conseillé Sonnet 5.5 · déployé le 2026-12-12T20:00:22.521Z</sub>
+
+#### DS-013 · Bug · P2 · 
+**Page de vote sur téléphone : duel entier à l'écran, liste d'un prix dépliée, choix des duels en tête**
+
+Relevé par Guillaume le 12/12/2026 sur son téléphone, page en ligne. (1) Duel : la seconde miniature sortait de l'écran — le bandeau « Dernier épisode » l'avait poussée. (2) Fenêtre d'un prix : le bouton « Voir les 32 autres miniatures » fait perdre du temps, tout montrer d'office. (3) Mettre en premier les miniatures choisies dans un duel. Fait : largeur des miniatures du duel calculée sur la hauteur d'écran restante, bandeau aminci, liste entière en deux colonnes, choix des duels en tête (gardés d'une visite à l'autre). Essayé en 360 × 603 sur la base locale.
+
+<sub>créé le 2026-12-12T20:08:51.708Z · maj 2026-12-12T20:30:00.000Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Facile · Conseillé Haiku 4.5</sub>
