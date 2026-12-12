@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 12/12/2026 22:00:32 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 12/12/2026 22:01:24 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -67,9 +67,9 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Pro
 
 ### Racing Club Podcast — retouches téléphone — 1
 _Objectif : Corriger ce que Guillaume a relevé le 12/12/2026 en essayant la page en ligne sur son téléphone : les deux miniatures du duel visibles sans faire défiler, et la liste d'un prix montrée entière, ses choix des duels en tête. Le lot se clôt quand la page en ligne le fait sur téléphone._
-_statut : Mergé — à déployer · PR #3 (ouverte) · branche `lot/racing-club-mobile`_
-Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → **[ Intégré (merge) ]** → Déployé (déploiement) → Terminé
-> ↩ **Reprise** 2026-12-12 — arrêt : Lot soldé dans la PR #3, sur le feu vert de Guillaume : DS-013 Fait, lot à Mergé — à déployer. Essayé en 360 × 603 sur la base locale, pas encore sur téléphone. · reste : 1) Guillaume intègre la PR #3 : GitHub Pages met la page en ligne. 2) Il essaie sur son téléphone : les deux miniatures du duel visibles sans défiler, la fenêtre d'un prix entière avec ses choix des duels en tête. 3) Il marque le lot Déployé.
+_statut : Déployé · PR #3 (mergée) · branche `lot/racing-club-mobile`_
+Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → ~~Intégré (merge)~~ → ~~Déployé (déploiement)~~ → **[ Terminé ]**
+> ↩ **Reprise** 2026-12-12 — arrêt : Lot déployé : PR #3 intégrée le 12/12/2026, page en ligne ; Guillaume valide sur son téléphone. La partie duel a été refaite ensuite par le lot L-racing-club-duel-epure (DS-014) ; la fenêtre d'un prix reste celle de DS-013. · reste : Rien.
 > 📌 2026-12-12 — Téléphone : la largeur des deux miniatures du duel suit la hauteur d'écran qui reste sous le haut du duel (jamais moins de 62 % de la largeur), et le bandeau « Dernier épisode » est aminci. Rien ne change sur ordinateur.
 > 📌 2026-12-12 — Fenêtre d'un prix : plus de bouton « Voir les autres », toutes les miniatures montrées d'office, deux colonnes sur téléphone. En tête, celles que l'auditeur a choisies dans un duel (un match nul ne compte pas), gardées par le navigateur d'une visite à l'autre (clé racing-club-choisies).
 - DS-013 · P2 · **Fait** · _Bug_ — Page de vote sur téléphone : duel entier à l'écran, liste d'un prix dépliée, choix des duels en tête · Codé avec **Claude Code** · Modèle **Opus 5.5** · Difficulté **Facile** · Conseillé **Haiku 4.5**

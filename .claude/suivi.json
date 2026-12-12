@@ -391,16 +391,16 @@
       "name": "Racing Club Podcast — retouches téléphone",
       "goal": "Corriger ce que Guillaume a relevé le 12/12/2026 en essayant la page en ligne sur son téléphone : les deux miniatures du duel visibles sans faire défiler, et la liste d'un prix montrée entière, ses choix des duels en tête. Le lot se clôt quand la page en ligne le fait sur téléphone.",
       "order": 3,
-      "status": "Mergé — à déployer",
+      "status": "Déployé",
       "difficulty": "Facile",
       "branch": "lot/racing-club-mobile",
       "pr": 3,
       "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/3",
-      "prState": "open",
+      "prState": "merged",
       "reprise": {
         "date": "2026-12-12",
-        "arret": "Lot soldé dans la PR #3, sur le feu vert de Guillaume : DS-013 Fait, lot à Mergé — à déployer. Essayé en 360 × 603 sur la base locale, pas encore sur téléphone.",
-        "reste": "1) Guillaume intègre la PR #3 : GitHub Pages met la page en ligne. 2) Il essaie sur son téléphone : les deux miniatures du duel visibles sans défiler, la fenêtre d'un prix entière avec ses choix des duels en tête. 3) Il marque le lot Déployé."
+        "arret": "Lot déployé : PR #3 intégrée le 12/12/2026, page en ligne ; Guillaume valide sur son téléphone. La partie duel a été refaite ensuite par le lot L-racing-club-duel-epure (DS-014) ; la fenêtre d'un prix reste celle de DS-013.",
+        "reste": "Rien."
       },
       "decisions": [
         {
