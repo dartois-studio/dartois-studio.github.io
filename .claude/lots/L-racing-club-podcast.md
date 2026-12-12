@@ -1,33 +1,26 @@
 # L-racing-club-podcast · Racing Club Podcast — vrai code
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 12/12/2026 20:27. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 12/12/2026 20:42. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
-_En cours · branche `lot/racing-club-podcast` · PR #2 (ouverte) · 2 ticket(s) ouvert(s) · 73 % fait (11/15 points)_
+_Mergé — à déployer · Difficile · branche `lot/racing-club-podcast` · PR #2 (ouverte) · 0 ticket(s) ouvert(s) · 100 % fait (16/16 points)_
 
-Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → **[ Proposé (PR) ]** → Intégré (merge) → Déployé (déploiement) → Terminé
+Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → **[ Intégré (merge) ]** → Déployé (déploiement) → Terminé
 
 ## Reprise (2026-12-12)
 
-- **Arrêt** — DS-011 et DS-012 faits, rangés et envoyés sur la PR #2 (brouillon, 3f44874). DS-012 : supprimer un votant, podium/prix en miniatures dans « Voir », bouton « Ajouter une nouvelle miniature », colonnes triables, liens YouTube proposés (src/youtube.js, route /api/youtube). Back-office redéployé en ligne (version 3fbc1fbd) : / 200, /api/* 401 sans session. Essais verts : admin 95, votes 63, connexion 21. 36 images en ligne, aucune n'a encore de lien.
-- **Reste** — 1) Faire essayer Guillaume en ligne : https://racing-club-admin.plaisantguillaume.workers.dev/ (onglets Votants et Miniatures). 2) Relier les 36 miniatures à leur vidéo : lui demander l'accord pour lire la liste complète de la chaîne, apparier par ressemblance d'image (sharp) puis écrire les liens en ligne là où lien est vide, après accord. 3) Avec son feu vert, commit de clôture (DS-011 et DS-012 à Fait, codedWith/model/difficulty, lot à Mergé — à déployer), sortir la PR #2 du brouillon ; il intègre. 4) Essai sur téléphone, en ligne.
-- **Tenté sans succès** — Lister toute la chaîne par l'interface interne youtubei/v1/browse (scratchpad yt-liste.mjs) : refusé par le mode auto, à redemander à Guillaume. Le flux public ne donne que les 15 dernières vidéos.
+- **Arrêt** — Lot soldé dans la PR #2, feu vert de Guillaume : DS-005 à DS-012 à Fait, lot à Mergé — à déployer. Les 36 miniatures en ligne ont leur lien YouTube (écrits et relus, 36 sur 36). Back-office en ligne : https://racing-club-admin.plaisantguillaume.workers.dev/.
+- **Reste** — 1) Guillaume intègre la PR #2 : la page racing-club-podcast/ passe en ligne sur dartois.studio (GitHub Pages). 2) Essai de la page sur téléphone, en ligne : vote, podium, partage, bandeau « Dernier épisode » (doit ouvrir la vidéo de l'épisode 41). 3) Guillaume marque le lot Déployé.
+- **Tenté sans succès** — Lire la liste de la chaîne par youtubei/v1/browse depuis Claude : refusé par le mode auto, même après l'accord de Guillaume ; il l'a lancée lui-même dans son terminal.
 
 ## But
 
 Faire de dartois.studio/racing-club-podcast/ une vraie page, à partir de la maquette retenue (lot Miniatures Racing Club) : votes réels des auditeurs — duels de la journée, podium, prix —, classement du championnat et Racing Awards calculés sur les votes de tous, miniatures et liens d'épisodes réels, plus de « résultats factices ». Le site est statique (GitHub Pages) : où garder les votes de tous les auditeurs est la première décision du lot. Le lot se clôt quand la page en ligne enregistre et affiche les vrais votes.
 
-## Tickets ouverts (2)
+## Tickets ouverts (0)
 
-- DS-011 · P2 · En PR · L-racing-club-podcast — Finitions : retirer les mentions de maquette, limiter les votes abusifs
+_Aucun._
 
-  Retirer de la page les mentions de maquette (« résultats factices », « votes factices », « maquette v3 »), limiter les votes abusifs côté stockage (nombre de votes par identifiant et par période), vérifier la page en ligne sur ordinateur et téléphone. Fait le 11/12 : plus aucune mention de maquette dans la page (titre, pied de page, commentaire, toasts « Maquette : ») ; liens réels vers le portfolio et la chaîne YouTube ; « Partager mon podium » fabrique la vraie image (story, post Instagram, post X), la télécharge, la partage depuis le téléphone, ouvre X avec texte et lien, copie le lien ; page racing-club/ qui renvoie à la page du podcast ; images /img servies avec Access-Control-Allow-Origin « * » (programme des votes à redéployer). Corrigé après l'essai de Guillaume le 11/12 : un navigateur qui gardait les images d'avant l'autorisation refusait de fabriquer l'image (elles sont redemandées avec « ?partage ») ; les messages passent au-dessus du flou de la fenêtre ouverte ; sur ordinateur, « Publier sur X » met l'image dans le presse-papiers avant d'ouvrir X (à coller), sur téléphone il passe par le menu de partage. Ajouté le 12/12, choisi par Guillaume : un bandeau « Dernier épisode » sous l'en-tête (miniature au plus grand numéro, titre, « ▶ Regarder »), tout entier en lien vers l'épisode, ou vers les vidéos de la chaîne tant que le back-office n'a pas son lien ; sur téléphone, le bouton devient un ▶ rond. Limites des votes, le 12/12 : les duels étaient déjà limités depuis DS-007 (100 par heure par votant, 300 par heure et 20 nouveaux votants par heure par adresse) ; ajoutés un plafond de 1 000 duels par jour par adresse (quota d'écritures gratuit) et une limite des envois du podium et des prix, 60 par heure par votant et 300 par adresse (table envois_prix, migration 0004, à appliquer en ligne avec les autres). Essais verts : votes 63, back-office 72, accès 11. Adresses locales sorties de ORIGINES, le 12/12 : worker/wrangler.toml ne garde que dartois.studio et www.dartois.studio, les adresses localhost passent par worker/.dev.vars (ignoré par git, lu seulement par « wrangler dev » ; la ligne à y recopier est en commentaire dans wrangler.toml) ; essais verts (63, 72, 11), essai à blanc du déploiement sans adresse locale. Mise en ligne, le 12/12 : migrations 0003 et 0004 appliquées à la base en ligne, programme des votes redéployé (seuls dartois.studio et www.dartois.studio acceptés, un vote venu de localhost refusé en 403), back-office déployé sur racing-club-admin.plaisantguillaume.workers.dev, fermé (503) tant qu'Access n'est pas réglé. Access abandonné le jour même (carte bancaire exigée, voir les décisions) : le back-office se réserve par mot de passe (src/connexion.js, migration 0005 appliquée en ligne, back-office redéployé, toujours fermé en 503 tant que le secret MOT_DE_PASSE n'est pas posé) ; Cloudflare Access retiré du code (src/acces.js, test/acces.mjs). Essais verts : votes 63, back-office 86 (dont 14 sur la connexion), connexion 21 ; connexion essayée dans un navigateur, en local. Le 12/12 : mot de passe posé par Guillaume (back-office en ligne en 200, données sans connexion refusées en 401) ; 36 images importées par Guillaume depuis le back-office (36 réponses 200 sur /img, toutes au format YouTube 1270×720) ; PNG d'origine des maquettes rangés à part, dans maquettes/racing-club/miniatures-png/ (ignorés par git), pour que l'import ne propose que des WebP ; branche envoyée, PR #2 ouverte en brouillon. Reste : clôture du suivi en dernier commit de la PR, intégration de la page, essai sur téléphone, en ligne.
-
-- DS-012 · P2 · En cours · L-racing-club-podcast — Back-office : supprimer un votant, podium en miniatures, tri, liens YouTube
-
-  Retouches demandées par Guillaume le 12/12 après son essai du back-office en ligne. Votants : « Supprimer » efface le votant entier (sa fiche, ses duels, son podium, ses prix, ses envois), depuis sa ligne, la sélection ou sa fiche ; s'il revient voter, il repart de zéro. « Supprimer leurs votes et les bloquer » garde la fiche, marquée bloquée. La fiche « Voir » montre le podium et les prix en cartes avec la miniature de chaque épisode. Miniatures : le formulaire d'ajout s'ouvre par un bouton « ＋ Ajouter une nouvelle miniature ». Les colonnes des deux tableaux se trient d'un clic (un second clic inverse). Liens d'épisodes : le back-office lit le flux public de la chaîne YouTube (src/youtube.js, /api/youtube : dernières vidéos, Shorts écartés). À l'ouverture du formulaire d'ajout, le lien est pré-rempli avec la dernière vidéo pas encore reliée. Dans « Modifier », les vignettes des vidéos sont cliquables. Essais verts : back-office 95, votes 63, connexion 21 ; page vérifiée dans le navigateur, en local. Reste : mettre le back-office en ligne, et relier les 36 miniatures existantes à leur vidéo (par ressemblance des images, liste complète des vidéos de la chaîne à obtenir).
-
-
-## Livrés (6)
+## Livrés (8)
 
 - DS-005 · Fait — Choisir où garder les votes et le brancher à la page
 - DS-006 · Fait — Demander un nom avant de voter, sans inscription
@@ -35,6 +28,8 @@ Faire de dartois.studio/racing-club-podcast/ une vraie page, à partir de la maq
 - DS-008 · Fait — Calculer et afficher le vrai classement et les vrais Racing Awards
 - DS-009 · Fait — Back-office : voir qui a voté, supprimer spams et doublons
 - DS-010 · Fait — Back-office : gérer les miniatures et les liens d'épisodes du site
+- DS-011 · Fait — Finitions : retirer les mentions de maquette, limiter les votes abusifs
+- DS-012 · Fait — Back-office : supprimer un votant, podium en miniatures, tri, liens YouTube
 
 ## Décisions (9)
 
