@@ -37,28 +37,19 @@ kbd{font:700 11px var(--mono);border:1px solid var(--line);border-bottom-width:3
 /* ---------- En-tête ---------- */
 header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:10px var(--pad);
   background:rgba(16,16,16,.8);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand img{width:46px;height:46px;transition:transform .6s}
+/* en-tête épuré (DS-014) : le logo, les liens, S'abonner ; Dartois Studio est crédité en pied de page */
+.brand{display:flex;text-decoration:none}
+.brand img{width:42px;height:42px;transition:transform .6s}
 .brand:hover img{transform:rotate(-360deg)}
-.brand span{font:15px/1.05 var(--display);text-transform:uppercase}
-.brand small{display:block;font:600 12px var(--text);color:var(--mute);text-transform:none}
-/* Dartois Studio dans l'en-tête : même disque crème que le crédit du pied de page */
-.hd-studio{display:flex;align-items:center;gap:10px;padding-left:20px;border-left:1px solid var(--line);text-decoration:none;
-  font:600 12px/1.15 var(--text);color:var(--mute)}
-.hd-studio img{flex:none;width:38px;height:38px;border-radius:50%;background:var(--cream);padding:2px;transition:transform .6s}
-.hd-studio:hover img{transform:rotate(-360deg)}
-.hd-studio b{display:block;font-size:13px;font-weight:800;color:var(--cream)}
 nav.links{margin-left:auto;display:flex;gap:4px}
 nav.links a{text-decoration:none;font-weight:800;font-size:14px;padding:9px 14px;border-radius:999px;color:var(--mute);transition:color .2s,background .2s}
 nav.links a:hover{color:var(--cream);background:var(--ink3)}
 .sub{padding:10px 18px;border-radius:999px;background:var(--red-hi);font-weight:800;font-size:14px;white-space:nowrap;text-decoration:none}
 @media (max-width:820px){nav.links{display:none}.sub{margin-left:auto}}
-/* téléphone : le disque Dartois Studio seul ; le sous-titre du club est repris juste en dessous, dans le surtitre */
-@media (max-width:600px){header{gap:10px}.brand{gap:8px}.brand img{width:38px;height:38px}.brand span{font-size:13px}.brand small{display:none}
-  .hd-studio{padding-left:10px}.hd-studio img{width:34px;height:34px}.hd-studio span{display:none}.sub{padding:9px 12px}}
+@media (max-width:600px){header{gap:10px;padding-block:9px}.brand img{width:34px;height:34px}.sub{padding:7px 12px;font-size:13px}}
 
-/* ---------- Le dernier épisode : un bandeau sous l'en-tête, tout entier cliquable ---------- */
-.dernier{display:flex;align-items:center;gap:16px;margin:16px var(--pad) 0;padding:10px 12px 10px 10px;border-radius:16px;
+/* ---------- Le dernier épisode : un bandeau sous le duel (DS-014), tout entier cliquable ---------- */
+.dernier{display:flex;align-items:center;gap:16px;width:calc(100% - 2 * var(--pad));max-width:1400px;margin:0 auto 32px;padding:10px 12px 10px 10px;border-radius:16px;
   background:var(--ink2);border:1px solid var(--line);text-decoration:none;transition:border-color .2s,transform .15s}
 .dernier:hover,.dernier:focus-visible{border-color:var(--gold);transform:translateY(-2px)}
 .dernier img{flex:none;width:128px;aspect-ratio:16/9;object-fit:cover;border-radius:9px}
@@ -69,8 +60,7 @@ nav.links a:hover{color:var(--cream);background:var(--ink3)}
 .dr-go{flex:none;padding:12px 20px;border-radius:999px;background:var(--gold);color:var(--ink);font-weight:800;font-size:15px;
   box-shadow:0 4px 0 var(--gold-d);white-space:nowrap}
 /* téléphone : le bouton devient un ▶ rond, pour laisser la place au titre */
-/* (retour de Guillaume du 12/12 : bandeau aminci, pour que le duel tienne dans l'écran sous lui) */
-@media (max-width:600px){.dernier{gap:10px;padding:6px;margin-top:10px;border-radius:12px}.dernier img{width:72px;border-radius:7px}
+@media (max-width:600px){.dernier{gap:10px;padding:6px;border-radius:12px}.dernier img{width:72px;border-radius:7px}
   .dr-go{display:grid;place-items:center;width:36px;height:36px;padding:0;font-size:14px;box-shadow:0 3px 0 var(--gold-d)}.dr-go span{display:none}
   .dr-txt small{font-size:11px;letter-spacing:0}.dr-txt strong{font-size:14px}}
 /* ---------- Boutons ---------- */
@@ -80,35 +70,31 @@ nav.links a:hover{color:var(--cream);background:var(--ink3)}
 .btn.line{border:1px solid var(--line);background:var(--ink3)}
 .btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
 
-/* ---------- 1. Le duel ---------- */
-#jouer{padding:clamp(22px,3.5vw,40px) var(--pad) 48px;scroll-margin-top:70px}
+/* ---------- 1. Le duel, épuré (DS-014, piste A de maquettes/racing-club/duel-mobile.html) ----------
+   Une question courte et « Duel 1 / 18 », un fil de progression, les deux miniatures côte à côte (l'une sous
+   l'autre sur téléphone), « Impossible de choisir » en simple lien. Dessous, une ligne de texte chacun, sans
+   cadre : ce que le vote a fait bouger, puis le pseudo et « Arrêter là ». Les touches ← → ↓ se lisent au survol. */
+#jouer{padding:24px var(--pad) 28px;scroll-margin-top:70px}
 .kicker{margin:0 0 8px;font:700 13px var(--mono);color:var(--gold);text-transform:uppercase;letter-spacing:.08em}
-.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.intro h1{margin:0;font:clamp(34px,5vw,72px)/.92 var(--display);text-transform:uppercase}
-.intro h1 em{font-style:normal;color:var(--gold)}
-.intro p{margin:10px 0 0;color:var(--mute);font-size:clamp(15px,1.4vw,18px);max-width:600px}
-.intro p b{color:var(--cream)}
-.count{display:flex;flex-direction:column;align-items:flex-end;gap:8px;font:700 14px var(--mono)}
-.count strong{font:clamp(22px,2.4vw,30px) var(--display);color:var(--gold)}
-.dots{display:flex;gap:4px}
-.stop{font-weight:700;font-size:13px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
-/* le pseudo du votant (DS-006), rappelé sous le compteur, avec de quoi le changer */
-.moi{font:600 12px var(--text);color:var(--mute)}
-.moi b{color:var(--cream)}
-.moi button{color:var(--mute);text-decoration:underline;text-underline-offset:3px;font-weight:700}
-.stop:hover{color:var(--cream)}
-.dots i{width:11px;height:11px;border-radius:50%;background:var(--ink3);border:1px solid var(--line);transition:background .3s}
-.dots i.done{background:var(--gold);border-color:var(--gold)}
-.dots i.cur{border-color:var(--gold);box-shadow:0 0 0 3px rgba(246,212,12,.25)}
+#stDuel{max-width:1400px;margin:0 auto}
+.intro{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.intro h1{margin:0;min-width:0;font:800 clamp(18px,2.2vw,28px)/1.2 var(--text)}
+.count{flex:none;font:700 clamp(12px,1.1vw,14px) var(--mono);color:var(--mute);white-space:nowrap}
+.count strong{color:var(--gold)}
+.dots{display:flex;gap:4px;margin-top:12px}
+.dots i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.14);transition:background .3s}
+.dots i.done{background:var(--gold)}
+.dots i.cur{background:rgba(246,212,12,.45)}
 
-.arena{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(12px,2vw,26px);align-items:center;margin-top:26px}
-.side{display:flex;flex-direction:column;gap:10px;text-align:left}
-.pic{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/9;background:var(--ink3);border:3px solid var(--line);
-  box-shadow:0 30px 60px -30px rgba(0,0,0,.9);transition:transform .2s,border-color .2s,opacity .35s,filter .35s,box-shadow .3s}
+.arena{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:22px}
+.side{display:block;padding:0;text-align:left}
+.pic{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:var(--ink3);
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.9);transition:transform .2s,opacity .35s,filter .35s,box-shadow .25s}
 .pic img{width:100%;height:100%;object-fit:cover}
-.side:hover .pic{border-color:var(--gold);transform:translateY(-4px)}
-.side .lab{display:flex;align-items:center;gap:10px;font:clamp(16px,1.6vw,20px) var(--display);text-transform:uppercase;padding:0 4px}
-.side .lab kbd{margin-left:auto}
+@media (hover:hover){
+  .side:hover .pic{transform:translateY(-4px);box-shadow:0 0 0 3px var(--gold),0 30px 60px -30px rgba(0,0,0,.9)}
+  .arena.locked .side:hover .pic{transform:none}
+}
 .arena.in .pic img{animation:inPic .4s cubic-bezier(.2,.8,.2,1)}
 @keyframes inPic{from{opacity:0;transform:scale(.96)}}
 .badge-new{position:absolute;left:12px;top:12px;font:800 11px var(--text);text-transform:uppercase;letter-spacing:.05em;padding:5px 9px;border-radius:6px;background:var(--green);color:#fff}
@@ -117,49 +103,43 @@ nav.links a:hover{color:var(--cream);background:var(--ink3)}
 .stamp{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
 .stamp b{font:clamp(18px,2.2vw,28px) var(--display);text-transform:uppercase;background:var(--gold);color:var(--ink);padding:8px 18px;border-radius:12px;box-shadow:0 5px 0 var(--gold-d);animation:pop .45s cubic-bezier(.2,.8,.2,1.6)}
 .stamp.nul b{background:var(--silver);box-shadow:0 5px 0 #7d8c8c}
-.side.win .pic{border-color:var(--gold);box-shadow:0 0 0 6px rgba(246,212,12,.25),0 30px 60px -30px rgba(0,0,0,.9)}
-.side.lose .pic{opacity:.35;filter:grayscale(.85)}
-.side.draw .pic{border-color:var(--silver)}
+.side.win .pic{box-shadow:0 0 0 4px var(--gold),0 30px 60px -30px rgba(0,0,0,.9)}
+.side.lose .pic{opacity:.35;filter:grayscale(.85);box-shadow:none}
+.side.draw .pic{box-shadow:0 0 0 4px var(--silver)}
 .arena.locked .side{cursor:default}
-.arena.locked .side:hover .pic{transform:none}
-.arena.locked .side.lose:hover .pic,.arena.locked .side.draw:hover .pic{border-color:var(--line)}
-.arena.locked .side.draw:hover .pic{border-color:var(--silver)}
-.vs{display:flex;flex-direction:column;align-items:center;gap:14px}
-.vs span{font:clamp(28px,3vw,44px) var(--display);color:var(--gold)}
-.nul{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 14px;border-radius:16px;border:1px dashed var(--line);background:var(--ink2);
-  font-weight:800;font-size:13px;line-height:1.15;text-align:center;max-width:130px;transition:border-color .2s}
-.nul:hover{border-color:var(--cream)}
-.nul i{font-style:normal;font-size:22px}
-/* Téléphone : les deux miniatures l'une sous l'autre, et toutes deux visibles sans faire défiler */
-@media (max-width:760px){
-  #stDuel .kicker,.intro p,.vs span,.side .lab,.hint{display:none}
-  .intro h1{font-size:26px}
-  .intro > div{min-width:0}
-  .count{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 10px}
-  .count > span{white-space:nowrap}
-  .count strong{font-size:20px}
-  .dots{gap:3px}
-  .dots i{width:8px;height:8px}
-  .stop{flex-basis:100%;text-align:left}
-  .moi{margin-left:auto}
-  #jouer{padding-top:14px}
-  .arena{grid-template-columns:1fr;gap:8px;margin-top:12px}
-  /* Retour de Guillaume du 12/12 (téléphone) : la seconde miniature sortait de l'écran. Leur largeur suit la
-     hauteur qui reste sous le haut du duel (--hors-duel, mesuré par ajusterDuel), sans descendre sous 62 %. */
-  .pic{align-self:center;width:max(62%,min(100%,calc((100svh - var(--hors-duel,0px)) / 2 * 16 / 9)))}
-  .vs{flex-direction:row;justify-content:center}
-  .nul{flex-direction:row;max-width:none;padding:8px 14px}
-  .nul kbd{display:none}
-  .ticker{margin-top:10px}
-}
-.ticker{min-height:30px;margin-top:18px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-.ticker span{font:700 13px var(--mono);padding:6px 12px;border-radius:999px;background:var(--ink2);border:1px solid var(--line);animation:pop .4s cubic-bezier(.2,.8,.2,1.6)}
-.ticker span b{color:var(--up)} .ticker span b.dn{color:var(--red-hi)}
-/* l'indication du vote d'avant reste pendant tout le duel suivant, atténuée, jusqu'au vote qui la remplace */
-.ticker.old::before{content:"Ton dernier vote";align-self:center;font:700 11px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
-.ticker.old span{opacity:.7;animation:none}
-.hint{margin-top:6px;color:var(--mute);font-size:13px;text-align:center}
+#nul{grid-column:1/-1;justify-self:center;padding:9px 18px;border-radius:999px;color:var(--mute);font-weight:700;font-size:15px;transition:color .2s,background .2s}
+#nul:hover{color:var(--cream);background:var(--ink2)}
+
+/* ce que le vote a fait bouger : une ligne de texte, sans pastilles ; celle du vote d'avant reste, estompée,
+   pendant tout le duel suivant */
+.ticker{min-height:22px;margin-top:6px;display:flex;justify-content:center;align-items:center;gap:6px 22px;flex-wrap:wrap;
+  font:600 14px var(--text);color:var(--mute);transition:opacity .3s}
+.ticker span{animation:monte .35s ease-out}
+.ticker b{font-weight:800;color:var(--up)} .ticker b.dn{color:var(--red-hi)}
+.ticker.old{opacity:.45}
+.ticker.old span{animation:none}
+/* le pseudo et « Arrêter là » : une seule ligne discrète, en bas */
+.pied-duel{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-top:18px;font:600 13px var(--text);color:var(--mute)}
+.moi{display:inline-flex;align-items:center;gap:8px}
+.pied-duel > :not([hidden]) ~ :not([hidden])::before,.moi button::before{content:"·";display:inline-block;margin-right:8px;color:var(--mute)}
+.moi b{color:var(--cream);font-weight:800}
+.moi button,.stop{font-weight:600;color:var(--mute);text-underline-offset:3px;transition:color .2s}
+.moi button:hover,.stop:hover{color:var(--cream);text-decoration:underline}
 @keyframes pop{50%{transform:scale(1.2)}}
+@keyframes monte{from{opacity:0;transform:translateY(4px)}}
+
+/* téléphone : les miniatures l'une sous l'autre, en pleine largeur (328 px sur un écran de 360) ;
+   le duel entier, lien compris, tient en 360 × 603 sans défiler */
+@media (max-width:760px){
+  #jouer{padding-top:8px;padding-bottom:20px}
+  .dots{gap:3px;margin-top:10px}
+  .dots i{height:3px}
+  .arena{grid-template-columns:1fr;gap:12px;margin-top:14px}
+  .side.win .pic{box-shadow:0 0 0 3px var(--gold)}
+  .side.draw .pic{box-shadow:0 0 0 3px var(--silver)}
+  #nul{font-size:14px}
+  .ticker{font-size:13px;gap:4px 16px}
+}
 
 /* l'exploit */
 .exploit{position:fixed;left:50%;top:42%;z-index:70;pointer-events:none;text-align:center;transform:translate(-50%,-50%);animation:boom 1.7s cubic-bezier(.2,.8,.2,1) forwards}
@@ -447,9 +427,7 @@ dialog::backdrop{background:rgba(8,6,6,.85);backdrop-filter:blur(6px)}
 <body>
 
 <header>
-  <a class="brand" href="#jouer"><img src="../maquettes/racing-club/logos/logo_LRC_yellow.svg" alt="Le Racing Club"><span>Le Racing Club<small>Le championnat des miniatures</small></span></a>
-  <a class="hd-studio" href="../">
-    <img src="../images/dar-studio_transparent.png" alt="Dartois Studio"><span>Miniatures par<b>Dartois Studio</b></span></a>
+  <a class="brand" href="#jouer"><img src="../maquettes/racing-club/logos/logo_LRC_yellow.svg" alt="Le Racing Club · le championnat des miniatures"></a>
   <nav class="links">
     <a href="#jouer">Jouer</a>
     <a href="#classement">Classement</a>
@@ -458,39 +436,27 @@ dialog::backdrop{background:rgba(8,6,6,.85);backdrop-filter:blur(6px)}
   <a class="sub" href="https://www.youtube.com/@LeRacingClubPodcast?sub_confirmation=1" target="_blank" rel="noopener">S'abonner ▶</a>
 </header>
 
-<!-- Le dernier épisode (DS-011) : tout le bandeau est un lien, rempli par demarrer() depuis le back-office -->
-<a class="dernier" id="dernier" target="_blank" rel="noopener" hidden>
-  <img alt="">
-  <span class="dr-txt"><small>Dernier épisode · <b></b></small><strong></strong></span>
-  <span class="dr-go" aria-hidden="true">▶<span> Regarder</span></span>
-</a>
-
 <!-- ================= 1. JOUER : duel → bilan → tes prix ================= -->
 <section id="jouer">
 
-  <!-- 1a. Le duel court -->
+  <!-- 1a. Le duel court, épuré (DS-014) -->
   <div id="stDuel">
     <div class="intro">
-      <div>
-        <p class="kicker">Le championnat des miniatures · <span id="nbAll">36</span> miniatures</p>
-        <h1>Laquelle est <em>la meilleure</em> ?</h1>
-        <p><b>Une journée de championnat : 18 duels, chaque miniature joue une fois.</b> Tes choix s'ajoutent à ceux de tous les auditeurs : c'est ça qui fait le classement… et le GOAT de la saison.</p>
-      </div>
-      <div class="count"><span>Duel <strong id="duelN">1</strong> / <span id="duelOf">18</span></span><div class="dots" id="dots"></div>
-        <button class="stop" id="stop" hidden>Arrêter là · mes votes comptent déjà</button>
-        <span class="moi" id="moi" hidden>Pseudo : <b></b> ·<button type="button" id="moiChanger">changer</button></span></div>
+      <h1>Laquelle est la meilleure ?</h1>
+      <span class="count">Duel <strong id="duelN">1</strong> / <span id="duelOf">18</span></span>
     </div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
 
     <div class="arena" id="arena">
-      <button class="side" id="sideL" data-w="0"><div class="pic"><img alt=""></div><div class="lab"><span></span><kbd>←</kbd></div></button>
-      <div class="vs">
-        <span>VS</span>
-        <button class="nul" id="nul"><i>🤷</i>Impossible de choisir<kbd>↓</kbd></button>
-      </div>
-      <button class="side" id="sideR" data-w="1"><div class="pic"><img alt=""></div><div class="lab"><span></span><kbd>→</kbd></div></button>
+      <button class="side" id="sideL" data-w="0" title="Touche ←" aria-keyshortcuts="ArrowLeft"><div class="pic"><img alt=""></div></button>
+      <button class="side" id="sideR" data-w="1" title="Touche →" aria-keyshortcuts="ArrowRight"><div class="pic"><img alt=""></div></button>
+      <button id="nul" title="Touche ↓" aria-keyshortcuts="ArrowDown">Impossible de choisir</button>
     </div>
-    <div class="ticker" id="ticker"></div>
-    <div class="hint">Clique la miniature que tu préfères. Au clavier : <kbd>←</kbd> <kbd>→</kbd>, et <kbd>↓</kbd> si tu ne peux pas choisir.</div>
+    <div class="ticker" id="ticker" aria-live="polite"></div>
+    <div class="pied-duel">
+      <span class="moi" id="moi" hidden><b></b><button type="button" id="moiChanger">changer de pseudo</button></span>
+      <button class="stop" id="stop" title="Tes votes comptent déjà" hidden>Arrêter là</button>
+    </div>
   </div>
 
   <!-- 1b. Le bilan de la journée -->
@@ -531,6 +497,13 @@ dialog::backdrop{background:rgba(8,6,6,.85);backdrop-filter:blur(6px)}
     </div>
   </div>
 </section>
+
+<!-- Le dernier épisode (DS-011), sous le duel depuis DS-014 : tout le bandeau est un lien, rempli par demarrer() depuis le back-office -->
+<a class="dernier" id="dernier" target="_blank" rel="noopener" hidden>
+  <img alt="">
+  <span class="dr-txt"><small>Dernier épisode · <b></b></small><strong></strong></span>
+  <span class="dr-go" aria-hidden="true">▶<span> Regarder</span></span>
+</a>
 
 <!-- ================= 2. CLASSEMENT GÉNÉRAL ================= -->
 <section class="block" id="classement">
@@ -754,15 +727,6 @@ function drawPair(){
 
 /* ---------- 1a. Le duel ---------- */
 const sides = [$('#sideL'), $('#sideR')];
-/* Téléphone : ce qui n'est pas miniature sur la hauteur de l'écran (tout ce qui précède le duel, le bouton
-   « Impossible de choisir », les écarts) ; le CSS en déduit la largeur des deux miniatures. Mesuré depuis le
-   haut de la page, pas de l'écran : le défilement et la barre d'adresse qui se replie n'y changent rien. */
-function ajusterDuel(){
-  const haut = $('#arena').getBoundingClientRect().top + scrollY;
-  document.documentElement.style.setProperty('--hors-duel', Math.round(haut + $('.vs').offsetHeight + 2 * 8 + 10) + 'px');
-}
-addEventListener('resize', ajusterDuel);
-document.fonts?.ready.then(ajusterDuel);   // le titre change de hauteur quand sa police arrive
 function showDuel(){
   clearTimeout(nextTimer);
   pair = drawPair();
@@ -773,7 +737,6 @@ function showDuel(){
     const s = sides[i];
     s.className = 'side';
     const im = s.querySelector('img'); im.src = img(e.yt); im.alt = 'Miniature ' + e.title;
-    s.querySelector('.lab span').textContent = e.title;
     s.querySelectorAll('.rk,.stamp,.badge-new').forEach(x => x.remove());
     if (e.isNew && e.J < NEW_MIN) s.querySelector('.pic').insertAdjacentHTML('beforeend', '<span class="badge-new">Nouvelle</span>');
   });
@@ -783,7 +746,6 @@ function showDuel(){
   $('#duelOf').textContent = BATCH;
   $('#stop').hidden = !batch.length;
   $('#dots').innerHTML = Array.from({length:BATCH}, (_,i) => `<i class="${i < batch.length ? 'done' : i === batch.length ? 'cur' : ''}"></i>`).join('');
-  ajusterDuel();
 }
 
 function vote(w){                    // 0 = gauche, 1 = droite, -1 = impossible de choisir
@@ -820,14 +782,15 @@ function vote(w){                    // 0 = gauche, 1 = droite, -1 = impossible 
   // le classement qui bouge
   const inDuel = e => pair.includes(e) ? 1 : 0;   // les deux du duel d'abord, puis les voisines bousculées
   // une miniature qui jouait son premier match entre au classement ; les autres gagnent ou perdent des places
-  const entered = pair.filter(e => !before.has(e.id)).map(e => `<span>${e.short} : <b>entre ${ord(after.get(e.id))}</b></span>`);
+  // (DS-014) une ligne courte par miniature : « Ép. 41 ▲ 2 », « Ép. 4 entre 7e »
+  const entered = pair.filter(e => !before.has(e.id)).map(e => `<span>${e.short} <b>entre ${ord(after.get(e.id))}</b></span>`);
   const moved = EP.map(e => ({ e, d: before.get(e.id) - after.get(e.id) })).filter(x => x.d)
     .sort((a,b) => inDuel(b.e) - inDuel(a.e) || Math.abs(b.d) - Math.abs(a.d))
-    .map(x => `<span>${x.e.short} : <b class="${x.d < 0 ? 'dn' : ''}">${places(x.d)}</b></span>`);
+    .map(x => `<span>${x.e.short} <b class="${x.d < 0 ? 'dn' : ''}" title="${places(x.d)}">${x.d > 0 ? '▲' : '▼'} ${Math.abs(x.d)}</b></span>`);
   const news = [...entered, ...moved].slice(0,3);
   $('#ticker').classList.remove('old');
   $('#ticker').innerHTML = news.length ? news.join('')
-    : `<span>Le classement tient bon : ${(W || L).short} reste ${ord(after.get((W || L).id))}</span>`;
+    : `<span>${(W || L).short} reste ${ord(after.get((W || L).id))}</span>`;
   if (exploit) boom(W, before.get(W.id), before.get(pair[1 - w].id));
   renderTable(new Set([L.id, R.id]));
   nextTimer = setTimeout(advance, exploit ? 2100 : 1400);
@@ -1410,7 +1373,6 @@ async function demarrer(){
   // un choix gardé pour une miniature retirée du site depuis ne s'affiche plus (le programme l'ignore aussi)
   for (const [k, id] of Object.entries(myPrizes)) if (!byId(id)) delete myPrizes[k];
   arrival = batchStart = rankMap();
-  $('#nbAll').textContent = EP.length;
   montrerDernier();
   $('#arena').style.visibility = '';
   renderTable(); showDuel();
