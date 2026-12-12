@@ -1,5 +1,5 @@
 {
-  "nextId": 14,
+  "nextId": 15,
   "entries": [
     {
       "n": 1,
@@ -220,6 +220,22 @@
       "codedWith": "Claude Code",
       "model": "Opus 5.5",
       "difficulty": "Facile"
+    },
+    {
+      "n": 14,
+      "created": "2026-12-12T20:21:59.397Z",
+      "title": "Écran du duel épuré sur téléphone (piste A)",
+      "desc": "Appliquer la piste A · Épuré (maquettes/racing-club/duel-mobile.html, choisie par Guillaume le 12/12/2026) à racing-club-podcast/index.html, sur téléphone (≤ 760 px). Retirer la retouche de largeur de DS-013 (ajusterDuel, --hors-duel, .pic à 62 %) : les miniatures reprennent toute la largeur. Garder le reste de DS-013 (fenêtre d'un prix). Essayer en 360 × 603 (zone visible du téléphone de Guillaume) : la seconde miniature et le lien « Impossible de choisir » visibles sans défiler. Sur ordinateur : à demander à Guillaume s'il veut aussi l'épurer. Fait, à toutes les tailles (Guillaume a retenu l'épuré aussi sur ordinateur) : en-tête réduit au logo, aux liens et à S'abonner (disque Dartois Studio et sous-titre retirés) ; question courte avec « Duel 1 / 18 » à droite ; fil de 18 segments ; miniatures en cartes arrondies sans bordure, côte à côte sur ordinateur (jusqu'à 1400 px de large), l'une sous l'autre en 328 px sur téléphone ; « VS », titres et rappel du clavier retirés (les touches ← → ↓ se lisent au survol) ; « Impossible de choisir » en bouton contour (pilule à bord fin, bord doré au survol). Titre en Bowlby One, capitales, « la meilleure » en doré (20 px sur téléphone, jusqu'à 38 px). Sous le duel, une ligne de texte sans pastilles pour le dernier vote (« Ép. 41 ▼ 1 », estompée au duel suivant), puis une ligne « pseudo · changer de pseudo · Arrêter là » ; bandeau « Dernier épisode » déplacé après la section Jouer. ajusterDuel et --hors-duel retirés. Essayé sur la base locale : en 360 × 603, seconde miniature finie à 509 px, bouton « Impossible de choisir » à 560 px ; en 1280 × 800, miniatures de 572 px, tout le duel et le bandeau dans l'écran ; le match nul passe au duel suivant ; rien ne déborde, console sans erreur.",
+      "type": "Feature",
+      "dom": "",
+      "lot": "L-racing-club-duel-epure",
+      "prio": "P2",
+      "stat": "Fait",
+      "captures": [],
+      "updated": "2026-12-12T22:30:00.000Z",
+      "codedWith": "Claude Code",
+      "model": "Opus 5.5",
+      "difficulty": "Moyen"
     }
   ],
   "categories": [
@@ -396,6 +412,41 @@
           "txt": "Fenêtre d'un prix : plus de bouton « Voir les autres », toutes les miniatures montrées d'office, deux colonnes sur téléphone. En tête, celles que l'auditeur a choisies dans un duel (un match nul ne compte pas), gardées par le navigateur d'une visite à l'autre (clé racing-club-choisies)."
         }
       ]
+    },
+    {
+      "id": "L-racing-club-duel-epure",
+      "name": "Racing Club Podcast — écran du duel épuré",
+      "goal": "Retour de Guillaume du 12/12/2026 après DS-013 : la retouche marche sur téléphone mais rogne les miniatures. Refaire l'écran du duel sur téléphone en design moderne, avec moins de textes et d'éléments, les miniatures en pleine largeur (328 px). Le lot se clôt quand la page en ligne le fait sur son téléphone.",
+      "order": 4,
+      "status": "Mergé — à déployer",
+      "difficulty": "Moyen",
+      "branch": "lot/racing-club-duel-epure",
+      "pr": 4,
+      "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/4",
+      "prState": "open",
+      "decisions": [
+        {
+          "date": "2026-12-12",
+          "txt": "Trois pistes maquettées dans maquettes/racing-club/duel-mobile.html (A Épuré, B Bord à bord, C Au pouce) ; Guillaume retient A · Épuré. En haut seulement le logo et S'abonner (disque Dartois Studio et sous-titre retirés de l'en-tête) ; une question courte « Laquelle est la meilleure ? » avec « 1/18 » à droite ; un fil de progression en 18 segments à la place des points ; les deux miniatures en cartes arrondies de 328 px ; « Impossible de choisir » en simple lien sous le duel ; le bandeau « Dernier épisode » sous le duel ; pseudo et « Arrêter là » hors de l'écran du duel. La retouche de largeur de DS-013 (ajusterDuel, --hors-duel) est à retirer."
+        },
+        {
+          "date": "2026-12-12",
+          "txt": "Après comparaison sur une maquette (vraie page, avant/après en 1280 × 800), Guillaume retient l'épuré aussi sur ordinateur : miniatures côte à côte, sans VS ni titres. Il demande aussi d'alléger les textes sous le duel (trop de styles, mauvaise hiérarchie) : dernier vote en une ligne de texte sans pastilles ni libellé, rappel du clavier retiré, pseudo et « Arrêter là » sur une seule ligne discrète."
+        },
+        {
+          "date": "2026-12-12",
+          "txt": "Le titre « Laquelle est la meilleure ? » reprend sa typographie d'avant DS-014 (Bowlby One, en capitales, « la meilleure » en doré), en plus petit : l'épuré en texte courant lui faisait perdre son caractère."
+        },
+        {
+          "date": "2026-12-12",
+          "txt": "« Impossible de choisir » quitte le simple lien gris, trop caché pour ce qui reste un choix : bouton contour (pilule à bord fin, texte crème, bord doré au survol), centré sous le duel."
+        }
+      ],
+      "reprise": {
+        "date": "2026-12-12",
+        "arret": "Lot soldé dans la PR #4, sur le feu vert de Guillaume : DS-014 Fait, lot à Mergé — à déployer. Titre remis en Bowlby One, « Impossible de choisir » en bouton contour. Essayé en 360 × 603 et 1280 × 800 sur la base locale, pas encore sur téléphone.",
+        "reste": "1) Guillaume intègre la PR #4 : GitHub Pages met la page en ligne. 2) Il essaie sur son téléphone : les deux miniatures et « Impossible de choisir » visibles sans défiler. 3) Il marque le lot Déployé."
+      }
     }
   ],
   "defaults": {

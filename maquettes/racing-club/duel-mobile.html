@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le duel sur téléphone · trois pistes</title>
+<meta name="claude:search" content="Maquette comparant trois mises en page mobiles d'un écran de vote entre deux miniatures de podcast : épurée, bord à bord, et avec une barre en bas sous le pouce. Chaque version est un cadre de téléphone sombre, jaune et rouge, où l'on touche une miniature pour voter et passer au duel suivant.">
+
+<link rel="icon" href="logos/fav_blason_colors_round.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Plus+Jakarta+Sans:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Maquette du 12/12/2026 (après DS-013) : l'écran du duel sur téléphone, sans rogner les miniatures.
+   Chaque cadre fait 360 × 603, la zone visible du téléphone de Guillaume dans Chrome. Cliquer pour voter. */
+:root{
+  --ink:#101010; --ink2:#1b1817; --ink3:#26211f; --line:#38302c;
+  --cream:#f7f1e6; --mute:#a99f96;
+  --gold:#F6D40C; --gold-d:#b59b00; --red:#A71B1C; --red-hi:#d9262a; --silver:#B1C1C1;
+  --display:'Bowlby One',Impact,sans-serif; --text:'Plus Jakarta Sans',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#0a0a0a;color:var(--cream);font-family:var(--text);padding:32px 24px 60px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+img{display:block}
+a{color:inherit;text-decoration:none}
+.page-h{max-width:1180px;margin:0 auto 28px}
+.page-h h1{margin:0;font:28px/1 var(--display);text-transform:uppercase}
+.page-h p{margin:10px 0 0;color:var(--mute);max-width:760px;line-height:1.5}
+.page-h p b{color:var(--cream)}
+.cols{display:flex;gap:36px;justify-content:center;flex-wrap:wrap}
+.col{width:360px}
+.col h2{margin:0 0 4px;font:20px var(--display);text-transform:uppercase}
+.col h2 span{color:var(--gold)}
+.col .pitch{margin:0 0 14px;color:var(--mute);font-size:14px;min-height:40px}
+.col ul{margin:18px 0 0;padding-left:18px;color:var(--mute);font-size:14px;line-height:1.5}
+.col ul b{color:var(--cream)}
+
+/* ---------- Le cadre téléphone ---------- */
+.phone{position:relative;width:360px;height:603px;overflow-y:auto;overflow-x:hidden;border-radius:26px;background:var(--ink);
+  box-shadow:0 0 0 8px #1d1d1d,0 0 0 9px #333,0 30px 60px -20px #000;scrollbar-width:none;
+  background-image:radial-gradient(300px 220px at 100% -10%,rgba(167,27,28,.35),transparent 70%)}
+.phone::-webkit-scrollbar{display:none}
+/* ouverte sur un téléphone : chaque cadre prend tout l'écran, sans faux contour */
+@media (max-width:420px){body{padding:20px 0 40px}.page-h,.col h2,.col .pitch,.col ul{padding:0 16px}.col{width:100%}
+  .phone{width:100%;height:min(603px,100svh);border-radius:0;box-shadow:0 0 0 1px var(--line)}.col ul{padding-left:34px}}
+
+/* ---------- Commun : carte, vote, bandeau ---------- */
+.card{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;transition:transform .15s,opacity .3s,filter .3s,box-shadow .25s}
+.card img{width:100%;height:100%;object-fit:cover}
+.card:active{transform:scale(.985)}
+.card .pts{position:absolute;right:10px;top:10px;font:800 13px var(--text);padding:5px 10px;border-radius:999px;background:var(--gold);color:var(--ink);
+  opacity:0;transform:scale(.6);transition:opacity .2s,transform .3s cubic-bezier(.2,.8,.2,1.6)}
+.card.win{box-shadow:0 0 0 3px var(--gold)}
+.card.win .pts{opacity:1;transform:none}
+.card.lose{opacity:.3;filter:grayscale(.9)}
+.card.draw{box-shadow:0 0 0 3px var(--silver)}
+.card.draw .pts{opacity:1;transform:none;background:var(--silver)}
+.sub{flex:none;padding:7px 12px;border-radius:999px;background:var(--red-hi);font-weight:800;font-size:12.5px}
+.dernier{display:flex;align-items:center;gap:10px;margin:0 16px;padding:8px;border-radius:14px;background:var(--ink2)}
+.dernier img{width:72px;aspect-ratio:16/9;object-fit:cover;border-radius:7px}
+.dernier small{display:block;font:700 10.5px var(--mono);color:var(--gold);text-transform:uppercase}
+.dernier strong{font-size:14px}
+.dernier i{margin-left:auto;width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;font-style:normal;font-size:13px}
+.suite{margin:22px 16px 30px;color:var(--mute);font:700 12px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.suite::after{content:"";display:block;height:180px;margin-top:10px;border-radius:14px;background:var(--ink2)}
+/* la progression en segments, façon « stories » */
+.seg{display:flex;gap:3px}
+.seg i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.14)}
+.seg i.done{background:var(--gold)}
+.seg i.cur{background:rgba(246,212,12,.45)}
+
+/* ---------- A · Épuré ---------- */
+.vA .bar{display:flex;align-items:center;gap:10px;height:52px;padding:0 16px}
+.vA .bar img{width:34px;height:34px}
+.vA .bar .sub{margin-left:auto}
+.vA .q{display:flex;align-items:baseline;justify-content:space-between;padding:6px 16px 10px}
+.vA .q b{font-weight:800;font-size:18px}
+.vA .q span{font:700 12px var(--mono);color:var(--mute)}
+.vA .q span em{font-style:normal;color:var(--gold)}
+.vA .seg{padding:0 16px}
+.vA .duel{display:grid;gap:12px;padding:14px 16px 0}
+.vA .card{border-radius:16px}
+.vA .tie{display:block;margin:12px auto 20px;padding:9px 16px;border-radius:999px;color:var(--mute);font-weight:700;font-size:14px}
+.vA .tie:hover{color:var(--cream);background:var(--ink2)}
+
+/* ---------- B · Bord à bord ---------- */
+.vB .seg{position:sticky;top:0;z-index:3;padding:8px 10px 0;background:linear-gradient(var(--ink),transparent)}
+.vB .bar{display:flex;align-items:center;gap:10px;height:46px;padding:0 12px}
+.vB .bar img{width:30px;height:30px}
+.vB .bar span{font:700 12px var(--mono);color:var(--mute)}
+.vB .bar span em{font-style:normal;color:var(--gold)}
+.vB .bar .sub{margin-left:auto}
+.vB .duel{position:relative;display:grid;gap:3px;margin-top:4px}
+.vB .vs{position:absolute;left:50%;top:50%;z-index:2;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;
+  display:grid;place-items:center;background:var(--ink);color:var(--gold);font:15px var(--display);box-shadow:0 0 0 3px var(--ink),0 0 0 4px var(--gold)}
+.vB .tie{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 32px);margin:14px 16px 18px;padding:12px;border-radius:14px;
+  border:1px solid var(--line);color:var(--mute);font-weight:700;font-size:14px}
+
+/* ---------- C · Au pouce ---------- */
+.vC{display:flex;flex-direction:column}
+.vC .bar{display:flex;align-items:center;gap:10px;height:52px;padding:0 16px}
+.vC .bar img{width:34px;height:34px}
+.vC .bar b{font:13px/1 var(--display);text-transform:uppercase}
+.vC .bar .sub{margin-left:auto}
+.vC .duel{display:grid;gap:10px;padding:8px 16px 0}
+.vC .card{border-radius:18px}
+.vC .dock{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;gap:12px;margin-top:14px;padding:10px 16px 12px;
+  background:linear-gradient(transparent,var(--ink) 30%)}
+.vC .ring{position:relative;flex:none;width:44px;height:44px}
+.vC .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.vC .ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 11px var(--mono)}
+.vC .dock p{margin:0;flex:1;font-weight:800;font-size:15px;line-height:1.15}
+.vC .dock p small{display:block;color:var(--mute);font-weight:600;font-size:12px}
+.vC .tie{flex:none;padding:11px 14px;border-radius:999px;background:var(--ink3);font-weight:800;font-size:13px}
+.vC .after{padding-top:10px}
+</style>
+</head>
+<body>
+
+<div class="page-h">
+  <h1>Le duel sur téléphone · trois pistes</h1>
+  <p>Chaque cadre fait <b>360 × 603</b>, ce que votre téléphone montre dans Chrome. Dans les trois, les miniatures
+    gardent <b>toute la largeur</b>, et tout ce qui n'aide pas à choisir quitte le haut de l'écran.
+    <b>Touchez une miniature pour voter</b>, puis encore une fois pour passer au duel suivant. Faites défiler un cadre pour voir ce qui vient en dessous.</p>
+</div>
+
+<div class="cols">
+
+  <section class="col">
+    <h2><span>A</span> · Épuré</h2>
+    <p class="pitch">La page d'aujourd'hui, débarrassée : une question, deux images, un lien discret.</p>
+    <div class="phone vA" data-v>
+      <div class="bar"><img src="logos/logo_LRC_yellow.svg" alt=""><a class="sub" href="#">S'abonner</a></div>
+      <div class="q"><b>Laquelle est la meilleure ?</b><span><em data-n>1</em>/18</span></div>
+      <div class="seg" data-seg></div>
+      <div class="duel">
+        <button class="card" data-w="0"><img alt=""><span class="pts">+3</span></button>
+        <button class="card" data-w="1"><img alt=""><span class="pts">+3</span></button>
+      </div>
+      <button class="tie" data-tie>Impossible de choisir</button>
+      <a class="dernier" href="#"><img src="miniatures/Youtube_Thumbnail_Ep40.webp" alt=""><div><small>Dernier épisode</small><strong>Épisode 41</strong></div><i>▶</i></a>
+      <div class="suite">Classement</div>
+    </div>
+    <ul>
+      <li>En haut, <b>le logo et S'abonner</b>, rien d'autre.</li>
+      <li>Les 18 points deviennent <b>un fil de progression</b>.</li>
+      <li>« Impossible de choisir » devient <b>un simple lien</b> sous le duel.</li>
+    </ul>
+  </section>
+
+  <section class="col">
+    <h2><span>B</span> · Bord à bord</h2>
+    <p class="pitch">Les miniatures prennent tout l'écran, d'un bord à l'autre, comme dans une appli.</p>
+    <div class="phone vB" data-v>
+      <div class="seg" data-seg></div>
+      <div class="bar"><img src="logos/logo_LRC_yellow.svg" alt=""><span>Duel <em data-n>1</em>/18</span><a class="sub" href="#">S'abonner</a></div>
+      <div class="duel">
+        <button class="card" data-w="0"><img alt=""><span class="pts">+3</span></button>
+        <span class="vs">VS</span>
+        <button class="card" data-w="1"><img alt=""><span class="pts">+3</span></button>
+      </div>
+      <button class="tie" data-tie>🤷 Impossible de choisir</button>
+      <a class="dernier" href="#"><img src="miniatures/Youtube_Thumbnail_Ep40.webp" alt=""><div><small>Dernier épisode</small><strong>Épisode 41</strong></div><i>▶</i></a>
+      <div class="suite">Classement</div>
+    </div>
+    <ul>
+      <li>Miniatures en <b>pleine largeur, sans marge</b> : les plus grandes possibles.</li>
+      <li>Pas de question écrite : <b>le « VS » suffit</b>.</li>
+      <li>Le fil de progression <b>reste collé en haut</b> quand on fait défiler.</li>
+    </ul>
+  </section>
+
+  <section class="col">
+    <h2><span>C</span> · Au pouce</h2>
+    <p class="pitch">Les miniatures en haut, et une barre en bas, sous le pouce, avec la progression et le match nul.</p>
+    <div class="phone vC" data-v>
+      <div class="bar"><img src="logos/logo_LRC_yellow.svg" alt=""><b>Le Racing Club</b><a class="sub" href="#">S'abonner</a></div>
+      <div class="duel">
+        <button class="card" data-w="0"><img alt=""><span class="pts">+3</span></button>
+        <button class="card" data-w="1"><img alt=""><span class="pts">+3</span></button>
+      </div>
+      <div class="dock">
+        <div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="3"/>
+          <circle data-arc cx="18" cy="18" r="15.5" fill="none" stroke="#F6D40C" stroke-width="3" stroke-linecap="round" stroke-dasharray="97.4" stroke-dashoffset="97.4"/></svg><b><span data-n>1</span>/18</b></div>
+        <p>Laquelle est la meilleure ?<small>Touche ta préférée</small></p>
+        <button class="tie" data-tie>🤷 Nul</button>
+      </div>
+      <div class="after">
+        <a class="dernier" href="#"><img src="miniatures/Youtube_Thumbnail_Ep40.webp" alt=""><div><small>Dernier épisode</small><strong>Épisode 41</strong></div><i>▶</i></a>
+        <div class="suite">Classement</div>
+      </div>
+    </div>
+    <ul>
+      <li>La question et le match nul <b>descendent sous le pouce</b>, dans une barre qui reste en bas.</li>
+      <li>La progression devient <b>un anneau</b> « 1/18 ».</li>
+      <li>En haut, il ne reste <b>que les deux images</b>.</li>
+    </ul>
+  </section>
+
+</div>
+
+<script>
+/* Juste de quoi sentir le geste : voter, voir le résultat, passer au duel suivant. Rien n'est envoyé. */
+const POOL = [40, 30, 24, 13, 21, 18, 36, 33].map(n => `miniatures/Youtube_Thumbnail_Ep${n}.webp`);
+const TOTAL = 18;
+document.querySelectorAll('[data-v]').forEach(ph => {
+  let duel = 0, locked = false, timer = 0;
+  const later = () => { clearTimeout(timer); timer = setTimeout(next, 1400); };
+  const cards = [...ph.querySelectorAll('.card')];
+  function show(){
+    locked = false;
+    cards.forEach((c, i) => { c.className = 'card'; c.querySelector('img').src = POOL[(duel * 2 + i) % POOL.length]; c.querySelector('.pts').textContent = '+3'; });
+    ph.querySelectorAll('[data-n]').forEach(n => n.textContent = duel + 1);
+    const seg = ph.querySelector('[data-seg]');
+    if (seg) seg.innerHTML = Array.from({ length: TOTAL }, (_, i) => `<i class="${i < duel ? 'done' : i === duel ? 'cur' : ''}"></i>`).join('');
+    const arc = ph.querySelector('[data-arc]');
+    if (arc) arc.style.strokeDashoffset = 97.4 * (1 - (duel + 1) / TOTAL);
+  }
+  function next(){ clearTimeout(timer); duel = (duel + 1) % TOTAL; show(); }
+  cards.forEach((c, i) => c.addEventListener('click', () => {
+    if (locked) return next();
+    locked = true;
+    cards.forEach((d, j) => d.classList.add(i === j ? 'win' : 'lose'));
+    later();
+  }));
+  ph.querySelector('[data-tie]').addEventListener('click', () => {
+    if (locked) return next();
+    locked = true;
+    cards.forEach(d => { d.classList.add('draw'); d.querySelector('.pts').textContent = '+1'; });
+    later();
+  });
+  show();
+});
+</script>
+</body>
+</html>
