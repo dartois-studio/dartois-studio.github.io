@@ -1,6 +1,6 @@
 # L-racing-club-duel-epure · Racing Club Podcast — écran du duel épuré
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 12/12/2026 21:38. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 12/12/2026 21:40. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
 _En cours · Moyen · branche `lot/racing-club-duel-epure` · 1 ticket(s) ouvert(s) · 0 % fait (0/2 points)_
 
@@ -8,7 +8,7 @@ Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé 
 
 ## Reprise (2026-12-12)
 
-- **Arrêt** — DS-014 codé et essayé, rien rangé (commit) : racing-club-podcast/index.html épuré à toutes les tailles (HTML du duel simplifié, bloc CSS « 1. Le duel, épuré », dernier vote en texte, ligne pseudo · Arrêter là, bandeau Dernier épisode après #jouer, ajusterDuel retiré). Mesuré sur la base locale : 360 × 603, lien à 538 px ; 1280 × 800, miniatures de 572 px et duel entier visible ; console sans erreur.
+- **Arrêt** — DS-014 codé, essayé et rangé (commit), pas envoyé : racing-club-podcast/index.html épuré à toutes les tailles (HTML du duel simplifié, bloc CSS « 1. Le duel, épuré », dernier vote en texte, ligne pseudo · Arrêter là, bandeau Dernier épisode après #jouer, ajusterDuel retiré). Mesuré sur la base locale : 360 × 603, lien à 538 px ; 1280 × 800, miniatures de 572 px et duel entier visible ; console sans erreur.
 - **Reste** — 1) Remettre au titre sa typo d'avant (décision du lot) : <em> autour de « la meilleure » dans le h1 de #stDuel, .intro h1 en Bowlby One capitales, taille réduite. 2) Réessayer en 360 × 603 (lien visible sans défiler) et 1280 × 800, base locale (CLAUDE.md du dépôt). 3) Ranger, envoyer, PR du lot avec clôture (DS-014 Fait, lot Mergé — à déployer).
 
 ## But
