@@ -57,6 +57,21 @@ nav.links a:hover{color:var(--cream);background:var(--ink3)}
 @media (max-width:600px){header{gap:10px}.brand{gap:8px}.brand img{width:38px;height:38px}.brand span{font-size:13px}.brand small{display:none}
   .hd-studio{padding-left:10px}.hd-studio img{width:34px;height:34px}.hd-studio span{display:none}.sub{padding:9px 12px}}
 
+/* ---------- Le dernier épisode : un bandeau sous l'en-tête, tout entier cliquable ---------- */
+.dernier{display:flex;align-items:center;gap:16px;margin:16px var(--pad) 0;padding:10px 12px 10px 10px;border-radius:16px;
+  background:var(--ink2);border:1px solid var(--line);text-decoration:none;transition:border-color .2s,transform .15s}
+.dernier:hover,.dernier:focus-visible{border-color:var(--gold);transform:translateY(-2px)}
+.dernier img{flex:none;width:128px;aspect-ratio:16/9;object-fit:cover;border-radius:9px}
+.dr-txt{flex:1;min-width:0}
+.dr-txt small{display:block;margin-bottom:4px;font:700 12px var(--mono);color:var(--gold);text-transform:uppercase;letter-spacing:.08em}
+.dr-txt small b{color:var(--cream)}
+.dr-txt strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:800 clamp(15px,1.6vw,19px)/1.2 var(--text)}
+.dr-go{flex:none;padding:12px 20px;border-radius:999px;background:var(--gold);color:var(--ink);font-weight:800;font-size:15px;
+  box-shadow:0 4px 0 var(--gold-d);white-space:nowrap}
+/* téléphone : le bouton devient un ▶ rond, pour laisser la place au titre */
+@media (max-width:600px){.dernier{gap:12px;padding:8px}.dernier img{width:96px}
+  .dr-go{display:grid;place-items:center;width:42px;height:42px;padding:0;font-size:16px}.dr-go span{display:none}
+  .dr-txt small{font-size:11px;letter-spacing:0}.dr-txt strong{font-size:14px}}
 /* ---------- Boutons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;border-radius:999px;font-weight:800;font-size:16px;transition:transform .15s,opacity .2s;text-decoration:none}
 .btn:hover{transform:translateY(-2px)}
@@ -435,6 +450,13 @@ dialog::backdrop{background:rgba(8,6,6,.85);backdrop-filter:blur(6px)}
   </nav>
   <a class="sub" href="https://www.youtube.com/@LeRacingClubPodcast?sub_confirmation=1" target="_blank" rel="noopener">S'abonner ▶</a>
 </header>
+
+<!-- Le dernier épisode (DS-011) : tout le bandeau est un lien, rempli par demarrer() depuis le back-office -->
+<a class="dernier" id="dernier" target="_blank" rel="noopener" hidden>
+  <img alt="">
+  <span class="dr-txt"><small>Dernier épisode · <b></b></small><strong></strong></span>
+  <span class="dr-go" aria-hidden="true">▶<span> Regarder</span></span>
+</a>
 
 <!-- ================= 1. JOUER : duel → bilan → tes prix ================= -->
 <section id="jouer">
@@ -1335,6 +1357,20 @@ nomDlg.addEventListener('click', ev => { if (ev.target === nomDlg) nomDlg.close(
 $('#moiChanger').addEventListener('click', () => demanderNom());
 afficherMoi();
 
+/* ---------- Le dernier épisode (DS-011) : la miniature au plus grand numéro, vers son lien du back-office,
+   ou vers les vidéos de la chaîne tant que ce lien n'est pas donné ---------- */
+const VIDEOS = 'https://www.youtube.com/@LeRacingClubPodcast/videos';
+function montrerDernier(){
+  const e = EP.reduce((a, m) => m.n > a.n ? m : a);
+  const b = $('#dernier');
+  b.href = e.lien || VIDEOS;
+  b.querySelector('img').src = img(e.yt);
+  b.querySelector('small b').textContent = e.short;
+  b.querySelector('strong').textContent = e.title;
+  b.setAttribute('aria-label', `Regarder le dernier épisode, ${e.short} : ${e.title}`);
+  b.hidden = false;
+}
+
 /* ---------- Démarrage : lire le championnat de tous les auditeurs ---------- */
 async function demarrer(){
   $('#arena').style.visibility = 'hidden';
@@ -1355,6 +1391,7 @@ async function demarrer(){
   for (const [k, id] of Object.entries(myPrizes)) if (!byId(id)) delete myPrizes[k];
   arrival = batchStart = rankMap();
   $('#nbAll').textContent = EP.length;
+  montrerDernier();
   $('#arena').style.visibility = '';
   renderTable(); showDuel();
 }
