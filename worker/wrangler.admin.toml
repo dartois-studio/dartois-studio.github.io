@@ -1,0 +1,25 @@
+# Back-office du Racing Club Podcast (lot L-racing-club-podcast, DS-009) : un programme à part du
+# programme des votes, sur la même base. Essai sur l'ordinateur : npm run admin:dev (port 8788, mot de
+# passe local « essai-local-du-back-office », donné dans package.json, qui n'ouvre jamais la version en ligne).
+#
+# Réservé par mot de passe (décision du 12/12/2026 : Cloudflare Access demande un moyen de paiement).
+# Mise en ligne, dans cet ordre :
+#  1. Migrations à la base en ligne, dont 0005 (essais de connexion ratés) :
+#     npx wrangler d1 migrations apply racing-club-votes --remote
+#  2. npx wrangler deploy -c wrangler.admin.toml
+#     (tant que le secret MOT_DE_PASSE manque ou fait moins de 16 caractères, le programme refuse tout)
+#  3. Guillaume pose le mot de passe, sans le confier à personne : tableau de bord Cloudflare > Workers et
+#     Pages > racing-club-admin > Paramètres > Variables et secrets > Ajouter > type « Secret »,
+#     nom MOT_DE_PASSE. Jamais écrit dans ce fichier ; le changer déconnecte tous les navigateurs.
+#  4. Images (DS-010) : dans le back-office, onglet Miniatures, « Importer des images… » avec les 36
+#     fichiers Youtube_Thumbnail_EpNN.webp de maquettes/racing-club/miniatures/. À faire AVANT que la page
+#     modifiée arrive sur dartois.studio (intégration dans main) : sans cela, elle n'aurait pas d'images.
+name = "racing-club-admin"
+main = "src/admin.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "racing-club-votes"
+database_id = "d52a0a08-6ba7-4dcf-a0fb-a9a47f52b20c"
+migrations_dir = "migrations"

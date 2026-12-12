@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maquette v3 — Le championnat des miniatures · Le Racing Club</title>
+<title>Le championnat des miniatures · Le Racing Club</title>
 <link rel="icon" href="../maquettes/racing-club/logos/fav_blason_colors_round.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Permanent+Marker&family=Plus+Jakarta+Sans:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -57,13 +57,27 @@ nav.links a:hover{color:var(--cream);background:var(--ink3)}
 @media (max-width:600px){header{gap:10px}.brand{gap:8px}.brand img{width:38px;height:38px}.brand span{font-size:13px}.brand small{display:none}
   .hd-studio{padding-left:10px}.hd-studio img{width:34px;height:34px}.hd-studio span{display:none}.sub{padding:9px 12px}}
 
+/* ---------- Le dernier épisode : un bandeau sous l'en-tête, tout entier cliquable ---------- */
+.dernier{display:flex;align-items:center;gap:16px;margin:16px var(--pad) 0;padding:10px 12px 10px 10px;border-radius:16px;
+  background:var(--ink2);border:1px solid var(--line);text-decoration:none;transition:border-color .2s,transform .15s}
+.dernier:hover,.dernier:focus-visible{border-color:var(--gold);transform:translateY(-2px)}
+.dernier img{flex:none;width:128px;aspect-ratio:16/9;object-fit:cover;border-radius:9px}
+.dr-txt{flex:1;min-width:0}
+.dr-txt small{display:block;margin-bottom:4px;font:700 12px var(--mono);color:var(--gold);text-transform:uppercase;letter-spacing:.08em}
+.dr-txt small b{color:var(--cream)}
+.dr-txt strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:800 clamp(15px,1.6vw,19px)/1.2 var(--text)}
+.dr-go{flex:none;padding:12px 20px;border-radius:999px;background:var(--gold);color:var(--ink);font-weight:800;font-size:15px;
+  box-shadow:0 4px 0 var(--gold-d);white-space:nowrap}
+/* téléphone : le bouton devient un ▶ rond, pour laisser la place au titre */
+@media (max-width:600px){.dernier{gap:12px;padding:8px}.dernier img{width:96px}
+  .dr-go{display:grid;place-items:center;width:42px;height:42px;padding:0;font-size:16px}.dr-go span{display:none}
+  .dr-txt small{font-size:11px;letter-spacing:0}.dr-txt strong{font-size:14px}}
 /* ---------- Boutons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;border-radius:999px;font-weight:800;font-size:16px;transition:transform .15s,opacity .2s;text-decoration:none}
 .btn:hover{transform:translateY(-2px)}
 .btn.gold{background:var(--gold);color:var(--ink);box-shadow:0 5px 0 var(--gold-d)}
 .btn.line{border:1px solid var(--line);background:var(--ink3)}
 .btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
-.tag-maquette{font-size:12px;color:var(--ink);background:var(--silver);padding:3px 8px;border-radius:6px;font-weight:800}
 
 /* ---------- 1. Le duel ---------- */
 #jouer{padding:clamp(22px,3.5vw,40px) var(--pad) 48px;scroll-margin-top:70px}
@@ -77,6 +91,10 @@ nav.links a:hover{color:var(--cream);background:var(--ink3)}
 .count strong{font:clamp(22px,2.4vw,30px) var(--display);color:var(--gold)}
 .dots{display:flex;gap:4px}
 .stop{font-weight:700;font-size:13px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+/* le pseudo du votant (DS-006), rappelé sous le compteur, avec de quoi le changer */
+.moi{font:600 12px var(--text);color:var(--mute)}
+.moi b{color:var(--cream)}
+.moi button{color:var(--mute);text-decoration:underline;text-underline-offset:3px;font-weight:700}
 .stop:hover{color:var(--cream)}
 .dots i{width:11px;height:11px;border-radius:50%;background:var(--ink3);border:1px solid var(--line);transition:background .3s}
 .dots i.done{background:var(--gold);border-color:var(--gold)}
@@ -122,6 +140,7 @@ nav.links a:hover{color:var(--cream);background:var(--ink3)}
   .dots{gap:3px}
   .dots i{width:8px;height:8px}
   .stop{flex-basis:100%;text-align:left}
+  .moi{margin-left:auto}
   .arena{grid-template-columns:1fr;gap:8px;margin-top:14px}
   .vs{flex-direction:row;justify-content:center}
   .nul{flex-direction:row;max-width:none;padding:8px 14px}
@@ -222,6 +241,12 @@ section.block{padding:56px var(--pad);scroll-margin-top:70px;border-top:1px soli
 .p1 .step{height:120px;background:var(--gold);color:var(--red)}
 .p2 .step{height:84px;background:var(--silver);color:var(--ink)}
 .p3 .step{height:58px;background:var(--red);color:var(--gold)}
+/* une marche encore à prendre (peu de votes) : cadre en pointillé, marche estompée */
+.pod .tile .ph,.award .aw-img .ph{aspect-ratio:16/9;border-radius:9px;border:2px dashed var(--line);display:grid;place-items:center;color:var(--mute);font:700 12px var(--mono)}
+.pod.vide .tile span,.pod.vide .tile em{color:var(--mute)}
+.pod.vide .step{opacity:.35}
+.champ tr.pas-joue td{color:var(--mute)}
+.champ tr.pas-joue td.m img{opacity:.6}
 .p1 .goat{display:inline-block;margin-bottom:8px;font:800 12px var(--text);text-transform:uppercase;letter-spacing:.06em;background:var(--red);color:var(--gold);padding:4px 10px;border-radius:999px}
 .tbl-wrap{overflow-x:auto}
 table.champ{width:100%;border-collapse:separate;border-spacing:0 5px;font-size:14px}
@@ -234,6 +259,10 @@ table.champ{width:100%;border-collapse:separate;border-spacing:0 5px;font-size:1
 .champ td.m div{display:flex;align-items:center;gap:10px}
 .champ td.m img{width:64px;aspect-ratio:16/9;object-fit:cover;border-radius:5px}
 .champ td.m small{font:800 10px var(--text);text-transform:uppercase;padding:2px 6px;border-radius:5px;background:var(--green);color:#fff}
+/* Le titre en lien vers l'épisode (DS-010) : discret, le ▶ doré dit qu'on peut l'écouter */
+a.ep-lien{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+a.ep-lien i{font-style:normal;font-size:.75em;color:var(--gold)}
+a.ep-lien:hover,a.ep-lien:focus-visible{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
 .champ td.pts{color:var(--gold)}
 .champ td.mv{width:52px;font-size:12px}
 .champ td.mv .up{color:var(--up)} .champ td.mv .dn{color:var(--red-hi)}
@@ -257,6 +286,8 @@ table.champ{width:100%;border-collapse:separate;border-spacing:0 5px;font-size:1
 .award .aw-img img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
 .award .aw-img::after{content:"🏆";position:absolute;right:-8px;top:-10px;width:40px;height:40px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-size:20px;box-shadow:0 0 0 3px var(--ink)}
 .award.goat .aw-img::after{content:"👑"}
+.award.vide .aw-img::after{display:none}
+.award.vide .aw-t{color:var(--mute)}
 .award .aw-t{font-weight:800}
 .award .aw-v{font:700 12px var(--mono);color:var(--mute)}
 .award .aw-me{display:inline-block;margin-top:6px;font:800 11px var(--text);text-transform:uppercase;background:var(--gold);color:var(--ink);padding:3px 8px;border-radius:6px}
@@ -291,6 +322,14 @@ dialog::backdrop{background:rgba(8,6,6,.85);backdrop-filter:blur(6px)}
 .pk img{width:100%;aspect-ratio:16/9;object-fit:cover}
 .pk span{position:absolute;left:4px;bottom:4px;font:700 11px var(--mono);background:rgba(16,16,16,.8);padding:2px 6px;border-radius:5px}
 .pk-acts{display:flex;gap:10px;flex-wrap:wrap}
+
+/* Le pseudo, demandé au premier vote (DS-006) */
+#nomDlg{max-width:min(520px,94vw)}
+.nom label{display:block;font:700 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-bottom:6px}
+.nom input{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--ink);color:var(--cream);font:600 18px var(--text)}
+.nom input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.nom .err{min-height:20px;margin:8px 0 14px;color:var(--red-hi);font-size:14px;font-weight:600}
+.nom small{display:block;margin-top:14px;color:var(--mute);font-size:13px}
 
 .share{background:var(--ink2);border:1px solid var(--line);border-radius:24px;padding:26px;display:grid;grid-template-columns:1fr 380px;gap:30px;align-items:center;position:relative;max-width:900px;margin:auto}
 @media (max-width:760px){.share{grid-template-columns:1fr}}
@@ -402,15 +441,22 @@ dialog::backdrop{background:rgba(8,6,6,.85);backdrop-filter:blur(6px)}
 
 <header>
   <a class="brand" href="#jouer"><img src="../maquettes/racing-club/logos/logo_LRC_yellow.svg" alt="Le Racing Club"><span>Le Racing Club<small>Le championnat des miniatures</small></span></a>
-  <a class="hd-studio" href="#" data-toast="Maquette : renvoie vers le portfolio dartois.studio">
+  <a class="hd-studio" href="../">
     <img src="../images/dar-studio_transparent.png" alt="Dartois Studio"><span>Miniatures par<b>Dartois Studio</b></span></a>
   <nav class="links">
     <a href="#jouer">Jouer</a>
     <a href="#classement">Classement</a>
     <a href="#awards">Racing Awards</a>
   </nav>
-  <a class="sub" href="#" data-toast="Maquette : ouvre la chaîne YouTube avec la fenêtre d'abonnement">S'abonner ▶</a>
+  <a class="sub" href="https://www.youtube.com/@LeRacingClubPodcast?sub_confirmation=1" target="_blank" rel="noopener">S'abonner ▶</a>
 </header>
+
+<!-- Le dernier épisode (DS-011) : tout le bandeau est un lien, rempli par demarrer() depuis le back-office -->
+<a class="dernier" id="dernier" target="_blank" rel="noopener" hidden>
+  <img alt="">
+  <span class="dr-txt"><small>Dernier épisode · <b></b></small><strong></strong></span>
+  <span class="dr-go" aria-hidden="true">▶<span> Regarder</span></span>
+</a>
 
 <!-- ================= 1. JOUER : duel → bilan → tes prix ================= -->
 <section id="jouer">
@@ -424,7 +470,8 @@ dialog::backdrop{background:rgba(8,6,6,.85);backdrop-filter:blur(6px)}
         <p><b>Une journée de championnat : 18 duels, chaque miniature joue une fois.</b> Tes choix s'ajoutent à ceux de tous les auditeurs : c'est ça qui fait le classement… et le GOAT de la saison.</p>
       </div>
       <div class="count"><span>Duel <strong id="duelN">1</strong> / <span id="duelOf">18</span></span><div class="dots" id="dots"></div>
-        <button class="stop" id="stop" hidden>Arrêter là · mes votes comptent déjà</button></div>
+        <button class="stop" id="stop" hidden>Arrêter là · mes votes comptent déjà</button>
+        <span class="moi" id="moi" hidden>Pseudo : <b></b> ·<button type="button" id="moiChanger">changer</button></span></div>
     </div>
 
     <div class="arena" id="arena">
@@ -481,7 +528,7 @@ dialog::backdrop{background:rgba(8,6,6,.85);backdrop-filter:blur(6px)}
 <!-- ================= 2. CLASSEMENT GÉNÉRAL ================= -->
 <section class="block" id="classement">
   <div class="h2"><h2>Le classement général</h2><span class="live">En direct</span>
-    <span class="note">Les duels de tous les auditeurs additionnés · victoire 3 pts, nul 1, ⚡ exploit +1 · <span class="tag-maquette">résultats factices</span></span></div>
+    <span class="note">Les duels de tous les auditeurs additionnés · victoire 3 pts, nul 1, ⚡ exploit +1 · <b id="nbDuels"></b></span></div>
   <div class="ranking">
     <div class="podium" id="podium"></div>
     <div>
@@ -489,7 +536,7 @@ dialog::backdrop{background:rgba(8,6,6,.85);backdrop-filter:blur(6px)}
         <thead><tr><th>Rg</th><th></th><th class="l">Miniature</th><th title="Joués">J</th><th title="Victoires">V</th><th title="Nuls">N</th><th title="Défaites">D</th><th title="Victoires / joués">%</th><th>Pts</th></tr></thead>
         <tbody id="tbody"></tbody>
       </table></div>
-      <div class="legend"><i></i>les miniatures de tes duels · ▲▼ = places gagnées ou perdues depuis ton arrivée</div>
+      <div class="legend"><i></i>les miniatures de tes duels · ▲▼ = places gagnées ou perdues depuis ton arrivée · — = pas encore de match, pas encore de rang</div>
       <button class="more" id="more"></button>
     </div>
   </div>
@@ -498,21 +545,21 @@ dialog::backdrop{background:rgba(8,6,6,.85);backdrop-filter:blur(6px)}
 <!-- ================= 3. RACING AWARDS DU PUBLIC ================= -->
 <section class="block" id="awards">
   <div class="h2"><h2>Les Racing Awards du public</h2>
-    <span class="note">Les prix de tous les auditeurs additionnés · à part du championnat · <span class="tag-maquette">votes factices</span></span></div>
+    <span class="note">Les prix de tous les auditeurs additionnés · à part du championnat</span></div>
   <div class="awards" id="awardCards"></div>
 </section>
 
 <div class="next-ep">
   <img src="../maquettes/racing-club/logos/logo_LRC_yellow.svg" alt="">
   <h2>Un nouvel épisode chaque semaine.<small>Et une nouvelle miniature qui entre dans le championnat : elle joue ses premiers matchs tout de suite. Abonne-toi pour ne pas la rater.</small></h2>
-  <a class="btn gold" href="#" data-toast="Maquette : ouvre la chaîne YouTube avec la fenêtre d'abonnement">S'abonner à la chaîne ▶</a>
+  <a class="btn gold" href="https://www.youtube.com/@LeRacingClubPodcast?sub_confirmation=1" target="_blank" rel="noopener">S'abonner à la chaîne ▶</a>
 </div>
 
 <footer>
   <img src="../maquettes/racing-club/logos/logo_blason_LRC_white.svg" alt="Le Racing Club">
-  <a class="studio" href="#" data-toast="Maquette : renvoie vers le portfolio dartois.studio">
+  <a class="studio" href="../">
     <img src="../images/dar-studio_transparent.png" alt="Dartois Studio">
-    <span>Les miniatures du Racing Club sont réalisées <b>chaque semaine</b> par <b>Dartois Studio</b><small>maquette v3 (duel court), résultats factices</small></span>
+    <span>Les miniatures du Racing Club sont réalisées <b>chaque semaine</b> par <b>Dartois Studio</b></span>
   </a>
 </footer>
 
@@ -526,6 +573,17 @@ dialog::backdrop{background:rgba(8,6,6,.85);backdrop-filter:blur(6px)}
   <div class="pk-grid" id="pkOthers" hidden></div>
   <div class="pk-acts"><button class="btn line" id="pkClear">Ne pas donner ce prix</button></div>
 </div></dialog>
+
+<dialog id="nomDlg"><form class="picker nom" id="nomForm" method="dialog" novalidate>
+  <button type="button" class="close" onclick="nomDlg.close()" aria-label="Fermer">×</button>
+  <h3>Ton pseudo</h3>
+  <p>Pas d'inscription, pas de mot de passe : juste un nom pour signer tes votes. Ton navigateur s'en souviendra.</p>
+  <label for="nomInput">Pseudo · 2 à 24 caractères</label>
+  <input id="nomInput" name="pseudo" autocomplete="nickname" maxlength="40" spellcheck="false">
+  <div class="err" id="nomErr" role="alert"></div>
+  <button class="btn gold" id="nomOk">Voter</button>
+  <small>Un autre navigateur ou une fenêtre privée te redemandera ton pseudo.</small>
+</form></dialog>
 
 <dialog id="shareDlg"><div class="share">
   <button class="close" onclick="shareDlg.close()" aria-label="Fermer">×</button>
@@ -547,7 +605,7 @@ dialog::backdrop{background:rgba(8,6,6,.85);backdrop-filter:blur(6px)}
 
 <script>
 /* =====================================================================
-   Maquette v3 — duel court (décisions du lot L-miniatures-racing-club, 11/12/2026)
+   Règles du jeu — duel court (décisions du lot L-miniatures-racing-club, 11/12/2026)
    - 10 duels par visite, « encore 10 » au choix ; sans catégories dans le duel.
    - Chaque miniature joue à peu près le même nombre de matchs ; ensuite des duels entre niveaux proches.
    - « Impossible de choisir » = match nul. Gauche/droite tirées au sort, même format des deux côtés,
@@ -563,36 +621,41 @@ dialog::backdrop{background:rgba(8,6,6,.85);backdrop-filter:blur(6px)}
    - la 1re du championnat est le leader pendant la saison, sacrée GOAT à la clôture ; pas de couperet.
    ===================================================================== */
 
-/* ---------- Les 36 miniatures (même liste que v2.html) ---------- */
-const DIR = '../maquettes/racing-club/miniatures/';
-const p2 = n => String(n).padStart(2,'0');
-const NUMS = [4, ...Array.from({length:36}, (_,i) => i + 6)].filter(n => n !== 12);
-const NEW_EP = 41;            // la dernière sortie : elle joue en priorité
-const NEW_MIN = 12;           // … jusqu'à ce nombre de matchs
-const EXPLOIT_GAP = 5;       // places d'écart pour parler d'exploit
-
-/* Résultats factices, stables d'un chargement à l'autre. Les meilleures miniatures sont tirées
-   du tri de Guillaume (« La plus belle image » et « Meilleure réf ») pour que le classement ait l'air vrai. */
-function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const rnd = mulberry32(20261211);
-const TRI = { image:[4,11,23,24,25,33,40], ref:[14,8,16,27,17,21,37], titre:[6,29,38,36,32], seum:[10,13,39,35,41], detour:[7,9,26] };
-const BOOST = new Set([...TRI.image, ...TRI.ref]);
-
-const EP = NUMS.map(n => ({ n, id:'ep'+p2(n), title:`Épisode ${n}`, short:`Ép. ${n}`,
-  yt:`Youtube_Thumbnail_Ep${p2(n)}.webp`, s: rnd() * .9 + (BOOST.has(n) ? .55 : 0), isNew: n === NEW_EP }));
-{
-  const lo = Math.min(...EP.map(e => e.s)), hi = Math.max(...EP.map(e => e.s));
-  EP.forEach(e => {
-    const J = e.isNew ? 3 : 40 + Math.floor(rnd() * 5);
-    const wr = .2 + .6 * (e.s - lo) / (hi - lo);
-    const N = Math.round(J * (.04 + rnd() * .07));
-    const V = Math.round((J - N) * wr);
-    Object.assign(e, { J, V, N, D: J - V - N, X: e.isNew ? 0 : Math.floor(rnd() * rnd() * 4) });
-  });
+/* ---------- Le programme des votes (lot L-racing-club-podcast, DS-005) ----------
+   Cloudflare Workers + D1, code dans worker/. GET /api/etat donne les miniatures du site et le championnat
+   de tous les auditeurs ; POST /api/duel et POST /api/prix enregistrent les votes (DS-006, DS-007). */
+// Sur un serveur d'essai (localhost), ?api=http://127.0.0.1:8787 fait parler la page au programme lancé
+// sur l'ordinateur (npm run dev dans worker/) : les essais n'écrivent jamais dans la vraie base.
+const API = (['localhost', '127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).get('api'))
+  || 'https://racing-club-votes.plaisantguillaume.workers.dev';
+async function api(chemin, corps){
+  const r = await fetch(API + chemin, corps === undefined ? { cache:'no-store' }
+    : { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(corps) });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(data.erreur || `erreur ${r.status}`), { status: r.status });
+  return data;
 }
 
+/* ---------- Les miniatures : celles que le programme déclare actives ---------- */
+const NEW_MIN = 12;           // la dernière sortie joue en priorité jusqu'à ce nombre de matchs
+const EXPLOIT_GAP = 5;       // places d'écart pour parler d'exploit
+let EP = [];                  // rempli par demarrer(), depuis /api/etat
+
+// La dernière ajoutée est la « Nouvelle » : elle joue d'abord, jusqu'à NEW_MIN matchs.
+function miniatures(liste){
+  const derniere = Math.max(...liste.map(m => m.ajoutee));
+  // title : pour textContent et alt ; t : le même, échappé, pour le HTML (le titre s'écrit au back-office).
+  return liste.map(m => ({ n: m.ep, id: m.id, title: m.titre, t: esc(m.titre), short: `Ép. ${m.ep}`, yt: m.image,
+    lien: typeof m.lien === 'string' && /^https:\/\//.test(m.lien) ? m.lien : null,
+    J: m.J, V: m.V, N: m.N, D: m.D, X: m.X, isNew: m.ajoutee === derniere }));
+}
+
+/* Racing Awards du public (DS-008) : les voix de tous les auditeurs, par prix, lues dans /api/etat
+   ({ image: [{ id, voix }, …], … }) puis tenues à jour sur cette page quand l'auditeur change ses choix. */
+let AWARDS = {};
+
 /* Une journée : chaque miniature joue une fois (36 → 18 duels ; nombre impair → une exemptée) */
-const BATCH = Math.floor(EP.length / 2);
+let BATCH = 0;
 
 /* Mon podium : une médaille par miniature. Puis les prix, facultatifs, chacun expliqué en une phrase. */
 const MEDALS = [
@@ -613,21 +676,44 @@ const myPrizes = {};   // id de la médaille ou du prix → id de la miniature
 /* ---------- Outils ---------- */
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
-const img = f => DIR + encodeURIComponent(f);
+// Les images sont rangées dans la base des votes (DS-010) et servies par le programme : /img/<nom>.
+const img = f => API + '/img/' + encodeURIComponent(f);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+// Le titre d'une miniature, en lien vers son épisode quand le back-office en a donné un (DS-010).
+const titreLien = e => e.lien
+  ? `<a class="ep-lien" href="${esc(e.lien)}" target="_blank" rel="noopener" title="Écouter l'épisode ${e.n}">${e.t}<i aria-hidden="true">▶</i></a>`
+  : e.t;
 const byId = id => EP.find(e => e.id === id);
 const pts = e => 3 * e.V + e.N + e.X;
 const pct = e => e.J ? Math.round(100 * e.V / e.J) : 0;
-const standings = () => [...EP].sort((a,b) => pts(b) - pts(a) || pct(b) - pct(a) || a.J - b.J || a.n - b.n);
-const rankMap = () => new Map(standings().map((e,i) => [e.id, i + 1]));
+/* Le rang (DS-008), même règle que le programme (worker/src/index.js, devant et rangs) : celles qui ont
+   joué d'abord, puis les points, le % de victoires, le moins de matchs. À égalité parfaite, même rang :
+   le numéro d'épisode ne départage que l'ordre d'affichage. Une miniature sans match n'a pas de rang. */
+const joue = e => e.J > 0;
+const devant = (a,b) => (joue(b) - joue(a)) || pts(b) - pts(a) || pct(b) - pct(a) || a.J - b.J;   // < 0 : a devant b
+const standings = () => [...EP].sort((a,b) => devant(a,b) || a.n - b.n);
+const rankMap = () => new Map(EP.filter(joue).map(e => [e.id, 1 + EP.filter(o => devant(o, e) < 0).length]));
+const leaders = () => { const R = rankMap(); return standings().filter(e => R.get(e.id) === 1); };
+const matchs = n => `${n} match${n > 1 ? 's' : ''}`;
+const voix = n => `${n.toLocaleString('fr-FR')} vote${n > 1 ? 's' : ''}`;
+const noms = l => l.length > 3 ? `${l.slice(0,2).map(e => e.short).join(', ')} et ${l.length - 2} autres` : l.map(e => e.short).join(', ').replace(/, ([^,]*)$/, ' et $1');
 const places = d => `${d > 0 ? '+' : '−'}${Math.abs(d)} place${Math.abs(d) > 1 ? 's' : ''}`;
-const arrow = d => d > 0 ? `<span class="up">▲${d}</span>` : d < 0 ? `<span class="dn">▼${-d}</span>` : '<span class="eq">=</span>';
+// d non défini (NaN) : la miniature n'avait pas encore de rang, pas de flèche
+const arrow = d => Number.isNaN(d) ? '' : d > 0 ? `<span class="up">▲${d}</span>` : d < 0 ? `<span class="dn">▼${-d}</span>` : '<span class="eq">=</span>';
 const ord = n => n + (n === 1 ? '<sup>re</sup>' : '<sup>e</sup>');
 const pick = a => a[Math.floor(Math.random() * a.length)];
 
 /* ---------- État de l'auditeur ---------- */
-const met = new Set();            // duels déjà joués (jamais deux fois le même)
+// Gardés par le navigateur d'une visite à l'autre (DS-007) : le programme refuse un duel déjà joué par ce
+// votant, et chaque envoi du podium porte TOUS ses choix (un prix absent serait retiré).
+const CLE_DUELS = 'racing-club-duels', CLE_PRIX = 'racing-club-prix';
+function lireGarde(cle, vide){ try { return JSON.parse(localStorage.getItem(cle)) || vide; } catch { return vide; } }
+function garder(cle, valeur){ try { localStorage.setItem(cle, JSON.stringify(valeur)); } catch { /* cette visite seulement */ } }
+const met = new Set(lireGarde(CLE_DUELS, []));   // duels déjà joués (jamais deux fois le même)
+const garderDuels = () => garder(CLE_DUELS, [...met]);
+Object.assign(myPrizes, lireGarde(CLE_PRIX, {}));
 const mine = new Set();           // miniatures vues dans ses duels
-const arrival = rankMap();        // classement à son arrivée, pour ▲▼
+let arrival = new Map();          // classement à son arrivée, pour ▲▼ (posé par demarrer)
 let batch = [], batchSeen = new Set(), batchStart = arrival, total = 0;
 let pair = null, locked = false, nextTimer = 0;
 const key = (a,b) => [a.id, b.id].sort().join('|');
@@ -680,20 +766,25 @@ function showDuel(){
 }
 
 function vote(w){                    // 0 = gauche, 1 = droite, -1 = impossible de choisir
+  if (!pair) return;                 // championnat pas encore chargé
   if (locked){ advance(); return; }
+  if (!votant){ demanderNom(() => vote(w)); return; }   // premier vote : d'abord le pseudo
   locked = true;
   const before = rankMap();
   const [L,R] = pair;
-  L.J++; R.J++;
+  // L'exploit, règle du programme : les deux miniatures ont déjà NEW_MIN matchs, 5 places d'écart avant le vote.
   let exploit = false, W = null;
-  if (w < 0){ L.N++; R.N++; }
-  else {
+  if (w >= 0){
     W = pair[w]; const Lo = pair[1 - w];
-    W.V++; Lo.D++;
-    if (!W.isNew && before.get(W.id) - before.get(Lo.id) >= EXPLOIT_GAP){ W.X++; exploit = true; }
+    exploit = W.J >= NEW_MIN && Lo.J >= NEW_MIN && before.get(W.id) - before.get(Lo.id) >= EXPLOIT_GAP;
   }
-  met.add(key(L,R)); batchSeen.add(L.id); batchSeen.add(R.id); mine.add(L.id); mine.add(R.id);
-  batch.push({ L, R, w, exploit }); total++;
+  L.J++; R.J++;
+  if (w < 0){ L.N++; R.N++; }
+  else { W.V++; pair[1 - w].D++; if (exploit) W.X++; }
+  met.add(key(L,R)); garderDuels(); batchSeen.add(L.id); batchSeen.add(R.id); mine.add(L.id); mine.add(R.id);
+  const b = { L, R, w, exploit };
+  batch.push(b); total++;
+  envoyerDuel(b);                    // compté tout de suite à l'écran, retiré si le programme le refuse
   const after = rankMap();
 
   $('#arena').classList.add('locked');
@@ -707,16 +798,70 @@ function vote(w){                    // 0 = gauche, 1 = droite, -1 = impossible 
   });
   // le classement qui bouge
   const inDuel = e => pair.includes(e) ? 1 : 0;   // les deux du duel d'abord, puis les voisines bousculées
+  // une miniature qui jouait son premier match entre au classement ; les autres gagnent ou perdent des places
+  const entered = pair.filter(e => !before.has(e.id)).map(e => `<span>${e.short} : <b>entre ${ord(after.get(e.id))}</b></span>`);
   const moved = EP.map(e => ({ e, d: before.get(e.id) - after.get(e.id) })).filter(x => x.d)
-    .sort((a,b) => inDuel(b.e) - inDuel(a.e) || Math.abs(b.d) - Math.abs(a.d)).slice(0,3);
+    .sort((a,b) => inDuel(b.e) - inDuel(a.e) || Math.abs(b.d) - Math.abs(a.d))
+    .map(x => `<span>${x.e.short} : <b class="${x.d < 0 ? 'dn' : ''}">${places(x.d)}</b></span>`);
+  const news = [...entered, ...moved].slice(0,3);
   $('#ticker').classList.remove('old');
-  $('#ticker').innerHTML = moved.length
-    ? moved.map(x => `<span>${x.e.short} : <b class="${x.d < 0 ? 'dn' : ''}">${places(x.d)}</b></span>`).join('')
+  $('#ticker').innerHTML = news.length ? news.join('')
     : `<span>Le classement tient bon : ${(W || L).short} reste ${ord(after.get((W || L).id))}</span>`;
   if (exploit) boom(W, before.get(W.id), before.get(pair[1 - w].id));
   renderTable(new Set([L.id, R.id]));
   nextTimer = setTimeout(advance, exploit ? 2100 : 1400);
 }
+/* ---------- L'envoi des votes (DS-007) ---------- */
+const raison = e => e.status ? e.message : 'le championnat ne répond pas, vérifie ta connexion';
+const resultat = w => w < 0 ? 'nul' : w === 0 ? 'gauche' : 'droite';
+
+async function envoyerDuel(b){
+  try {
+    const r = await api('/api/duel', { votant: votant.id, pseudo: votant.pseudo,
+      gauche: b.L.id, droite: b.R.id, resultat: resultat(b.w) });
+    // un autre auditeur a pu voter entre-temps : le programme a le dernier mot sur l'exploit
+    if (b.w >= 0 && !!r.exploit !== b.exploit){
+      (b.w === 0 ? b.L : b.R).X += r.exploit ? 1 : -1;
+      b.exploit = !!r.exploit;
+      renderTable();
+    }
+  } catch (e) {
+    console.error(e);
+    annulerDuel(b, e.status === 409);
+    toast('Vote non compté : ' + raison(e));
+  }
+}
+// Un duel refusé sort du classement affiché. Déjà joué (409) : il reste parmi ceux à ne plus proposer.
+function annulerDuel(b, dejaJoue){
+  const { L, R, w } = b;
+  L.J--; R.J--;
+  if (w < 0){ L.N--; R.N--; }
+  else { const W = w === 0 ? L : R, Lo = w === 0 ? R : L; W.V--; Lo.D--; if (b.exploit) W.X--; }
+  b.refuse = true; total--;
+  if (!dejaJoue){ met.delete(key(L, R)); garderDuels(); }
+  renderTable();
+}
+
+// Le podium et les prix : chaque changement envoie TOUS les choix, l'un après l'autre (jamais deux
+// envois croisés, le dernier état fait foi).
+let prixEnCours = false, prixAEnvoyer = false;
+async function envoyerPrix(){
+  garder(CLE_PRIX, myPrizes);
+  if (!votant){ demanderNom(envoyerPrix); return; }
+  if (prixEnCours){ prixAEnvoyer = true; return; }
+  prixEnCours = true;
+  try {
+    do {
+      prixAEnvoyer = false;
+      const choix = Object.fromEntries(ALL_PICKS.map(p => [p.id, myPrizes[p.id] || null]));
+      await api('/api/prix', { votant: votant.id, pseudo: votant.pseudo, choix });
+    } while (prixAEnvoyer);
+  } catch (e) {
+    console.error(e);
+    toast('Podium non enregistré : ' + raison(e));
+  } finally { prixEnCours = false; }
+}
+
 function advance(){
   clearTimeout(nextTimer);
   if (batch.length >= BATCH) endBatch(); else showDuel();
@@ -747,21 +892,34 @@ function endBatch(){
   const now = rankMap(), full = batch.length >= BATCH;
   $('#doneTotal').textContent = total;
   $('#doneTitle').innerHTML = full ? 'Ta journée <em>est jouée</em>' : 'Tu t\'arrêtes là, <em>c\'est compté</em>';
-  $('#doneN').textContent = $('#doneN2').textContent = batch.length;
+  $('#doneN').textContent = batch.filter(b => !b.refuse).length;   // les refusés ne comptent pas
+  $('#doneN2').textContent = batch.length;
   $('#recap').innerHTML = batch.map(b => {
     const cl = i => b.w >= 0 && b.w !== i ? 'l' : '';
-    const tag = b.w < 0 ? '<em class="n">nul</em>' : b.exploit ? '<em>⚡</em>' : '';
-    return `<div class="rc" title="${b.L.title} contre ${b.R.title}"><img class="${cl(0)}" src="${img(b.L.yt)}" alt="${b.L.title}"><img class="${cl(1)}" src="${img(b.R.yt)}" alt="${b.R.title}">${tag}</div>`;
+    const tag = b.refuse ? '<em class="n">non compté</em>' : b.w < 0 ? '<em class="n">nul</em>' : b.exploit ? '<em>⚡</em>' : '';
+    return `<div class="rc" title="${b.L.t} contre ${b.R.t}${b.refuse ? ' · vote non compté' : ''}"><img class="${cl(0)}" src="${img(b.L.yt)}" alt="${b.L.t}"><img class="${cl(1)}" src="${img(b.R.yt)}" alt="${b.R.t}">${tag}</div>`;
   }).join('');
   const moved = EP.map(e => ({ e, d: batchStart.get(e.id) - now.get(e.id) })).filter(x => x.d).sort((a,b) => b.d - a.d);
   const shown = [...moved.filter(x => x.d > 0).slice(0,3), ...moved.filter(x => x.d < 0).slice(-2)];
+  const entered = EP.filter(e => !batchStart.has(e.id) && now.has(e.id)).length;
   $('#moves').innerHTML = shown.length
     ? shown.map(x => `<li><img src="${img(x.e.yt)}" alt=""><b>${x.e.short} · ${ord(now.get(x.e.id))}</b><span class="${x.d < 0 ? 'dn' : ''}">${places(x.d)}</span></li>`).join('')
-    : '<li class="none">Aucune place n\'a changé cette fois : le haut du classement est serré.</li>';
-  const g = standings()[0];
-  $('#goatline').innerHTML = `<img src="${img(g.yt)}" alt=""><div><b>👑 Le leader : ${g.short}</b><small>${pts(g)} pts en ${g.J} matchs · sacrée GOAT si elle tient jusqu'à la fin de la saison</small></div>`;
+    : entered
+      ? `<li class="none">${entered > 1 ? `${entered} miniatures entrent` : 'Une miniature entre'} au classement grâce à toi : elle${entered > 1 ? 's' : ''} n'avai${entered > 1 ? 'en' : ''}t encore jamais joué.</li>`
+      : '<li class="none">Aucune place n\'a changé cette fois : le haut du classement est serré.</li>';
+  $('#goatline').innerHTML = leaderLine();
   stage('#stDone');
 }
+// Le leader, en une ligne : personne tant qu'aucun duel n'est compté ; plusieurs si elles sont à égalité.
+function leaderLine(){
+  const l = leaders(), g = l[0];
+  if (!g) return '<div><b>👑 Pas encore de leader</b><small>Le premier duel compté la désignera.</small></div>';
+  const titre = l.length > 1 ? `👑 ${l.length} leaders à égalité : ${noms(l)}` : `👑 Le leader : ${g.short}`;
+  return `<img src="${img(g.yt)}" alt=""><div><b>${titre}</b><small>${leaderBilan(l)}</small></div>`;
+}
+const leaderBilan = l => l.length > 1
+  ? `${pts(l[0])} pts en ${matchs(l[0].J)} chacune · les prochains duels les départageront`
+  : `${pts(l[0])} pts en ${matchs(l[0].J)} · sacrée GOAT si elle tient jusqu'à la fin de la saison`;
 function again(){
   batch = []; batchSeen = new Set(); batchStart = rankMap();
   stage('#stDuel'); showDuel();
@@ -776,7 +934,7 @@ function renderPrizes(flashId){
     return `<button class="prize ${e ? 'on' : ''} ${p.id === flashId ? 'flash' : ''}" data-p="${p.id}">
       <span class="pc"><i>${p.emo}</i>${p.name}</span><span class="ps">${p.sub}</span>
       <span class="pimg">${e ? `<img src="${img(e.yt)}" alt="">` : '+ Choisir'}</span>
-      <span class="pt">${e ? e.title : ''}</span></button>`;
+      <span class="pt">${e ? e.t : ''}</span></button>`;
   };
   $('#medals').innerHTML = MEDALS.map(card).join('');
   $('#prizes').innerHTML = PRIZES.map(card).join('');
@@ -791,7 +949,7 @@ $('#stPrix').addEventListener('click', ev => {
   $('#pkSub').textContent = picking.sub + (isMedal(picking)
     ? ' Une médaille par miniature : si elle en a déjà une, elle change de marche.'
     : ' Une miniature de ton podium peut aussi gagner ce prix.');
-  const tile = e => `<button class="pk ${myPrizes[picking.id] === e.id ? 'sel' : ''}" data-e="${e.id}"><img src="${img(e.yt)}" alt="${e.title}"><span>${e.short}</span></button>`;
+  const tile = e => `<button class="pk ${myPrizes[picking.id] === e.id ? 'sel' : ''}" data-e="${e.id}"><img src="${img(e.yt)}" alt="${e.t}"><span>${e.short}</span></button>`;
   const order = [...EP].sort((a,b) => b.n - a.n);
   const others = order.filter(e => !mine.has(e.id));
   $('#pkMine').innerHTML = order.filter(e => mine.has(e.id)).map(tile).join('');
@@ -806,26 +964,46 @@ $('#pkMoreBtn').addEventListener('click', () => { $('#pkOthers').hidden = false;
 pickDlg.addEventListener('click', ev => {
   if (ev.target === pickDlg){ pickDlg.close(); return; }
   const t = ev.target.closest('[data-e]'); if (!t) return;
+  const avant = { ...myPrizes };
   if (isMedal(picking)) MEDALS.forEach(m => { if (myPrizes[m.id] === t.dataset.e) delete myPrizes[m.id]; });
   myPrizes[picking.id] = t.dataset.e;
-  pickDlg.close(); renderPrizes(picking.id); renderAwards();
+  ajusterAwards(avant);
+  pickDlg.close(); renderPrizes(picking.id); renderAwards(); envoyerPrix();
 });
-$('#pkClear').addEventListener('click', () => { delete myPrizes[picking.id]; pickDlg.close(); renderPrizes(); renderAwards(); });
+$('#pkClear').addEventListener('click', () => {
+  const avant = { ...myPrizes };
+  delete myPrizes[picking.id]; ajusterAwards(avant);
+  pickDlg.close(); renderPrizes(); renderAwards(); envoyerPrix();
+});
+// Le choix de l'auditeur compte tout de suite dans les Racing Awards affichés : une voix de moins pour
+// l'ancien choix, une de plus pour le nouveau (le programme fait le même calcul à l'envoi).
+function ajusterAwards(avant){
+  for (const p of ALL_PICKS){
+    const a = avant[p.id], n = myPrizes[p.id];
+    if (a === n) continue;
+    const l = AWARDS[p.id] ||= [];
+    const x = a && l.find(x => x.id === a);
+    if (x) x.voix = Math.max(0, x.voix - 1);
+    if (n){ const y = l.find(y => y.id === n); if (y) y.voix++; else l.push({ id: n, voix: 1 }); }
+  }
+}
 
 /* Partage en trois formats (retour de Guillaume du 11/12 : proposer X, Instagram et story, en montrant
    les formats ; résolutions à décider). Proposées : story 1080×1920 (9:16), post Instagram 1080×1350
    (4:5, le portrait qui prend le plus de place dans le fil), post X 1600×900 (16:9, affiché en entier). */
 const FORMATS = {
-  story: { name:'image story', res:'1080×1920',
+  story: { name:'image story', res:'1080×1920', w:1080, h:1920,
     txt:"Pour ta story Instagram, Facebook ou WhatsApp. Identifie le podcast : ses auditeurs verront ton podium." },
-  ig:    { name:'image du post Instagram', res:'1080×1350',
+  ig:    { name:'image du post Instagram', res:'1080×1350', w:1080, h:1350,
     txt:"Pour un post Instagram ou Facebook : le format portrait est celui qui prend le plus de place dans le fil." },
-  x:     { name:'image du post X', res:'1600×900',
+  x:     { name:'image du post X', res:'1600×900', w:1600, h:900,
     txt:"Pour un post X (ou Bluesky, LinkedIn) : le format paysage s'affiche en entier dans le fil. Le texte du post est prêt, avec le lien du jeu." },
 };
 let shareFmt = 'story';
 const LOGO = `<img class="sl" src="../maquettes/racing-club/logos/logo_LRC_yellow.svg" alt="">`;
 const CREDIT = `<div class="cr"><img src="../images/dar-studio_transparent.png" alt=""><span>Miniatures réalisées <b>chaque semaine</b> par <b>Dartois Studio</b></span></div>`;
+// l'adresse courte, imprimée sur l'image et copiée : la page racing-club/ renvoie ici (DS-011)
+const LIEN = 'https://dartois.studio/racing-club';
 const URL_BAR = `<div class="url">dartois.studio/<wbr>racing-club</div>`;
 
 function renderShare(fmt){
@@ -865,60 +1043,359 @@ function renderShare(fmt){
   const F = FORMATS[fmt];
   $('#fmtTxt').textContent = F.txt;
   $('#shareActs').innerHTML = `
-    <button class="btn gold" data-toast="Maquette : télécharge l'${F.name} ${F.res}">⬇ Télécharger l'image</button>
+    <button class="btn gold" data-act="telecharger">⬇ Télécharger l'image</button>
     ${fmt === 'x'
-      ? `<button class="btn line" data-toast="Maquette : ouvre X avec le texte et le lien du jeu prêts ; l'image téléchargée est à joindre">𝕏 Publier sur X</button>`
-      : `<button class="btn line" data-toast="Maquette : sur téléphone, ouvre le menu de partage (Instagram, WhatsApp…) avec l'image prête">↗ Partager depuis mon téléphone</button>`}
-    <button class="btn line" data-toast="Lien copié : dartois.studio/racing-club">↗ Copier le lien du jeu</button>
+      ? `<button class="btn line" data-act="x">𝕏 Publier sur X</button>`
+      : `<button class="btn line" data-act="partager">↗ Partager depuis mon téléphone</button>`}
+    <button class="btn line" data-act="copier">↗ Copier le lien du jeu</button>
     <button class="btn line" onclick="shareDlg.close()">Fermer</button>`;
+  imagePrete = preparer(fmt);          // prête avant le clic : partage et presse-papiers exigent un geste récent
+  if (fmt === 'x' && !mobile()) imagePrete.png();   // sur ordinateur, X reçoit l'image par le presse-papiers
 }
 $$('.fmts button').forEach(b => b.addEventListener('click', () => renderShare(b.dataset.f)));
 $('#shareBtn').addEventListener('click', () => { renderShare(shareFmt); shareDlg.showModal(); });
+
+/* ---------- L'image à partager (DS-011) ----------
+   L'aperçu est tout en cqw : on le recopie hors écran à la vraie taille (1080 de large…), où chaque morceau
+   prend sa vraie place, puis on le redessine dans un canvas en lisant cette place — fonds, cadres, dégradé,
+   images, textes, médaille penchée ou ombrée. Pas de bibliothèque : l'aperçu n'utilise que ces effets-là ;
+   un effet ajouté à son CSS (bordure pleine, ombre floue…) est à ajouter ici aussi. */
+let imagePrete = null;
+const TEXTE_PARTAGE = 'Mes Racing Awards du championnat des miniatures du Racing Club 🏁';
+const mobile = () => matchMedia('(pointer:coarse)').matches;
+
+// une image par format, en JPEG (fichier léger à télécharger ou partager) et, à la demande, en PNG
+// (seul format d'image que le presse-papiers accepte partout) ; les erreurs sont dites au clic
+function preparer(fmt){
+  const cv = fabriquerImage(fmt);
+  const enBlob = (type, q) => cv.then(c => new Promise((ok, ko) => c.toBlob(b => b ? ok(b) : ko(new Error('image vide')), type, q)));
+  let png = null;
+  const p = { fmt, jpeg: enBlob('image/jpeg', .92), png: () => png ||= enBlob('image/png') };
+  p.jpeg.catch(() => {});
+  return p;
+}
+
+async function fabriquerImage(fmt){
+  const F = FORMATS[fmt];
+  const hors = document.createElement('div');
+  hors.style.cssText = 'position:fixed;left:-30000px;top:0;pointer-events:none';
+  const s = $('#story').cloneNode(true);
+  s.removeAttribute('id');
+  s.style.width = F.w + 'px'; s.style.height = F.h + 'px';
+  s.style.borderRadius = '0'; s.style.boxShadow = 'none';
+  hors.append(s); document.body.append(hors);
+  try {
+    // la rotation est rendue par le canvas : sans elle, chaque morceau se mesure droit
+    const angles = new Map();
+    for (const el of s.querySelectorAll('*')){
+      const t = getComputedStyle(el).transform;
+      if (t && t !== 'none'){ const [a, b] = t.slice(7, -1).split(',').map(Number); angles.set(el, Math.atan2(b, a)); el.style.transform = 'none'; }
+    }
+    const familles = ['Bowlby One', 'Permanent Marker', 'Plus Jakarta Sans', 'JetBrains Mono'];
+    await Promise.all(familles.map(f => document.fonts.load(`700 20px "${f}"`).catch(() => {})));
+    await Promise.all(familles.map(f => document.fonts.load(`400 20px "${f}"`).catch(() => {})));
+    const images = new Map();
+    await Promise.all([...s.querySelectorAll('img')].map(async el => {
+      // une image d'un autre site se recopie seulement si sa réponse l'autorise ; un navigateur qui l'a gardée
+      // d'avant l'autorisation (gardée un an) ressert l'ancienne : « ?partage » en demande une neuve
+      const u = new URL(el.currentSrc || el.src, location.href);
+      if (u.origin !== location.origin) u.searchParams.set('partage', '1');
+      const im = new Image(); im.crossOrigin = 'anonymous'; im.src = u.href;
+      try { await im.decode(); } catch { throw new Error('image illisible : ' + u.pathname); }
+      images.set(el, im);
+    }));
+    const cv = document.createElement('canvas'); cv.width = F.w; cv.height = F.h;
+    const ctx = cv.getContext('2d');
+    const o = s.getBoundingClientRect();
+    dessiner(ctx, s, o, angles, images);
+    return cv;
+  } finally { hors.remove(); }
+}
+
+function dessiner(ctx, el, o, angles, images){
+  const cs = getComputedStyle(el);
+  if (cs.display === 'none' || cs.visibility === 'hidden') return;
+  const r = el.getBoundingClientRect(), x = r.left - o.left, y = r.top - o.top, w = r.width, h = r.height;
+  const px = v => parseFloat(v) || 0;
+  const rayon = v => /%$/.test(v) ? px(v) / 100 * Math.min(w, h) : px(v);
+  const rayons = [cs.borderTopLeftRadius, cs.borderTopRightRadius, cs.borderBottomRightRadius, cs.borderBottomLeftRadius].map(rayon);
+  const forme = (dx = 0, rr = rayons) => { ctx.beginPath(); ctx.roundRect(x - dx, y - dx, w + 2 * dx, h + 2 * dx, rr.map(v => v ? v + dx : 0)); };
+  ctx.save();
+  const angle = angles.get(el);
+  if (angle){ ctx.translate(x + w / 2, y + h / 2); ctx.rotate(angle); ctx.translate(-x - w / 2, -y - h / 2); }
+  const ombre = /drop-shadow\((rgba?\([^)]*\))\s+(\S+)\s+(\S+)\s+(\S+)\)/.exec(cs.filter);
+  if (ombre){ ctx.shadowColor = ombre[1]; ctx.shadowOffsetX = px(ombre[2]); ctx.shadowOffsetY = px(ombre[3]); ctx.shadowBlur = px(ombre[4]); }
+  // le cadre de couleur : une ombre « 0 0 0 épaisseur couleur », sans flou
+  const cadre = /^(rgba?\([^)]*\))\s+0px\s+0px\s+0px\s+(\S+)$/.exec(cs.boxShadow);
+  if (cadre){ forme(px(cadre[2])); ctx.fillStyle = cadre[1]; ctx.fill(); }
+  if (!/rgba\(0, 0, 0, 0\)|transparent/.test(cs.backgroundColor)){ forme(); ctx.fillStyle = cs.backgroundColor; ctx.fill(); }
+  const deg = /^linear-gradient\((.*)\)$/.exec(cs.backgroundImage);
+  if (deg){                                   // dégradé de haut en bas, le seul que l'aperçu emploie
+    const g = ctx.createLinearGradient(0, y, 0, y + h);
+    const arrets = deg[1].split(/,(?![^(]*\))/).map(t => t.trim());
+    arrets.forEach((t, i) => { const m = /^(.*?\))\s*([\d.]+%)?$/.exec(t) || [, t];
+      g.addColorStop(m[2] ? px(m[2]) / 100 : i / (arrets.length - 1), m[1]); });
+    forme(); ctx.fillStyle = g; ctx.fill();
+  }
+  if (cs.borderTopStyle === 'dashed'){
+    const b = px(cs.borderTopWidth);
+    ctx.setLineDash([b * 3, b * 2]); ctx.lineWidth = b; ctx.strokeStyle = cs.borderTopColor;
+    ctx.beginPath(); ctx.roundRect(x + b / 2, y + b / 2, w - b, h - b, rayons.map(v => Math.max(0, v - b / 2))); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  const im = images.get(el);
+  if (im){
+    const p = [cs.paddingTop, cs.paddingRight, cs.paddingBottom, cs.paddingLeft].map(px);
+    const cx = x + p[3], cy = y + p[0], cw = w - p[1] - p[3], ch = h - p[0] - p[2];
+    ctx.save(); forme(); ctx.clip();
+    let sx = 0, sy = 0, sw = im.naturalWidth, sh = im.naturalHeight;
+    if (cs.objectFit === 'cover' && sw && sh){        // recadrer au centre, comme object-fit:cover
+      const k = Math.max(cw / sw, ch / sh); sw = cw / k; sh = ch / k;
+      sx = (im.naturalWidth - sw) / 2; sy = (im.naturalHeight - sh) / 2;
+      ctx.drawImage(im, sx, sy, sw, sh, cx, cy, cw, ch);
+    } else ctx.drawImage(im, cx, cy, cw, ch);
+    ctx.restore();
+  }
+  for (const n of el.childNodes){
+    if (n.nodeType === 1) dessiner(ctx, n, o, angles, images);
+    else if (n.nodeType === 3 && n.textContent.trim()) ecrire(ctx, n, cs, o);
+  }
+  ctx.restore();
+}
+
+// un texte, mot par mot, à la place que la page lui donne (retours à la ligne compris)
+function ecrire(ctx, n, cs, o){
+  ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+  ctx.fillStyle = cs.color; ctx.textBaseline = 'alphabetic';
+  const range = document.createRange(), txt = n.textContent;
+  for (const m of txt.matchAll(/\S+/g)){
+    range.setStart(n, m.index); range.setEnd(n, m.index + m[0].length);
+    const r = range.getClientRects()[0];
+    if (!r) continue;
+    const mot = cs.textTransform === 'uppercase' ? m[0].toLocaleUpperCase('fr') : m[0];
+    const t = ctx.measureText(mot), haut = t.fontBoundingBoxAscent, bas = t.fontBoundingBoxDescent;
+    ctx.fillText(mot, r.left - o.left, r.top - o.top + (r.height - haut - bas) / 2 + haut);
+  }
+}
+
+// les boutons de la fenêtre de partage
+const nomImage = () => `mes-racing-awards-${shareFmt}.jpg`;
+function telecharger(blob){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = nomImage();
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+}
+function echec(e){
+  console.error(e);
+  toast('Image impossible à créer (' + (e.message || e.name) + ') : réessaie dans un instant', 6000);
+  imagePrete = preparer(shareFmt);
+  return null;
+}
+async function image(){
+  try { return await imagePrete.jpeg; } catch (e){ return echec(e); }
+}
+// le menu de partage du téléphone, image jointe : Instagram, WhatsApp, X… la reçoivent telle quelle
+async function partager(){
+  const b = await image(); if (!b) return;
+  const f = new File([b], nomImage(), { type: 'image/jpeg' });
+  if (navigator.canShare?.({ files: [f] })){
+    try { await navigator.share({ files: [f], text: TEXTE_PARTAGE + ' ' + LIEN }); }
+    catch (e){ if (e.name === 'NotAllowedError') toast('Image prête : touche encore « Partager »'); }   // AbortError : partage annulé
+  } else { telecharger(b); toast('Partage direct impossible ici : image téléchargée'); }
+}
+$('#shareActs').addEventListener('click', async ev => {
+  const act = ev.target.closest('[data-act]')?.dataset.act;
+  if (act === 'telecharger'){ const b = await image(); if (b){ telecharger(b); toast('Image téléchargée'); } }
+  else if (act === 'x'){
+    // X ne prend pas d'image par son adresse de partage. Sur téléphone, le menu de partage la joint à l'appli X ;
+    // sur ordinateur, on la met dans le presse-papiers avant d'ouvrir X (après, la page n'a plus la main) : à coller
+    if (mobile()) return partager();
+    const coller = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘V' : 'Ctrl+V';
+    const ouvrirX = () => { const w = open('https://x.com/intent/post?' + new URLSearchParams({ text: TEXTE_PARTAGE, url: LIEN }), '_blank'); if (w) w.opener = null; };
+    try {
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': imagePrete.png() })]);
+      ouvrirX(); toast(`Image copiée : colle-la dans ton post X (${coller})`, 8000);
+    } catch (e){
+      console.error(e);
+      const b = await image(); if (!b) return;          // l'image elle-même n'a pas pu se faire : déjà dit
+      telecharger(b); ouvrirX(); toast('Image téléchargée : ajoute-la à ton post X', 8000);
+    }
+  }
+  else if (act === 'partager') partager();
+  else if (act === 'copier'){
+    navigator.clipboard.writeText(LIEN).then(() => toast('Lien copié : dartois.studio/racing-club'),
+      () => toast('Copie impossible : dartois.studio/racing-club'));
+  }
+});
 
 /* ---------- 2. Classement général ---------- */
 let showAll = false;
 function renderTable(flash = new Set()){
   const st = standings();
-  const R = new Map(st.map((e,i) => [e.id, i + 1]));
-  $('#podium').innerHTML = [1,0,2].map(i => { const e = st[i];
-    return `<div class="pod p${i + 1}">${i === 0 ? '<span class="goat" title="Sacrée GOAT si elle tient jusqu\'à la fin de la saison">👑 Leader · futur GOAT ?</span>' : ''}
-      <div class="tile"><img src="${img(e.yt)}" alt=""><span>${e.short}</span><em>${pts(e)} pts</em></div>
-      <div class="step">${i + 1}</div></div>`; }).join('');
+  const R = rankMap(), nl = leaders().length;
+  // une marche sans miniature classée reste à prendre ; à égalité, la marche porte le rang partagé
+  $('#podium').innerHTML = [1,0,2].map(i => { const e = st[i], r = e && R.get(e.id);
+    const badge = i === 0 && r ? `<span class="goat" title="Sacrée GOAT si elle tient jusqu'à la fin de la saison">${nl > 1 ? `👑 ${nl} leaders à égalité` : '👑 Leader · futur GOAT ?'}</span>` : '';
+    return r
+      ? `<div class="pod p${i + 1}">${badge}<div class="tile"><img src="${img(e.yt)}" alt=""><span>${e.short}</span><em>${pts(e)} pts · ${matchs(e.J)}</em></div>
+        <div class="step">${r}</div></div>`
+      : `<div class="pod p${i + 1} vide"><div class="tile"><div class="ph"></div><span>À prendre</span><em>aucun match</em></div>
+        <div class="step">${i + 1}</div></div>`; }).join('');
+  const duels = EP.reduce((s, e) => s + e.J, 0) / 2;
+  $('#nbDuels').textContent = duels > 1 ? `${duels.toLocaleString('fr-FR')} duels comptés` : duels ? '1 duel compté' : 'aucun duel compté pour l\'instant';
   const rows = showAll ? st : st.slice(0, 12);
   $('#tbody').innerHTML = rows.map(e => {
     const r = R.get(e.id), d = arrival.get(e.id) - r;
-    const cls = [r <= 3 ? 'top' : '', mine.has(e.id) ? 'me' : '', flash.has(e.id) ? 'flash' : ''].join(' ');
-    return `<tr class="${cls}"><td>${r}</td><td class="mv">${d ? arrow(d) : ''}</td>
-      <td class="m"><div><img src="${img(e.yt)}" alt="">${e.title}${e.isNew ? ' <small>Nouvelle</small>' : ''}${e.X ? ` <span title="Exploits">${'⚡'.repeat(Math.min(e.X,3))}</span>` : ''}</div></td>
+    const cls = [r <= 3 ? 'top' : '', r ? '' : 'pas-joue', mine.has(e.id) ? 'me' : '', flash.has(e.id) ? 'flash' : ''].join(' ');
+    return `<tr class="${cls}"><td>${r || '—'}</td><td class="mv">${d ? arrow(d) : ''}</td>
+      <td class="m"><div><img src="${img(e.yt)}" alt="">${titreLien(e)}${e.isNew ? ' <small>Nouvelle</small>' : ''}${e.X ? ` <span title="Exploits">${'⚡'.repeat(Math.min(e.X,3))}</span>` : ''}</div></td>
       <td>${e.J}</td><td>${e.V}</td><td>${e.N}</td><td>${e.D}</td><td>${pct(e)}</td><td class="pts">${pts(e)}</td></tr>`;
   }).join('');
   $('#more').textContent = showAll ? 'Réduire ↑' : `Voir les ${st.length - 12} autres ↓`;
+  renderAwards();                    // le leader des Racing Awards suit le classement
 }
 $('#more').addEventListener('click', () => { showAll = !showAll; renderTable(); });
 
 /* ---------- 3. Racing Awards du public ---------- */
-// Votes factices : le gagnant de chaque prix vient du tri de Guillaume. Pas de prix GOAT ni de podium ici :
+// Les prix de tous les auditeurs additionnés (/api/etat, awards). Pas de prix GOAT ni de podium ici :
 // le GOAT, c'est la 1re du championnat à la fin de la saison (leader d'ici là).
-const PUBLIC = { image:[TRI.image[4], 412], drole:[TRI.detour[1], 287], seum:[TRI.seum[0], 344], titre:[TRI.titre[1], 301], ref:[TRI.ref[0], 376] };
+// Un prix sans vote reste « à prendre » ; à égalité de voix, la première par numéro d'épisode est montrée
+// et les autres sont nommées.
 function renderAwards(){
-  const g = standings()[0];
-  const card = (p, e, line, extra = '') => `<div class="award ${extra}"><div class="aw-cat"><i>${p.emo}</i>${p.name}</div>
-    <div class="aw-img"><img src="${img(e.yt)}" alt=""></div><div class="aw-t">${e.title}</div><div class="aw-v">${line}</div>
-    ${myPrizes[p.id] === e.id ? '<span class="aw-me">Ton choix aussi</span>' : ''}</div>`;
-  $('#awardCards').innerHTML =
-    card({ id:'leader', emo:'👑', name:'Le leader du championnat' }, g, `${pts(g)} pts · sacrée GOAT si elle tient jusqu'à la fin de la saison`, 'goat') +
-    PRIZES.map(p => { const [n, v] = PUBLIC[p.id];
-      return card(p, byId('ep' + p2(n)), `${v.toLocaleString('fr-FR')} votes`); }).join('');
+  const card = (p, e, line, extra = '', moi = false) => `<div class="award ${extra}"><div class="aw-cat"><i>${p.emo}</i>${p.name}</div>
+    <div class="aw-img"><img src="${img(e.yt)}" alt=""></div><div class="aw-t">${titreLien(e)}</div><div class="aw-v">${line}</div>
+    ${moi ? '<span class="aw-me">Ton choix aussi</span>' : ''}</div>`;
+  const vide = (p, titre, line, extra = '', ph = 'Pas encore de vote') => `<div class="award vide ${extra}"><div class="aw-cat"><i>${p.emo}</i>${p.name}</div>
+    <div class="aw-img"><div class="ph">${ph}</div></div><div class="aw-t">${titre}</div><div class="aw-v">${line}</div></div>`;
+  const egalite = l => l.length > 1 ? ` · à égalité avec ${noms(l.slice(1))}` : '';
+
+  const LEAD = { id:'leader', emo:'👑', name:'Le leader du championnat' }, l = leaders();
+  let html = l.length
+    ? card(LEAD, l[0], l.length > 1 ? `${pts(l[0])} pts${egalite(l)}` : leaderBilan(l), 'goat')
+    : vide(LEAD, 'Pas encore de leader', 'Le premier duel compté la désignera', 'goat', 'Pas encore de match');
+  html += PRIZES.map(p => {
+    const votes = (AWARDS[p.id] || []).filter(x => x.voix > 0 && byId(x.id));
+    const top = Math.max(0, ...votes.map(x => x.voix));
+    const ex = votes.filter(x => x.voix === top).map(x => byId(x.id)).sort((a,b) => a.n - b.n);
+    if (!ex.length) return vide(p, 'À prendre', 'Donne ce prix après ta journée de duels');
+    return card(p, ex[0], voix(top) + egalite(ex), '', ex.some(e => e.id === myPrizes[p.id]));
+  }).join('');
+  $('#awardCards').innerHTML = html;
 }
 
 /* ---------- Divers ---------- */
 let tt;
-function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2600); }
-document.addEventListener('click', ev => { const a = ev.target.closest('[data-toast]'); if (a){ ev.preventDefault(); toast(a.dataset.toast); } });
+// une fenêtre ouverte (partage, pseudo…) passe au-dessus de tout le reste de la page, flou compris :
+// le bandeau va dans la fenêtre ouverte pour rester visible, puis revient dans la page
+function toast(msg, duree = 2600){
+  const t = $('#toast'), ici = document.querySelector('dialog[open]') || document.body;
+  if (t.parentNode !== ici){ t.classList.remove('show'); ici.append(t); void t.offsetWidth; }   // repart d'en bas
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), duree);
+}
 shareDlg.addEventListener('click', ev => { if (ev.target === shareDlg) shareDlg.close(); });
 
-$('#nbAll').textContent = EP.length;
-renderTable(); renderAwards(); showDuel();
+/* ---------- Le votant, sans inscription (DS-006) ----------
+   Au premier vote, la page demande un pseudo ; le navigateur le garde avec un identifiant tiré au sort,
+   et chaque vote partira avec les deux. Rien ne prouve qui vote : un autre navigateur ou une fenêtre
+   privée repart de zéro, le back-office (DS-009) nettoie les doublons. Mêmes règles que le programme
+   (worker/src/index.js, verifierPseudo et verifierVotant). */
+const CLE_VOTANT = 'racing-club-votant';
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+let votant = lireVotant();         // { id, pseudo } ou null
+
+function lireVotant(){
+  try {
+    const v = JSON.parse(localStorage.getItem(CLE_VOTANT));
+    if (v && UUID.test(v.id) && nettoyerPseudo(v.pseudo)) return { id: v.id, pseudo: nettoyerPseudo(v.pseudo) };
+  } catch { /* stockage absent ou illisible : on redemandera */ }
+  return null;
+}
+function nouvelId(){
+  if (crypto.randomUUID) return crypto.randomUUID();
+  const b = crypto.getRandomValues(new Uint8Array(16));
+  b[6] = b[6] & 0x0f | 0x40; b[8] = b[8] & 0x3f | 0x80;
+  const h = [...b].map(x => x.toString(16).padStart(2, '0')).join('');
+  return `${h.slice(0,8)}-${h.slice(8,12)}-${h.slice(12,16)}-${h.slice(16,20)}-${h.slice(20)}`;
+}
+// Un pseudo : 2 à 24 caractères visibles, espaces resserrés ; null s'il ne convient pas.
+function nettoyerPseudo(p){
+  if (typeof p !== 'string') return null;
+  const s = p.replace(/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/gu, '').replace(/\s+/g, ' ').trim();
+  const n = [...s].length;
+  return n >= 2 && n <= 24 ? s : null;
+}
+function afficherMoi(){
+  $('#moi').hidden = !votant;
+  if (votant) $('#moi b').textContent = votant.pseudo;
+}
+
+let apresNom = null;               // le vote qui attendait le pseudo
+function demanderNom(suite){
+  apresNom = suite || null;
+  $('#nomInput').value = votant ? votant.pseudo : '';
+  $('#nomErr').textContent = '';
+  $('#nomOk').textContent = suite ? 'Voter' : 'Enregistrer';
+  nomDlg.showModal();
+  $('#nomInput').focus();
+}
+$('#nomForm').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const pseudo = nettoyerPseudo($('#nomInput').value);
+  if (!pseudo){ $('#nomErr').textContent = 'Entre 2 et 24 caractères, s\'il te plaît.'; $('#nomInput').focus(); return; }
+  votant = { id: votant ? votant.id : nouvelId(), pseudo };
+  try { localStorage.setItem(CLE_VOTANT, JSON.stringify(votant)); } catch { /* gardé pour cette visite seulement */ }
+  afficherMoi();
+  const suite = apresNom; apresNom = null;
+  nomDlg.close();
+  if (suite) suite();
+});
+$('#nomInput').addEventListener('input', () => { $('#nomErr').textContent = ''; });
+nomDlg.addEventListener('close', () => { apresNom = null; });
+nomDlg.addEventListener('click', ev => { if (ev.target === nomDlg) nomDlg.close(); });
+$('#moiChanger').addEventListener('click', () => demanderNom());
+afficherMoi();
+
+/* ---------- Le dernier épisode (DS-011) : la miniature au plus grand numéro, vers son lien du back-office,
+   ou vers les vidéos de la chaîne tant que ce lien n'est pas donné ---------- */
+const VIDEOS = 'https://www.youtube.com/@LeRacingClubPodcast/videos';
+function montrerDernier(){
+  const e = EP.reduce((a, m) => m.n > a.n ? m : a);
+  const b = $('#dernier');
+  b.href = e.lien || VIDEOS;
+  b.querySelector('img').src = img(e.yt);
+  b.querySelector('small b').textContent = e.short;
+  b.querySelector('strong').textContent = e.title;
+  b.setAttribute('aria-label', `Regarder le dernier épisode, ${e.short} : ${e.title}`);
+  b.hidden = false;
+}
+
+/* ---------- Démarrage : lire le championnat de tous les auditeurs ---------- */
+async function demarrer(){
+  $('#arena').style.visibility = 'hidden';
+  $('#ticker').innerHTML = '<span>Chargement du championnat…</span>';
+  try {
+    const etat = await api('/api/etat');
+    if (!etat.miniatures || etat.miniatures.length < 2) throw new Error('aucune miniature');
+    EP = miniatures(etat.miniatures);
+    AWARDS = etat.awards || {};
+  } catch (e) {
+    console.error(e);
+    $('#ticker').innerHTML = '<span>Le championnat ne répond pas pour l\'instant.</span><button class="btn line" id="reessayer">Réessayer</button>';
+    $('#reessayer').addEventListener('click', demarrer);
+    return;
+  }
+  BATCH = Math.floor(EP.length / 2);
+  // un choix gardé pour une miniature retirée du site depuis ne s'affiche plus (le programme l'ignore aussi)
+  for (const [k, id] of Object.entries(myPrizes)) if (!byId(id)) delete myPrizes[k];
+  arrival = batchStart = rankMap();
+  $('#nbAll').textContent = EP.length;
+  montrerDernier();
+  $('#arena').style.visibility = '';
+  renderTable(); showDuel();
+}
+demarrer();
 </script>
 </body>
 </html>
