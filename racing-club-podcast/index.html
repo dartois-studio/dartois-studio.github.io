@@ -72,7 +72,7 @@ nav.links a:hover{color:var(--cream);background:var(--ink3)}
 
 /* ---------- 1. Le duel, épuré (DS-014, piste A de maquettes/racing-club/duel-mobile.html) ----------
    Une question courte et « Duel 1 / 18 », un fil de progression, les deux miniatures côte à côte (l'une sous
-   l'autre sur téléphone), « Impossible de choisir » en simple lien. Dessous, une ligne de texte chacun, sans
+   l'autre sur téléphone), « Impossible de choisir » en bouton contour (un choix à part entière). Dessous, une ligne de texte chacun, sans
    cadre : ce que le vote a fait bouger, puis le pseudo et « Arrêter là ». Les touches ← → ↓ se lisent au survol. */
 #jouer{padding:24px var(--pad) 28px;scroll-margin-top:70px}
 .kicker{margin:0 0 8px;font:700 13px var(--mono);color:var(--gold);text-transform:uppercase;letter-spacing:.08em}
@@ -108,8 +108,8 @@ nav.links a:hover{color:var(--cream);background:var(--ink3)}
 .side.lose .pic{opacity:.35;filter:grayscale(.85);box-shadow:none}
 .side.draw .pic{box-shadow:0 0 0 4px var(--silver)}
 .arena.locked .side{cursor:default}
-#nul{grid-column:1/-1;justify-self:center;padding:9px 18px;border-radius:999px;color:var(--mute);font-weight:700;font-size:15px;transition:color .2s,background .2s}
-#nul:hover{color:var(--cream);background:var(--ink2)}
+#nul{grid-column:1/-1;justify-self:center;padding:10px 22px;border:1px solid var(--line);border-radius:999px;background:var(--ink3);color:var(--cream);font-weight:800;font-size:15px;transition:border-color .2s,background .2s,transform .15s}
+#nul:hover,#nul:focus-visible{border-color:var(--gold);background:var(--ink2);transform:translateY(-2px)}
 
 /* ce que le vote a fait bouger : une ligne de texte, sans pastilles ; celle du vote d'avant reste, estompée,
    pendant tout le duel suivant */
