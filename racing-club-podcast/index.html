@@ -78,7 +78,8 @@ nav.links a:hover{color:var(--cream);background:var(--ink3)}
 .kicker{margin:0 0 8px;font:700 13px var(--mono);color:var(--gold);text-transform:uppercase;letter-spacing:.08em}
 #stDuel{max-width:1400px;margin:0 auto}
 .intro{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
-.intro h1{margin:0;min-width:0;font:800 clamp(18px,2.2vw,28px)/1.2 var(--text)}
+.intro h1{margin:0;min-width:0;font:clamp(20px,2.6vw,38px)/1 var(--display);text-transform:uppercase}
+.intro h1 em{font-style:normal;color:var(--gold)}
 .count{flex:none;font:700 clamp(12px,1.1vw,14px) var(--mono);color:var(--mute);white-space:nowrap}
 .count strong{color:var(--gold)}
 .dots{display:flex;gap:4px;margin-top:12px}
@@ -442,7 +443,7 @@ dialog::backdrop{background:rgba(8,6,6,.85);backdrop-filter:blur(6px)}
   <!-- 1a. Le duel court, épuré (DS-014) -->
   <div id="stDuel">
     <div class="intro">
-      <h1>Laquelle est la meilleure ?</h1>
+      <h1>Laquelle est <em>la meilleure</em> ?</h1>
       <span class="count">Duel <strong id="duelN">1</strong> / <span id="duelOf">18</span></span>
     </div>
     <div class="dots" id="dots" aria-hidden="true"></div>
