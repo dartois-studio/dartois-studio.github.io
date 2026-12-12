@@ -314,8 +314,8 @@
       ],
       "reprise": {
         "date": "2026-12-12",
-        "arret": "DS-011 en cours, rangé (d01cef5, d775efa), rien d'envoyé. Bandeau « Dernier épisode » en haut de racing-club-podcast/index.html (montrerDernier ; vers les vidéos de la chaîne tant que l'ép. 41 n'a pas de lien au back-office), vu par Guillaume en local. Limites ajoutées dans worker/src/index.js : 1 000 duels/jour par adresse, podium et prix 60/h par votant et 300/h par adresse (table envois_prix, migration 0004). Essais verts : votes 63, admin 72, accès 11.",
-        "reste": "1) Retirer localhost de ORIGINES en ligne : premier geste, sortir les adresses locales de [vars] de worker/wrangler.toml vers .dev.vars (ou --var de npm run dev), puis relancer npm run essai. 2) Mise en ligne, étapes de worker/wrangler.admin.toml (migrations --remote, dont 0004 ; redéployer les votes AVANT d'intégrer la page). 3) Essai sur téléphone, en ligne. 4) dartois.studio/api/… seulement si le site passe par le relais Cloudflare."
+        "arret": "DS-011 et DS-009, rangé (b7e843f, 9304947, aeea6ea), rien d'envoyé. ORIGINES en ligne sans localhost (adresses locales dans worker/.dev.vars). En ligne : migrations 0003 à 0005 appliquées, votes redéployés, back-office racing-club-admin déployé avec connexion par mot de passe (src/connexion.js), fermé en 503 tant que le secret MOT_DE_PASSE n'est pas posé ; Guillaume était en train de le poser dans le tableau de bord. Essais verts : votes 63, admin 86, connexion 21.",
+        "reste": "1) curl https://racing-club-admin.plaisantguillaume.workers.dev/ : 200 = mot de passe posé, 503 = guider Guillaume (étape 3 de worker/wrangler.admin.toml), sans jamais demander le mot de passe. 2) Guillaume importe les 36 images depuis l'ordinateur (onglet Miniatures, « Importer des images… ») ; vérifier qu'elles arrivent dans /api/etat. 3) Envoyer la branche et proposer la PR du lot. 4) Après intégration, essai sur téléphone, en ligne. 5) dartois.studio/api/… seulement si le site passe par le relais Cloudflare."
       }
     }
   ],
