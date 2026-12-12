@@ -22,6 +22,12 @@ const HEURE = 3600;
 const VOTANTS_PAR_ADRESSE = 20;  // nouveaux votants depuis une même adresse
 const DUELS_PAR_VOTANT = 100;    // une journée complète = 18 duels
 const DUELS_PAR_ADRESSE = 300;   // plusieurs personnes peuvent partager une adresse (box, réseau mobile)
+const PRIX_PAR_VOTANT = 60;      // envois du podium et des prix ; un podium complet = 8 envois, un par choix
+const PRIX_PAR_ADRESSE = 300;
+// Et sur 24 heures glissantes, pour qu'une seule adresse ne mange pas le quota d'écritures gratuit de la
+// base (100 000 lignes par jour, environ 5 par duel) : 1 000 duels, c'est 55 journées complètes.
+const JOUR = 86400;
+const DUELS_PAR_ADRESSE_JOUR = 1000;
 const CORPS_MAX = 2000;          // taille maximale d'une demande, en caractères
 
 class Refus extends Error {
@@ -90,12 +96,14 @@ async function duel(req, env) {
   const t = maintenant();
   await assurerVotant(env, votant, pseudo, ip, t);
 
-  const [parVotant, parAdresse] = await env.DB.batch([
+  const [parVotant, parAdresse, parAdresseJour] = await env.DB.batch([
     env.DB.prepare('SELECT COUNT(*) AS c FROM duels WHERE votant = ? AND cree > ?').bind(votant, t - HEURE),
     env.DB.prepare('SELECT COUNT(*) AS c FROM duels WHERE ip = ? AND cree > ?').bind(ip, t - HEURE),
+    env.DB.prepare('SELECT COUNT(*) AS c FROM duels WHERE ip = ? AND cree > ?').bind(ip, t - JOUR),
   ]);
   if (parVotant.results[0].c >= DUELS_PAR_VOTANT) throw new Refus(429, 'trop de duels, reviens dans un moment');
   if (parAdresse.results[0].c >= DUELS_PAR_ADRESSE) throw new Refus(429, 'trop de duels depuis cette adresse, reviens dans un moment');
+  if (parAdresseJour.results[0].c >= DUELS_PAR_ADRESSE_JOUR) throw new Refus(429, 'trop de duels depuis cette adresse aujourd\'hui, reviens demain');
 
   let gagnant = null, perdant = null, exploit = 0;
   if (resultat !== 'nul') {
@@ -179,7 +187,18 @@ async function prix(req, env) {
       ops.push(env.DB.prepare('DELETE FROM choix WHERE votant = ? AND prix = ?').bind(votant, k));
     }
   }
-  if (ops.length) await env.DB.batch(ops);
+  // Un envoi qui ne change rien n'écrit rien : il n'est ni compté ni limité.
+  if (!ops.length) return { ok: true };
+  const [parVotant, parAdresse] = await env.DB.batch([
+    env.DB.prepare('SELECT COUNT(*) AS c FROM envois_prix WHERE votant = ? AND cree > ?').bind(votant, t - HEURE),
+    env.DB.prepare('SELECT COUNT(*) AS c FROM envois_prix WHERE ip = ? AND cree > ?').bind(ip, t - HEURE),
+  ]);
+  if (parVotant.results[0].c >= PRIX_PAR_VOTANT) throw new Refus(429, 'trop de changements de prix, reviens dans un moment');
+  if (parAdresse.results[0].c >= PRIX_PAR_ADRESSE) throw new Refus(429, 'trop de changements de prix depuis cette adresse, reviens dans un moment');
+  ops.push(
+    env.DB.prepare('DELETE FROM envois_prix WHERE votant = ? AND cree <= ?').bind(votant, t - HEURE),
+    env.DB.prepare('INSERT INTO envois_prix (votant, ip, cree) VALUES (?, ?, ?)').bind(votant, ip, t));
+  await env.DB.batch(ops);
   return { ok: true };
 }
 

@@ -15,7 +15,8 @@
       "model": "Opus 5.5",
       "difficulty": "Facile",
       "captures": [],
-      "updated": "2026-12-11T19:46:30.487Z"
+      "updated": "2026-12-12T11:35:52.446Z",
+      "archived": "2026-12-12T11:35:52.446Z"
     },
     {
       "n": 2,
@@ -31,7 +32,8 @@
       "model": "Opus 5.5",
       "difficulty": "Moyen",
       "captures": [],
-      "updated": "2026-12-11T19:46:30.487Z"
+      "updated": "2026-12-12T11:35:52.446Z",
+      "archived": "2026-12-12T11:35:52.446Z"
     },
     {
       "n": 3,
@@ -47,7 +49,8 @@
       "model": "Opus 5.5",
       "difficulty": "Facile",
       "captures": [],
-      "updated": "2026-12-11T19:46:30.487Z"
+      "updated": "2026-12-12T11:35:52.446Z",
+      "archived": "2026-12-12T11:35:52.446Z"
     },
     {
       "n": 4,
@@ -63,7 +66,8 @@
       "model": "Opus 5.5",
       "difficulty": "Moyen",
       "captures": [],
-      "updated": "2026-12-11T19:46:30.487Z"
+      "updated": "2026-12-12T11:35:52.446Z",
+      "archived": "2026-12-12T11:35:52.446Z"
     },
     {
       "n": 5,
@@ -165,14 +169,15 @@
       "n": 11,
       "created": "2026-12-11T20:17:33.120Z",
       "title": "Finitions : retirer les mentions de maquette, limiter les votes abusifs",
-      "desc": "Retirer de la page les mentions de maquette (« résultats factices », « votes factices », « maquette v3 »), limiter les votes abusifs côté stockage (nombre de votes par identifiant et par période), vérifier la page en ligne sur ordinateur et téléphone. Fait le 11/12 : plus aucune mention de maquette dans la page (titre, pied de page, commentaire, toasts « Maquette : ») ; liens réels vers le portfolio et la chaîne YouTube ; « Partager mon podium » fabrique la vraie image (story, post Instagram, post X), la télécharge, la partage depuis le téléphone, ouvre X avec texte et lien, copie le lien ; page racing-club/ qui renvoie à la page du podcast ; images /img servies avec Access-Control-Allow-Origin « * » (programme des votes à redéployer). Corrigé après l'essai de Guillaume le 11/12 : un navigateur qui gardait les images d'avant l'autorisation refusait de fabriquer l'image (elles sont redemandées avec « ?partage ») ; les messages passent au-dessus du flou de la fenêtre ouverte ; sur ordinateur, « Publier sur X » met l'image dans le presse-papiers avant d'ouvrir X (à coller), sur téléphone il passe par le menu de partage. Ajouté le 12/12, choisi par Guillaume : un bandeau « Dernier épisode » sous l'en-tête (miniature au plus grand numéro, titre, « ▶ Regarder »), tout entier en lien vers l'épisode, ou vers les vidéos de la chaîne tant que le back-office n'a pas son lien ; sur téléphone, le bouton devient un ▶ rond. Reste : limite des votes par identifiant et période, adresses localhost de ORIGINES en ligne, essai sur téléphone.",
+      "desc": "Retirer de la page les mentions de maquette (« résultats factices », « votes factices », « maquette v3 »), limiter les votes abusifs côté stockage (nombre de votes par identifiant et par période), vérifier la page en ligne sur ordinateur et téléphone. Fait le 11/12 : plus aucune mention de maquette dans la page (titre, pied de page, commentaire, toasts « Maquette : ») ; liens réels vers le portfolio et la chaîne YouTube ; « Partager mon podium » fabrique la vraie image (story, post Instagram, post X), la télécharge, la partage depuis le téléphone, ouvre X avec texte et lien, copie le lien ; page racing-club/ qui renvoie à la page du podcast ; images /img servies avec Access-Control-Allow-Origin « * » (programme des votes à redéployer). Corrigé après l'essai de Guillaume le 11/12 : un navigateur qui gardait les images d'avant l'autorisation refusait de fabriquer l'image (elles sont redemandées avec « ?partage ») ; les messages passent au-dessus du flou de la fenêtre ouverte ; sur ordinateur, « Publier sur X » met l'image dans le presse-papiers avant d'ouvrir X (à coller), sur téléphone il passe par le menu de partage. Ajouté le 12/12, choisi par Guillaume : un bandeau « Dernier épisode » sous l'en-tête (miniature au plus grand numéro, titre, « ▶ Regarder »), tout entier en lien vers l'épisode, ou vers les vidéos de la chaîne tant que le back-office n'a pas son lien ; sur téléphone, le bouton devient un ▶ rond. Limites des votes, le 12/12 : les duels étaient déjà limités depuis DS-007 (100 par heure par votant, 300 par heure et 20 nouveaux votants par heure par adresse) ; ajoutés un plafond de 1 000 duels par jour par adresse (quota d'écritures gratuit) et une limite des envois du podium et des prix, 60 par heure par votant et 300 par adresse (table envois_prix, migration 0004, à appliquer en ligne avec les autres). Essais verts : votes 63, back-office 72, accès 11. Reste : adresses localhost de ORIGINES en ligne, essai sur téléphone.",
       "type": "UI & UX",
       "dom": "",
       "lot": "L-racing-club-podcast",
       "prio": "P2",
       "stat": "En cours",
       "captures": [],
-      "updated": "2026-12-11T22:20:09.446Z"
+      "updated": "2026-12-11T22:20:09.446Z",
+      "codedWith": ""
     }
   ],
   "categories": [
@@ -263,7 +268,8 @@
       "pr": 1,
       "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/1",
       "prState": "merged",
-      "merged": "2026-12-11"
+      "merged": "2026-12-11",
+      "archived": "2026-12-12T11:35:52.446Z"
     },
     {
       "id": "L-racing-club-podcast",
@@ -339,5 +345,6 @@
       "Abandonné": "hors"
     },
     "extensions": []
-  }
+  },
+  "savedAt": "2026-12-12T11:35:52.849Z"
 }

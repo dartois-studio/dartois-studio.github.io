@@ -38,7 +38,7 @@ async function sql(commandes) {
   const { columns, rows } = j.result[j.result.length - 1].results;
   return rows.map(row => Object.fromEntries(columns.map((c, i) => [c, row[i]])));
 }
-const viderVotes = () => sql('DELETE FROM duels; DELETE FROM choix; DELETE FROM palmares; DELETE FROM scores; DELETE FROM votants;');
+const viderVotes = () => sql('DELETE FROM duels; DELETE FROM choix; DELETE FROM envois_prix; DELETE FROM palmares; DELETE FROM scores; DELETE FROM votants;');
 
 const duel = (votant, gauche, droite, resultat, extra = {}) =>
   api('/api/duel', { methode: 'POST', corps: { votant, pseudo: extra.pseudo || 'Testeur', gauche, droite, resultat }, ip: extra.ip });
@@ -179,6 +179,47 @@ verifier('300 duels depuis une adresse : acceptés', refus === 0, refus);
 verifier('le 301e, d\'un nouveau votant, est refusé (429)', await statut(duel(randomUUID(), 'ep04', 'ep06', 'gauche', { ip: '203.0.113.20' })) === 429);
 const tot = await api('/api/etat');
 verifier('les scores comptent exactement les 300 duels', tot.data.miniatures.reduce((s, m) => s + m.J, 0) === 600);
+
+// 1 000 duels par jour depuis une adresse (DS-011). Les 998 premiers sont écrits directement dans la base,
+// datés d'il y a deux heures : ils comptent pour la journée, pas pour l'heure.
+await viderVotes();
+await duel(randomUUID(), 'ep04', 'ep06', 'gauche', { ip: '203.0.113.30' });
+const empreinte = (await sql('SELECT ip FROM votants'))[0].ip;
+const ilYa2h = Math.floor(Date.now() / 1000) - 7200;
+await sql(`INSERT INTO votants (id, pseudo, ip, cree) VALUES ('charge-1', 'Charge', '${empreinte}', ${ilYa2h}), ('charge-2', 'Charge', '${empreinte}', ${ilYa2h});
+  INSERT INTO duels (votant, gauche, droite, gagnant, exploit, paire, ip, cree)
+    SELECT v.id, a.id, b.id, a.id, 0, a.id || '|' || b.id, '${empreinte}', ${ilYa2h}
+    FROM (SELECT id FROM votants WHERE id LIKE 'charge-%') v, miniatures a JOIN miniatures b ON a.id < b.id
+    ORDER BY v.id, a.id, b.id LIMIT 998`);
+verifier('999 duels dans la journée depuis une adresse', (await sql(`SELECT COUNT(*) AS c FROM duels WHERE ip = '${empreinte}'`))[0].c === 999);
+verifier('le 1 000e est accepté', await statut(duel(randomUUID(), 'ep04', 'ep06', 'gauche', { ip: '203.0.113.30' })) === 200);
+const jour = await duel(randomUUID(), 'ep04', 'ep06', 'gauche', { ip: '203.0.113.30' });
+verifier('le 1 001e est refusé (429, « reviens demain »)', jour.status === 429 && /demain/.test(jour.data.erreur), jour);
+
+/* ------------------------------------------------------------------ */
+console.log('\nLimites du podium et des prix (DS-011)');
+await viderVotes();
+const fan = randomUUID();
+refus = 0;
+for (let i = 0; i < 60; i++) if ((await prix(fan, { or: ids[i % ids.length] }, { ip: '203.0.113.40' })).status !== 200) refus++;
+verifier('60 changements de podium d\'un votant en une heure : acceptés', refus === 0, refus);
+verifier('le 61e est refusé (429)', await statut(prix(fan, { or: ids[60 % ids.length] }, { ip: '203.0.113.40' })) === 429);
+verifier('… un envoi qui ne change rien passe toujours', await statut(prix(fan, { or: ids[59 % ids.length] }, { ip: '203.0.113.40' })) === 200);
+verifier('… et l\'or refusé n\'a pas bougé', (await sql(`SELECT miniature FROM choix WHERE votant = '${fan}'`))[0].miniature === ids[59 % ids.length]);
+verifier('le votant ne garde qu\'une ligne d\'envoi par changement', (await sql(`SELECT COUNT(*) AS c FROM envois_prix WHERE votant = '${fan}'`))[0].c === 60);
+
+// 300 changements par heure depuis une adresse (4 votants de plus = 300 en tout).
+refus = 0;
+for (const v of [randomUUID(), randomUUID(), randomUUID(), randomUUID()]) {
+  for (let i = 0; i < 60; i++) if ((await prix(v, { or: ids[i % ids.length] }, { ip: '203.0.113.40' })).status !== 200) refus++;
+}
+verifier('300 changements de prix depuis une adresse : acceptés', refus === 0, refus);
+verifier('le 301e, d\'un nouveau votant, est refusé (429)', await statut(prix(randomUUID(), { or: ids[0] }, { ip: '203.0.113.40' })) === 429);
+
+// Une heure plus tard : les envois vieillis ne comptent plus, et le votant efface les siens au passage.
+await sql(`UPDATE envois_prix SET cree = cree - 3601`);
+verifier('une heure après, le votant peut de nouveau changer', await statut(prix(fan, { or: ids[1] }, { ip: '203.0.113.40' })) === 200);
+verifier('… et ses vieux envois sont effacés', (await sql(`SELECT COUNT(*) AS c FROM envois_prix WHERE votant = '${fan}'`))[0].c === 1);
 
 await viderVotes();
 console.log(`\n${ok} vérifications réussies, ${ko} en échec.`);
