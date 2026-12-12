@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 12/12/2026 21:10:54 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 12/12/2026 21:22:25 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -8,13 +8,13 @@ _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticke
 
 | Statut | P0 | P1 | P2 | P3 | Total |
 |---|---:|---:|---:|---:|---:|
-| À faire | 0 | 0 | 0 | 0 | 0 |
+| À faire | 0 | 0 | 1 | 0 | 1 |
 | En cours | 0 | 0 | 0 | 0 | 0 |
 | En PR | 0 | 0 | 0 | 0 | 0 |
 | Fait | 0 | 0 | 13 | 0 | 13 |
 | Parké | 0 | 0 | 0 | 0 | 0 |
 | Abandonné | 0 | 0 | 0 | 0 | 0 |
-| **Total** | 0 | 0 | 13 | 0 | **13** |
+| **Total** | 0 | 0 | 14 | 0 | **14** |
 
 ## Par lot
 
@@ -74,7 +74,24 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Pro
 > 📌 2026-12-12 — Fenêtre d'un prix : plus de bouton « Voir les autres », toutes les miniatures montrées d'office, deux colonnes sur téléphone. En tête, celles que l'auditeur a choisies dans un duel (un match nul ne compte pas), gardées par le navigateur d'une visite à l'autre (clé racing-club-choisies).
 - DS-013 · P2 · **Fait** · _Bug_ — Page de vote sur téléphone : duel entier à l'écran, liste d'un prix dépliée, choix des duels en tête · Codé avec **Claude Code** · Modèle **Opus 5.5** · Difficulté **Facile** · Conseillé **Haiku 4.5**
 
+### Racing Club Podcast — écran du duel épuré — 1
+_Objectif : Retour de Guillaume du 12/12/2026 après DS-013 : la retouche marche sur téléphone mais rogne les miniatures. Refaire l'écran du duel sur téléphone en design moderne, avec moins de textes et d'éléments, les miniatures en pleine largeur (328 px). Le lot se clôt quand la page en ligne le fait sur son téléphone._
+_statut : En cours · branche `lot/racing-club-duel-epure`_
+Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé (PR) → Intégré (merge) → Déployé (déploiement) → Terminé
+> ↩ **Reprise** 2026-12-12 — arrêt : DS-014 à faire. Maquette des trois pistes écrite et essayée (maquettes/racing-club/duel-mobile.html, aussi en Artifact privé https://claude.ai/artifact/7i35DoSBtVSQDAVNdTzYeV) ; Guillaume a retenu A · Épuré (décision du lot). Branche lot/racing-club-duel-epure partie de main à jour (PR #3 intégrée) ; racing-club-podcast/index.html pas encore touché. · reste : 1) Appliquer la piste A à racing-club-podcast/index.html sous 760 px, en partant de .vA de la maquette, et retirer ajusterDuel / --hors-duel de DS-013. 2) Essayer en 360 × 603 sur la base locale (CLAUDE.md du dépôt). 3) Demander à Guillaume s'il veut aussi l'épurer sur ordinateur. 4) Ranger, envoyer, PR du lot avec clôture.
+> 📌 2026-12-12 — Trois pistes maquettées dans maquettes/racing-club/duel-mobile.html (A Épuré, B Bord à bord, C Au pouce) ; Guillaume retient A · Épuré. En haut seulement le logo et S'abonner (disque Dartois Studio et sous-titre retirés de l'en-tête) ; une question courte « Laquelle est la meilleure ? » avec « 1/18 » à droite ; un fil de progression en 18 segments à la place des points ; les deux miniatures en cartes arrondies de 328 px ; « Impossible de choisir » en simple lien sous le duel ; le bandeau « Dernier épisode » sous le duel ; pseudo et « Arrêter là » hors de l'écran du duel. La retouche de largeur de DS-013 (ajusterDuel, --hors-duel) est à retirer.
+- DS-014 · P2 · **À faire** · _Feature_ — Écran du duel épuré sur téléphone (piste A)
+
 ## Détail par statut
+
+### À faire (1)
+
+#### DS-014 · Feature · P2 · 
+**Écran du duel épuré sur téléphone (piste A)**
+
+Appliquer la piste A · Épuré (maquettes/racing-club/duel-mobile.html, choisie par Guillaume le 12/12/2026) à racing-club-podcast/index.html, sur téléphone (≤ 760 px). Retirer la retouche de largeur de DS-013 (ajusterDuel, --hors-duel, .pic à 62 %) : les miniatures reprennent toute la largeur. Garder le reste de DS-013 (fenêtre d'un prix). Essayer en 360 × 603 (zone visible du téléphone de Guillaume) : la seconde miniature et le lien « Impossible de choisir » visibles sans défiler. Sur ordinateur : à demander à Guillaume s'il veut aussi l'épurer.
+
+<sub>créé le 2026-12-12T20:21:59.397Z</sub>
 
 ### Fait (13)
 
