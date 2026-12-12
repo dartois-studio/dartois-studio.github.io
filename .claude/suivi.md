@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 12/12/2026 21:49:49 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 12/12/2026 22:00:32 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -76,9 +76,9 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Pro
 
 ### Racing Club Podcast — écran du duel épuré — 1
 _Objectif : Retour de Guillaume du 12/12/2026 après DS-013 : la retouche marche sur téléphone mais rogne les miniatures. Refaire l'écran du duel sur téléphone en design moderne, avec moins de textes et d'éléments, les miniatures en pleine largeur (328 px). Le lot se clôt quand la page en ligne le fait sur son téléphone._
-_statut : Mergé — à déployer · PR #4 (ouverte) · branche `lot/racing-club-duel-epure`_
-Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → **[ Intégré (merge) ]** → Déployé (déploiement) → Terminé
-> ↩ **Reprise** 2026-12-12 — arrêt : Lot soldé dans la PR #4, sur le feu vert de Guillaume : DS-014 Fait, lot à Mergé — à déployer. Titre remis en Bowlby One, « Impossible de choisir » en bouton contour. Essayé en 360 × 603 et 1280 × 800 sur la base locale, pas encore sur téléphone. · reste : 1) Guillaume intègre la PR #4 : GitHub Pages met la page en ligne. 2) Il essaie sur son téléphone : les deux miniatures et « Impossible de choisir » visibles sans défiler. 3) Il marque le lot Déployé.
+_statut : Déployé · PR #4 (mergée) · branche `lot/racing-club-duel-epure`_
+Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → ~~Intégré (merge)~~ → ~~Déployé (déploiement)~~ → **[ Terminé ]**
+> ↩ **Reprise** 2026-12-12 — arrêt : Lot déployé : PR #4 intégrée le 12/12/2026, page en ligne sur dartois.studio/racing-club-podcast/ ; Guillaume l'a essayée sur son téléphone et la valide. · reste : Rien.
 > 📌 2026-12-12 — Trois pistes maquettées dans maquettes/racing-club/duel-mobile.html (A Épuré, B Bord à bord, C Au pouce) ; Guillaume retient A · Épuré. En haut seulement le logo et S'abonner (disque Dartois Studio et sous-titre retirés de l'en-tête) ; une question courte « Laquelle est la meilleure ? » avec « 1/18 » à droite ; un fil de progression en 18 segments à la place des points ; les deux miniatures en cartes arrondies de 328 px ; « Impossible de choisir » en simple lien sous le duel ; le bandeau « Dernier épisode » sous le duel ; pseudo et « Arrêter là » hors de l'écran du duel. La retouche de largeur de DS-013 (ajusterDuel, --hors-duel) est à retirer.
 > 📌 2026-12-12 — Après comparaison sur une maquette (vraie page, avant/après en 1280 × 800), Guillaume retient l'épuré aussi sur ordinateur : miniatures côte à côte, sans VS ni titres. Il demande aussi d'alléger les textes sous le duel (trop de styles, mauvaise hiérarchie) : dernier vote en une ligne de texte sans pastilles ni libellé, rappel du clavier retiré, pseudo et « Arrêter là » sur une seule ligne discrète.
 > 📌 2026-12-12 — Le titre « Laquelle est la meilleure ? » reprend sa typographie d'avant DS-014 (Bowlby One, en capitales, « la meilleure » en doré), en plus petit : l'épuré en texte courant lui faisait perdre son caractère.

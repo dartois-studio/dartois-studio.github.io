@@ -418,12 +418,12 @@
       "name": "Racing Club Podcast — écran du duel épuré",
       "goal": "Retour de Guillaume du 12/12/2026 après DS-013 : la retouche marche sur téléphone mais rogne les miniatures. Refaire l'écran du duel sur téléphone en design moderne, avec moins de textes et d'éléments, les miniatures en pleine largeur (328 px). Le lot se clôt quand la page en ligne le fait sur son téléphone.",
       "order": 4,
-      "status": "Mergé — à déployer",
+      "status": "Déployé",
       "difficulty": "Moyen",
       "branch": "lot/racing-club-duel-epure",
       "pr": 4,
       "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/4",
-      "prState": "open",
+      "prState": "merged",
       "decisions": [
         {
           "date": "2026-12-12",
@@ -444,8 +444,8 @@
       ],
       "reprise": {
         "date": "2026-12-12",
-        "arret": "Lot soldé dans la PR #4, sur le feu vert de Guillaume : DS-014 Fait, lot à Mergé — à déployer. Titre remis en Bowlby One, « Impossible de choisir » en bouton contour. Essayé en 360 × 603 et 1280 × 800 sur la base locale, pas encore sur téléphone.",
-        "reste": "1) Guillaume intègre la PR #4 : GitHub Pages met la page en ligne. 2) Il essaie sur son téléphone : les deux miniatures et « Impossible de choisir » visibles sans défiler. 3) Il marque le lot Déployé."
+        "arret": "Lot déployé : PR #4 intégrée le 12/12/2026, page en ligne sur dartois.studio/racing-club-podcast/ ; Guillaume l'a essayée sur son téléphone et la valide.",
+        "reste": "Rien."
       }
     }
   ],
