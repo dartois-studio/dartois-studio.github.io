@@ -72,6 +72,36 @@ tr.retiree td{color:var(--mute)} tr.retiree td.vign img{opacity:.35}
 td a{color:var(--gold);word-break:break-all}
 .boutons{display:flex;gap:6px;flex-wrap:wrap}
 @media (max-width:700px){.champs{grid-template-columns:1fr}}
+/* Colonnes triables : un clic trie, un second inverse */
+th button.tri{all:unset;cursor:pointer;display:inline-flex;gap:4px;align-items:center}
+th button.tri:hover,th button.tri:focus-visible{color:var(--cream)}
+th button.tri::after{content:'↕';opacity:.35;font-size:11px}
+th button.tri[data-sens=asc]::after{content:'▲';opacity:1;color:var(--gold)}
+th button.tri[data-sens=desc]::after{content:'▼';opacity:1;color:var(--gold)}
+th.n button.tri{flex-direction:row-reverse}
+td .boutons button{padding:4px 9px;font-size:13px}
+/* Fiche d'un votant : son podium et ses prix, en miniatures */
+.cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.carte{background:var(--ink);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.carte.or{border-color:var(--gold)}
+.carte img,.carte .sans{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.carte .sans{background:var(--ink3);color:var(--mute);font-size:12px;display:grid;place-items:center}
+.carte div.l{padding:6px 8px;font-size:13px;line-height:1.3}
+.carte b{display:block}
+.carte span{color:var(--mute)}
+/* Ajouter une miniature : le formulaire s'ouvre sur demande */
+.ouvrir{margin-bottom:18px}
+.titre-bloc{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+/* Les dernières vidéos de la chaîne, à cliquer pour remplir le lien */
+.videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:8px;max-height:330px;overflow:auto}
+.video{all:unset;cursor:pointer;background:var(--ink);border:2px solid var(--line);border-radius:10px;overflow:hidden;font-size:12px;line-height:1.3}
+.video:hover,.video:focus-visible{border-color:var(--cream)}
+.video[aria-pressed=true]{border-color:var(--gold)}
+.video img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.video div{padding:5px 7px}
+.video span{display:block;color:var(--mute);margin-top:2px}
+.video.prise{opacity:.45}
+.yt-note{font-size:12px;color:var(--mute);margin-top:6px}
 </style>
 </head>
 <body>
@@ -91,14 +121,17 @@ td a{color:var(--gold);word-break:break-all}
     <p>Choisis d'un coup tous les fichiers d'images (WebP, PNG ou JPG) : chacun va à la miniature dont le numéro est dans son nom (« …_Ep04.webp » → épisode 4).</p>
     <button type="button" class="danger" data-importer>Importer des images…</button>
   </div>
-  <form class="bloc" id="ajout">
-    <h2>Ajouter la miniature de la semaine</h2>
+  <button type="button" class="danger ouvrir" id="ouvrirAjout">＋ Ajouter une nouvelle miniature</button>
+  <form class="bloc" id="ajout" hidden>
+    <div class="titre-bloc"><h2>Ajouter la miniature de la semaine</h2><button type="button" id="fermerAjout">Annuler</button></div>
     <p>Elle entre dans le site tout de suite, comme « Nouvelle » : elle joue ses premiers duels en priorité.</p>
     <div class="champs">
       <label>Épisode n°<input type="number" name="ep" min="1" max="999" required></label>
       <label>Titre<input type="text" name="titre" maxlength="80" required></label>
       <label>Lien vers l'épisode (facultatif)<input type="url" name="lien" placeholder="https://…" maxlength="300"></label>
     </div>
+    <div class="yt-note" id="ytNoteAjout"></div>
+    <div class="videos" id="ytAjout"></div>
     <div class="depot">
       <img class="apercu" id="apercu" alt="" hidden><div class="apercu" id="apercuVide"></div>
       <div>
@@ -114,7 +147,9 @@ td a{color:var(--gold);word-break:break-all}
     <button type="button" id="mRecharger">Recharger</button>
   </div>
   <table>
-    <thead><tr><th></th><th class="n">Ép.</th><th>Titre</th><th>Lien</th><th class="n">Matchs</th><th>État</th><th></th></tr></thead>
+    <thead id="mTete"><tr><th></th><th class="n"><button class="tri" data-tri="ep">Ép.</button></th><th><button class="tri" data-tri="titre">Titre</button></th>
+      <th><button class="tri" data-tri="lien">Lien</button></th><th class="n"><button class="tri" data-tri="matchs">Matchs</button></th>
+      <th><button class="tri" data-tri="etat">État</button></th><th></th></tr></thead>
     <tbody id="mListe"><tr><td colspan="7" class="vide">Chargement…</td></tr></tbody>
   </table>
   <p class="note">Retirer une miniature la sort des duels, du classement et des Racing Awards de la page, sans effacer ses votes : la remettre les retrouve.</p>
@@ -132,19 +167,21 @@ td a{color:var(--gold);word-break:break-all}
   </div>
   <div class="selection" id="selection" hidden>
     <span><b id="nSel">0</b> votant(s) choisi(s)</span>
-    <button class="danger" id="supprSel">Supprimer leurs votes</button>
+    <button class="danger" id="supprSel">Supprimer ces votants</button>
     <button class="danger" id="bloqSel">Supprimer leurs votes et les bloquer</button>
     <button id="viderSel">Tout décocher</button>
   </div>
   <table>
-    <thead><tr><th><input type="checkbox" id="tous" aria-label="Tout cocher"></th><th>Pseudo</th>
-      <th title="Les votants qui partagent la même lettre ont voté depuis la même adresse internet (même box, même réseau mobile… ou la même personne)">Adresse</th>
-      <th>Premier vote</th><th>Dernier vote</th><th class="n">Duels</th><th class="n">Podium et prix</th><th></th></tr></thead>
+    <thead id="vTete"><tr><th><input type="checkbox" id="tous" aria-label="Tout cocher"></th><th><button class="tri" data-tri="pseudo">Pseudo</button></th>
+      <th title="Les votants qui partagent la même lettre ont voté depuis la même adresse internet (même box, même réseau mobile… ou la même personne)"><button class="tri" data-tri="adresse">Adresse</button></th>
+      <th><button class="tri" data-tri="cree">Premier vote</button></th><th><button class="tri" data-tri="dernier">Dernier vote</button></th>
+      <th class="n"><button class="tri" data-tri="duels">Duels</button></th><th class="n"><button class="tri" data-tri="choix">Podium et prix</button></th><th></th></tr></thead>
     <tbody id="liste"><tr><td colspan="8" class="vide">Chargement…</td></tr></tbody>
   </table>
   <p class="note" id="note"></p>
   <p class="note">Une même adresse n'est pas forcément un doublon : une famille, un bureau ou un réseau mobile partagent la leur.
-    « Bloquer » refuse ensuite tout vote venant de ce navigateur ; l'adresse internet elle-même n'est jamais gardée, seulement une empreinte.</p>
+    « Supprimer » efface le votant et tous ses votes : s'il revient, il repart de zéro. « Bloquer » le garde dans la liste
+    et refuse ensuite tout vote venant de ce navigateur ; l'adresse internet elle-même n'est jamais gardée, seulement une empreinte.</p>
 </main>
 
 <dialog id="fiche"></dialog>
@@ -158,6 +195,35 @@ const PRIX = { or:'🥇 Or', argent:'🥈 Argent', bronze:'🥉 Bronze', image:'
 
 let VOTANTS = [];
 const choisis = new Set();
+
+// Tri des colonnes : un clic trie, un second inverse. Les nombres et les dates commencent par le plus
+// grand, les textes par A ; une case vide va toujours en bas.
+const DECROISSANT = new Set(['cree', 'dernier', 'duels', 'choix', 'ep', 'matchs', 'etat']);
+function trier(liste, t, valeur){
+  if (!t.cle) return liste;
+  const f = t.sens === 'asc' ? 1 : -1, vide = x => x === null || x === undefined || x === '';
+  return [...liste].sort((a, b) => {
+    const x = valeur(a, t.cle), y = valeur(b, t.cle);
+    if (vide(x) || vide(y)) return vide(x) - vide(y);
+    return f * (typeof x === 'string' ? x.localeCompare(y, 'fr', { sensitivity:'base', numeric:true }) : x - y);
+  });
+}
+function brancherTri(tete, t, rafraichir){
+  const marquer = () => tete.querySelectorAll('button.tri').forEach(b => {
+    const actif = b.dataset.tri === t.cle;
+    b.dataset.sens = actif ? t.sens : '';
+    b.parentElement.setAttribute('aria-sort', actif ? (t.sens === 'asc' ? 'ascending' : 'descending') : 'none');
+  });
+  tete.addEventListener('click', ev => {
+    const b = ev.target.closest('button.tri'); if (!b) return;
+    t.sens = t.cle === b.dataset.tri ? (t.sens === 'asc' ? 'desc' : 'asc') : (DECROISSANT.has(b.dataset.tri) ? 'desc' : 'asc');
+    t.cle = b.dataset.tri;
+    marquer(); rafraichir();
+  });
+  marquer();
+}
+const triVotants = { cle:'dernier', sens:'desc' };   // l'ordre donné par le programme
+const valeurVotant = (v, cle) => v[cle];
 
 async function api(chemin, corps){
   const r = await fetch(chemin, corps === undefined ? { cache:'no-store' }
@@ -191,14 +257,15 @@ async function charger(){
 }
 
 function afficher(){
-  const l = VOTANTS.filter(v => (!$('#fAdresse').checked || v.adresse) && (!$('#fBloques').checked || v.bloque));
+  const l = trier(VOTANTS.filter(v => (!$('#fAdresse').checked || v.adresse) && (!$('#fBloques').checked || v.bloque)), triVotants, valeurVotant);
   $('#liste').innerHTML = l.length ? l.map(v => `<tr class="${v.bloque ? 'bloque' : ''}">
       <td><input type="checkbox" data-sel="${esc(v.id)}" ${choisis.has(v.id) ? 'checked' : ''} aria-label="Choisir ${esc(v.pseudo)}"></td>
       <td><span class="pseudo">${esc(v.pseudo)}</span> ${v.bloque ? '<span class="etat b">bloqué</span>' : ''}</td>
       <td>${v.adresse ? `<span class="adr" title="${v.memeAdresse} votants depuis cette adresse">${esc(v.adresse)}</span>` : ''}</td>
       <td>${date(v.cree)}</td><td>${date(v.dernier)}</td>
       <td class="n">${v.duels}</td><td class="n">${v.choix}</td>
-      <td><button class="lien" data-voir="${esc(v.id)}">Voir</button></td></tr>`).join('')
+      <td><div class="boutons"><button class="lien" data-voir="${esc(v.id)}">Voir</button>
+        <button class="danger" data-suppr="${esc(v.id)}" title="Effacer ce votant et tous ses votes">Supprimer</button></div></td></tr>`).join('')
     : '<tr><td colspan="8" class="vide">Aucun votant.</td></tr>';
   $('#tous').checked = l.length > 0 && l.every(v => choisis.has(v.id));
   $('#selection').hidden = !choisis.size;
@@ -215,7 +282,11 @@ $('#tous').addEventListener('change', ev => {
   l.forEach(v => ev.target.checked ? choisis.add(v.id) : choisis.delete(v.id));
   afficher();
 });
-$('#liste').addEventListener('click', ev => { const b = ev.target.closest('[data-voir]'); if (b) voir(b.dataset.voir); });
+$('#liste').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-voir],[data-suppr]'); if (!b) return;
+  b.dataset.voir ? voir(b.dataset.voir) : supprimer([b.dataset.suppr], false);
+});
+brancherTri($('#vTete'), triVotants, afficher);
 $('#viderSel').addEventListener('click', () => { choisis.clear(); afficher(); });
 $('#supprSel').addEventListener('click', () => supprimer([...choisis], false));
 $('#bloqSel').addEventListener('click', () => supprimer([...choisis], true));
@@ -227,10 +298,14 @@ async function supprimer(ids, bloquer){
   if (!ids.length) return;
   const noms = ids.map(id => (VOTANTS.find(v => v.id === id) || {}).pseudo || '?');
   const qui = ids.length > 1 ? `${ids.length} votants (${noms.slice(0, 5).join(', ')}${ids.length > 5 ? '…' : ''})` : `« ${noms[0]} »`;
-  if (!confirm(`Retirer TOUS les votes de ${qui} — duels, podium et prix ?${bloquer ? '\nIls seront aussi bloqués : plus aucun vote accepté depuis ces navigateurs.' : ''}\n\nLe classement et les Racing Awards seront recalculés sans eux. On ne pourra pas revenir en arrière.`)) return;
+  const question = bloquer
+    ? `Retirer TOUS les votes de ${qui} — duels, podium et prix — et les bloquer ?\nIls restent dans la liste, marqués bloqués : plus aucun vote accepté depuis ces navigateurs.`
+    : `Supprimer ${qui} ?\nLe votant et tous ses votes — duels, podium et prix — sont effacés. S'il revient voter, il repart de zéro (pour l'en empêcher : « bloquer »).`;
+  if (!confirm(`${question}\n\nLe classement et les Racing Awards seront recalculés sans eux. On ne pourra pas revenir en arrière.`)) return;
   try {
     const r = await api('/api/supprimer', { votants: ids, bloquer });
-    message(`${r.duels} duel(s) et ${r.choix} choix retirés${bloquer ? `, ${r.bloques} votant(s) bloqué(s)` : ''}. Classement et Racing Awards recalculés.`);
+    message(bloquer ? `${r.duels} duel(s) et ${r.choix} choix retirés, ${r.bloques} votant(s) bloqué(s). Classement et Racing Awards recalculés.`
+      : `${r.effaces} votant(s) supprimé(s), avec ${r.duels} duel(s) et ${r.choix} choix. Classement et Racing Awards recalculés.`);
     ids.forEach(id => choisis.delete(id));
     if ($('#fiche').open) $('#fiche').close();
     charger();
@@ -252,11 +327,14 @@ async function voir(id){
     f.innerHTML = `<h2>${esc(v.pseudo)} ${v.bloque ? '<span class="etat b">bloqué</span>' : ''}</h2>
       <div class="note">Premier vote le ${date(v.cree)} · identifiant ${esc(v.id)}</div>
       <h3>Podium et prix (${choix.length})</h3>
-      ${choix.length ? `<ul>${choix.map(c => `<li>${PRIX[c.prix] || esc(c.prix)} : Ép. ${c.ep}</li>`).join('')}</ul>` : '<div class="vide">Aucun.</div>'}
+      ${choix.length ? `<div class="cartes">${choix.map(c => `<div class="carte ${c.prix === 'or' ? 'or' : ''}">
+          ${c.image ? `<img src="/img/${encodeURIComponent(c.image)}" alt="Épisode ${c.ep}" loading="lazy">` : '<div class="sans">sans image</div>'}
+          <div class="l"><b>${PRIX[c.prix] || esc(c.prix)}</b><span>Ép. ${c.ep}${c.titre && c.titre !== 'Épisode ' + c.ep ? ' · ' + esc(c.titre) : ''}</span></div>
+        </div>`).join('')}</div>` : '<div class="vide">Aucun.</div>'}
       <h3>Duels (${duels.length})</h3>
       ${duels.length ? `<ul>${duels.map(d => `<li>${date(d.cree)} · ${res(d)}</li>`).join('')}</ul>` : '<div class="vide">Aucun.</div>'}
       <div class="actes">
-        <button class="danger" data-act="suppr">Supprimer ses votes</button>
+        <button class="danger" data-act="suppr">Supprimer ce votant</button>
         ${v.bloque ? '<button data-act="debloq">Débloquer</button>' : '<button class="danger" data-act="bloq">Supprimer ses votes et le bloquer</button>'}
         <button data-act="fermer">Fermer</button>
       </div>`;
@@ -324,8 +402,12 @@ async function chargerMinis(){
   }
 }
 
+const triMinis = { cle:'ep', sens:'desc' };   // l'ordre donné par le programme
+// État : la « Nouvelle » d'abord, puis celles du site, puis les retirées.
+const valeurMini = (m, cle) => cle === 'etat' ? (m.id === NOUVELLE ? 2 : m.active ? 1 : 0) : m[cle];
+
 function afficherMinis(){
-  const l = MINIS.filter(m => m.active || $('#fRetirees').checked);
+  const l = trier(MINIS.filter(m => m.active || $('#fRetirees').checked), triMinis, valeurMini);
   $('#mListe').innerHTML = l.length ? l.map(m => `<tr class="${m.active ? '' : 'retiree'}">
       <td class="vign">${m.image ? `<img src="/img/${encodeURIComponent(m.image)}" alt="" loading="lazy">` : '<div class="sans">sans image</div>'}</td>
       <td class="n"><b>${m.ep}</b></td>
@@ -344,6 +426,55 @@ function afficherMinis(){
 const parId = id => MINIS.find(m => m.id === id);
 $('#fRetirees').addEventListener('change', afficherMinis);
 $('#mRecharger').addEventListener('click', chargerMinis);
+brancherTri($('#mTete'), triMinis, () => MINIS && afficherMinis());
+
+// Le formulaire d'ajout ne s'ouvre que sur demande ; à l'ouverture, il cherche les dernières vidéos de la
+// chaîne et pré-remplit le lien avec la plus récente qui n'est encore reliée à aucune miniature.
+function ouvrirAjout(oui){
+  $('#ajout').hidden = !oui; $('#ouvrirAjout').hidden = oui;
+  if (oui) { $('#ajout').ep.focus(); montrerVideos($('#ytAjout'), $('#ytNoteAjout'), $('#ajout').lien, null, true); }
+}
+$('#ouvrirAjout').addEventListener('click', () => ouvrirAjout(true));
+$('#fermerAjout').addEventListener('click', () => ouvrirAjout(false));
+
+/* Les dernières vidéos de la chaîne (src/youtube.js) : un clic met leur lien dans le champ */
+let VIDEOS = null;
+const dateCourte = t => new Date(t * 1000).toLocaleDateString('fr-FR', { day:'numeric', month:'short', year:'numeric' });
+// Même lecture que le programme : watch?v=, youtu.be/, shorts/, live/
+function idVideo(lien){
+  let u; try { u = new URL(lien); } catch { return null; }
+  const h = u.hostname.replace(/^(www|m)\./, '');
+  const id = h === 'youtu.be' ? u.pathname.slice(1)
+    : h === 'youtube.com' ? (u.searchParams.get('v') || (u.pathname.match(/^\/(?:shorts|live|embed)\/([^/]+)/) || [])[1]) : null;
+  return id && /^[A-Za-z0-9_-]{11}$/.test(id) ? id : null;
+}
+async function montrerVideos(boite, note, champ, sauf, preremplir){
+  boite.innerHTML = ''; note.textContent = 'Recherche des dernières vidéos de la chaîne…';
+  try { VIDEOS = VIDEOS || (await api('/api/youtube')).videos; }
+  catch (e) { note.textContent = `Vidéos de la chaîne indisponibles (${e.message}).`; return; }
+  if (!VIDEOS.length) { note.textContent = 'La chaîne n\'a renvoyé aucune vidéo : coller le lien à la main.'; return; }
+  // les vidéos déjà reliées à une autre miniature
+  const prises = new Set((MINIS || []).filter(m => m.lien && m.id !== sauf).map(m => idVideo(m.lien)).filter(Boolean));
+  const libre = VIDEOS.find(v => !prises.has(v.id));
+  const auto = preremplir && !champ.value && libre;
+  if (auto) champ.value = libre.lien;
+  note.textContent = auto
+    ? `Lien pré-rempli avec la dernière vidéo pas encore reliée (« ${libre.titre} ») : vérifier que c'est bien cet épisode, sinon en choisir une autre.`
+    : 'Les dernières vidéos de la chaîne : un clic met son lien dans le champ, un second l\'enlève.';
+  const dessiner = () => {
+    const choisi = idVideo(champ.value);
+    boite.innerHTML = VIDEOS.map(v => `<button type="button" class="video ${prises.has(v.id) ? 'prise' : ''}" data-video="${esc(v.id)}" aria-pressed="${v.id === choisi}" title="${esc(v.titre)}">
+        <img src="${esc(v.vignette)}" alt="" loading="lazy"><div>${esc(v.titre)}<span>${v.publiee ? dateCourte(v.publiee) : ''}${prises.has(v.id) ? ' · déjà reliée' : ''}</span></div></button>`).join('');
+  };
+  dessiner();
+  boite.onclick = ev => {
+    const b = ev.target.closest('[data-video]'); if (!b) return;
+    const v = VIDEOS.find(x => x.id === b.dataset.video);
+    champ.value = idVideo(champ.value) === v.id ? '' : v.lien;
+    dessiner();
+  };
+  champ.oninput = dessiner;
+}
 
 // Le titre suit le numéro tant qu'on ne l'a pas changé à la main.
 $('#ajout').ep.addEventListener('input', ev => {
@@ -366,6 +497,7 @@ $('#ajout').addEventListener('submit', async ev => {
     await envoyer('/api/miniature/ajouter', fd);
     message(`Épisode ${f.ep.value} ajouté : il est dans le site, comme « Nouvelle ».`);
     f.reset(); $('#apercu').hidden = true; $('#apercuVide').hidden = false;
+    ouvrirAjout(false);
     await chargerMinis();
   } catch (e) { message('Pas ajoutée : ' + e.message, true); }
   finally { b.disabled = false; }
@@ -407,6 +539,7 @@ function modifierMini(m){
       <h3>Numéro d'épisode</h3><input type="number" name="ep" min="1" max="999" value="${m.ep}" required>
       <h3>Titre</h3><input type="text" name="titre" maxlength="80" value="${esc(m.titre)}" required>
       <h3>Lien vers l'épisode</h3><input type="url" name="lien" maxlength="300" placeholder="https://… (vide : pas de lien)" value="${esc(m.lien || '')}">
+      <div class="yt-note" id="ytNoteMod"></div><div class="videos" id="ytMod"></div>
       <div class="actes"><button class="danger" value="ok">Enregistrer</button><button value="annuler" formnovalidate>Annuler</button></div>
     </form>`;
   f.onclick = ev => { if (ev.target === f) f.close(); };
@@ -416,6 +549,7 @@ function modifierMini(m){
     changer(m, { ep: Number(x.ep.value), titre: x.titre.value, lien: x.lien.value }, `Épisode ${x.ep.value} enregistré.`);
   });
   f.showModal();
+  montrerVideos($('#ytMod'), $('#ytNoteMod'), $('#fMod').lien, m.id, false);
 }
 
 // L'import groupé : chaque fichier va à la miniature dont le numéro est dans son nom (« …Ep04… »).

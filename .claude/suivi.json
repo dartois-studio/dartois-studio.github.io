@@ -1,5 +1,5 @@
 {
-  "nextId": 12,
+  "nextId": 13,
   "entries": [
     {
       "n": 1,
@@ -178,6 +178,19 @@
       "captures": [],
       "updated": "2026-12-12T16:00:00.000Z",
       "codedWith": ""
+    },
+    {
+      "n": 12,
+      "created": "2026-12-12T14:05:08.960Z",
+      "title": "Back-office : supprimer un votant, podium en miniatures, tri, liens YouTube",
+      "desc": "Retouches demandées par Guillaume le 12/12 après son essai du back-office en ligne. Votants : « Supprimer » efface le votant entier (sa fiche, ses duels, son podium, ses prix, ses envois), depuis sa ligne, la sélection ou sa fiche ; s'il revient voter, il repart de zéro. « Supprimer leurs votes et les bloquer » garde la fiche, marquée bloquée. La fiche « Voir » montre le podium et les prix en cartes avec la miniature de chaque épisode. Miniatures : le formulaire d'ajout s'ouvre par un bouton « ＋ Ajouter une nouvelle miniature ». Les colonnes des deux tableaux se trient d'un clic (un second clic inverse). Liens d'épisodes : le back-office lit le flux public de la chaîne YouTube (src/youtube.js, /api/youtube : dernières vidéos, Shorts écartés). À l'ouverture du formulaire d'ajout, le lien est pré-rempli avec la dernière vidéo pas encore reliée. Dans « Modifier », les vignettes des vidéos sont cliquables. Essais verts : back-office 95, votes 63, connexion 21 ; page vérifiée dans le navigateur, en local. Reste : mettre le back-office en ligne, et relier les 36 miniatures existantes à leur vidéo (par ressemblance des images, liste complète des vidéos de la chaîne à obtenir).",
+      "type": "UI & UX",
+      "dom": "",
+      "lot": "L-racing-club-podcast",
+      "prio": "P2",
+      "stat": "En cours",
+      "captures": [],
+      "updated": "2026-12-12T14:05:08.960Z"
     }
   ],
   "categories": [
@@ -313,6 +326,10 @@
         {
           "date": "2026-12-12",
           "txt": "Le back-office est réservé par un mot de passe, et non plus par Cloudflare Access, choisi par Guillaume (DS-009, remplace « code reçu par e-mail (Cloudflare Access) ») : Zero Trust demande une carte bancaire ou PayPal même dans son offre gratuite à 0 $/mois, comme R2 déjà écarté pour cette raison. Le mot de passe est le secret MOT_DE_PASSE du programme racing-club-admin (16 caractères au moins, sinon tout est refusé), posé par Guillaume seul dans le tableau de bord, jamais écrit dans le dépôt ni confié à Claude ; une connexion tient 30 jours (cookie signé avec le mot de passe : le changer déconnecte tout le monde) ; 10 essais ratés par heure et par adresse, au-delà même le bon mot de passe attend une heure (table essais_connexion, migration 0005). Limite acceptée : moins solide qu'un code reçu par e-mail, quiconque a le mot de passe entre."
+        },
+        {
+          "date": "2026-12-12",
+          "txt": "« Supprimer » dans le back-office efface le votant entier, et non plus seulement ses votes, demandé par Guillaume (DS-012) : sa fiche, ses duels, son podium, ses prix ; s'il revient voter, il repart de zéro. Pour l'en empêcher, « Supprimer leurs votes et les bloquer » garde sa fiche, marquée bloquée. Les liens d'épisodes viennent du flux public de la chaîne YouTube (choix technique de Claude, sans clé ni compte) : il ne donne que les 15 dernières vidéos, Shorts compris (écartés), assez pour la miniature de la semaine ; les 36 miniatures de départ se relient une fois, par Claude."
         }
       ],
       "reprise": {

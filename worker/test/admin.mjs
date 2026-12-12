@@ -4,6 +4,7 @@
 import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { MOT_DE_PASSE_LOCAL, seConnecter } from './outils-admin.mjs';
+import { idVideo, lireFlux } from '../src/youtube.js';
 
 const VOTES = process.env.VOTES || 'http://127.0.0.1:8787';
 const ADMIN = process.env.ADMIN || 'http://127.0.0.1:8788';
@@ -108,6 +109,7 @@ verifier('recherche d\'un pseudo (« lé »)', (await admin('/api/votants?q=l%C3
 verifier('recherche avec % : pas un joker', (await admin('/api/votants?q=%25')).data.votants.length === 0);
 const det = (await admin('/api/votant?id=' + spam)).data;
 verifier('fiche de Spam : 3 duels gagnés par l\'ép. 6, 3 choix', det.duels.length === 3 && det.duels.every(d => d.resultat === 'gauche' && d.gauche === 6) && det.choix.length === 3, det);
+verifier('… chaque choix avec le titre et l\'image de sa miniature (null sans image)', det.choix.every(c => c.ep === 6 && c.titre && 'image' in c && (c.image === null || /^ep06-[0-9a-f]{8}\.webp$/.test(c.image))), det.choix);
 verifier('fiche d\'un inconnu (404)', (await admin('/api/votant?id=' + randomUUID())).status === 404);
 
 /* ------------------------------------------------------------------ */
@@ -137,10 +139,14 @@ const l2 = (await admin('/api/votants')).data;
 verifier('il reste dans la liste, marqué bloqué, sans vote', l2.votants.some(v => v.id === spam && v.bloque && v.duels === 0 && v.choix === 0) && l2.resume.bloques === 1);
 
 /* ------------------------------------------------------------------ */
-console.log('\nSupprimer un doublon sans bloquer, débloquer');
+console.log('\nSupprimer un votant (sans bloquer), débloquer');
 const d = await admin('/api/supprimer', { votants: [lea, lea] });
-verifier('doublon retiré, pas bloqué', d.data.duels === 2 && d.data.choix === 2 && d.data.bloques === 0, d.data);
-verifier('il peut revoter', (await duel(lea, 'Léa', 'ep04', 'ep06', 'gauche', '203.0.113.1')).status === 200);
+verifier('votant supprimé avec ses votes, pas bloqué', d.data.duels === 2 && d.data.choix === 2 && d.data.bloques === 0 && d.data.effaces === 1, d.data);
+const l3 = (await admin('/api/votants')).data;
+verifier('… il n\'est plus dans la liste', !l3.votants.some(v => v.id === lea) && l3.resume.votants === 2, l3.resume);
+verifier('… sa fiche n\'existe plus (404)', (await admin('/api/votant?id=' + lea)).status === 404);
+verifier('il peut revoter, et repart de zéro', (await duel(lea, 'Léa', 'ep04', 'ep06', 'gauche', '203.0.113.1')).status === 200
+  && (await admin('/api/votants')).data.votants.some(v => v.id === lea && v.duels === 1 && v.choix === 0));
 verifier('débloquer le spam', (await admin('/api/debloquer', { votant: spam })).status === 200);
 verifier('… qui peut revoter', (await duel(spam, 'Spam', 'ep11', 'ep13', 'gauche', '203.0.113.1')).status === 200);
 verifier('débloquer un inconnu (404)', (await admin('/api/debloquer', { votant: randomUUID() })).status === 404);
@@ -231,6 +237,35 @@ await sql(`UPDATE miniatures SET active = 1`);
 
 await viderAjouts();
 verifier('base d\'essai remise comme avant', (await minis()).miniatures.length === 36);
+
+/* ------------------------------------------------------------------ */
+// Les dernières vidéos de la chaîne, pour relier une miniature à son épisode (src/youtube.js).
+console.log('\nVidéos de la chaîne');
+const FLUX = `<?xml version="1.0"?><feed xmlns:yt="http://www.youtube.com/xml/schemas/2015">
+ <entry><id>yt:video:arB1ACE1IRw</id><yt:videoId>arB1ACE1IRw</yt:videoId>
+  <title>Débrief RC Lens - Bodo Glimt (4-0) : Nos réactions &amp; &quot;plus&quot; &#39;!&#39; &amp;lt;b&amp;gt;</title>
+  <published>2026-12-10T21:00:00+00:00</published></entry>
+ <entry><yt:videoId>pas un id !</yt:videoId><title>refusée</title></entry>
+ <entry><yt:videoId>ShortShort1</yt:videoId><title>Un extrait</title><link rel="alternate" href="https://www.youtube.com/shorts/ShortShort1"/></entry>
+ <entry><yt:videoId>-D2MEFrk9KM</yt:videoId><title>Débrief RC Lens - Le Havre AC</title><published>pas une date</published></entry>
+</feed>`;
+const lues = lireFlux(FLUX);
+verifier('le flux se lit : 2 vidéos, l\'identifiant bizarre et le Short écartés', lues.length === 2 && lues[0].id === 'arB1ACE1IRw' && lues[1].id === '-D2MEFrk9KM', lues);
+verifier('… titre décodé une seule fois (« &amp;lt; » reste du texte)', lues[0].titre === 'Débrief RC Lens - Bodo Glimt (4-0) : Nos réactions & "plus" \'!\' &lt;b&gt;', lues[0].titre);
+verifier('… lien, vignette et date', lues[0].lien === 'https://www.youtube.com/watch?v=arB1ACE1IRw' && lues[0].vignette === 'https://i.ytimg.com/vi/arB1ACE1IRw/mqdefault.jpg'
+  && lues[0].publiee === Date.parse('2026-12-10T21:00:00Z') / 1000 && lues[1].publiee === null, lues);
+verifier('lire l\'identifiant d\'un lien YouTube, sous toutes ses formes', idVideo('https://www.youtube.com/watch?v=arB1ACE1IRw&t=3') === 'arB1ACE1IRw'
+  && idVideo('https://youtu.be/arB1ACE1IRw') === 'arB1ACE1IRw' && idVideo('https://m.youtube.com/live/arB1ACE1IRw?si=x') === 'arB1ACE1IRw'
+  && idVideo('https://open.spotify.com/episode/x') === null && idVideo('pas un lien') === null);
+verifier('sans session, les vidéos sont refusées (401)', (await appel(ADMIN, '/api/youtube', { cookie: '' })).status === 401);
+const yt = await admin('/api/youtube');
+if (yt.status === 200) {
+  verifier('les vraies vidéos de la chaîne arrivent', Array.isArray(yt.data.videos) && yt.data.videos.length > 0
+    && yt.data.videos.every(v => /^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}$/.test(v.lien) && v.titre), yt.data.videos?.slice(0, 2));
+  console.log(`    (${yt.data.videos.length} vidéos, Shorts écartés)`);
+} else {
+  verifier('YouTube injoignable : 502 avec un message, pas une erreur interne', yt.status === 502 && /YouTube/.test(yt.data?.erreur), yt);
+}
 
 await viderVotes();
 console.log(`\n${ok} vérifications réussies, ${ko} en échec.`);

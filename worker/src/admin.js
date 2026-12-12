@@ -3,8 +3,10 @@
 //
 //   GET  /                 la page du back-office (src/admin.html)
 //   GET  /api/votants      résumé et votants (les 500 plus récents ; ?q= cherche un pseudo)
-//   GET  /api/votant?id=   les duels et les choix d'un votant
-//   POST /api/supprimer    { votants: [id, …], bloquer: true|false } : retire leurs votes, recalcule
+//   GET  /api/votant?id=   les duels et les choix d'un votant (avec l'image de chaque miniature choisie)
+//   POST /api/supprimer    { votants: [id, …], bloquer: true|false } : retire leurs votes, recalcule ;
+//                          sans bloquer, le votant lui-même est effacé (s'il revient, il repart de zéro) ;
+//                          avec bloquer, il reste dans la liste, marqué bloqué, pour refuser ses votes
 //   POST /api/debloquer    { votant }
 //
 // DS-010 : les miniatures du site, leurs images (rangées dans la base, décision du 11/12/2026) et liens.
@@ -13,6 +15,8 @@
 //   POST /api/miniature/modifier   { id, ep?, titre?, lien?, active? } — active: false = retirée du site
 //   POST /api/miniature/image      formulaire : id, image (WebP) — remplace l'image
 //   GET  /img/<nom>                une image, pour les vignettes de cette page
+//   GET  /api/youtube              les dernières vidéos de la chaîne, sans les Shorts (src/youtube.js), pour relier
+//                                  une miniature à son épisode sans recopier le lien
 //
 // Réservé à Guillaume par mot de passe (décision du 12/12/2026, src/connexion.js) :
 //   POST /connexion        formulaire : mot_de_passe — pose le cookie de session, renvoie vers /
@@ -23,6 +27,7 @@
 import PAGE from './admin.html';
 import { recalculer } from './compteurs.js';
 import { servirImage } from './images.js';
+import { dernieresVideos } from './youtube.js';
 import {
   COOKIE, MOT_DE_PASSE_MIN, SESSION_DUREE,
   creerSession, empreinteAdresse, lireCookie, motDePasseJuste, pageConnexion, sessionValide,
@@ -61,6 +66,11 @@ export default {
       if (url.pathname === '/api/miniature/ajouter' && req.method === 'POST') return json(await ajouter(env, await lireFormulaire(req)));
       if (url.pathname === '/api/miniature/modifier' && req.method === 'POST') return json(await modifier(env, await lireCorps(req)));
       if (url.pathname === '/api/miniature/image' && req.method === 'POST') return json(await remplacerImage(env, await lireFormulaire(req)));
+      if (url.pathname === '/api/youtube' && req.method === 'GET') {
+        const videos = await dernieresVideos();
+        if (!videos) throw new Refus(502, 'YouTube ne répond pas : coller le lien à la main');
+        return json({ videos });
+      }
       if (url.pathname.startsWith('/img/') && req.method === 'GET') {
         const r = await servirImage(env, url.pathname);
         if (r) return r;
@@ -111,7 +121,8 @@ async function votant(env, id) {
                            d.exploit
                     FROM duels d JOIN miniatures g ON g.id = d.gauche JOIN miniatures r ON r.id = d.droite
                     WHERE d.votant = ? ORDER BY d.cree, d.id`).bind(id),
-    env.DB.prepare(`SELECT c.prix, m.ep, c.cree FROM choix c JOIN miniatures m ON m.id = c.miniature
+    env.DB.prepare(`SELECT c.prix, m.ep, m.titre, c.cree, CASE WHEN i.nom IS NULL THEN NULL ELSE m.image END AS image
+                    FROM choix c JOIN miniatures m ON m.id = c.miniature LEFT JOIN images i ON i.nom = m.image
                     WHERE c.votant = ? ORDER BY c.prix`).bind(id),
   ]);
   if (!v.results.length) throw new Refus(404, 'votant inconnu');
@@ -120,21 +131,28 @@ async function votant(env, id) {
 
 /* ---------- Supprimer, bloquer ---------- */
 
-// Retire tous les duels et tous les choix des votants donnés, les bloque si demandé, puis recalcule le
-// championnat et les Racing Awards — le tout en un seul lot : tout s'applique ou rien.
+// Retire tous les duels et tous les choix des votants donnés, puis recalcule le championnat et les Racing
+// Awards — le tout en un seul lot : tout s'applique ou rien. Bloquer garde le votant, marqué bloqué (c'est
+// sa ligne qui fait refuser ses votes) ; sinon il est effacé, ses envois de prix compris : s'il revient
+// voter, il repart de zéro, comme un nouveau votant.
 async function supprimer(env, b) {
   const ids = b.votants;
   if (!Array.isArray(ids) || !ids.length) throw new Refus(400, 'aucun votant');
   if (ids.length > SUPPRESSION_MAX) throw new Refus(400, `pas plus de ${SUPPRESSION_MAX} votants à la fois`);
   ids.forEach(verifierVotant);
+  const bloquer = b.bloquer === true;
   const uniques = [...new Set(ids)], marques = uniques.map(() => '?').join(',');
   const res = await env.DB.batch([
     env.DB.prepare(`DELETE FROM duels WHERE votant IN (${marques})`).bind(...uniques),
     env.DB.prepare(`DELETE FROM choix WHERE votant IN (${marques})`).bind(...uniques),
-    ...(b.bloquer === true ? [env.DB.prepare(`UPDATE votants SET bloque = 1 WHERE id IN (${marques})`).bind(...uniques)] : []),
+    bloquer
+      ? env.DB.prepare(`UPDATE votants SET bloque = 1 WHERE id IN (${marques})`).bind(...uniques)
+      : env.DB.prepare(`DELETE FROM votants WHERE id IN (${marques})`).bind(...uniques),
+    ...(bloquer ? [] : [env.DB.prepare(`DELETE FROM envois_prix WHERE votant IN (${marques})`).bind(...uniques)]),
     ...recalculer(env.DB),
   ]);
-  return { ok: true, duels: res[0].meta.changes, choix: res[1].meta.changes, bloques: b.bloquer === true ? res[2].meta.changes : 0 };
+  const n = res[2].meta.changes;
+  return { ok: true, duels: res[0].meta.changes, choix: res[1].meta.changes, bloques: bloquer ? n : 0, effaces: bloquer ? 0 : n };
 }
 
 async function debloquer(env, b) {

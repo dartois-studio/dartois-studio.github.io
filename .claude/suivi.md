@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 12/12/2026 14:46:14 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 12/12/2026 15:05:23 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -9,12 +9,12 @@ _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticke
 | Statut | P0 | P1 | P2 | P3 | Total |
 |---|---:|---:|---:|---:|---:|
 | À faire | 0 | 0 | 0 | 0 | 0 |
-| En cours | 0 | 0 | 0 | 0 | 0 |
+| En cours | 0 | 0 | 1 | 0 | 1 |
 | En PR | 0 | 0 | 1 | 0 | 1 |
 | Fait | 0 | 0 | 10 | 0 | 10 |
 | Parké | 0 | 0 | 0 | 0 | 0 |
 | Abandonné | 0 | 0 | 0 | 0 | 0 |
-| **Total** | 0 | 0 | 11 | 0 | **11** |
+| **Total** | 0 | 0 | 12 | 0 | **12** |
 
 ## Par lot
 
@@ -42,7 +42,7 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Pro
 - DS-003 · P2 · **Fait** · _Bug_ — Pop-up « Tes Racing Awards » : bande d'adresse coupée en bas de la story · Codé avec **Claude Code** · Modèle **Opus 5.5** · Difficulté **Facile** · Conseillé **Haiku 4.5**
 - DS-004 · P2 · **Fait** · _Feature_ — Outil de tri des miniatures (back-office) : grille, catégories, rangement · Codé avec **Claude Code** · Modèle **Opus 5.5** · Difficulté **Moyen** · Conseillé **Sonnet 5.5**
 
-### Racing Club Podcast — vrai code — 7
+### Racing Club Podcast — vrai code — 8
 _Objectif : Faire de dartois.studio/racing-club-podcast/ une vraie page, à partir de la maquette retenue (lot Miniatures Racing Club) : votes réels des auditeurs — duels de la journée, podium, prix —, classement du championnat et Racing Awards calculés sur les votes de tous, miniatures et liens d'épisodes réels, plus de « résultats factices ». Le site est statique (GitHub Pages) : où garder les votes de tous les auditeurs est la première décision du lot. Le lot se clôt quand la page en ligne enregistre et affiche les vrais votes._
 _statut : En cours · PR #2 (ouverte) · branche `lot/racing-club-podcast`_
 Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → **[ Proposé (PR) ]** → Intégré (merge) → Déployé (déploiement) → Terminé
@@ -55,6 +55,7 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → **[ P
 > 📌 2026-12-11 — Finitions de la page, choisies par Guillaume (DS-011) : les boutons « Télécharger l'image » et « Partager depuis mon téléphone » fabriquent la vraie image dans ce lot, plutôt que d'être cachés ; l'adresse courte dartois.studio/racing-club reste imprimée sur les images, une petite page racing-club/ renvoie à racing-club-podcast/ ; « S'abonner » ouvre https://www.youtube.com/@LeRacingClubPodcast avec la fenêtre d'abonnement. L'image est redessinée dans un canvas sans bibliothèque (choix technique de Claude) : un effet ajouté au CSS de l'aperçu est à ajouter aussi à la fonction dessiner().
 > 📌 2026-12-12 — Pas d'image automatique dans le post X depuis un ordinateur, choisi par Guillaume (DS-011) : l'adresse par podium avec aperçu de lien (image gardée en D1, garde-fous anti-spam) est jugée trop complexe ; le presse-papiers reste. Le but est d'amener du monde vers les épisodes : un bandeau « Dernier épisode » en haut de la page, seule idée retenue parmi celles proposées (bouton sous chaque miniature, dernier épisode dans le premier duel, phrase après le vote, images de classement à poster, tournoi, cérémonie des Awards…).
 > 📌 2026-12-12 — Le back-office est réservé par un mot de passe, et non plus par Cloudflare Access, choisi par Guillaume (DS-009, remplace « code reçu par e-mail (Cloudflare Access) ») : Zero Trust demande une carte bancaire ou PayPal même dans son offre gratuite à 0 $/mois, comme R2 déjà écarté pour cette raison. Le mot de passe est le secret MOT_DE_PASSE du programme racing-club-admin (16 caractères au moins, sinon tout est refusé), posé par Guillaume seul dans le tableau de bord, jamais écrit dans le dépôt ni confié à Claude ; une connexion tient 30 jours (cookie signé avec le mot de passe : le changer déconnecte tout le monde) ; 10 essais ratés par heure et par adresse, au-delà même le bon mot de passe attend une heure (table essais_connexion, migration 0005). Limite acceptée : moins solide qu'un code reçu par e-mail, quiconque a le mot de passe entre.
+> 📌 2026-12-12 — « Supprimer » dans le back-office efface le votant entier, et non plus seulement ses votes, demandé par Guillaume (DS-012) : sa fiche, ses duels, son podium, ses prix ; s'il revient voter, il repart de zéro. Pour l'en empêcher, « Supprimer leurs votes et les bloquer » garde sa fiche, marquée bloquée. Les liens d'épisodes viennent du flux public de la chaîne YouTube (choix technique de Claude, sans clé ni compte) : il ne donne que les 15 dernières vidéos, Shorts compris (écartés), assez pour la miniature de la semaine ; les 36 miniatures de départ se relient une fois, par Claude.
 - DS-005 · P2 · **Fait** · _Feature_ — Choisir où garder les votes et le brancher à la page · Codé avec **Claude Code** · Modèle **Opus 5.5** · Difficulté **Moyen** · Conseillé **Sonnet 5.5**
 - DS-006 · P2 · **Fait** · _Feature_ — Demander un nom avant de voter, sans inscription · Codé avec **Claude Code** · Modèle **Opus 5.5** · Difficulté **Facile** · Conseillé **Haiku 4.5**
 - DS-007 · P2 · **Fait** · _Feature_ — Enregistrer les votes : duels, podium, prix · Codé avec **Claude Code** · Modèle **Opus 5.5** · Difficulté **Moyen** · Conseillé **Sonnet 5.5**
@@ -62,8 +63,18 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → **[ P
 - DS-009 · P2 · **Fait** · _Feature_ — Back-office : voir qui a voté, supprimer spams et doublons · Codé avec **Claude Code** · Modèle **Opus 5.5** · Difficulté **Moyen** · Conseillé **Sonnet 5.5**
 - DS-010 · P2 · **Fait** · _Feature_ — Back-office : gérer les miniatures et les liens d'épisodes du site · Codé avec **Claude Code** · Modèle **Opus 5.5** · Difficulté **Moyen** · Conseillé **Sonnet 5.5**
 - DS-011 · P2 · **En PR** · _UI & UX_ — Finitions : retirer les mentions de maquette, limiter les votes abusifs
+- DS-012 · P2 · **En cours** · _UI & UX_ — Back-office : supprimer un votant, podium en miniatures, tri, liens YouTube
 
 ## Détail par statut
+
+### En cours (1)
+
+#### DS-012 · UI & UX · P2 · 
+**Back-office : supprimer un votant, podium en miniatures, tri, liens YouTube**
+
+Retouches demandées par Guillaume le 12/12 après son essai du back-office en ligne. Votants : « Supprimer » efface le votant entier (sa fiche, ses duels, son podium, ses prix, ses envois), depuis sa ligne, la sélection ou sa fiche ; s'il revient voter, il repart de zéro. « Supprimer leurs votes et les bloquer » garde la fiche, marquée bloquée. La fiche « Voir » montre le podium et les prix en cartes avec la miniature de chaque épisode. Miniatures : le formulaire d'ajout s'ouvre par un bouton « ＋ Ajouter une nouvelle miniature ». Les colonnes des deux tableaux se trient d'un clic (un second clic inverse). Liens d'épisodes : le back-office lit le flux public de la chaîne YouTube (src/youtube.js, /api/youtube : dernières vidéos, Shorts écartés). À l'ouverture du formulaire d'ajout, le lien est pré-rempli avec la dernière vidéo pas encore reliée. Dans « Modifier », les vignettes des vidéos sont cliquables. Essais verts : back-office 95, votes 63, connexion 21 ; page vérifiée dans le navigateur, en local. Reste : mettre le back-office en ligne, et relier les 36 miniatures existantes à leur vidéo (par ressemblance des images, liste complète des vidéos de la chaîne à obtenir).
+
+<sub>créé le 2026-12-12T14:05:08.960Z</sub>
 
 ### En PR (1)
 
