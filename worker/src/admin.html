@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Back-office · Racing Club Podcast</title>
+<!-- Lot L-racing-club-podcast, DS-009 : voir qui a voté, supprimer spams et doublons.
+     Servie par src/admin.js, après connexion par mot de passe. Les pseudos sont écrits par les votants :
+     toujours passés par esc() avant d'entrer dans la page. -->
+<style>
+:root{--ink:#141212;--ink2:#1e1b1b;--ink3:#2a2626;--line:#3a3434;--cream:#f4ecdf;--mute:#a39a8f;--gold:#f6d40c;--red:#c8102e;--red-hi:#ff4d5e;--ok:#3ccf7a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--ink);color:var(--cream);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:20px 24px;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+h1{margin:0;font-size:22px} h1 em{color:var(--gold);font-style:normal}
+header p{margin:0;color:var(--mute)}
+main{padding:20px 24px;max-width:1200px}
+.resume{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.resume div{background:var(--ink2);border:1px solid var(--line);border-radius:12px;padding:10px 16px}
+.resume b{display:block;font-size:24px;color:var(--gold)}
+.resume span{color:var(--mute);font-size:13px}
+.outils{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+input[type=search]{background:var(--ink2);color:var(--cream);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:inherit;min-width:240px}
+label{color:var(--mute);display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+button{font:inherit;border-radius:8px;border:1px solid var(--line);background:var(--ink3);color:var(--cream);padding:7px 12px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--gold)}
+button:disabled{opacity:.4;cursor:default}
+button.danger{background:var(--red);border-color:var(--red)}
+button.lien{background:none;border:0;color:var(--gold);padding:2px 4px;text-decoration:underline}
+.selection{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 12px;background:var(--ink2);border:1px solid var(--line);border-radius:10px;margin-bottom:12px}
+.selection b{color:var(--gold)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.bloque td{color:var(--mute)}
+.pseudo{font-weight:700}
+.adr{display:inline-block;min-width:26px;text-align:center;border-radius:6px;padding:1px 6px;background:var(--ink3);border:1px solid var(--gold);color:var(--gold);font-weight:700;font-size:12px}
+.etat{font-size:12px;font-weight:700;border-radius:6px;padding:2px 7px}
+.etat.b{background:var(--red);color:#fff}
+.vide,.note{color:var(--mute)}
+.note{font-size:13px;margin-top:10px}
+#msg{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--gold);color:var(--ink);font-weight:700;padding:10px 18px;border-radius:10px;display:none;max-width:90vw}
+#msg.err{background:var(--red-hi);color:#fff}
+dialog{background:var(--ink2);color:var(--cream);border:1px solid var(--line);border-radius:16px;padding:22px;max-width:min(720px,94vw);width:100%}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog h2{margin:0 0 4px}
+dialog h3{margin:18px 0 6px;font-size:15px;color:var(--gold)}
+dialog ul{margin:0;padding-left:18px;max-height:40vh;overflow:auto}
+dialog li{margin:2px 0}
+.actes{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+/* DS-010 : les miniatures */
+.onglets{display:flex;gap:6px;padding:0 24px;border-bottom:1px solid var(--line)}
+.onglets button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--mute);padding:12px 14px;font-weight:700}
+.onglets button[aria-selected=true]{color:var(--cream);border-bottom-color:var(--gold)}
+.bloc{background:var(--ink2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:18px}
+.bloc h2{margin:0 0 4px;font-size:17px}
+.bloc p{margin:0 0 12px;color:var(--mute);font-size:13px}
+.champs{display:grid;grid-template-columns:110px 1fr 1fr;gap:10px 14px;align-items:end}
+.champs label{flex-direction:column;align-items:stretch;gap:4px;font-size:13px;cursor:default}
+.champs input:not([type=file]),dialog input{background:var(--ink);color:var(--cream);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;width:100%}
+.depot{display:flex;gap:14px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.apercu{width:192px;aspect-ratio:16/9;border-radius:8px;background:var(--ink3);border:1px dashed var(--line);object-fit:cover}
+.alerte{border-color:var(--gold)}
+.alerte h2{color:var(--gold)}
+td.vign{width:120px} td.vign img,td.vign .sans{width:112px;aspect-ratio:16/9;border-radius:6px;object-fit:cover;display:block}
+td.vign .sans{background:var(--ink3);border:1px dashed var(--gold);color:var(--gold);font-size:11px;display:grid;place-items:center;text-align:center}
+tr.retiree td{color:var(--mute)} tr.retiree td.vign img{opacity:.35}
+.etat.s{background:var(--ok);color:var(--ink)} .etat.r{background:var(--ink3);color:var(--mute)} .etat.nv{background:var(--gold);color:var(--ink)}
+td a{color:var(--gold);word-break:break-all}
+.boutons{display:flex;gap:6px;flex-wrap:wrap}
+@media (max-width:700px){.champs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Back-office · <em>Racing Club Podcast</em></h1>
+  <p id="sousTitre">Qui a voté, et retirer les votes des spams et des doublons. Une suppression retire ces votes du classement et des Racing Awards.</p>
+</header>
+<nav class="onglets" role="tablist">
+  <button role="tab" aria-selected="true" data-onglet="votants">Votants</button>
+  <button role="tab" aria-selected="false" data-onglet="miniatures">Miniatures</button>
+</nav>
+
+<main id="vMiniatures" hidden>
+  <div class="resume" id="mResume"></div>
+  <div class="bloc alerte" id="sansImage" hidden>
+    <h2></h2>
+    <p>Choisis d'un coup tous les fichiers d'images (WebP, PNG ou JPG) : chacun va à la miniature dont le numéro est dans son nom (« …_Ep04.webp » → épisode 4).</p>
+    <button type="button" class="danger" data-importer>Importer des images…</button>
+  </div>
+  <form class="bloc" id="ajout">
+    <h2>Ajouter la miniature de la semaine</h2>
+    <p>Elle entre dans le site tout de suite, comme « Nouvelle » : elle joue ses premiers duels en priorité.</p>
+    <div class="champs">
+      <label>Épisode n°<input type="number" name="ep" min="1" max="999" required></label>
+      <label>Titre<input type="text" name="titre" maxlength="80" required></label>
+      <label>Lien vers l'épisode (facultatif)<input type="url" name="lien" placeholder="https://…" maxlength="300"></label>
+    </div>
+    <div class="depot">
+      <img class="apercu" id="apercu" alt="" hidden><div class="apercu" id="apercuVide"></div>
+      <div>
+        <input type="file" name="image" accept="image/webp,image/png,image/jpeg" required>
+        <div class="note">PNG ou JPG : allégée en WebP ici même avant l'envoi.</div>
+      </div>
+      <button class="danger" type="submit" id="ajouter">Ajouter au site</button>
+    </div>
+  </form>
+  <div class="outils">
+    <label><input type="checkbox" id="fRetirees" checked> montrer les retirées</label>
+    <button type="button" data-importer>Importer des images…</button>
+    <button type="button" id="mRecharger">Recharger</button>
+  </div>
+  <table>
+    <thead><tr><th></th><th class="n">Ép.</th><th>Titre</th><th>Lien</th><th class="n">Matchs</th><th>État</th><th></th></tr></thead>
+    <tbody id="mListe"><tr><td colspan="7" class="vide">Chargement…</td></tr></tbody>
+  </table>
+  <p class="note">Retirer une miniature la sort des duels, du classement et des Racing Awards de la page, sans effacer ses votes : la remettre les retrouve.</p>
+  <input type="file" id="fichiers" accept="image/webp,image/png,image/jpeg" multiple hidden>
+  <input type="file" id="fichier" accept="image/webp,image/png,image/jpeg" hidden>
+</main>
+
+<main id="vVotants">
+  <div class="resume" id="resume"></div>
+  <div class="outils">
+    <input type="search" id="q" placeholder="Chercher un pseudo…" aria-label="Chercher un pseudo">
+    <label><input type="checkbox" id="fAdresse"> seulement les adresses partagées</label>
+    <label><input type="checkbox" id="fBloques"> seulement les bloqués</label>
+    <button id="recharger">Recharger</button>
+  </div>
+  <div class="selection" id="selection" hidden>
+    <span><b id="nSel">0</b> votant(s) choisi(s)</span>
+    <button class="danger" id="supprSel">Supprimer leurs votes</button>
+    <button class="danger" id="bloqSel">Supprimer leurs votes et les bloquer</button>
+    <button id="viderSel">Tout décocher</button>
+  </div>
+  <table>
+    <thead><tr><th><input type="checkbox" id="tous" aria-label="Tout cocher"></th><th>Pseudo</th>
+      <th title="Les votants qui partagent la même lettre ont voté depuis la même adresse internet (même box, même réseau mobile… ou la même personne)">Adresse</th>
+      <th>Premier vote</th><th>Dernier vote</th><th class="n">Duels</th><th class="n">Podium et prix</th><th></th></tr></thead>
+    <tbody id="liste"><tr><td colspan="8" class="vide">Chargement…</td></tr></tbody>
+  </table>
+  <p class="note" id="note"></p>
+  <p class="note">Une même adresse n'est pas forcément un doublon : une famille, un bureau ou un réseau mobile partagent la leur.
+    « Bloquer » refuse ensuite tout vote venant de ce navigateur ; l'adresse internet elle-même n'est jamais gardée, seulement une empreinte.</p>
+</main>
+
+<dialog id="fiche"></dialog>
+<div id="msg" role="status"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const date = t => new Date(t * 1000).toLocaleString('fr-FR', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
+const PRIX = { or:'🥇 Or', argent:'🥈 Argent', bronze:'🥉 Bronze', image:'🎨 Plus belle image', drole:'😂 Plus drôle', seum:'💔 Plus grand seum', titre:'🎣 Meilleur titre', ref:'🎬 Meilleure réf' };
+
+let VOTANTS = [];
+const choisis = new Set();
+
+async function api(chemin, corps){
+  const r = await fetch(chemin, corps === undefined ? { cache:'no-store' }
+    : { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(corps) });
+  return reponse(r);
+}
+
+// Session finie (30 jours, ou mot de passe changé) : recharger montre la page de connexion.
+async function reponse(r){
+  if (r.status === 401) { location.reload(); throw new Error('connexion requise'); }
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.erreur || `erreur ${r.status}`);
+  return data;
+}
+let tm;
+function message(txt, err){ const m = $('#msg'); m.textContent = txt; m.className = err ? 'err' : ''; m.style.display = 'block'; clearTimeout(tm); tm = setTimeout(() => m.style.display = 'none', 4000); }
+
+async function charger(){
+  try {
+    const d = await api('/api/votants' + ($('#q').value.trim() ? '?q=' + encodeURIComponent($('#q').value.trim()) : ''));
+    VOTANTS = d.votants;
+    const r = d.resume;
+    $('#resume').innerHTML = [[r.votants, 'votants'], [r.duels, 'duels comptés'], [r.podiums, 'podiums ou prix donnés'], [r.bloques, 'bloqués']]
+      .map(([n, t]) => `<div><b>${Number(n).toLocaleString('fr-FR')}</b><span>${t}</span></div>`).join('');
+    $('#note').textContent = VOTANTS.length >= d.limite ? `Seuls les ${d.limite} votants les plus récents sont montrés : cherche un pseudo pour retrouver les autres.` : '';
+    for (const id of [...choisis]) if (!VOTANTS.some(v => v.id === id)) choisis.delete(id);
+    afficher();
+  } catch (e) {
+    $('#liste').innerHTML = `<tr><td colspan="8" class="vide">Impossible de lire les votants : ${esc(e.message)}</td></tr>`;
+  }
+}
+
+function afficher(){
+  const l = VOTANTS.filter(v => (!$('#fAdresse').checked || v.adresse) && (!$('#fBloques').checked || v.bloque));
+  $('#liste').innerHTML = l.length ? l.map(v => `<tr class="${v.bloque ? 'bloque' : ''}">
+      <td><input type="checkbox" data-sel="${esc(v.id)}" ${choisis.has(v.id) ? 'checked' : ''} aria-label="Choisir ${esc(v.pseudo)}"></td>
+      <td><span class="pseudo">${esc(v.pseudo)}</span> ${v.bloque ? '<span class="etat b">bloqué</span>' : ''}</td>
+      <td>${v.adresse ? `<span class="adr" title="${v.memeAdresse} votants depuis cette adresse">${esc(v.adresse)}</span>` : ''}</td>
+      <td>${date(v.cree)}</td><td>${date(v.dernier)}</td>
+      <td class="n">${v.duels}</td><td class="n">${v.choix}</td>
+      <td><button class="lien" data-voir="${esc(v.id)}">Voir</button></td></tr>`).join('')
+    : '<tr><td colspan="8" class="vide">Aucun votant.</td></tr>';
+  $('#tous').checked = l.length > 0 && l.every(v => choisis.has(v.id));
+  $('#selection').hidden = !choisis.size;
+  $('#nSel').textContent = choisis.size;
+}
+
+$('#liste').addEventListener('change', ev => {
+  const c = ev.target.closest('[data-sel]'); if (!c) return;
+  c.checked ? choisis.add(c.dataset.sel) : choisis.delete(c.dataset.sel);
+  afficher();
+});
+$('#tous').addEventListener('change', ev => {
+  const l = VOTANTS.filter(v => (!$('#fAdresse').checked || v.adresse) && (!$('#fBloques').checked || v.bloque));
+  l.forEach(v => ev.target.checked ? choisis.add(v.id) : choisis.delete(v.id));
+  afficher();
+});
+$('#liste').addEventListener('click', ev => { const b = ev.target.closest('[data-voir]'); if (b) voir(b.dataset.voir); });
+$('#viderSel').addEventListener('click', () => { choisis.clear(); afficher(); });
+$('#supprSel').addEventListener('click', () => supprimer([...choisis], false));
+$('#bloqSel').addEventListener('click', () => supprimer([...choisis], true));
+['#fAdresse', '#fBloques'].forEach(s => $(s).addEventListener('change', afficher));
+$('#recharger').addEventListener('click', charger);
+let tq; $('#q').addEventListener('input', () => { clearTimeout(tq); tq = setTimeout(charger, 300); });
+
+async function supprimer(ids, bloquer){
+  if (!ids.length) return;
+  const noms = ids.map(id => (VOTANTS.find(v => v.id === id) || {}).pseudo || '?');
+  const qui = ids.length > 1 ? `${ids.length} votants (${noms.slice(0, 5).join(', ')}${ids.length > 5 ? '…' : ''})` : `« ${noms[0]} »`;
+  if (!confirm(`Retirer TOUS les votes de ${qui} — duels, podium et prix ?${bloquer ? '\nIls seront aussi bloqués : plus aucun vote accepté depuis ces navigateurs.' : ''}\n\nLe classement et les Racing Awards seront recalculés sans eux. On ne pourra pas revenir en arrière.`)) return;
+  try {
+    const r = await api('/api/supprimer', { votants: ids, bloquer });
+    message(`${r.duels} duel(s) et ${r.choix} choix retirés${bloquer ? `, ${r.bloques} votant(s) bloqué(s)` : ''}. Classement et Racing Awards recalculés.`);
+    ids.forEach(id => choisis.delete(id));
+    if ($('#fiche').open) $('#fiche').close();
+    charger();
+  } catch (e) { message('Rien n\'a été supprimé : ' + e.message, true); }
+}
+
+async function debloquer(id){
+  try { await api('/api/debloquer', { votant: id }); message('Votant débloqué : ses prochains votes seront acceptés.'); $('#fiche').close(); charger(); }
+  catch (e) { message('Pas débloqué : ' + e.message, true); }
+}
+
+async function voir(id){
+  const f = $('#fiche');
+  try {
+    const { votant: v, duels, choix } = await api('/api/votant?id=' + encodeURIComponent(id));
+    const ordre = Object.keys(PRIX); choix.sort((a, b) => ordre.indexOf(a.prix) - ordre.indexOf(b.prix));   // le podium d'abord
+    const res = d => d.resultat === 'nul' ? `Ép. ${d.gauche} et Ép. ${d.droite} : impossible de choisir`
+      : `Ép. ${d.resultat === 'gauche' ? d.gauche : d.droite} bat Ép. ${d.resultat === 'gauche' ? d.droite : d.gauche}${d.exploit ? ' ⚡' : ''}`;
+    f.innerHTML = `<h2>${esc(v.pseudo)} ${v.bloque ? '<span class="etat b">bloqué</span>' : ''}</h2>
+      <div class="note">Premier vote le ${date(v.cree)} · identifiant ${esc(v.id)}</div>
+      <h3>Podium et prix (${choix.length})</h3>
+      ${choix.length ? `<ul>${choix.map(c => `<li>${PRIX[c.prix] || esc(c.prix)} : Ép. ${c.ep}</li>`).join('')}</ul>` : '<div class="vide">Aucun.</div>'}
+      <h3>Duels (${duels.length})</h3>
+      ${duels.length ? `<ul>${duels.map(d => `<li>${date(d.cree)} · ${res(d)}</li>`).join('')}</ul>` : '<div class="vide">Aucun.</div>'}
+      <div class="actes">
+        <button class="danger" data-act="suppr">Supprimer ses votes</button>
+        ${v.bloque ? '<button data-act="debloq">Débloquer</button>' : '<button class="danger" data-act="bloq">Supprimer ses votes et le bloquer</button>'}
+        <button data-act="fermer">Fermer</button>
+      </div>`;
+    f.onclick = ev => {
+      if (ev.target === f) return f.close();
+      const a = ev.target.closest('[data-act]'); if (!a) return;
+      ({ suppr: () => supprimer([v.id], false), bloq: () => supprimer([v.id], true), debloq: () => debloquer(v.id), fermer: () => f.close() })[a.dataset.act]();
+    };
+    f.showModal();
+  } catch (e) { message('Fiche illisible : ' + e.message, true); }
+}
+
+/* ================= Les miniatures (DS-010) ================= */
+
+const SOUS_TITRES = {
+  votants: $('#sousTitre').textContent,
+  miniatures: 'Les miniatures du site : ajouter celle de la semaine, changer un numéro, un titre, un lien ou une image, en retirer une.',
+};
+document.querySelector('.onglets').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-onglet]'); if (!b) return;
+  document.querySelectorAll('[data-onglet]').forEach(x => x.setAttribute('aria-selected', x === b));
+  $('#vVotants').hidden = b.dataset.onglet !== 'votants';
+  $('#vMiniatures').hidden = b.dataset.onglet !== 'miniatures';
+  $('#sousTitre').textContent = SOUS_TITRES[b.dataset.onglet];
+  if (b.dataset.onglet === 'miniatures' && !MINIS) chargerMinis();
+});
+
+let MINIS = null, NOUVELLE = null;
+const IMAGE_MAX = 600 * 1024;   // même limite que le programme (src/admin.js)
+
+async function envoyer(chemin, formulaire){
+  return reponse(await fetch(chemin, { method:'POST', body: formulaire }));
+}
+
+// Toute image part en WebP, comme décidé au lot Miniatures Racing Club : un PNG ou un JPG est allégé ici,
+// à 1280 points de large au plus. Un WebP assez léger part tel quel.
+async function versWebP(fichier){
+  if (fichier.type === 'image/webp' && fichier.size <= IMAGE_MAX) return fichier;
+  const bmp = await createImageBitmap(fichier);
+  const l = Math.min(1280, bmp.width), h = Math.round(bmp.height * l / bmp.width);
+  const c = document.createElement('canvas'); c.width = l; c.height = h;
+  c.getContext('2d').drawImage(bmp, 0, 0, l, h);
+  for (const q of [0.85, 0.75, 0.6]) {
+    const b = await new Promise(ok => c.toBlob(ok, 'image/webp', q));
+    if (!b || b.type !== 'image/webp') throw new Error('ce navigateur ne sait pas écrire de WebP (essayer Chrome ou Edge)');
+    if (b.size <= IMAGE_MAX) return b;
+  }
+  throw new Error('image trop lourde, même allégée');
+}
+
+async function chargerMinis(){
+  try {
+    const d = await api('/api/miniatures');
+    MINIS = d.miniatures; NOUVELLE = d.nouvelle;
+    const site = MINIS.filter(m => m.active), sans = MINIS.filter(m => !m.image);
+    $('#mResume').innerHTML = [[site.length, 'dans le site'], [MINIS.length - site.length, 'retirées'], [sans.length, 'sans image']]
+      .map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`).join('');
+    $('#sansImage').hidden = !sans.length;
+    $('#sansImage h2').textContent = `${sans.length} miniature${sans.length > 1 ? 's n\'ont' : ' n\'a'} pas encore d'image dans la base`;
+    const f = $('#ajout');
+    if (!f.ep.value) { f.ep.value = Math.max(0, ...MINIS.map(m => m.ep)) + 1; f.titre.value = 'Épisode ' + f.ep.value; }
+    afficherMinis();
+  } catch (e) {
+    $('#mListe').innerHTML = `<tr><td colspan="7" class="vide">Impossible de lire les miniatures : ${esc(e.message)}</td></tr>`;
+  }
+}
+
+function afficherMinis(){
+  const l = MINIS.filter(m => m.active || $('#fRetirees').checked);
+  $('#mListe').innerHTML = l.length ? l.map(m => `<tr class="${m.active ? '' : 'retiree'}">
+      <td class="vign">${m.image ? `<img src="/img/${encodeURIComponent(m.image)}" alt="" loading="lazy">` : '<div class="sans">sans image</div>'}</td>
+      <td class="n"><b>${m.ep}</b></td>
+      <td>${esc(m.titre)}</td>
+      <td>${m.lien ? `<a href="${esc(m.lien)}" target="_blank" rel="noopener">${esc(m.lien.replace(/^https:\/\/(www\.)?/, ''))}</a>` : '<span class="vide">—</span>'}</td>
+      <td class="n">${m.matchs}</td>
+      <td>${m.active ? '<span class="etat s">dans le site</span>' : '<span class="etat r">retirée</span>'}${m.id === NOUVELLE ? ' <span class="etat nv">Nouvelle</span>' : ''}</td>
+      <td><div class="boutons">
+        <button data-mod="${esc(m.id)}">Modifier</button>
+        <button data-img="${esc(m.id)}">${m.image ? 'Changer l\'image' : 'Envoyer l\'image'}</button>
+        ${m.active ? `<button data-retirer="${esc(m.id)}">Retirer</button>` : `<button data-remettre="${esc(m.id)}" ${m.image ? '' : 'disabled title="Envoyer une image d\'abord"'}>Remettre</button>`}
+      </div></td></tr>`).join('')
+    : '<tr><td colspan="7" class="vide">Aucune miniature.</td></tr>';
+}
+
+const parId = id => MINIS.find(m => m.id === id);
+$('#fRetirees').addEventListener('change', afficherMinis);
+$('#mRecharger').addEventListener('click', chargerMinis);
+
+// Le titre suit le numéro tant qu'on ne l'a pas changé à la main.
+$('#ajout').ep.addEventListener('input', ev => {
+  const t = ev.target.form.titre;
+  if (!t.value || /^Épisode \d*$/.test(t.value)) t.value = 'Épisode ' + ev.target.value;
+});
+$('#ajout').image.addEventListener('change', ev => {
+  const f = ev.target.files[0];
+  $('#apercu').hidden = !f; $('#apercuVide').hidden = !!f;
+  if (f) $('#apercu').src = URL.createObjectURL(f);
+});
+$('#ajout').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const f = ev.target, b = $('#ajouter');
+  b.disabled = true;
+  try {
+    const fd = new FormData();
+    fd.append('ep', f.ep.value); fd.append('titre', f.titre.value); fd.append('lien', f.lien.value);
+    fd.append('image', await versWebP(f.image.files[0]), 'image.webp');
+    await envoyer('/api/miniature/ajouter', fd);
+    message(`Épisode ${f.ep.value} ajouté : il est dans le site, comme « Nouvelle ».`);
+    f.reset(); $('#apercu').hidden = true; $('#apercuVide').hidden = false;
+    await chargerMinis();
+  } catch (e) { message('Pas ajoutée : ' + e.message, true); }
+  finally { b.disabled = false; }
+});
+
+// Une image pour une miniature (bouton « Changer l'image »)
+let cible = null;
+$('#mListe').addEventListener('click', async ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  if (b.dataset.img) { cible = b.dataset.img; $('#fichier').value = ''; $('#fichier').click(); }
+  if (b.dataset.mod) modifierMini(parId(b.dataset.mod));
+  if (b.dataset.retirer) {
+    const m = parId(b.dataset.retirer);
+    if (!confirm(`Retirer l'épisode ${m.ep} du site ?\n\nIl sort des duels, du classement et des Racing Awards. Ses votes sont gardés : le remettre les retrouve.`)) return;
+    changer(m, { active: false }, `Épisode ${m.ep} retiré du site.`);
+  }
+  if (b.dataset.remettre) { const m = parId(b.dataset.remettre); changer(m, { active: true }, `Épisode ${m.ep} remis dans le site.`); }
+});
+$('#fichier').addEventListener('change', async ev => {
+  const f = ev.target.files[0], m = parId(cible); if (!f || !m) return;
+  try { await envoyerImage(m, f); message(`Image de l'épisode ${m.ep} changée.`); chargerMinis(); }
+  catch (e) { message('Image pas changée : ' + e.message, true); }
+});
+async function envoyerImage(m, fichier){
+  const fd = new FormData();
+  fd.append('id', m.id); fd.append('image', await versWebP(fichier), 'image.webp');
+  return envoyer('/api/miniature/image', fd);
+}
+
+async function changer(m, champs, ok){
+  try { await api('/api/miniature/modifier', { id: m.id, ...champs }); message(ok); chargerMinis(); }
+  catch (e) { message('Pas changé : ' + e.message, true); }
+}
+
+function modifierMini(m){
+  const f = $('#fiche');
+  f.innerHTML = `<h2>Épisode ${m.ep}</h2>
+    <form method="dialog" id="fMod">
+      <h3>Numéro d'épisode</h3><input type="number" name="ep" min="1" max="999" value="${m.ep}" required>
+      <h3>Titre</h3><input type="text" name="titre" maxlength="80" value="${esc(m.titre)}" required>
+      <h3>Lien vers l'épisode</h3><input type="url" name="lien" maxlength="300" placeholder="https://… (vide : pas de lien)" value="${esc(m.lien || '')}">
+      <div class="actes"><button class="danger" value="ok">Enregistrer</button><button value="annuler" formnovalidate>Annuler</button></div>
+    </form>`;
+  f.onclick = ev => { if (ev.target === f) f.close(); };
+  $('#fMod').addEventListener('submit', ev => {
+    if (ev.submitter && ev.submitter.value !== 'ok') return;
+    const x = ev.target;
+    changer(m, { ep: Number(x.ep.value), titre: x.titre.value, lien: x.lien.value }, `Épisode ${x.ep.value} enregistré.`);
+  });
+  f.showModal();
+}
+
+// L'import groupé : chaque fichier va à la miniature dont le numéro est dans son nom (« …Ep04… »).
+document.querySelectorAll('[data-importer]').forEach(b => b.addEventListener('click', () => { $('#fichiers').value = ''; $('#fichiers').click(); }));
+$('#fichiers').addEventListener('change', async ev => {
+  const fichiers = [...ev.target.files]; if (!fichiers.length) return;
+  const parEp = new Map(MINIS.map(m => [m.ep, m]));
+  const plan = [], ignores = [];
+  for (const f of fichiers) {
+    const n = (f.name.match(/ep(?:isode)?[\s_-]*0*(\d{1,3})/i) || [])[1];
+    const m = n && parEp.get(Number(n));
+    if (!m) ignores.push(f.name);
+    else plan.push([m, f]);
+  }
+  // Pour un même épisode, un WebP passe avant un PNG ou un JPG (déjà allégé).
+  const choix = new Map();
+  for (const [m, f] of plan) if (!choix.has(m.id) || f.type === 'image/webp') choix.set(m.id, [m, f]);
+  if (!choix.size) return message('Aucun fichier ne porte un numéro d\'épisode de la liste (« Ep04 »).', true);
+  if (!confirm(`${choix.size} image(s) à envoyer${ignores.length ? `, ${ignores.length} fichier(s) sans épisode reconnu laissé(s) de côté` : ''}.\nLes miniatures qui avaient déjà une image la verront remplacée. Continuer ?`)) return;
+  let faits = 0; const ratés = [];
+  for (const [m, f] of choix.values()) {
+    message(`Envoi ${faits + ratés.length + 1} / ${choix.size}…`);
+    try { await envoyerImage(m, f); faits++; } catch (e) { ratés.push(`Ép. ${m.ep} : ${e.message}`); }
+  }
+  message(`${faits} image(s) envoyée(s)${ratés.length ? `, ${ratés.length} en échec — ${ratés.slice(0, 3).join(' ; ')}` : ''}.`, ratés.length > 0);
+  chargerMinis();
+});
+
+charger();
+</script>
+</body>
+</html>

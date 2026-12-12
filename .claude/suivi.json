@@ -1,5 +1,5 @@
 {
-  "nextId": 5,
+  "nextId": 12,
   "entries": [
     {
       "n": 1,
@@ -15,7 +15,8 @@
       "model": "Opus 5.5",
       "difficulty": "Facile",
       "captures": [],
-      "updated": "2026-12-11T19:46:30.487Z"
+      "updated": "2026-12-12T11:35:52.446Z",
+      "archived": "2026-12-12T11:35:52.446Z"
     },
     {
       "n": 2,
@@ -31,7 +32,8 @@
       "model": "Opus 5.5",
       "difficulty": "Moyen",
       "captures": [],
-      "updated": "2026-12-11T19:46:30.487Z"
+      "updated": "2026-12-12T11:35:52.446Z",
+      "archived": "2026-12-12T11:35:52.446Z"
     },
     {
       "n": 3,
@@ -47,7 +49,8 @@
       "model": "Opus 5.5",
       "difficulty": "Facile",
       "captures": [],
-      "updated": "2026-12-11T19:46:30.487Z"
+      "updated": "2026-12-12T11:35:52.446Z",
+      "archived": "2026-12-12T11:35:52.446Z"
     },
     {
       "n": 4,
@@ -63,7 +66,118 @@
       "model": "Opus 5.5",
       "difficulty": "Moyen",
       "captures": [],
-      "updated": "2026-12-11T19:46:30.487Z"
+      "updated": "2026-12-12T11:35:52.446Z",
+      "archived": "2026-12-12T11:35:52.446Z"
+    },
+    {
+      "n": 5,
+      "created": "2026-12-11T20:17:31.516Z",
+      "title": "Choisir où garder les votes et le brancher à la page",
+      "desc": "Le site est statique (GitHub Pages) : il ne peut pas garder les votes de tous les auditeurs. Comparer les solutions possibles (service de base de données hébergé, petite fonction en ligne…), coût, limites gratuites, protection contre les abus ; Guillaume choisit. Puis brancher la page racing-club-podcast/ dessus. Ce choix conditionne tous les autres tickets du lot, y compris le back-office. Choisi le 11/12 : Cloudflare (Workers + D1), voir décisions. Écrit le 11/12, dossier worker/ : base (tables miniatures, scores, votants, duels, choix, palmares ; les 36 miniatures de la maquette), programme à trois adresses — GET /api/etat (miniatures, championnat, Racing Awards), POST /api/duel, POST /api/prix — avec les règles de la maquette (victoire 3, nul 1, exploit +1 à 5 places d'écart, seulement entre miniatures à 12 matchs ou plus) ; classement et awards tenus dans des compteurs, pas recomptés à chaque visite. Contre les abus : votes acceptés seulement depuis dartois.studio, jamais deux fois le même duel par votant, par heure 20 nouveaux votants et 300 duels par adresse, 100 duels par votant, votant bloqué refusé ; adresse jamais gardée en clair (empreinte avec un secret). Vérifié en local (wrangler dev) par worker/test/essai.mjs : 50 vérifications réussies. Mis en ligne le 11/12 sur le compte Cloudflare de Guillaume : base D1 racing-club-votes (région Europe de l'Ouest, identifiant dans wrangler.toml, tables et 36 miniatures posées), secret SEL tiré au sort et gardé chez Cloudflare seulement, programme à l'adresse https://racing-club-votes.plaisantguillaume.workers.dev. Le domaine dartois.studio a ses serveurs de noms chez Cloudflare mais le site va en direct vers GitHub, sans le relais Cloudflare : pas d'adresse dartois.studio/api/… sans changer ce réglage, d'où l'adresse workers.dev. Vérifié en ligne sans écrire de vote : GET /api/etat répond 200 avec les 36 miniatures, vote venu d'un autre site refusé (403), demande mal formée refusée (400), autorisation du navigateur (CORS) accordée à dartois.studio, adresse inconnue 404. Page branchée le 11/12 : au chargement, racing-club-podcast/index.html lit GET /api/etat sur https://racing-club-votes.plaisantguillaume.workers.dev et en tire la liste des miniatures (la dernière ajoutée est la « Nouvelle ») et le championnat de tous les auditeurs ; les résultats factices du classement sont retirés. Si le programme ne répond pas, la page le dit et propose « Réessayer ». Une fonction api() est prête pour POST /api/duel et /api/prix (DS-006, DS-007). Vérifié sur un serveur d'essai (localhost:8080) : 36 miniatures reçues, toutes à 0 match, programme injoignable → message puis reprise. Restent hors DS-005 : les votes ne partent pas encore (DS-007), les Racing Awards du public sont encore factices (DS-008).",
+      "type": "Feature",
+      "dom": "",
+      "lot": "L-racing-club-podcast",
+      "prio": "P2",
+      "stat": "Fait",
+      "codedWith": "Claude Code",
+      "model": "Opus 5.5",
+      "difficulty": "Moyen",
+      "captures": [],
+      "updated": "2026-12-11T22:15:00.000Z"
+    },
+    {
+      "n": 6,
+      "created": "2026-12-11T20:17:31.785Z",
+      "title": "Demander un nom avant de voter, sans inscription",
+      "desc": "Demandé par Guillaume le 11/12 : un nom avant de voter, sans inscription (pas de compte, pas de mot de passe, pas d'e-mail). Principe : au premier vote, la page demande un pseudo ; le navigateur garde ce pseudo et un identifiant tiré au sort, pour ne plus le redemander ; chaque vote part avec les deux. Limites assumées : rien ne prouve qui est la personne, un autre navigateur ou une fenêtre privée donne un nouvel identifiant — le back-office sert à nettoyer ces cas. Fait le 11/12 : au premier clic de vote, une fenêtre « Ton pseudo » s'ouvre (2 à 24 caractères, espaces resserrés, mêmes règles que le programme des votes) ; le vote attendu compte dès que le pseudo est validé, rien n'est compté si on ferme la fenêtre. Le navigateur garde le pseudo et un identifiant tiré au sort (localStorage, clé racing-club-votant) ; le pseudo est rappelé sous le compteur des duels, avec « changer » (même identifiant, nouveau pseudo). Vérifié sur le serveur d'essai : pseudo trop court refusé, vote compté après validation, pas de nouvelle demande après rechargement, changement de pseudo, fermeture sans vote. Le pseudo et l'identifiant partiront avec les votes à DS-007.",
+      "type": "Feature",
+      "dom": "",
+      "lot": "L-racing-club-podcast",
+      "prio": "P2",
+      "stat": "Fait",
+      "codedWith": "Claude Code",
+      "model": "Opus 5.5",
+      "difficulty": "Facile",
+      "captures": [],
+      "updated": "2026-12-11T22:45:00.000Z"
+    },
+    {
+      "n": 7,
+      "created": "2026-12-11T20:17:32.051Z",
+      "title": "Enregistrer les votes : duels, podium, prix",
+      "desc": "Les duels de la journée, le podium 🥇🥈🥉 et les 5 prix facultatifs, tels que la maquette retenue les présente, partent vers le stockage choisi, avec le pseudo et l'identifiant du votant. Chaque vote compte tout de suite, comme dans la maquette. Fait le 11/12 : chaque duel part vers POST /api/duel dès le clic (affiché tout de suite, retiré du classement avec un message si le programme le refuse ou ne répond pas, marqué « non compté » dans le bilan) ; l'exploit suit la règle du programme (les deux miniatures à 12 matchs ou plus), et la réponse du programme a le dernier mot. Chaque changement du podium ou d'un prix envoie TOUS les choix à POST /api/prix, un envoi après l'autre. Le navigateur garde les duels joués et les choix d'une visite à l'autre (localStorage) : un duel déjà joué n'est plus proposé, et le podium d'une visite précédente n'est pas effacé. Pour les essais, ?api=http://127.0.0.1:8787 (seulement sur localhost) fait parler la page au programme lancé sur l'ordinateur : rien n'a été écrit dans la vraie base. Vérifié ainsi : deux journées de 18 duels, classement de la page identique à celui du programme, quatre changements rapides du podium enregistrés dans le bon état final, duels et choix retrouvés après rechargement sans aucun duel rejoué, duel déjà joué (409) et réseau coupé retirés avec un message.",
+      "type": "Feature",
+      "dom": "",
+      "lot": "L-racing-club-podcast",
+      "prio": "P2",
+      "stat": "Fait",
+      "codedWith": "Claude Code",
+      "model": "Opus 5.5",
+      "difficulty": "Moyen",
+      "captures": [],
+      "updated": "2026-12-11T23:15:00.000Z"
+    },
+    {
+      "n": 8,
+      "created": "2026-12-11T20:17:32.328Z",
+      "title": "Calculer et afficher le vrai classement et les vrais Racing Awards",
+      "desc": "Remplacer les résultats factices de la maquette : classement du championnat (J, V, N, D, %, Pts ; victoire 3, nul 1, exploit +1), leader puis GOAT en fin de saison, Racing Awards (prix de tous les auditeurs additionnés), tout calculé sur les vrais votes, sans compter ceux supprimés dans le back-office. Fait le 11/12 : les Racing Awards du public viennent de /api/etat (awards), plus de gagnants factices (TRI et PUBLIC retirés, ainsi que les étiquettes « résultats factices » et « votes factices » des deux sections) ; un prix sans vote reste « À prendre », à égalité de voix la première par épisode est montrée et les autres nommées, un changement de choix compte tout de suite à l'écran. Lisible avec peu de votes : une miniature sans match n'a pas de rang (« — », en bas), à égalité parfaite (points, %, matchs) même rang, le podium garde ses marches vides « À prendre », « N leaders à égalité » au lieu d'un leader tiré par numéro d'épisode, « Pas encore de leader » avant le premier duel, nombre de duels comptés en tête du classement, « entre 3e » pour une miniature qui joue son premier match. Même règle de rang dans le programme (worker/src/index.js) : deux miniatures à égalité ne font plus d'exploit — à remettre en ligne avec le reste du programme. Les votes supprimés au back-office sortiront des compteurs quand DS-009 les recalculera. Corrigé au passage : npm run essai visait l'ancien nom de la base d'essai depuis la mise en ligne et vidait une base à côté ; il lit maintenant l'identifiant dans wrangler.toml. Vérifié : 51 vérifications du programme réussies (dont l'égalité sans exploit), page essayée contre le programme local à vide, après un puis deux duels (égalité en tête), bilan, prix choisi puis retrouvé après rechargement.",
+      "type": "Feature",
+      "dom": "",
+      "lot": "L-racing-club-podcast",
+      "prio": "P2",
+      "stat": "Fait",
+      "codedWith": "Claude Code",
+      "model": "Opus 5.5",
+      "difficulty": "Moyen",
+      "captures": [],
+      "updated": "2026-12-11T23:55:00.000Z"
+    },
+    {
+      "n": 9,
+      "created": "2026-12-11T20:17:32.595Z",
+      "title": "Back-office : voir qui a voté, supprimer spams et doublons",
+      "desc": "Demandé par Guillaume le 11/12 : une page réservée (Guillaume seul y accède) pour voir qui a voté — pseudo, date, votes — et supprimer les spams et les doublons. Une suppression retire ces votes du classement et des Racing Awards. Fait le 11/12 : programme à part worker/src/admin.js (wrangler.admin.toml, même base), qui sert sa page (src/admin.html). La page montre le résumé (votants, duels, podiums, bloqués), chaque votant avec pseudo, premier et dernier vote, nombre de duels et de choix, et une lettre commune aux votants venus de la même adresse internet (l'empreinte elle-même ne sort pas du programme) ; recherche par pseudo, filtres « adresses partagées » et « bloqués », fiche d'un votant (ses duels et son podium). Supprimer retire tous les duels et choix des votants cochés (jusqu'à 100 à la fois), au choix en les bloquant, après confirmation ; le classement et les Racing Awards sont recalculés depuis les votes restants dans le même lot d'écriture (src/compteurs.js), l'exploit de chaque duel gardé tel qu'au vote. Débloquer rend le vote possible. Accès : voir la décision du 11/12 (programme à part derrière Cloudflare Access, jeton vérifié par le programme). Reste à faire en ligne, avec Guillaume : déployer, activer Access sur son adresse, recopier les deux réglages (étapes dans wrangler.admin.toml). Vérifié : 32 vérifications du back-office (npm run admin:essai, contre les deux programmes lancés sur l'ordinateur), 11 sur le jeton Access (node test/acces.mjs), programme sans réglage Access qui refuse tout (503), page essayée : pseudo piégé affiché en texte, suppression de trois votants avec blocage, fiche, déblocage.",
+      "type": "Feature",
+      "dom": "",
+      "lot": "L-racing-club-podcast",
+      "prio": "P2",
+      "stat": "Fait",
+      "codedWith": "Claude Code",
+      "model": "Opus 5.5",
+      "difficulty": "Moyen",
+      "captures": [],
+      "updated": "2026-12-11T23:59:00.000Z"
+    },
+    {
+      "n": 10,
+      "created": "2026-12-11T20:17:32.862Z",
+      "title": "Back-office : gérer les miniatures et les liens d'épisodes du site",
+      "desc": "Demandé par Guillaume le 11/12 : dans le back-office, choisir les miniatures incluses dans le site, ajouter celle de la semaine, avec son numéro d'épisode et le lien vers l'épisode, en retirer une. Remplace la liste écrite en dur dans la maquette. Images allégées (WebP), comme décidé au lot Miniatures Racing Club.",
+      "type": "Feature",
+      "dom": "",
+      "lot": "L-racing-club-podcast",
+      "prio": "P2",
+      "stat": "Fait",
+      "codedWith": "Claude Code",
+      "model": "Opus 5.5",
+      "difficulty": "Moyen",
+      "captures": [],
+      "updated": "2026-12-12T00:10:00.000Z"
+    },
+    {
+      "n": 11,
+      "created": "2026-12-11T20:17:33.120Z",
+      "title": "Finitions : retirer les mentions de maquette, limiter les votes abusifs",
+      "desc": "Retirer de la page les mentions de maquette (« résultats factices », « votes factices », « maquette v3 »), limiter les votes abusifs côté stockage (nombre de votes par identifiant et par période), vérifier la page en ligne sur ordinateur et téléphone. Fait le 11/12 : plus aucune mention de maquette dans la page (titre, pied de page, commentaire, toasts « Maquette : ») ; liens réels vers le portfolio et la chaîne YouTube ; « Partager mon podium » fabrique la vraie image (story, post Instagram, post X), la télécharge, la partage depuis le téléphone, ouvre X avec texte et lien, copie le lien ; page racing-club/ qui renvoie à la page du podcast ; images /img servies avec Access-Control-Allow-Origin « * » (programme des votes à redéployer). Corrigé après l'essai de Guillaume le 11/12 : un navigateur qui gardait les images d'avant l'autorisation refusait de fabriquer l'image (elles sont redemandées avec « ?partage ») ; les messages passent au-dessus du flou de la fenêtre ouverte ; sur ordinateur, « Publier sur X » met l'image dans le presse-papiers avant d'ouvrir X (à coller), sur téléphone il passe par le menu de partage. Ajouté le 12/12, choisi par Guillaume : un bandeau « Dernier épisode » sous l'en-tête (miniature au plus grand numéro, titre, « ▶ Regarder »), tout entier en lien vers l'épisode, ou vers les vidéos de la chaîne tant que le back-office n'a pas son lien ; sur téléphone, le bouton devient un ▶ rond. Limites des votes, le 12/12 : les duels étaient déjà limités depuis DS-007 (100 par heure par votant, 300 par heure et 20 nouveaux votants par heure par adresse) ; ajoutés un plafond de 1 000 duels par jour par adresse (quota d'écritures gratuit) et une limite des envois du podium et des prix, 60 par heure par votant et 300 par adresse (table envois_prix, migration 0004, à appliquer en ligne avec les autres). Essais verts : votes 63, back-office 72, accès 11. Adresses locales sorties de ORIGINES, le 12/12 : worker/wrangler.toml ne garde que dartois.studio et www.dartois.studio, les adresses localhost passent par worker/.dev.vars (ignoré par git, lu seulement par « wrangler dev » ; la ligne à y recopier est en commentaire dans wrangler.toml) ; essais verts (63, 72, 11), essai à blanc du déploiement sans adresse locale. Mise en ligne, le 12/12 : migrations 0003 et 0004 appliquées à la base en ligne, programme des votes redéployé (seuls dartois.studio et www.dartois.studio acceptés, un vote venu de localhost refusé en 403), back-office déployé sur racing-club-admin.plaisantguillaume.workers.dev, fermé (503) tant qu'Access n'est pas réglé. Access abandonné le jour même (carte bancaire exigée, voir les décisions) : le back-office se réserve par mot de passe (src/connexion.js, migration 0005 appliquée en ligne, back-office redéployé, toujours fermé en 503 tant que le secret MOT_DE_PASSE n'est pas posé) ; Cloudflare Access retiré du code (src/acces.js, test/acces.mjs). Essais verts : votes 63, back-office 86 (dont 14 sur la connexion), connexion 21 ; connexion essayée dans un navigateur, en local. Le 12/12 : mot de passe posé par Guillaume (back-office en ligne en 200, données sans connexion refusées en 401) ; 36 images importées par Guillaume depuis le back-office (36 réponses 200 sur /img, toutes au format YouTube 1270×720) ; PNG d'origine des maquettes rangés à part, dans maquettes/racing-club/miniatures-png/ (ignorés par git), pour que l'import ne propose que des WebP ; branche envoyée, PR #2 ouverte en brouillon. Reste : clôture du suivi en dernier commit de la PR, intégration de la page, essai sur téléphone, en ligne.",
+      "type": "UI & UX",
+      "dom": "",
+      "lot": "L-racing-club-podcast",
+      "prio": "P2",
+      "stat": "En PR",
+      "captures": [],
+      "updated": "2026-12-12T16:00:00.000Z",
+      "codedWith": ""
     }
   ],
   "categories": [
@@ -85,7 +199,7 @@
       "name": "Miniatures Racing Club",
       "goal": "Une page du site dartois.studio qui met en avant les miniatures YouTube du Racing Club Podcast, fait voter les auditeurs et renvoie vers les épisodes, pour faire du trafic et des vues. Le lot se clôt quand la maquette est validée par Guillaume ; le vrai code sera un lot à part.",
       "order": 1,
-      "status": "Mergé — à déployer",
+      "status": "Déployé",
       "difficulty": "Moyen",
       "branch": "lot/miniatures-racing-club",
       "decisions": [
@@ -148,12 +262,64 @@
       ],
       "reprise": {
         "date": "2026-12-11",
-        "arret": "Lot soldé le 11/12 : les 5 retours de Guillaume sur maquettes/racing-club/duel.html faits, mesurés au navigateur (1024 et 375 px) et validés — image story et partage en trois formats (8e58611, 3b55526), logo Dartois Studio dans l'en-tête (ad76e8c), indications du vote gardées pendant le duel suivant (ebb91a5), actions de fin de journée hiérarchisées (d591571). DS-001 à DS-004 passés à Fait, lot à Mergé — à déployer, dans le commit de clôture de la PR #1.",
-        "reste": "Guillaume intègre la PR #1 (merge), ce qui publie la maquette sur dartois.studio/maquettes/racing-club/, puis marque le lot Déployé. Le vrai code de la page sera un lot à part."
+        "arret": "Lot clos le 11/12 : PR #1 intégrée (58ad555), maquette retenue publiée à dartois.studio/racing-club-podcast/ (racing-club-podcast/index.html, ex duel.html ; images restées dans maquettes/racing-club/), vérifiée en ligne (28 images). Lot marqué Déployé dans suivi.json, sur main.",
+        "reste": "1) Le changement du suivi (statut Déployé, PR merged) est modifié sur main, non rangé : il part avec le premier commit du prochain lot, choix de Guillaume. 2) Le vrai code de la page racing-club-podcast est un lot à part, à ouvrir dans le tracker."
       },
       "pr": 1,
       "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/1",
-      "prState": "open"
+      "prState": "merged",
+      "merged": "2026-12-11",
+      "archived": "2026-12-12T11:35:52.446Z"
+    },
+    {
+      "id": "L-racing-club-podcast",
+      "name": "Racing Club Podcast — vrai code",
+      "goal": "Faire de dartois.studio/racing-club-podcast/ une vraie page, à partir de la maquette retenue (lot Miniatures Racing Club) : votes réels des auditeurs — duels de la journée, podium, prix —, classement du championnat et Racing Awards calculés sur les votes de tous, miniatures et liens d'épisodes réels, plus de « résultats factices ». Le site est statique (GitHub Pages) : où garder les votes de tous les auditeurs est la première décision du lot. Le lot se clôt quand la page en ligne enregistre et affiche les vrais votes.",
+      "order": 2,
+      "status": "En cours",
+      "branch": "lot/racing-club-podcast",
+      "pr": 2,
+      "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/2",
+      "prState": "open",
+      "decisions": [
+        {
+          "date": "2026-12-11",
+          "txt": "Découpage du lot validé par Guillaume : DS-005 à DS-011, une seule PR. Ajouts de Guillaume : un back-office réservé pour voir qui a voté, supprimer spams et doublons (DS-009) et gérer les miniatures du site (DS-010, remplace « mettre les vraies miniatures et liens d'épisodes »)."
+        },
+        {
+          "date": "2026-12-11",
+          "txt": "Pas d'inscription, choisi par Guillaume : un nom est demandé avant de voter (DS-006), sans compte, mot de passe ni e-mail. Le navigateur garde le pseudo et un identifiant tiré au sort ; rien ne prouve qui vote, un autre navigateur ou une fenêtre privée repart de zéro — le back-office (DS-009) nettoie les doublons."
+        },
+        {
+          "date": "2026-12-11",
+          "txt": "Les votes sont gardés sur Cloudflare (Workers + base D1), choisi par Guillaume, qui a déjà un compte Cloudflare (DS-005) : chaque vote passe par un petit programme en ligne qui vérifie et limite (meilleure protection contre le spam sans inscription), pas de mise en pause, 100 000 lignes écrites gratuites par jour, soit environ 800 visites complètes (mesuré le 11/12 sur la base d'essai : un duel écrit 5 lignes, index compris, une visite complète environ 125 ; l'estimation de départ, 4 000 visites, oubliait les index) ; au-delà, l'offre payante de Cloudflare. Accès réservé au back-office par code reçu par e-mail (Cloudflare Access). Écartés : Supabase (mis en pause après 7 jours sans activité, gênant pour un vote ponctuel), Firebase (20 000 enregistrements par jour, trop juste le jour d'un épisode)."
+        },
+        {
+          "date": "2026-12-11",
+          "txt": "Le back-office est un programme à part du programme des votes (racing-club-admin, même base D1, DS-009) : Cloudflare Access se pose alors devant toute son adresse workers.dev, sans jamais toucher la page publique ni /api/etat. Le programme vérifie en plus lui-même le jeton signé par Access et refuse tout tant qu'Access n'est pas réglé (ACCESS_EQUIPE, ACCESS_AUD dans wrangler.admin.toml). Choix technique de Claude, dans le cadre de la décision « code reçu par e-mail (Cloudflare Access) »."
+        },
+        {
+          "date": "2026-12-11",
+          "txt": "Les images des miniatures sont rangées dans la base des votes (D1), choisi par Guillaume (DS-010) : le back-office les y envoie, le programme des votes les sert à la page (adresse /img/…, gardée par le navigateur). Rien de nouveau à ouvrir chez Cloudflare ; chaque image affichée compte dans les 100 000 demandes gratuites par jour du programme (environ 2 500 visites, au-dessus des ~800 permises par les votes). Les 36 images actuelles y sont copiées une fois, par l'import groupé du back-office (une instruction SQL est limitée à 100 Ko, trop peu pour une image). Écartés : Cloudflare R2 (activation avec moyen de paiement), envoi au dépôt GitHub (clé d'écriture sur tout le site confiée au back-office), images à la main (Guillaume ne peut pas ajouter seul)."
+        },
+        {
+          "date": "2026-12-11",
+          "txt": "Finitions de la page, choisies par Guillaume (DS-011) : les boutons « Télécharger l'image » et « Partager depuis mon téléphone » fabriquent la vraie image dans ce lot, plutôt que d'être cachés ; l'adresse courte dartois.studio/racing-club reste imprimée sur les images, une petite page racing-club/ renvoie à racing-club-podcast/ ; « S'abonner » ouvre https://www.youtube.com/@LeRacingClubPodcast avec la fenêtre d'abonnement. L'image est redessinée dans un canvas sans bibliothèque (choix technique de Claude) : un effet ajouté au CSS de l'aperçu est à ajouter aussi à la fonction dessiner()."
+        },
+        {
+          "date": "2026-12-12",
+          "txt": "Pas d'image automatique dans le post X depuis un ordinateur, choisi par Guillaume (DS-011) : l'adresse par podium avec aperçu de lien (image gardée en D1, garde-fous anti-spam) est jugée trop complexe ; le presse-papiers reste. Le but est d'amener du monde vers les épisodes : un bandeau « Dernier épisode » en haut de la page, seule idée retenue parmi celles proposées (bouton sous chaque miniature, dernier épisode dans le premier duel, phrase après le vote, images de classement à poster, tournoi, cérémonie des Awards…)."
+        },
+        {
+          "date": "2026-12-12",
+          "txt": "Le back-office est réservé par un mot de passe, et non plus par Cloudflare Access, choisi par Guillaume (DS-009, remplace « code reçu par e-mail (Cloudflare Access) ») : Zero Trust demande une carte bancaire ou PayPal même dans son offre gratuite à 0 $/mois, comme R2 déjà écarté pour cette raison. Le mot de passe est le secret MOT_DE_PASSE du programme racing-club-admin (16 caractères au moins, sinon tout est refusé), posé par Guillaume seul dans le tableau de bord, jamais écrit dans le dépôt ni confié à Claude ; une connexion tient 30 jours (cookie signé avec le mot de passe : le changer déconnecte tout le monde) ; 10 essais ratés par heure et par adresse, au-delà même le bon mot de passe attend une heure (table essais_connexion, migration 0005). Limite acceptée : moins solide qu'un code reçu par e-mail, quiconque a le mot de passe entre."
+        }
+      ],
+      "reprise": {
+        "date": "2026-12-12",
+        "arret": "DS-011 et DS-009, rangé (b7e843f, 9304947, aeea6ea), rien d'envoyé. ORIGINES en ligne sans localhost (adresses locales dans worker/.dev.vars). En ligne : migrations 0003 à 0005 appliquées, votes redéployés, back-office racing-club-admin déployé avec connexion par mot de passe (src/connexion.js), fermé en 503 tant que le secret MOT_DE_PASSE n'est pas posé ; Guillaume était en train de le poser dans le tableau de bord. Essais verts : votes 63, admin 86, connexion 21.",
+        "reste": "1) curl https://racing-club-admin.plaisantguillaume.workers.dev/ : 200 = mot de passe posé, 503 = guider Guillaume (étape 3 de worker/wrangler.admin.toml), sans jamais demander le mot de passe. 2) Guillaume importe les 36 images depuis l'ordinateur (onglet Miniatures, « Importer des images… ») ; vérifier qu'elles arrivent dans /api/etat. 3) Envoyer la branche et proposer la PR du lot. 4) Après intégration, essai sur téléphone, en ligne. 5) dartois.studio/api/… seulement si le site passe par le relais Cloudflare."
+      }
     }
   ],
   "defaults": {
@@ -185,5 +351,6 @@
       "Abandonné": "hors"
     },
     "extensions": []
-  }
+  },
+  "savedAt": "2026-12-12T11:35:52.849Z"
 }
