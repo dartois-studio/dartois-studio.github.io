@@ -69,8 +69,9 @@ nav.links a:hover{color:var(--cream);background:var(--ink3)}
 .dr-go{flex:none;padding:12px 20px;border-radius:999px;background:var(--gold);color:var(--ink);font-weight:800;font-size:15px;
   box-shadow:0 4px 0 var(--gold-d);white-space:nowrap}
 /* téléphone : le bouton devient un ▶ rond, pour laisser la place au titre */
-@media (max-width:600px){.dernier{gap:12px;padding:8px}.dernier img{width:96px}
-  .dr-go{display:grid;place-items:center;width:42px;height:42px;padding:0;font-size:16px}.dr-go span{display:none}
+/* (retour de Guillaume du 12/12 : bandeau aminci, pour que le duel tienne dans l'écran sous lui) */
+@media (max-width:600px){.dernier{gap:10px;padding:6px;margin-top:10px;border-radius:12px}.dernier img{width:72px;border-radius:7px}
+  .dr-go{display:grid;place-items:center;width:36px;height:36px;padding:0;font-size:14px;box-shadow:0 3px 0 var(--gold-d)}.dr-go span{display:none}
   .dr-txt small{font-size:11px;letter-spacing:0}.dr-txt strong{font-size:14px}}
 /* ---------- Boutons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;border-radius:999px;font-weight:800;font-size:16px;transition:transform .15s,opacity .2s;text-decoration:none}
@@ -141,7 +142,11 @@ nav.links a:hover{color:var(--cream);background:var(--ink3)}
   .dots i{width:8px;height:8px}
   .stop{flex-basis:100%;text-align:left}
   .moi{margin-left:auto}
-  .arena{grid-template-columns:1fr;gap:8px;margin-top:14px}
+  #jouer{padding-top:14px}
+  .arena{grid-template-columns:1fr;gap:8px;margin-top:12px}
+  /* Retour de Guillaume du 12/12 (téléphone) : la seconde miniature sortait de l'écran. Leur largeur suit la
+     hauteur qui reste sous le haut du duel (--hors-duel, mesuré par ajusterDuel), sans descendre sous 62 %. */
+  .pic{align-self:center;width:max(62%,min(100%,calc((100svh - var(--hors-duel,0px)) / 2 * 16 / 9)))}
   .vs{flex-direction:row;justify-content:center}
   .nul{flex-direction:row;max-width:none;padding:8px 14px}
   .nul kbd{display:none}
@@ -322,6 +327,8 @@ dialog::backdrop{background:rgba(8,6,6,.85);backdrop-filter:blur(6px)}
 .pk img{width:100%;aspect-ratio:16/9;object-fit:cover}
 .pk span{position:absolute;left:4px;bottom:4px;font:700 11px var(--mono);background:rgba(16,16,16,.8);padding:2px 6px;border-radius:5px}
 .pk-acts{display:flex;gap:10px;flex-wrap:wrap}
+/* téléphone : toujours deux colonnes, la liste entière étant montrée d'office (retour du 12/12) */
+@media (max-width:600px){.picker{padding:18px}.pk-grid{grid-template-columns:repeat(2,1fr);gap:8px}.pk{border-width:2px}}
 
 /* Le pseudo, demandé au premier vote (DS-006) */
 #nomDlg{max-width:min(520px,94vw)}
@@ -567,10 +574,11 @@ dialog::backdrop{background:rgba(8,6,6,.85);backdrop-filter:blur(6px)}
   <button class="close" onclick="pickDlg.close()" aria-label="Fermer">×</button>
   <h3 id="pkTitle"></h3>
   <p id="pkSub"></p>
-  <h4 class="sub-h">Dans tes duels</h4>
+  <!-- Retour de Guillaume du 12/12 : tout est montré d'office, ses choix des duels en premier -->
+  <h4 class="sub-h" id="pkMineH">Tes choix dans les duels</h4>
   <div class="pk-grid" id="pkMine"></div>
-  <button class="more" id="pkMoreBtn"></button>
-  <div class="pk-grid" id="pkOthers" hidden></div>
+  <h4 class="sub-h" id="pkOthersH">Les autres miniatures</h4>
+  <div class="pk-grid" id="pkOthers"></div>
   <div class="pk-acts"><button class="btn line" id="pkClear">Ne pas donner ce prix</button></div>
 </div></dialog>
 
@@ -713,6 +721,9 @@ const met = new Set(lireGarde(CLE_DUELS, []));   // duels déjà joués (jamais 
 const garderDuels = () => garder(CLE_DUELS, [...met]);
 Object.assign(myPrizes, lireGarde(CLE_PRIX, {}));
 const mine = new Set();           // miniatures vues dans ses duels
+// miniatures qu'il a choisies dans un duel, gardées d'une visite à l'autre : en tête de la liste d'un prix
+const CLE_CHOISIES = 'racing-club-choisies';
+const choisies = new Set(lireGarde(CLE_CHOISIES, []));
 let arrival = new Map();          // classement à son arrivée, pour ▲▼ (posé par demarrer)
 let batch = [], batchSeen = new Set(), batchStart = arrival, total = 0;
 let pair = null, locked = false, nextTimer = 0;
@@ -743,6 +754,15 @@ function drawPair(){
 
 /* ---------- 1a. Le duel ---------- */
 const sides = [$('#sideL'), $('#sideR')];
+/* Téléphone : ce qui n'est pas miniature sur la hauteur de l'écran (tout ce qui précède le duel, le bouton
+   « Impossible de choisir », les écarts) ; le CSS en déduit la largeur des deux miniatures. Mesuré depuis le
+   haut de la page, pas de l'écran : le défilement et la barre d'adresse qui se replie n'y changent rien. */
+function ajusterDuel(){
+  const haut = $('#arena').getBoundingClientRect().top + scrollY;
+  document.documentElement.style.setProperty('--hors-duel', Math.round(haut + $('.vs').offsetHeight + 2 * 8 + 10) + 'px');
+}
+addEventListener('resize', ajusterDuel);
+document.fonts?.ready.then(ajusterDuel);   // le titre change de hauteur quand sa police arrive
 function showDuel(){
   clearTimeout(nextTimer);
   pair = drawPair();
@@ -763,6 +783,7 @@ function showDuel(){
   $('#duelOf').textContent = BATCH;
   $('#stop').hidden = !batch.length;
   $('#dots').innerHTML = Array.from({length:BATCH}, (_,i) => `<i class="${i < batch.length ? 'done' : i === batch.length ? 'cur' : ''}"></i>`).join('');
+  ajusterDuel();
 }
 
 function vote(w){                    // 0 = gauche, 1 = droite, -1 = impossible de choisir
@@ -780,7 +801,7 @@ function vote(w){                    // 0 = gauche, 1 = droite, -1 = impossible 
   }
   L.J++; R.J++;
   if (w < 0){ L.N++; R.N++; }
-  else { W.V++; pair[1 - w].D++; if (exploit) W.X++; }
+  else { W.V++; pair[1 - w].D++; if (exploit) W.X++; choisies.add(W.id); garder(CLE_CHOISIES, [...choisies]); }
   met.add(key(L,R)); garderDuels(); batchSeen.add(L.id); batchSeen.add(R.id); mine.add(L.id); mine.add(R.id);
   const b = { L, R, w, exploit };
   batch.push(b); total++;
@@ -951,16 +972,15 @@ $('#stPrix').addEventListener('click', ev => {
     : ' Une miniature de ton podium peut aussi gagner ce prix.');
   const tile = e => `<button class="pk ${myPrizes[picking.id] === e.id ? 'sel' : ''}" data-e="${e.id}"><img src="${img(e.yt)}" alt="${e.t}"><span>${e.short}</span></button>`;
   const order = [...EP].sort((a,b) => b.n - a.n);
-  const others = order.filter(e => !mine.has(e.id));
-  $('#pkMine').innerHTML = order.filter(e => mine.has(e.id)).map(tile).join('');
+  const miennes = order.filter(e => choisies.has(e.id)), others = order.filter(e => !choisies.has(e.id));
+  $('#pkMine').innerHTML = miennes.map(tile).join('');
   $('#pkOthers').innerHTML = others.map(tile).join('');
-  $('#pkOthers').hidden = true;
-  $('#pkMoreBtn').hidden = !others.length;
-  $('#pkMoreBtn').textContent = `Voir les ${others.length} autres miniatures ↓`;
+  $('#pkMineH').hidden = $('#pkMine').hidden = !miennes.length;
+  // sans choix de duel, une seule liste : pas besoin de la dire « autre »
+  $('#pkOthersH').textContent = miennes.length ? 'Les autres miniatures' : 'Toutes les miniatures';
   $('#pkClear').hidden = !myPrizes[picking.id];
   pickDlg.showModal();
 });
-$('#pkMoreBtn').addEventListener('click', () => { $('#pkOthers').hidden = false; $('#pkMoreBtn').hidden = true; });
 pickDlg.addEventListener('click', ev => {
   if (ev.target === pickDlg){ pickDlg.close(); return; }
   const t = ev.target.closest('[data-e]'); if (!t) return;
