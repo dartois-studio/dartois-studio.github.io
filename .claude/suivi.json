@@ -1,5 +1,5 @@
 {
-  "nextId": 13,
+  "nextId": 14,
   "entries": [
     {
       "n": 1,
@@ -83,7 +83,8 @@
       "model": "Opus 5.5",
       "difficulty": "Moyen",
       "captures": [],
-      "updated": "2026-12-11T22:15:00.000Z"
+      "updated": "2026-12-12T20:00:22.521Z",
+      "builtSw": "2026-12-12T20:00:22.521Z"
     },
     {
       "n": 6,
@@ -99,7 +100,8 @@
       "model": "Opus 5.5",
       "difficulty": "Facile",
       "captures": [],
-      "updated": "2026-12-11T22:45:00.000Z"
+      "updated": "2026-12-12T20:00:22.521Z",
+      "builtSw": "2026-12-12T20:00:22.521Z"
     },
     {
       "n": 7,
@@ -115,7 +117,8 @@
       "model": "Opus 5.5",
       "difficulty": "Moyen",
       "captures": [],
-      "updated": "2026-12-11T23:15:00.000Z"
+      "updated": "2026-12-12T20:00:22.521Z",
+      "builtSw": "2026-12-12T20:00:22.521Z"
     },
     {
       "n": 8,
@@ -131,7 +134,8 @@
       "model": "Opus 5.5",
       "difficulty": "Moyen",
       "captures": [],
-      "updated": "2026-12-11T23:55:00.000Z"
+      "updated": "2026-12-12T20:00:22.521Z",
+      "builtSw": "2026-12-12T20:00:22.521Z"
     },
     {
       "n": 9,
@@ -147,7 +151,8 @@
       "model": "Opus 5.5",
       "difficulty": "Moyen",
       "captures": [],
-      "updated": "2026-12-11T23:59:00.000Z"
+      "updated": "2026-12-12T20:00:22.521Z",
+      "builtSw": "2026-12-12T20:00:22.521Z"
     },
     {
       "n": 10,
@@ -163,7 +168,8 @@
       "model": "Opus 5.5",
       "difficulty": "Moyen",
       "captures": [],
-      "updated": "2026-12-12T00:10:00.000Z"
+      "updated": "2026-12-12T20:00:22.521Z",
+      "builtSw": "2026-12-12T20:00:22.521Z"
     },
     {
       "n": 11,
@@ -176,10 +182,11 @@
       "prio": "P2",
       "stat": "Fait",
       "captures": [],
-      "updated": "2026-12-12T20:45:00.000Z",
+      "updated": "2026-12-12T20:00:22.521Z",
       "codedWith": "Claude Code",
       "model": "Opus 5.5",
-      "difficulty": "Difficile"
+      "difficulty": "Difficile",
+      "builtSw": "2026-12-12T20:00:22.521Z"
     },
     {
       "n": 12,
@@ -192,10 +199,24 @@
       "prio": "P2",
       "stat": "Fait",
       "captures": [],
-      "updated": "2026-12-12T20:45:00.000Z",
+      "updated": "2026-12-12T20:00:22.521Z",
       "codedWith": "Claude Code",
       "model": "Opus 5.5",
-      "difficulty": "Moyen"
+      "difficulty": "Moyen",
+      "builtSw": "2026-12-12T20:00:22.521Z"
+    },
+    {
+      "n": 13,
+      "created": "2026-12-12T20:08:51.708Z",
+      "title": "Page de vote sur téléphone : duel entier à l'écran, liste d'un prix dépliée, choix des duels en tête",
+      "desc": "Relevé par Guillaume le 12/12/2026 sur son téléphone, page en ligne. (1) Duel : la seconde miniature sortait de l'écran — le bandeau « Dernier épisode » l'avait poussée. (2) Fenêtre d'un prix : le bouton « Voir les 32 autres miniatures » fait perdre du temps, tout montrer d'office. (3) Mettre en premier les miniatures choisies dans un duel. Fait : largeur des miniatures du duel calculée sur la hauteur d'écran restante, bandeau aminci, liste entière en deux colonnes, choix des duels en tête (gardés d'une visite à l'autre). Essayé en 360 × 603 sur la base locale.",
+      "type": "Bug",
+      "dom": "",
+      "lot": "L-racing-club-mobile",
+      "prio": "P2",
+      "stat": "En cours",
+      "captures": [],
+      "updated": "2026-12-12T20:08:51.708Z"
     }
   ],
   "categories": [
@@ -294,7 +315,7 @@
       "name": "Racing Club Podcast — vrai code",
       "goal": "Faire de dartois.studio/racing-club-podcast/ une vraie page, à partir de la maquette retenue (lot Miniatures Racing Club) : votes réels des auditeurs — duels de la journée, podium, prix —, classement du championnat et Racing Awards calculés sur les votes de tous, miniatures et liens d'épisodes réels, plus de « résultats factices ». Le site est statique (GitHub Pages) : où garder les votes de tous les auditeurs est la première décision du lot. Le lot se clôt quand la page en ligne enregistre et affiche les vrais votes.",
       "order": 2,
-      "status": "Mergé — à déployer",
+      "status": "Déployé",
       "difficulty": "Difficile",
       "branch": "lot/racing-club-podcast",
       "pr": 2,
@@ -343,7 +364,27 @@
         "arret": "Lot soldé dans la PR #2, feu vert de Guillaume : DS-005 à DS-012 à Fait, lot à Mergé — à déployer. Les 36 miniatures en ligne ont leur lien YouTube (écrits et relus, 36 sur 36). Back-office en ligne : https://racing-club-admin.plaisantguillaume.workers.dev/.",
         "reste": "1) Guillaume intègre la PR #2 : la page racing-club-podcast/ passe en ligne sur dartois.studio (GitHub Pages). 2) Essai de la page sur téléphone, en ligne : vote, podium, partage, bandeau « Dernier épisode » (doit ouvrir la vidéo de l'épisode 41). 3) Guillaume marque le lot Déployé.",
         "tente": "Lire la liste de la chaîne par youtubei/v1/browse depuis Claude : refusé par le mode auto, même après l'accord de Guillaume ; il l'a lancée lui-même dans son terminal."
-      }
+      },
+      "builtSw": "2026-12-12T20:00:22.521Z"
+    },
+    {
+      "id": "L-racing-club-mobile",
+      "name": "Racing Club Podcast — retouches téléphone",
+      "goal": "Corriger ce que Guillaume a relevé le 12/12/2026 en essayant la page en ligne sur son téléphone : les deux miniatures du duel visibles sans faire défiler, et la liste d'un prix montrée entière, ses choix des duels en tête. Le lot se clôt quand la page en ligne le fait sur téléphone.",
+      "order": 3,
+      "status": "En cours",
+      "difficulty": "Facile",
+      "branch": "lot/racing-club-mobile",
+      "decisions": [
+        {
+          "date": "2026-12-12",
+          "txt": "Téléphone : la largeur des deux miniatures du duel suit la hauteur d'écran qui reste sous le haut du duel (jamais moins de 62 % de la largeur), et le bandeau « Dernier épisode » est aminci. Rien ne change sur ordinateur."
+        },
+        {
+          "date": "2026-12-12",
+          "txt": "Fenêtre d'un prix : plus de bouton « Voir les autres », toutes les miniatures montrées d'office, deux colonnes sur téléphone. En tête, celles que l'auditeur a choisies dans un duel (un match nul ne compte pas), gardées par le navigateur d'une visite à l'autre (clé racing-club-choisies)."
+        }
+      ]
     }
   ],
   "defaults": {
@@ -376,5 +417,5 @@
     },
     "extensions": []
   },
-  "savedAt": "2026-12-12T11:35:52.849Z"
+  "savedAt": "2026-12-12T20:00:22.929Z"
 }
