@@ -637,6 +637,14 @@
         {
           "date": "2026-12-13",
           "txt": "En-tête sur PC, tranché par Guillaume sur la maquette : variante B, logo, frise, Rétro · Duels · Classement et S'abonner sur une seule ligne. Mesuré : elle tient dès 1280 px de large ; en dessous (1024 px), la frise repasse sous le menu, sans libellé coupé. Sur téléphone, la frise est toujours sous le menu ; en 360 px, l'en-tête tient sur une ligne grâce à des marges réduites."
+        },
+        {
+          "date": "2026-12-13",
+          "txt": "Maquette validée par Guillaume (« on regroupe ») : les pictos de la frise sur téléphone (● ★ ✉ ▶) et, avant la révélation, un « ? » avec « Mettre mes cœurs → » en tête de l'onglet Classement."
+        },
+        {
+          "date": "2026-12-13",
+          "txt": "Réalisation (choix de Claude) : la rétro devient racing-club/index.html ; la page des duels y vit dans une racine fantôme (<template shadowrootmode>), pour que ses styles et ses identifiants ne se mêlent pas à ceux de la rétro, et le script de la rétro la pilote par RC_DUELS (onglet montré, affiche élue). racing-club-podcast/ et racing-club/2026/ deviennent des renvois (#jouer et l'adresse nue → #duels, #classement, #awards ; la rétro → #2026), ?api= gardé. L'écran d'arrivée est le réglage site_arrivee de la table reglages (pas de migration), dit par GET /api/retro et basculé au back-office (POST /api/site/arrivee, onglet Rétro 2026)."
         }
       ],
       "reprise": {

@@ -4,7 +4,7 @@
 // (src/admin.js).
 
 // Les 47 affiches de la rétro : les 41 épisodes et les 6 débriefs de Ligue des champions. Mêmes identifiants
-// que la page (racing-club/2026/index.html) : un cœur ne se pose que sur l'une d'elles.
+// que la page (racing-club/index.html, onglet Rétro depuis DS-016) : un cœur ne se pose que sur l'une d'elles.
 export const AFFICHES = [
   ...Array.from({ length: 41 }, (_, i) => 'ep' + String(i + 1).padStart(2, '0')),
   ...Array.from({ length: 6 }, (_, i) => 'ldc' + (i + 1)),
@@ -17,6 +17,13 @@ export const nomAffiche = id => id.startsWith('ldc') ? `Ligue des champions · J
 // même adresse montre l'affiche n° 1.
 export const lireRevelation = db => db.prepare("SELECT valeur FROM reglages WHERE cle = 'retro_revelation'");
 export const estRevelee = ligne => !!ligne && ligne.valeur === 'oui';
+
+// L'écran d'arrivée du site dartois.studio/racing-club/ (lot L-racing-club-site-unique, DS-016, décision du 13/12/2026) :
+// la rétro tant que dure le vote et quelques semaines après la révélation, puis les duels. Guillaume bascule par un
+// bouton du back-office ; sans réglage, la rétro.
+export const ARRIVEES = ['retro', 'duels'];
+export const lireArrivee = db => db.prepare("SELECT valeur FROM reglages WHERE cle = 'site_arrivee'");
+export const arrivee = ligne => ligne && ARRIVEES.includes(ligne.valeur) ? ligne.valeur : 'retro';
 
 // Le total d'une affiche, recompté à partir des cœurs gardés (index retro_coeurs_affiche) : juste même si deux
 // demandes du même votant se croisent.

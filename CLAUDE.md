@@ -26,13 +26,18 @@
   intégré de Claude : la demande part et reste en attente, sans erreur (relevé le 13/12/2026). Vérifier que le clic
   la déclenche, puis faire essayer Guillaume dans Chrome ou Edge.
 
-## Essayer `racing-club-podcast/` sans écrire de vote en ligne
+## Essayer le site `racing-club/` sans écrire de vote en ligne
+
+- Depuis DS-016 (13/12/2026), un seul site à `racing-club/` : la rétro, les duels et le classement sont des onglets
+  de la même page (`#2026`, `#janvier`… `#la-suite`, `#duels`, `#classement`, `#awards`). La page des duels y vit
+  dans une racine fantôme : dans la console, `document.getElementById('duels').shadowRoot` pour la lire.
+  `racing-club-podcast/` et `racing-club/2026/` ne sont plus que des renvois.
 
 - La page parle au programme des votes en ligne (base D1 réelle) : un clic de vote y écrit vraiment.
   Pour essayer, lancer le programme sur l'ordinateur (`worker/` : `npm run base:locale`, puis
   `npm run dev`, port 8787), servir le dépôt sur `http://localhost:8080` (adresse autorisée par
   `ORIGINES` de `worker/.dev.vars` seulement, pas en ligne — sur un nouvel ordinateur, recopier la
-  ligne donnée en commentaire dans `worker/wrangler.toml`), puis ouvrir `racing-club-podcast/?api=http://127.0.0.1:8787` — le paramètre `api`
+  ligne donnée en commentaire dans `worker/wrangler.toml`), puis ouvrir `racing-club/?api=http://127.0.0.1:8787` — le paramètre `api`
   n'est lu que sur localhost.
 - Le navigateur garde votant, duels joués et podium (`localStorage`, clés `racing-club-*`) : les
   effacer pour rejouer en nouveau votant.
@@ -45,8 +50,9 @@
   `cli.js dev`) et l'enfant `workerd.exe` gardent le port (8787, 8788). Relevé le 12/12/2026 : arrêter
   le `node.exe` parent par son numéro, puis vérifier le port, avant de relancer ou d'appliquer une
   migration locale.
-- La rétro 2026 (`racing-club/2026/`, DS-015) parle au même programme : même essai, adresse
-  `http://localhost:8080/racing-club/2026/?api=http://127.0.0.1:8787`. Ses cœurs se lisent et se révèlent dans
+- La rétro 2026 (onglet Rétro, DS-015) parle au même programme : même essai, adresse
+  `http://localhost:8080/racing-club/?api=http://127.0.0.1:8787#2026`. L'écran d'arrivée de l'adresse nue se
+  bascule dans le même onglet du back-office (DS-016). Ses cœurs se lisent et se révèlent dans
   le back-office local, onglet « Rétro 2026 ». Vérification : `npm run retro:essai`. Ce navigateur garde ses cœurs
   (`racing-club-retro-coeurs`) et son votant (`racing-club-retro-votant`).
 - Sans `?api=`, une page servie sur `http://localhost:8080` parle au programme des votes en ligne, qui la

@@ -6,6 +6,10 @@
 #  1. npx wrangler d1 migrations apply racing-club-votes --remote   (migration 0006 : tables des cœurs, réglages)
 #  2. npx wrangler deploy                                           (ce programme)
 #  3. npx wrangler deploy -c wrangler.admin.toml                     (le back-office : onglet Rétro 2026)
+#
+# Site regroupé (lot L-racing-club-site-unique, DS-016 : /api/retro dit l'écran d'arrivée, le back-office le bascule).
+# Pas de migration (réglage site_arrivee dans la table reglages). Mise en ligne : étapes 2 et 3 ci-dessus. L'ordre
+# avec l'intégration de la page importe peu : sans le champ arrivee, la page s'ouvre sur la rétro.
 name = "racing-club-votes"
 main = "src/index.js"
 compatibility_date = "2026-12-01"

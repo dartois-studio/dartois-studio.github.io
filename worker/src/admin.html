@@ -120,6 +120,7 @@ td .boutons button{padding:4px 9px;font-size:13px}
 <main id="vRetro" hidden>
   <div class="resume" id="rResume"></div>
   <div class="bloc" id="rEtat"></div>
+  <div class="bloc" id="rArrivee"></div>
   <table>
     <thead><tr><th class="n">Rang</th><th>Affiche</th><th class="n">Cœurs</th></tr></thead>
     <tbody id="rListe"><tr><td colspan="3" class="vide">Chargement…</td></tr></tbody>
@@ -385,12 +386,16 @@ async function chargerRetro(){
   try {
     const r = await api('/api/retro');
     $('#rResume').innerHTML = `<div><b>${r.coeurs}</b><span>cœurs posés</span></div><div><b>${r.votants}</b><span>votants</span></div>
-      <div><b>${r.revelation ? 'Révélé' : 'Vote ouvert'}</b><span>dartois.studio/racing-club/2026</span></div>`;
+      <div><b>${r.revelation ? 'Révélé' : 'Vote ouvert'}</b><span>dartois.studio/racing-club</span></div>`;
     $('#rEtat').innerHTML = r.revelation
       ? `<h2>Le résultat est révélé</h2><p>Le vote est clos : la page montre l'affiche n° 1 et le coup de cœur de chaque mois, et refuse les nouveaux cœurs.</p>
          <button type="button" data-reveler="non">Revenir au vote</button>`
       : `<h2>Le vote est ouvert</h2><p>Le public pose ses cœurs ; il ne voit pas les totaux. Le jour de l'émission, un clic : la page montre le résultat à tous.</p>
          <button type="button" class="danger" data-reveler="oui">Révéler le résultat</button>`;
+    // L'écran d'arrivée du site (DS-016) : ce qu'ouvre l'adresse nue dartois.studio/racing-club.
+    const autre = r.arrivee === 'duels' ? 'retro' : 'duels', nom = a => a === 'duels' ? 'les duels' : 'la rétro';
+    $('#rArrivee').innerHTML = `<h2>Le site s'ouvre sur ${nom(r.arrivee)}</h2><p>C'est ce qu'affiche dartois.studio/racing-club quand on y arrive sans autre précision. La rétro tant que dure le vote et quelques semaines après la révélation, puis les duels. Les liens qui nomment un onglet (#duels, #classement, #2026…) l'ouvrent toujours.</p>
+       <button type="button" data-arrivee="${autre}">Ouvrir le site sur ${nom(autre)}</button>`;
     let rang = 0, avant = null;
     $('#rListe').innerHTML = r.affiches.map((a, i) => {
       if (a.n !== avant) { rang = i + 1; avant = a.n; }
@@ -408,6 +413,15 @@ $('#rEtat').addEventListener('click', async ev => {
   try {
     await api('/api/retro/revelation', { revelation: oui });
     message(oui ? 'Résultat révélé : la page le montre dès qu\'on la recharge.' : 'Vote rouvert : la page cache de nouveau le résultat.');
+    chargerRetro();
+  } catch (e) { message('Rien n\'a changé : ' + e.message, true); }
+});
+
+$('#rArrivee').addEventListener('click', async ev => {
+  const b = ev.target.closest('[data-arrivee]'); if (!b) return;
+  try {
+    await api('/api/site/arrivee', { arrivee: b.dataset.arrivee });
+    message(b.dataset.arrivee === 'duels' ? 'Le site s\'ouvre maintenant sur les duels.' : 'Le site s\'ouvre maintenant sur la rétro.');
     chargerRetro();
   } catch (e) { message('Rien n\'a changé : ' + e.message, true); }
 });

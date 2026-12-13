@@ -48,6 +48,12 @@ await viderRetro();
 const r0 = await api('/api/retro');
 verifier('GET /api/retro répond', r0.status === 200, r0.status);
 verifier('vote ouvert, totaux cachés', r0.data.revelation === false && !('coeurs' in r0.data), r0.data);
+// DS-016 : la même réponse dit l'écran d'arrivée du site, la rétro sans réglage.
+await sql("DELETE FROM reglages WHERE cle = 'site_arrivee'");
+verifier('écran d\'arrivée sans réglage : la rétro', (await api('/api/retro')).data.arrivee === 'retro');
+await sql("INSERT INTO reglages (cle, valeur) VALUES ('site_arrivee', 'duels')");
+verifier('écran d\'arrivée réglé : les duels', (await api('/api/retro')).data.arrivee === 'duels');
+await sql("DELETE FROM reglages WHERE cle = 'site_arrivee'");
 
 const a = randomUUID(), b = randomUUID();
 let r = await coeur(a, 'ep33');
