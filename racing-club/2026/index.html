@@ -56,8 +56,9 @@ header{position:fixed;inset:0 0 auto;z-index:10;padding:10px 16px 8px;background
 /* bottom : au-dessus de la phrase du bas, même quand elle passe sur deux lignes (téléphone 375 × 812 : elle était
    recouverte de 22 px avec 120px) */
 .marq{position:absolute;left:-20px;right:-20px;bottom:152px;overflow:hidden;transform:rotate(-4deg);display:grid;gap:10px}
-.marq div{display:flex;gap:10px;width:max-content;animation:mq 40s linear infinite}
-.marq div+div{animation-direction:reverse;animation-duration:48s}
+/* vitesse : retour de Guillaume du 13/12/2026, « les images défilent un peu trop vite » (40 s et 48 s avant) */
+.marq div{display:flex;gap:10px;width:max-content;animation:mq 100s linear infinite}
+.marq div+div{animation-direction:reverse;animation-duration:120s}
 .marq img{height:84px;aspect-ratio:16/9;border-radius:8px;object-fit:cover}
 @keyframes mq{to{transform:translateX(-50%)}}
 .hint{margin-top:auto;font-weight:800;font-size:18px;display:flex;gap:10px;align-items:center;color:var(--gold)}
@@ -224,12 +225,13 @@ html:has(.pc){height:auto;scrollbar-width:none}
 .pc .in{max-width:1240px}
 /* ouverture */
 .pc [data-k=o] .in{max-width:none;margin:0;justify-content:flex-start}
-.pc .o1{font-size:min(36vh,30vw);line-height:.82;display:flex}
+/* « 2026 » un peu moins haut (36vh avant) : de la place pour le bandeau sous la phrase « Fais défiler » (13/12/2026) */
+.pc .o1{font-size:min(30vh,26vw);line-height:.82;display:flex}
 .pc .o1 span{display:inline-block;transform:translateY(40%);opacity:0}
 .pc .on .o1 span{animation:up .7s cubic-bezier(.2,.9,.3,1.3) forwards}
 .pc .on .o1 span:nth-child(2){animation-delay:.08s}.pc .on .o1 span:nth-child(3){animation-delay:.16s}.pc .on .o1 span:nth-child(4){animation-delay:.24s}
 .pc .o1 span:hover{color:var(--cream);transform:rotate(-6deg) scale(1.06);transition:transform .2s,color .2s}
-.pc .o2{font-size:min(6.4vh,46px);margin-top:18px}
+.pc .o2{font-size:min(5.6vh,46px);margin-top:18px}
 .pc .hint{margin-top:22px;font-size:19px}
 .pc .hint i{display:none}
 .souris{width:24px;height:36px;border:3px solid currentColor;border-radius:14px;position:relative;flex:none}
@@ -237,7 +239,9 @@ html:has(.pc){height:auto;scrollbar-width:none}
 @keyframes molette{60%{transform:translateY(9px);opacity:0}}
 .pc .souris{display:block}
 .pc .marq{left:-4vw;right:-4vw;bottom:72px;transform:rotate(-3deg);gap:14px}
-.pc .marq img{height:min(15vh,150px);border-radius:10px}
+/* --mh : la hauteur des affiches du bandeau, réglée par ouverturePC() pour que la phrase du dessus reste visible */
+.pc .marq img{height:var(--mh,min(15vh,150px));border-radius:10px}
+.pc .marq div{animation-duration:160s}.pc .marq div+div{animation-duration:190s}
 /* un mois : son nom à la verticale, puis ses affiches sur deux rangs */
 .pc [data-k=m]{width:auto;padding-left:3vw;padding-right:7vw}
 .mo{flex:1;min-height:0;display:flex;align-items:stretch;gap:3vw}
@@ -666,7 +670,20 @@ deck.addEventListener('scroll', () => { clearTimeout(settle); settle = setTimeou
 let OFF = [], CARTES = [], PX = 0, boucle = 0;
 const doux = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 const maxX = () => Math.max(0, deck.scrollWidth - innerWidth);
+// Ouverture sur PC (retour de Guillaume du 13/12/2026 : « selon la taille de l'écran on ne voit pas la phrase ») : le
+// bandeau d'affiches, penché et collé au bas de l'écran, prend la hauteur qui reste sous la phrase « Fais défiler »,
+// sans dépasser 150 px par affiche.
+function ouverturePC(){
+  const s = S[0], h = s && s.querySelector('.hint'), m = s && s.querySelector('.marq');
+  if (!PC || !h || !m) return;
+  const bas = h.getBoundingClientRect().bottom - s.getBoundingClientRect().top;
+  const penche = Math.sin(3 * Math.PI / 180) * m.offsetWidth / 2;   // ce que la rotation de 3° fait monter le bord haut
+  const reste = s.offsetHeight - 72 - penche - bas - 28;              // 72 : marge du bas ; 28 : l'air sous la phrase
+  m.style.setProperty('--mh', Math.round(Math.max(64, Math.min(150, (reste - 14) / 2))) + 'px');
+}
+if (document.fonts) document.fonts.ready.then(() => { if (PC && S.length) ouverturePC(); });
 function pcLayout(garde){
+  ouverturePC();
   deck.style.transform = 'translate3d(0,0,0)';
   OFF = S.map(s => s.offsetLeft);
   CARTES = [...deck.querySelectorAll('.card')].map(el => ({ el, x: el.getBoundingClientRect().left }));
