@@ -61,7 +61,8 @@ header{position:fixed;inset:0 0 auto;z-index:10;padding:10px 16px 8px;background
 /* vitesse : retour de Guillaume du 13/12/2026, « les images défilent un peu trop vite » (40 s et 48 s avant) */
 .marq div{display:flex;gap:10px;width:max-content;animation:mq 100s linear infinite}
 .marq div+div{animation-direction:reverse;animation-duration:120s}
-.marq img{height:84px;aspect-ratio:16/9;border-radius:8px;object-fit:cover}
+/* --mh : réglée par ouvertureTel() sur les téléphones peu hauts, pour ne pas recouvrir la phrase du dessus */
+.marq img{height:var(--mh,84px);aspect-ratio:16/9;border-radius:8px;object-fit:cover}
 @keyframes mq{to{transform:translateX(-50%)}}
 .hint{margin-top:auto;font-weight:800;font-size:18px;display:flex;gap:10px;align-items:center;color:var(--gold)}
 .hint i{font-style:normal;animation:nudge 1.2s ease-in-out infinite}
@@ -224,7 +225,7 @@ dialog.zoom .zp{left:-80px}dialog.zoom .zs{right:-80px}
 #toast.v{opacity:1}
 button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.o2 span,.top3 .p,.el,.dr{opacity:1!important;transform:none!important}.one{clip-path:none!important}}
-@media(min-height:820px){.marq img{height:100px}}
+@media(min-height:820px){.marq img{height:var(--mh,100px)}}
 /* Mobile : les colonnes des écrans de fin ne sont que des boîtes de rangement, la page reste une colonne */
 .ca,.cb{display:contents}
 #rail,#prog,.souris{display:none}
@@ -716,10 +717,9 @@ function slidesHtml(){
   out.push(`<section class="sl" data-k="t" style="--bg:#A71B1C"><div class="in"><div class="ca">
   <div class="mc disp">Merci.</div>
   <!-- Mot des animateurs, écrit par Guillaume le 13/12/2026 (texte arrêté en séance, signé des prénoms de l'équipe). -->
-  <p class="mt">Pour la plupart d’entre nous, ça fait dix ans qu’on se connaît. En janvier, on a lancé ce podcast pour se faire plaisir et partager un bon moment avec vous. Avec une idée simple&nbsp;: <b>faire les choses sérieusement, sans se prendre au sérieux.</b></p>
-  <p class="mt">Et quelle année&nbsp;! <b>Une Coupe de France soulevée</b>, une campagne de Ligue des champions, des entraîneurs qui arrivent, d’autres qui repartent… On en a eu, des choses à raconter.</p>
-  <p class="mt">Et vous, chaque semaine, <b>vous étiez là</b>. À écouter, commenter, partager.</p>
-  <p class="mt">Alors merci de faire vivre ce rendez-vous avec nous.</p>
+  <p class="mt">Pour la plupart d’entre nous, ça fait dix ans qu’on se connaît. En janvier, on a lancé ce podcast pour se faire plaisir et partager un bon moment avec vous. <b>Sérieusement, sans se prendre au sérieux.</b></p>
+  <p class="mt">Et quelle année&nbsp;! <b>Une Coupe de France soulevée</b>, la Ligue des champions, des entraîneurs qui arrivent, d’autres qui repartent…</p>
+  <p class="mt">Chaque semaine, <b>vous étiez là</b>, à écouter, commenter, partager. Merci de faire vivre ce rendez-vous avec nous.</p>
   <p class="mt">En 2027, on remet ça. <b>Allez Lens, et son Racing Club&nbsp;!</b></p></div><div class="cb">
   <div class="stats"><div><b data-to="${NB_EMISSIONS}">0</b><span>émissions</span></div><div><b data-to="${EP.reduce((s, e) => s + e.vues, 0)}">0</b><span>vues</span></div></div>
   <p class="sig">L’équipe du Racing Club<small>Antoine, Guiche, Rémi, Val, Lucas, Guigui</small></p></div></div></section>`);
@@ -747,6 +747,7 @@ function render(){
   if (PC) { S = [...deck.querySelectorAll('.sl')]; N = S.length; cur = -1; tgt = garde; pcLayout(garde); return; }
   deck.style.transform = ''; $('#rail').style.height = '';
   S = [...document.querySelectorAll('.sl')]; N = S.length; cur = -1; tgt = garde;
+  ouvertureTel();
   document.body.classList.toggle('res', MODE === 'r');
   const conf = $('#conf');
   if (conf) conf.innerHTML = Array.from({ length: 46 }, (_, i) => `<i style="left:${(i * 37) % 100}%;background:${['#F6D40C', '#A71B1C', '#f7f1e6'][i % 3]};--d:${2.4 + (i % 5) * .4}s;--w:${2 + (i % 7) * .12}s"></i>`).join('');
@@ -783,7 +784,19 @@ function ouverturePC(){
   const reste = s.offsetHeight - 72 - penche - bas - 28;              // 72 : marge du bas ; 28 : l'air sous la phrase
   m.style.setProperty('--mh', Math.round(Math.max(64, Math.min(150, (reste - 14) / 2))) + 'px');
 }
-if (document.fonts) document.fonts.ready.then(() => { if (PC && S.length) ouverturePC(); });
+// Ouverture sur téléphone (13/12/2026) : le bandeau, posé au-dessus de la phrase « Glisse… », recouvrait la phrase
+// « Tes ♥ élisent… » sur les écrans peu hauts (375 × 667 : 33 px). Ses affiches rapetissent pour tenir sous le texte,
+// sans jamais dépasser leur taille habituelle (84 px, 100 px dès 820 px de haut) : en 375 × 812, rien ne change.
+function ouvertureTel(){
+  const s = S[0], m = s && s.querySelector('.marq'), t = s && (s.querySelector('.pq') || s.querySelector('.o2'));
+  if (PC || !m || !t) return;
+  const penche = Math.sin(4 * Math.PI / 180) * m.offsetWidth / 2;   // ce que la rotation de 4° fait monter le bord haut
+  const bas = m.getBoundingClientRect().bottom;                       // le bas du bandeau ne bouge pas (bottom: 152px)
+  const place = bas - t.getBoundingClientRect().bottom - 14 - 2 * penche - 10;   // 14 : l'air sous le texte ; 10 : entre les rangs
+  const max = innerHeight >= 820 ? 100 : 84;
+  m.style.setProperty('--mh', Math.round(Math.max(48, Math.min(max, place / 2))) + 'px');
+}
+if (document.fonts) document.fonts.ready.then(() => { if (!S.length) return; if (PC) ouverturePC(); else ouvertureTel(); });
 function pcLayout(garde){
   ouverturePC();
   deck.style.transform = 'translate3d(0,0,0)';
@@ -837,6 +850,7 @@ addEventListener('resize', () => { clearTimeout(redim); redim = setTimeout(() =>
   if (!S.length) return;   // pas encore affichée : le premier affichage prendra la bonne mise en page
   if (PCQ.matches !== PC) { PC = PCQ.matches; if (!PC) scrollTo(0, 0); render(); }
   else if (PC) { const g = Math.max(0, cur); cur = -1; pcLayout(g); }
+  else ouvertureTel();
 }, 120); });
 
 function frame(){
