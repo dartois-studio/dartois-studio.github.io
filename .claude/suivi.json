@@ -585,7 +585,12 @@
           "date": "2026-12-13",
           "txt": "Ordre, décidé par Claude à la demande de Guillaume (« décide pour moi ») : ce lot passe après la mise en ligne de la rétro (lot L-racing-club-retro-2026, DS-015), liée à la fin de l'année, qui ne doit pas attendre. La branche lot/racing-club-site part de lot/racing-club-retro-2026 (32c5519) pour que la numérotation des tickets suive DS-015 ; elle reprendra la rétro mise en ligne avant de coder. D'ici là, la page des duels en ligne ne change pas."
         }
-      ]
+      ],
+      "reprise": {
+        "date": "2026-12-13",
+        "arret": "Lot cadré avec Guillaume le 13/12/2026, aucun code : 4 décisions (une adresse racing-club-podcast/ à trois onglets, duels simplifiés, votes en ligne remis à zéro sans copie, lot après la rétro) et tickets DS-016, DS-017, DS-018 au suivi. Branche lot/racing-club-site partie de lot/racing-club-retro-2026 (32c5519), commits 9fb9be1 et b0e3a82, rien d'envoyé.",
+        "reste": "1. Attendre la rétro en ligne (L-racing-club-retro-2026, DS-015). Premier geste ensuite : rapatrier (merge) lot/racing-club-retro-2026 dans lot/racing-club-site, régénérer les dérivés du suivi. 2. DS-016 (une page, trois onglets). 3. DS-017, en faisant d'abord trancher à Guillaume la règle de rang du classement simplifié. 4. DS-018 : redemander le feu vert de Guillaume juste avant l'effacement en ligne."
+      }
     }
   ],
   "defaults": {

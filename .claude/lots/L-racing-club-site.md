@@ -1,10 +1,15 @@
 # L-racing-club-site · Racing Club — un seul site : rétro, duels, classement
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 13/12/2026 18:27. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 13/12/2026 18:33. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
 _Planifié · Difficile · branche `lot/racing-club-site` · 3 ticket(s) ouvert(s) · 0 % fait (0/6 points)_
 
 Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé (PR) → Intégré (merge) → Déployé (déploiement) → Terminé
+
+## Reprise (2026-12-13)
+
+- **Arrêt** — Lot cadré avec Guillaume le 13/12/2026, aucun code : 4 décisions (une adresse racing-club-podcast/ à trois onglets, duels simplifiés, votes en ligne remis à zéro sans copie, lot après la rétro) et tickets DS-016, DS-017, DS-018 au suivi. Branche lot/racing-club-site partie de lot/racing-club-retro-2026 (32c5519), commits 9fb9be1 et b0e3a82, rien d'envoyé.
+- **Reste** — 1. Attendre la rétro en ligne (L-racing-club-retro-2026, DS-015). Premier geste ensuite : rapatrier (merge) lot/racing-club-retro-2026 dans lot/racing-club-site, régénérer les dérivés du suivi. 2. DS-016 (une page, trois onglets). 3. DS-017, en faisant d'abord trancher à Guillaume la règle de rang du classement simplifié. 4. DS-018 : redemander le feu vert de Guillaume juste avant l'effacement en ligne.
 
 ## But
 
