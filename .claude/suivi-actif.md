@@ -1,13 +1,13 @@
 # dartois-studio — suivi actif
 
-_Sommaire dérivé de `suivi.json` le 13/12/2026 23:43. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
+_Sommaire dérivé de `suivi.json` le 13/12/2026 23:48. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
 
 **Résumé** — 1 ouverts · 2 lots non clos · en cours : L-racing-club-site-unique · branche : lot/racing-club-site-unique
 **Avancement** — 94 % (31 points faits sur 33, pondéré par la difficulté ; 1 ticket(s) sans difficulté, comptés Moyen)
 
 ## Reprise
 
-- **L-racing-club-site-unique** (2026-12-13) — DS-016 codé et rangé (commits 3e1761c maquette, e018080 site) sur lot/racing-club-site-unique, rien envoyé : racing-club/index.html (rétro + duels en […] → `.claude/lots/L-racing-club-site-unique.md`
+- **L-racing-club-site-unique** (2026-12-13) — PR #6 ouverte, dernier commit de clôture (DS-016 à Fait, lot à Mergé — à déployer). → `.claude/lots/L-racing-club-site-unique.md`
 
 ## Lots non clos (2)
 

@@ -1,6 +1,6 @@
 # L-racing-club-site-unique · Racing Club — un seul site : rétro, duels et classement
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 13/12/2026 23:43. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 13/12/2026 23:48. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
 _Mergé — à déployer · Difficile · branche `lot/racing-club-site-unique` · PR #6 (ouverte) · 0 ticket(s) ouvert(s) · 100 % fait (3/3 points)_
 
@@ -8,8 +8,8 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Pro
 
 ## Reprise (2026-12-13)
 
-- **Arrêt** — DS-016 codé et rangé (commits 3e1761c maquette, e018080 site) sur lot/racing-club-site-unique, rien envoyé : racing-club/index.html (rétro + duels en racine fantôme, onglets, frise 16 écrans, adresses par écran), renvois racing-club-podcast/ et racing-club/2026/, bascule d'arrivée (worker : /api/retro, POST /api/site/arrivee, admin.html). Essais locaux verts : retro:essai 27/27, admin:essai 115/115, navigateur téléphone et PC.
-- **Reste** — 1. Envoyer (push) la branche et ouvrir la PR du lot, accord de Guillaume donné (« Oui, envoie et propose ») ; dernier commit de la PR : DS-016 à Fait, lot à « Mergé — à déployer ». 2. Avec Guillaume, mettre en ligne programme des votes et back-office (npx wrangler deploy, puis -c wrangler.admin.toml ; pas de migration, voir worker/wrangler.toml).
+- **Arrêt** — PR #6 ouverte, dernier commit de clôture (DS-016 à Fait, lot à Mergé — à déployer). Programme des votes et back-office mis en ligne le 13/12/2026 (npx wrangler deploy, puis -c wrangler.admin.toml) : /api/retro en ligne répond arrivee « retro ». Le bloc d'arrivée du back-office n'est pas vérifié derrière la connexion (mot de passe de Guillaume).
+- **Reste** — 1. Guillaume : dans le back-office en ligne, onglet Rétro 2026, voir le bloc « Le site s'ouvre sur la rétro » (sans cliquer), puis intégrer la PR #6. 2. Vérifier dartois.studio/racing-club en ligne (onglets, renvois de racing-club-podcast/ et racing-club/2026/, téléphone et PC), puis Guillaume marque le lot Déployé. 3. Lot suivant : L-racing-club-duels-simples (DS-017).
 
 ## But
 
