@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Racing Club · maquette après le vote</title>
+<meta name="claude:search" content="Maquette cliquable pour téléphone d'un jeu de duels entre miniatures de podcast. On vote en huit duels, on garde son affiche du jour, on la partage, puis on arrive sur les deux dernières vidéos de la chaîne et les boutons pour s'abonner et suivre. Fond sombre, jaune et rouge, grandes images.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#101010;--card:#1c1816;--line:#38302c;--cream:#f7f1e6;--mute:#a99f96;--gold:#F6D40C;--red:#A71B1C;--yt:#e62117}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ink);color:var(--cream);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:#0c0b0a;border-bottom:1px solid var(--line)}
+header img{height:44px}
+.sub{background:var(--yt);color:#fff;text-decoration:none;font-weight:800;padding:9px 16px;border-radius:999px}
+.note{margin:0;padding:6px 16px;font-size:13px;color:var(--mute);background:#171412;text-align:center}
+main{max-width:560px;margin:0 auto;padding:18px 16px 48px}
+section{display:none}section.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+h1{font:400 34px/1.05 "Bowlby One",sans-serif;margin:6px 0 8px;text-transform:uppercase}
+h1 em{font-style:normal;color:var(--gold)}
+h2{font:400 22px/1.1 "Bowlby One",sans-serif;margin:30px 0 12px;text-transform:uppercase}
+p.lead{color:var(--mute);margin:0 0 16px}p.lead b{color:var(--cream)}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:4px 0 16px}.bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.duel{display:grid;gap:10px}
+.side{position:relative;padding:0;border:3px solid transparent;border-radius:14px;overflow:hidden;background:none;cursor:pointer;transition:opacity .3s,filter .3s,border-color .2s}
+.side img,.big img,.pick img,.vid img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.side.win{border-color:var(--gold)}.side.lose{opacity:.3;filter:grayscale(1)}
+.side.win::after{content:"✓";position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#111;font:800 22px/40px sans-serif;text-align:center}
+.vs{text-align:center;font:400 18px "Bowlby One";color:var(--gold);margin:-4px 0}
+.ghost{display:block;margin:14px auto 0;background:none;border:0;color:var(--mute);font:600 15px inherit;font-family:inherit;text-decoration:underline;cursor:pointer;min-height:44px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pick{padding:0;border:3px solid var(--line);border-radius:12px;overflow:hidden;background:none;cursor:pointer}
+.pick:hover,.pick:focus-visible{border-color:var(--gold)}
+.big{position:relative;border-radius:16px;overflow:hidden;border:3px solid var(--gold);box-shadow:0 10px 40px rgba(246,212,12,.18)}
+.big .tag{position:absolute;left:10px;top:10px;background:var(--gold);color:#111;font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;margin-top:12px;border:0;border-radius:999px;font:800 18px "Plus Jakarta Sans",sans-serif;text-decoration:none;cursor:pointer}
+.btn.x{background:#fff;color:#000}.btn.alt{background:var(--card);color:var(--cream);border:1px solid var(--line);font-size:16px;min-height:50px}
+.btn.yt{background:var(--yt);color:#fff;font-size:19px;min-height:60px}
+.btn.gold{background:var(--gold);color:#111}
+.tweet{margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:16px;background:#000}
+.tweet .who{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mute)}
+.tweet .who b{color:#fff}.tweet .av{width:36px;height:36px;border-radius:50%;background:var(--gold)}
+.tweet p{margin:8px 0 10px;color:#fff;font-size:15px}.tweet p span{color:#1d9bf0}
+.tweet .cardx{border:1px solid #2f3336;border-radius:14px;overflow:hidden}
+.tweet .cardx img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.tweet .cardx small{display:block;padding:6px 10px;color:#71767b;font-size:13px}
+.cap{font-size:13px;color:var(--mute);margin:6px 2px 0}
+.vid{display:block;position:relative;text-decoration:none;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line);margin-bottom:14px}
+.vid .play{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:68px;height:48px;border-radius:14px;background:var(--yt);display:grid;place-items:center}
+.vid .play::before{content:"";border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.vid .t{padding:10px 14px 12px}.vid .t b{display:block;font-size:16px;line-height:1.3}.vid .t small{color:var(--mute);font-size:13px}
+.vid .new{position:absolute;left:10px;top:10px;background:var(--yt);color:#fff;font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px}
+.ph{aspect-ratio:16/9;display:grid;place-items:center;padding:20px;text-align:center;background:linear-gradient(135deg,#1d1a17 0 50%,#2a1212);font:400 24px/1.1 "Bowlby One",sans-serif;text-transform:uppercase;color:var(--gold)}
+.ph small{display:block;font:600 12px "Plus Jakarta Sans",sans-serif;text-transform:none;color:var(--mute);margin-top:8px}
+.follow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.follow a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:64px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-weight:800}
+.follow a small{font-weight:600;color:var(--mute);font-size:13px}
+.prize{margin-top:26px;padding:16px;border-radius:16px;background:var(--gold);color:#111}
+.prize h3{margin:0 0 4px;font:400 20px/1.1 "Bowlby One",sans-serif;text-transform:uppercase}
+.prize p{margin:0 0 4px}.prize .btn{background:#111;color:#fff;min-height:50px;font-size:16px}
+.prize small{display:block;margin-top:8px;font-size:13px;opacity:.75}
+.foot{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;margin-top:26px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:92vw;background:#fff;color:#111;padding:12px 18px;border-radius:14px;font-weight:600;font-size:15px;box-shadow:0 8px 30px #000;opacity:0;pointer-events:none;transition:opacity .25s}
+#toast.on{opacity:1}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.svg" alt="Le Racing Club">
+  <a class="sub" href="https://www.youtube.com/@LeRacingClubPodcast?sub_confirmation=1">S'abonner ▶</a>
+</header>
+<p class="note">Maquette : les votes ne sont pas comptés, les liens YouTube, X et Instagram sont réels.</p>
+<main>
+
+<section id="s1" class="on">
+  <h1>Laquelle est la <em>plus belle</em> ?</h1>
+  <p class="lead" id="cnt">Duel 1 / 8</p>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="duel" id="duel"></div>
+  <button class="ghost" id="stop">Arrêter là</button>
+</section>
+
+<section id="s2">
+  <h1>Ta journée est <em>jouée</em></h1>
+  <p class="lead">Tes votes sont comptés. <b>Garde une seule affiche :</b> celle que tu montres à tes potes.</p>
+  <div class="grid" id="picks"></div>
+</section>
+
+<section id="s3">
+  <h1>Ton affiche <em>du jour</em></h1>
+  <div class="big"><span class="tag" id="bigTag"></span><img id="bigImg" alt=""></div>
+  <button class="btn x" data-share="x">Poster sur 𝕏</button>
+  <button class="btn alt" data-share="autre">Story Instagram, WhatsApp…</button>
+  <div class="tweet" aria-label="Aperçu du post sur X">
+    <div class="who"><span class="av"></span><span><b>Toi</b> · maintenant</span></div>
+    <p id="tw"></p>
+    <div class="cardx"><img id="twImg" alt=""><small>dartois.studio</small></div>
+  </div>
+  <p class="cap">Aperçu du post : le lien affiche ton affiche en grand, sans image à fabriquer.</p>
+  <button class="ghost" id="skip">Passer →</button>
+</section>
+
+<section id="s4">
+  <h1>À voir <em>maintenant</em></h1>
+  <p class="lead">Les deux dernières vidéos de la chaîne, mises à jour toutes seules à chaque sortie.</p>
+  <div id="vids"></div>
+  <a class="btn yt" href="https://www.youtube.com/@LeRacingClubPodcast?sub_confirmation=1">▶ S'abonner à la chaîne</a>
+  <h2>Et suis-nous</h2>
+  <div class="follow">
+    <a href="https://x.com/racingclub_pod">𝕏<small>@racingclub_pod</small></a>
+    <a href="https://www.instagram.com/leracingclubpodcast/">Instagram<small>@leracingclubpodcast</small></a>
+  </div>
+  <div class="prize">
+    <h3>🎁 À gagner ce mois-ci</h3>
+    <p><b>L'affiche gagnante du championnat, imprimée en grand format.</b> Pour participer : suis @racingclub_pod et repartage le post du concours.</p>
+    <a class="btn" href="https://x.com/racingclub_pod">Participer sur 𝕏</a>
+    <small>Exemple de lot pour la maquette. Une participation par personne, règlement à rédiger.</small>
+  </div>
+  <div class="foot">
+    <button class="ghost" id="cls">Voir le classement général</button>
+    <button class="ghost" id="again">Rejouer une journée</button>
+  </div>
+</section>
+
+</main>
+<div id="toast" role="status"></div>
+<script>
+{
+const EPS = [4,11,14,23,33,38,16,22,24,10,8,39,37,27,19,26];
+const VIDS = [
+  { title:'Débrief RC Lens - Bodo Glimt (4-0) : Nos réactions !', date:'10 déc.', url:'https://www.youtube.com/watch?v=arB1ACE1IRw', img:null },
+  { title:'Débrief RC Lens - Le Havre AC (0-1) : Clean Shit !', date:'7 déc.', url:'https://www.youtube.com/watch?v=-D2MEFrk9KM', img:'img/ep41.webp' }
+];
+const $ = s => document.querySelector(s);
+const src = n => `img/ep${String(n).padStart(2,'0')}.webp`;
+let duel = 0, wins = [], busy = false, chosen = null;
+
+const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 2600); };
+const go = id => { document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === id)); scrollTo(0, 0); };
+
+function drawDuel(){
+  const a = EPS[duel*2], b = EPS[duel*2+1];
+  $('#cnt').textContent = `Duel ${duel+1} / 8`;
+  $('#prog').style.width = (duel/8*100) + '%';
+  $('#duel').innerHTML = [a, b].map((n, i) =>
+    (i ? '<div class="vs">ou</div>' : '') +
+    `<button class="side" data-n="${n}" aria-label="Épisode ${n}"><img src="${src(n)}" alt="Miniature de l'épisode ${n}"></button>`).join('');
+}
+$('#duel').addEventListener('click', e => {
+  const b = e.target.closest('.side'); if (!b || busy) return;
+  busy = true;
+  document.querySelectorAll('.side').forEach(s => s.classList.add(s === b ? 'win' : 'lose'));
+  wins.push(+b.dataset.n);
+  setTimeout(() => { busy = false; duel++; duel < 8 ? drawDuel() : endDay(); }, 750);
+});
+$('#stop').addEventListener('click', () => wins.length ? endDay() : toast('Fais au moins un duel 🙂'));
+
+function endDay(){
+  $('#picks').innerHTML = wins.map(n => `<button class="pick" data-n="${n}"><img src="${src(n)}" alt="Épisode ${n}"></button>`).join('');
+  go('s2');
+}
+$('#picks').addEventListener('click', e => {
+  const b = e.target.closest('.pick'); if (!b) return;
+  chosen = +b.dataset.n;
+  $('#bigImg').src = $('#twImg').src = src(chosen);
+  $('#bigImg').alt = `Miniature de l'épisode ${chosen}`;
+  $('#bigTag').textContent = `Épisode ${chosen}`;
+  $('#tw').innerHTML = `Mon affiche du jour : Épisode ${chosen} 🔥 Et toi, laquelle tu choisis ? 👉 <span>dartois.studio/racing-club-podcast</span> <span>@racingclub_pod</span>`;
+  go('s3');
+});
+document.querySelectorAll('[data-share]').forEach(b => b.addEventListener('click', () => {
+  toast(b.dataset.share === 'x' ? 'Vraie page : X s\'ouvre avec ce texte prêt.' : 'Vraie page : le menu de partage du téléphone s\'ouvre avec l\'affiche.');
+  setTimeout(() => go('s4'), 1600);
+}));
+$('#skip').addEventListener('click', () => go('s4'));
+
+$('#vids').innerHTML = VIDS.map((v, i) => `<a class="vid" href="${v.url}">
+  ${v.img ? `<img src="${v.img}" alt="">` : `<div class="ph">Lens 4-0 Bodø/Glimt<small>miniature YouTube chargée automatiquement</small></div>`}
+  <span class="play"></span>${i === 0 ? '<span class="new">Nouveau</span>' : ''}
+  <span class="t"><b>${v.title}</b><small>${v.date} · YouTube</small></span></a>`).join('');
+$('#cls').addEventListener('click', () => toast('Le classement reste sur sa propre page, hors du parcours.'));
+$('#again').addEventListener('click', () => { duel = 0; wins = []; drawDuel(); go('s1'); });
+
+drawDuel();
+}
+</script>
+</body>
+</html>

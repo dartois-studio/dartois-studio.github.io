@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rétro 2026 · plein écran et cœurs (maquette)</title>
+<!-- Lot L-racing-club-retro-2026, DS-015. Demandes de Guillaume du 13/12/2026 : « on peut proposer de mettre en plein
+     écran ? » et « on peut imaginer des mini animations pour montrer qu'on peut mettre des cœurs ? (fais une
+     maquette) ». Comme aerer.html, cette maquette charge la vraie page (racing-club/2026/index.html) et lui ajoute le
+     style et le script d'une variante : rien n'est changé dans la vraie page tant qu'une variante n'est pas choisie.
+     Le plein écran est le même dans toutes les variantes. À ouvrir sur PC (écran d'au moins 1024 px, souris), servie
+     par le serveur d'essai : http://localhost:8080/maquettes/racing-club/retro-2026/coeurs.html
+     Le 13/12/2026, Guillaume retient D ; elle est reportée dans la vraie page avec le plein écran et la ligne « Tes ♥
+     élisent… ». La maquette reste comme trace : chaque variante retire le D de la vraie page avant d'ajouter le sien. -->
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#101010;color:#f7f1e6;font:15px/1.4 "Plus Jakarta Sans",system-ui,sans-serif;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:18px;padding:10px 18px;border-bottom:2px solid #F6D40C;flex:none}
+.bar h1{font:400 18px "Bowlby One";text-transform:uppercase;color:#F6D40C;white-space:nowrap}
+.bar nav{display:flex;gap:6px}
+.bar button{font:800 14px "Plus Jakarta Sans";border:2px solid #F6D40C;background:none;color:#F6D40C;border-radius:999px;padding:7px 14px;cursor:pointer;white-space:nowrap}
+.bar button[aria-pressed=true]{background:#F6D40C;color:#111}
+.bar #rejouer{border-color:#f7f1e6;color:#f7f1e6}
+.bar p{color:#cfc6bc;font-size:14px;max-width:70ch}
+.bar p b{color:#f7f1e6}
+iframe{flex:1;width:100%;border:0;display:block}
+</style>
+</head>
+<body>
+<div class="bar">
+  <h1>Plein écran · cœurs</h1>
+  <nav id="choix"></nav>
+  <button id="rejouer" title="Recharger la page pour revoir l'animation">↻ Rejouer</button>
+  <p id="dit"></p>
+</div>
+<iframe id="vue" title="La rétro 2026 avec la variante choisie" allow="fullscreen"></iframe>
+<script>
+// ----- Le plein écran et la ligne « Tes ♥ élisent… », communs à toutes les variantes, sont dans la vraie page
+// depuis le 13/12/2026, avec la variante D choisie par Guillaume. Pour comparer, chaque variante retire d'abord le D
+// de la vraie page (ses deux fonctions vidées, son compteur ôté), puis ajoute le sien.
+const SANS_D = 'annoncer = () => {}; compteur = () => {}; cpt.remove();';
+
+// ----- Outils des animations (copiés dans chaque variante, qui doit se suffire) -----
+// quandMois(f) : appelle f(section, rang) la première fois qu'un mois avec des affiches devient le mois courant
+// (celui que la frise du haut éclaire). ESSAI : la maquette joue l'animation même si ce navigateur a déjà des cœurs ;
+// la vraie page l'épargnerait à qui en a déjà donné.
+const OUTILS = `const ESSAI = true;
+  const deja = mine.size > 0 && !ESSAI;
+  let donne = false;
+  const actif = () => MODE !== 'r' && !deja && !donne;
+  const quandMois = f => { const vus = new Set();
+    const voir = () => { const b = document.querySelector('#frise button.c'), m = b && +b.dataset.m;
+      if (!m || m > 12 || vus.has(m)) return;
+      const s = deck.querySelector('.sl[data-m="' + m + '"]'); if (!s || !s.querySelector('.card')) return;
+      vus.add(m); f(s, vus.size); };
+    new MutationObserver(voir).observe($('#frise'), { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] }); };
+  // chaque cœur donné passe par montrer(n, true) : on s'y branche
+  const surCoeur = f => { const m0 = montrer; montrer = (n, eclat) => { m0(n, eclat); if (eclat && mine.has(n)) { donne = true; f(n); } }; };
+  const bulle = (ou, txt, cl) => { const b = document.createElement('span'); b.className = 'bulle ' + cl; b.textContent = txt; ou.append(b);
+    b.addEventListener('animationend', () => b.remove()); };`;
+const BULLE_CSS = `.bulle{position:absolute;z-index:6;background:var(--cream);color:#111;font:800 14px "Plus Jakarta Sans";padding:9px 14px;border-radius:12px;white-space:nowrap;box-shadow:0 10px 30px #0009;pointer-events:none;animation:bulle 4.6s ease forwards}
+  .bulle::after{content:"";position:absolute;width:12px;height:12px;background:inherit;rotate:45deg}
+  @keyframes bulle{0%{opacity:0;translate:0 8px}8%,86%{opacity:1;translate:0 0}100%{opacity:0;translate:0 0}}`;
+// le battement des ♡ (A et D)
+const BAT_CSS = `.heart.bat{animation:bat 1.15s ease-in-out var(--d,0s) 2}
+  @keyframes bat{0%,60%,100%{transform:scale(1)}14%{transform:scale(1.3);color:var(--red);border-color:var(--red)}28%{transform:scale(1)}42%{transform:scale(1.16);color:var(--red);border-color:var(--red)}}`;
+// le compteur en bas et le cœur qui s'y envole (C et D)
+const CPT_CSS = `.cpt{position:fixed;z-index:9;left:50%;bottom:22px;translate:-50% 30px;opacity:0;display:flex;align-items:center;gap:8px;background:#101010e6;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:2px solid #ffffff2a;color:var(--cream);font:800 15px "Plus Jakarta Sans";padding:9px 16px;border-radius:999px;box-shadow:0 10px 30px #0008;pointer-events:none;transition:opacity .4s,translate .5s cubic-bezier(.2,.9,.3,1.3)}
+  .cpt.v{opacity:1;translate:-50% 0}
+  .cpt b{color:var(--red);font-size:19px;line-height:1;display:inline-block}
+  .cpt.zero b{animation:bat2 2.6s ease-in-out infinite}
+  @keyframes bat2{0%,30%,100%{transform:scale(1)}10%{transform:scale(1.35)}20%{transform:scale(1.15)}}
+  .cpt .n{font-size:18px;min-width:1ch;text-align:center}
+  .cpt .t{opacity:.75;font-weight:600}
+  .cpt .aide{max-width:0;overflow:hidden;white-space:nowrap;opacity:0;transition:max-width .6s ease,opacity .4s}
+  .cpt.ouvre .aide{max-width:420px;opacity:1}
+  .cpt.bump{animation:bump .45s cubic-bezier(.2,.9,.3,1.4)}
+  @keyframes bump{40%{scale:1.18}}
+  .vol{position:fixed;z-index:10;left:0;top:0;margin:-20px 0 0 -20px;width:40px;height:40px;display:grid;place-items:center;font:normal 34px/1 sans-serif;color:var(--red);text-shadow:0 4px 14px #000a;pointer-events:none}
+  .res .cpt{display:none}`;
+
+const V = {
+  sans: { nom: 'Sans animation', dit: '<b>La vraie page sans animation des cœurs</b>. Elle a désormais le plein écran (rond ⛶ dans l\'en-tête, « Plein écran F » au bout de « Fais défiler ») et, sous « À toi de voter. », la ligne « Tes ♥ élisent l\'affiche de l\'année et le coup de cœur de chaque mois. » D, retenue le 13/12, y est reportée : cette maquette reste comme trace.' },
+
+  A: { nom: 'A · Le cœur qui bat',
+    dit: '<b>À l\'arrivée sur chaque mois</b>, ses ♡ battent l\'un après l\'autre, comme une vague, et une bulle dit « Un ♥ pour tes préférées ». Ça se répète à chaque nouveau mois, et s\'arrête dès le premier cœur donné.',
+    css: `${BULLE_CSS}
+      ${BAT_CSS}
+      .cap,.row{position:relative}
+      .bulle.ba{right:-6px;bottom:calc(100% + 12px)}
+      .bulle.ba::after{right:22px;bottom:-5px}`,
+    js: function(){
+      /*OUTILS*/
+      surCoeur(() => {});
+      quandMois(s => { if (!actif()) return;
+        setTimeout(() => { if (!actif()) return;
+          const hs = [...s.querySelectorAll('.card .heart')];
+          hs.forEach((h, i) => { h.style.setProperty('--d', (i * .16) + 's'); h.classList.remove('bat'); void h.offsetWidth; h.classList.add('bat');
+            h.addEventListener('animationend', () => h.classList.remove('bat'), { once: true }); });
+          if (hs[0]) bulle(hs[0].parentElement, 'Un ♥ pour tes préférées', 'ba');
+        }, 500); });
+    } },
+
+  B: { nom: 'B · La démo',
+    dit: '<b>Au premier mois</b>, un pointeur fantôme vient sur la première affiche et fait un double-clic : le ♥ éclate, le cœur sous l\'affiche se remplit un instant, une bulle dit « Double-clic = ♥ ». Pour de faux : rien n\'est voté. Rejouée au 4ᵉ mois si toujours aucun cœur.',
+    css: `${BULLE_CSS}
+      .fant{position:absolute;z-index:6;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;background:var(--ag-pointeur) center/contain no-repeat;pointer-events:none;animation:fant 3.4s ease-in-out forwards}
+      .fant::before,.fant::after{content:"";position:absolute;inset:-4px;border:3px solid #fff;border-radius:50%;opacity:0;animation:onde 3.4s linear forwards}
+      .fant::after{animation-name:onde2}
+      @keyframes fant{0%{opacity:0;translate:150px 110px}12%{opacity:1}40%{translate:0 0;scale:1}45%{scale:.8}49%{scale:1}54%{scale:.8}58%{scale:1}86%{opacity:1;translate:0 0}100%{opacity:0;translate:0 0}}
+      @keyframes onde{0%,44%{opacity:0;scale:.6}46%{opacity:.9;scale:.6}54%{opacity:0;scale:1.8}100%{opacity:0}}
+      @keyframes onde2{0%,53%{opacity:0;scale:.6}55%{opacity:.9;scale:.6}63%{opacity:0;scale:1.8}100%{opacity:0}}
+      .bulle.bb{left:50%;top:calc(50% + 34px);transform:translateX(-50%);animation-delay:1.6s;opacity:0}
+      .bulle.bb::after{left:calc(50% - 6px);top:-5px}
+      .heart.demo{background:var(--cream);border-color:var(--cream);color:var(--ink);transform:scale(1.15)}`,
+    js: function(){
+      /*OUTILS*/
+      surCoeur(() => {});
+      quandMois((s, rang) => { if (!actif() || (rang !== 1 && rang !== 4)) return;
+        setTimeout(() => { if (!actif()) return;
+          const c = s.querySelector('.card'), p = c.querySelector('.pic'), h = c.querySelector('.heart');
+          const f = document.createElement('i'); f.className = 'fant'; p.append(f); f.addEventListener('animationend', e => { if (e.target === f && e.animationName === 'fant') f.remove(); });
+          bulle(p, 'Double-clic sur une affiche = ♥', 'bb');
+          // au second clic du fantôme : l'éclat sur l'affiche, et le cœur dessous qui se remplit un instant
+          setTimeout(() => { const bu = p.querySelector('.burst'); bu.classList.remove('go'); void bu.offsetWidth; bu.classList.add('go');
+            if (!h || mine.has(c.dataset.c)) return; const avant = h.innerHTML;
+            h.classList.add('demo'); h.querySelector('span').textContent = '♥';
+            setTimeout(() => { h.classList.remove('demo'); if (!mine.has(c.dataset.c)) h.innerHTML = avant; }, 1500); }, 1900);
+        }, 700); });
+    } },
+
+  C: { nom: 'C · Le compteur',
+    dit: '<b>Un compteur « ♥ 0 tes cœurs »</b> apparaît en bas de l\'écran au premier mois ; il s\'ouvre un moment pour dire comment faire, et son ♥ bat tant qu\'il est à zéro. Chaque cœur donné s\'envole de l\'affiche jusqu\'à lui, qui sursaute et compte.',
+    css: CPT_CSS,
+    js: function(){
+      /*OUTILS*/
+      const p = document.createElement('div'); p.className = 'cpt'; p.setAttribute('aria-live', 'polite');
+      p.innerHTML = '<b>♥</b><span class="n"></span><span class="t">tes cœurs</span><span class="aide">· double-clic sur une affiche, ou ♡ dessous</span>';
+      document.body.append(p);
+      const n = p.querySelector('.n');
+      const compter = () => { n.textContent = mine.size; p.classList.toggle('zero', mine.size === 0); };
+      const sursaut = () => { p.classList.remove('bump'); void p.offsetWidth; p.classList.add('bump'); };
+      compter();
+      // tout changement (cœur donné ou retiré) remet le chiffre ; un cœur donné s'envole d'abord jusqu'au compteur
+      const m0 = montrer; montrer = (id, eclat) => { m0(id, eclat);
+        const card = deck.querySelector('.card[data-c="' + id + '"]');
+        if (!(eclat && mine.has(id)) || !card || !doux) { compter(); if (eclat && mine.has(id)) sursaut(); return; }
+        donne = true; p.classList.remove('ouvre');
+        const a = card.querySelector('.pic').getBoundingClientRect(), b = p.querySelector('b').getBoundingClientRect();
+        const x0 = a.left + a.width / 2, y0 = a.top + a.height / 2, x1 = b.left + b.width / 2, y1 = b.top + b.height / 2;
+        const v = document.createElement('i'); v.className = 'vol'; v.textContent = '♥'; document.body.append(v);
+        v.animate([{ transform: `translate(${x0}px,${y0}px) scale(1.6)`, opacity: 1 },
+          { transform: `translate(${(x0 + x1) / 2}px,${Math.min(y0, y1) - 120}px) scale(1.2)`, opacity: 1, offset: .45 },
+          { transform: `translate(${x1}px,${y1}px) scale(.5)`, opacity: .9 }], { duration: 750, easing: 'cubic-bezier(.5,0,.6,1)' })
+          .onfinish = () => { v.remove(); compter(); sursaut(); };
+      };
+      quandMois(() => { if (MODE === 'r') return; p.classList.add('v');
+        if (!actif() || p.dataset.ouvert) return; p.dataset.ouvert = 1;
+        setTimeout(() => { p.classList.add('ouvre'); setTimeout(() => p.classList.remove('ouvre'), 5000); }, 600); });
+    } },
+
+  // Demande de Guillaume du 13/12/2026 (point d'arrêt) : A sans la bulle, plus le compteur de C en bas. Le compteur
+  // dit comment faire (il s'ouvre un moment au premier mois), les ♡ qui battent montrent où cliquer.
+  D: { nom: 'D · Cœur qui bat + compteur (retenue)',
+    dit: '<b>A sans la bulle, avec le compteur de C.</b> À l\'arrivée sur chaque mois, ses ♡ battent en vague ; en bas, « ♥ 0 tes cœurs » s\'ouvre un moment au premier mois pour dire comment faire. Chaque cœur donné s\'envole jusqu\'au compteur, et les ♡ cessent de battre.',
+    css: `${BAT_CSS}\n${CPT_CSS}`,
+    js: function(){
+      /*OUTILS*/
+      // le compteur (repris de C)
+      const p = document.createElement('div'); p.className = 'cpt'; p.setAttribute('aria-live', 'polite');
+      p.innerHTML = '<b>♥</b><span class="n"></span><span class="t">tes cœurs</span><span class="aide">· double-clic sur une affiche, ou ♡ dessous</span>';
+      document.body.append(p);
+      const n = p.querySelector('.n');
+      const compter = () => { n.textContent = mine.size; p.classList.toggle('zero', mine.size === 0); };
+      const sursaut = () => { p.classList.remove('bump'); void p.offsetWidth; p.classList.add('bump'); };
+      compter();
+      const m0 = montrer; montrer = (id, eclat) => { m0(id, eclat);
+        const ajoute = eclat && mine.has(id), card = deck.querySelector('.card[data-c="' + id + '"]');
+        if (ajoute) { donne = true; p.classList.remove('ouvre'); }
+        if (!ajoute || !card || !doux) { compter(); if (ajoute) sursaut(); return; }
+        const a = card.querySelector('.pic').getBoundingClientRect(), b = p.querySelector('b').getBoundingClientRect();
+        const x0 = a.left + a.width / 2, y0 = a.top + a.height / 2, x1 = b.left + b.width / 2, y1 = b.top + b.height / 2;
+        const v = document.createElement('i'); v.className = 'vol'; v.textContent = '♥'; document.body.append(v);
+        v.animate([{ transform: `translate(${x0}px,${y0}px) scale(1.6)`, opacity: 1 },
+          { transform: `translate(${(x0 + x1) / 2}px,${Math.min(y0, y1) - 120}px) scale(1.2)`, opacity: 1, offset: .45 },
+          { transform: `translate(${x1}px,${y1}px) scale(.5)`, opacity: .9 }], { duration: 750, easing: 'cubic-bezier(.5,0,.6,1)' })
+          .onfinish = () => { v.remove(); compter(); sursaut(); };
+      };
+      quandMois(s => { if (MODE === 'r') return; p.classList.add('v');
+        if (!actif()) return;
+        if (!p.dataset.ouvert) { p.dataset.ouvert = 1; setTimeout(() => { p.classList.add('ouvre'); setTimeout(() => p.classList.remove('ouvre'), 5000); }, 600); }
+        // les ♡ du mois qui battent (repris de A, sans la bulle)
+        setTimeout(() => { if (!actif()) return;
+          s.querySelectorAll('.card .heart').forEach((h, i) => { h.style.setProperty('--d', (i * .16) + 's'); h.classList.remove('bat'); void h.offsetWidth; h.classList.add('bat');
+            h.addEventListener('animationend', () => h.classList.remove('bat'), { once: true }); });
+        }, 500); });
+    } },
+};
+
+// Sur l'ordinateur, le programme des votes d'essai (localhost:8787) ; en ligne, le vrai.
+const LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname);
+let html = null, choisie = 'sans';
+async function montrer(k){
+  if (!html) html = await (await fetch('../../../racing-club/2026/index.html', { cache: 'no-store' })).text();
+  let h = html;
+  // Le code de la page vit dans un bloc { … } : le script de la maquette y entre, juste avant l'accolade qui le
+  // ferme, pour voir ses outils (deck, mine, montrer, MODE…).
+  const js = SANS_D + '\n' + (V[k].js ? `(${String(V[k].js).replace('/*OUTILS*/', OUTILS)})();\n` : '');
+  const fin = h.lastIndexOf('<\/script>'), acc = h.lastIndexOf('}', fin); h = h.slice(0, acc) + js + h.slice(acc);
+  h = h.replace('<head>', `<head><base href="${new URL('../../../racing-club/2026/', location.href).href}">`)
+    .replace('</head>', `<style>${V[k].css || ''}</style></head>`);
+  if (LOCAL) h = h.replace("'https://racing-club-votes.plaisantguillaume.workers.dev'", "'http://127.0.0.1:8787'");
+  document.getElementById('vue').srcdoc = h;
+  document.getElementById('dit').innerHTML = V[k].dit;
+  document.querySelectorAll('#choix button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+  history.replaceState(null, '', '#' + k); choisie = k;
+}
+document.getElementById('choix').innerHTML = Object.entries(V).map(([k, v]) => `<button data-k="${k}">${v.nom}</button>`).join('');
+document.getElementById('choix').addEventListener('click', e => { const b = e.target.closest('button'); if (b) montrer(b.dataset.k); });
+document.getElementById('rejouer').addEventListener('click', () => montrer(choisie));
+montrer(V[location.hash.slice(1)] ? location.hash.slice(1) : 'A');
+</script>
+</body>
+</html>

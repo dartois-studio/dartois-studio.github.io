@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le Racing Club · 2026 en affiches</title>
+<!-- La rétrospective 2026 du Racing Club Podcast (lot L-racing-club-retro-2026, DS-015), née de la maquette
+     maquettes/racing-club/retro-2026/ validée par Guillaume le 13/12/2026. Les cœurs, la révélation, le classement
+     des duels et les dernières vidéos viennent du programme des votes (worker/src/index.js, /api/retro, /api/coeur,
+     /api/etat, /api/videos) ; Guillaume révèle le résultat depuis le back-office (onglet Rétro 2026). Le plein écran,
+     la ligne « Tes ♥ élisent… » et les cœurs qui battent avec leur compteur viennent de la maquette
+     maquettes/racing-club/retro-2026/coeurs.html (variante D, choisie le 13/12/2026). -->
+<meta name="description" content="La première saison du Racing Club Podcast racontée par ses affiches, mois par mois. Mets un cœur à tes préférées : vous élisez l'affiche de l'année.">
+<link rel="canonical" href="https://dartois.studio/racing-club/2026/">
+<link rel="icon" href="../../maquettes/racing-club/logos/fav_blason_colors_round.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dartois.studio/racing-club/2026/">
+<meta property="og:title" content="Le Racing Club · 2026 en affiches">
+<meta property="og:description" content="Une saison, 47 émissions, leurs affiches. Mets un cœur à tes préférées : vous élisez l'affiche de l'année.">
+<meta property="og:image" content="https://dartois.studio/racing-club/2026/img/ep33.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#101010;--gold:#F6D40C;--red:#A71B1C;--cream:#f7f1e6;--mute:#a99f96;--yt:#e62117;--top:92px}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{height:100%}
+body{background:var(--ink);color:var(--cream);font:16px/1.45 "Plus Jakarta Sans",system-ui,sans-serif;overflow:hidden}
+a{color:inherit}
+.disp{font-family:"Bowlby One",sans-serif;font-weight:400;text-transform:uppercase;line-height:.95}
+header{position:fixed;inset:0 0 auto;z-index:10;padding:10px 16px 8px;background:linear-gradient(#101010 70%,#10101000)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hd img{height:38px}
+.lg{all:unset;cursor:pointer;display:block;flex:none}
+/* le menu Rétro · Duels · Classement (13/12/2026) : en contour, pour que « S'abonner » reste le bouton principal.
+   « Rétro » est la page où l'on est : un clic ramène au début. Duels et Classement ouvrent la page des duels. */
+.men{display:flex;margin-left:auto;border:2px solid var(--gold);border-radius:999px;overflow:hidden;flex:none}
+.men button,.men a{all:unset;cursor:pointer;color:var(--gold);font:800 12px/1 "Plus Jakarta Sans";padding:9px 8px;white-space:nowrap}
+.men [aria-current]{background:var(--gold);color:#111}
+/* téléphone étroit : logo, menu et « S'abonner » tiennent sur une ligne */
+@media(max-width:400px){.hd img{height:32px}.men button,.men a{padding:9px 6px}.sub{font-size:14px;padding:8px 11px;white-space:nowrap}}
+.men button:focus-visible,.men a:focus-visible{outline:3px solid var(--cream);outline-offset:-3px}
+.sub{background:var(--yt);color:#fff;text-decoration:none;font-weight:800;font-size:15px;padding:8px 14px;border-radius:999px}
+.frise{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin-top:10px}
+.frise button{all:unset;cursor:pointer;text-align:center;font:800 10px/1 "Plus Jakarta Sans";color:#6d655e;padding-bottom:4px;border-bottom:4px solid #2c2622;transition:color .3s,border-color .3s}
+.frise button.f{color:var(--cream);border-color:var(--gold)}
+.frise button.c{color:var(--gold)}
+#deck{position:fixed;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+#deck::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden;padding:calc(var(--top) + 14px) 20px 76px;display:flex;flex-direction:column;background:var(--bg,var(--ink));color:var(--fg,var(--cream))}
+.in{max-width:520px;width:100%;margin:0 auto;display:flex;flex-direction:column;flex:1;min-height:0;position:relative}
+/* ouverture */
+.o1{font-size:clamp(92px,30vw,170px);color:var(--gold);letter-spacing:-.02em}
+.o2{font-size:clamp(24px,7vw,36px);margin-top:10px}
+.o2 span{display:block;opacity:0;transform:translateY(20px)}
+.on .o2 span{animation:up .6s forwards}.on .o2 span:nth-child(2){animation-delay:.25s}.on .o2 span:last-child{color:var(--gold)}
+@keyframes up{to{opacity:1;transform:none}}
+/* bottom : au-dessus de la phrase du bas, même quand elle passe sur deux lignes (téléphone 375 × 812 : elle était
+   recouverte de 22 px avec 120px) */
+.marq{position:absolute;left:-20px;right:-20px;bottom:152px;overflow:hidden;transform:rotate(-4deg);display:grid;gap:10px}
+/* vitesse : retour de Guillaume du 13/12/2026, « les images défilent un peu trop vite » (40 s et 48 s avant) */
+.marq div{display:flex;gap:10px;width:max-content;animation:mq 100s linear infinite}
+.marq div+div{animation-direction:reverse;animation-duration:120s}
+/* --mh : réglée par ouvertureTel() sur les téléphones peu hauts, pour ne pas recouvrir la phrase du dessus */
+.marq img{height:var(--mh,84px);aspect-ratio:16/9;border-radius:8px;object-fit:cover}
+@keyframes mq{to{transform:translateX(-50%)}}
+.hint{margin-top:auto;font-weight:800;font-size:18px;display:flex;gap:10px;align-items:center;color:var(--gold)}
+.hint i{font-style:normal;animation:nudge 1.2s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(10px)}}
+/* mois */
+.mn{position:absolute;top:calc(var(--top) - 10px);left:12px;font-size:clamp(84px,26vw,150px);white-space:nowrap;opacity:.16;transform:translateX(calc(var(--p,0) * 55%));pointer-events:none}
+.mh{position:relative;font-size:clamp(30px,9vw,46px)}
+.mh small{display:block;font:600 15px "Plus Jakarta Sans";text-transform:none;opacity:.75;margin-top:6px}
+.upk{font-weight:800;font-size:13px;margin-top:6px;opacity:.85;display:flex;gap:6px;align-items:center;transition:opacity .4s}
+.upk i{font-style:normal;display:inline-block;animation:nudgeY 1.2s ease-in-out infinite}
+@keyframes nudgeY{50%{transform:translateY(5px)}}
+.moved .upk{opacity:0}
+/* le défilé vertical d'un mois : une affiche en grand à la fois, la suivante dépasse en bas */
+.vw{position:relative;flex:1;min-height:0;margin-top:12px;transform:translateX(calc(var(--p,0) * -12%))}
+.vs{position:absolute;inset:0 22px 0 0;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior-y:contain;scrollbar-width:none}
+.vs::-webkit-scrollbar{display:none}
+.card{min-height:74%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;gap:8px;padding-top:14px}
+.pic{position:relative}
+.pic img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;box-shadow:0 14px 40px #0008;-webkit-user-select:none;user-select:none}
+.crown{position:absolute;top:-12px;left:12px;background:var(--gold);color:#111;font-weight:800;font-size:13px;padding:5px 12px;border-radius:999px;box-shadow:0 4px 14px #0006}
+.light .crown{background:#111;color:var(--gold)}
+.burst{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:96px;color:#fff;text-shadow:0 6px 24px #000a;opacity:0;pointer-events:none}
+.burst.go{animation:burst .7s ease-out}
+@keyframes burst{0%{opacity:0;transform:scale(.4)}30%{opacity:1;transform:scale(1.1)}100%{opacity:0;transform:scale(1)}}
+.card b{display:block;font-size:18px;line-height:1.25}
+.card small{display:block;opacity:.75;font-size:13px}
+.row{display:flex;align-items:center;gap:12px;margin-top:2px}
+.heart{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid currentColor;background:none;color:inherit;font:800 15px "Plus Jakarta Sans";cursor:pointer;white-space:nowrap}
+.heart span{font-size:20px;line-height:1}
+.heart[aria-pressed="true"]{background:var(--fg,var(--cream));border-color:var(--fg,var(--cream));color:var(--bg,var(--ink))}
+.heart[aria-pressed="true"] span{color:var(--red)}
+.light .heart[aria-pressed="true"] span{color:var(--gold)}
+.res .heart{cursor:default}
+.ep{font-weight:800;font-size:14px;opacity:.85;white-space:nowrap}
+/* les matchs de la semaine (13/12/2026) : V, N ou D dans une pastille qui prend la couleur du mois, puis le score */
+.scs{display:flex;flex-direction:column;gap:3px;margin-top:6px}
+.sc{display:flex;gap:7px;font-size:13px;font-weight:600;line-height:1.35}
+.sc i{flex:none;font:800 10px/15px "Plus Jakarta Sans";font-style:normal;width:17px;height:17px;text-align:center;border-radius:4px;border:1px solid currentColor;margin-top:1px}
+.sc i.V{background:var(--fg,var(--cream));border-color:var(--fg,var(--cream));color:var(--bg,var(--ink))}
+.sc i.D{opacity:.55}
+.sc .s{white-space:nowrap;font-weight:800}
+.sc abbr{text-decoration:none}
+.pc .scs{flex-direction:row;gap:10px;margin-top:-2px;height:18px;overflow:hidden;white-space:nowrap}
+.dots{position:absolute;right:4px;top:50%;transform:translateY(-50%);display:grid;gap:7px}
+.dots i{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.3;transition:opacity .25s,transform .25s}
+.dots i.c{opacity:1;transform:scale(1.35)}
+.fin{height:26%;display:flex;align-items:center;justify-content:flex-end;gap:6px;font-weight:800;font-size:14px;opacity:.6}
+.vide{margin-top:24px;font-size:19px;max-width:30ch}
+.vide b{color:var(--gold)}
+.light .vide b{color:var(--red)}
+/* révélation */
+.rv h2{font-size:clamp(34px,10vw,52px)}.rv h2 em{font-style:normal;color:var(--gold)}
+.top3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.top3 .p{opacity:0;transform:scale(.8);transition:all .5s cubic-bezier(.2,.9,.3,1.3)}
+.on .top3 .p{opacity:1;transform:none}.on .top3 .p.r3{transition-delay:.2s}.on .top3 .p.r2{transition-delay:.6s}
+.top3 button{all:unset;cursor:pointer;display:block}
+.top3 img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
+.top3 span{font:400 22px "Bowlby One";color:var(--mute)}
+.one{position:relative;margin-top:16px;clip-path:circle(0% at 50% 50%);transition:clip-path 1s cubic-bezier(.6,0,.2,1) 1.2s}
+.on .one{clip-path:circle(75% at 50% 50%)}
+.one button{all:unset;cursor:pointer;display:block}
+.one img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:4px solid var(--gold)}
+.one .n{position:absolute;top:-18px;right:-6px;font:400 54px/1 "Bowlby One";color:var(--gold);text-shadow:0 4px 0 #000}
+.el{margin-top:12px;font-weight:800;font-size:20px;opacity:0;transition:opacity .5s 2s}.on .el{opacity:1}
+.el small{display:block;font-weight:600;font-size:13px;color:var(--mute)}
+.conf{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.conf i{position:absolute;top:-20px;width:9px;height:14px;opacity:0}
+.on .conf i{animation:fall var(--d) linear var(--w) forwards}
+@keyframes fall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:1;transform:translateY(110vh) rotate(720deg)}}
+/* version vote : l'écran qui attend la révélation */
+.vq{font-size:18px;margin-top:12px;max-width:32ch}
+.vq b{color:var(--gold)}
+.mes{margin-top:16px;background:#1c1816;border:1px solid #38302c;border-radius:14px;padding:12px}
+.mes p{font-weight:800;font-size:15px}
+.mes p small{display:block;font-weight:600;font-size:13px;color:var(--mute)}
+.mg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+.mg img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:5px}
+.mg .plus{display:grid;place-items:center;font-weight:800;font-size:13px;background:#2c2622;border-radius:5px;aspect-ratio:16/9}
+/* l'autre vote : le classement des duels, fond jaune */
+.kk{font:800 13px "Plus Jakarta Sans";letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.du h2{font-size:clamp(32px,9.4vw,48px);margin-top:4px}.du h2 em{font-style:normal;color:var(--red)}
+.dq{font-size:17px;margin-top:10px;max-width:34ch}
+.dp{list-style:none;padding:0;display:grid;gap:10px;margin-top:16px}
+.dr{display:grid;grid-template-columns:42% auto minmax(0,1fr);gap:12px;align-items:center;opacity:0;transform:translateX(30px);transition:opacity .5s,transform .5s cubic-bezier(.2,.9,.3,1.2)}
+.on .dr{opacity:1;transform:none}.on .dr:nth-child(2){transition-delay:.15s}.on .dr:nth-child(3){transition-delay:.3s}
+.dr button{all:unset;cursor:pointer;display:block}
+.dr img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;box-shadow:0 8px 20px #0005}
+.dr .rg{font-size:34px;line-height:1}
+.dr b{display:block;font-size:15px;line-height:1.25}
+.dr small{display:block;font-size:13px;opacity:.75}
+.dn{font-size:12px;opacity:.7;margin-top:10px}
+.btn.du{background:#111;color:var(--gold)}
+.dl{display:block;text-align:center;margin-top:12px;font-weight:800;font-size:15px}
+/* merci */
+.mc{font-size:clamp(60px,19vw,120px);color:var(--gold)}
+.mt{font-size:17px;margin-top:10px;max-width:38ch}
+.stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:14px;margin-top:22px}
+.stats div{border-top:3px solid var(--gold);padding-top:8px}
+.stats b{display:block;font:400 clamp(22px,6.4vw,34px)/1 "Bowlby One";white-space:nowrap}
+.stats span{font-size:13px;opacity:.8}
+.sig{margin-top:22px;font:400 18px "Bowlby One";border-left:3px solid var(--gold);padding-left:10px}
+.sig small{display:block;margin-top:4px;font:600 13px "Plus Jakarta Sans";opacity:.7}
+/* le mot des animateurs (cinq paragraphes et les prénoms, 13/12/2026) : resserré pour tenir au-dessus des flèches du
+   téléphone ; le PC reprend sa taille de texte et ses marges plus bas (.pc .mt, .pc .stats) */
+[data-k=t] .mt{font-size:15.5px;margin-top:8px}
+[data-k=t] .mt b{color:var(--gold);font-weight:800}
+[data-k=t] .stats,[data-k=t] .sig{margin-top:16px}
+/* suite */
+.h2{font-size:clamp(30px,9vw,44px)}
+.vids{display:grid;gap:10px;margin-top:14px}
+.vid{display:grid;grid-template-columns:44% 1fr;gap:12px;align-items:center;text-decoration:none;background:#1c1816;border-radius:12px;padding:8px;border:1px solid #38302c}
+.vid .im{position:relative}
+.vid img,.vid .ph{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+.vid .ph{background:linear-gradient(135deg,#2a2420,#5a1414);display:grid;place-items:center;font:400 13px "Bowlby One";color:var(--gold);text-align:center;padding:6px}
+.vid .im::after{content:"";position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;filter:drop-shadow(0 2px 4px #000)}
+.vid b{font-size:14px;line-height:1.3;display:block}.vid small{font-size:12px;color:var(--mute)}
+.vid .nw{display:inline-block;background:var(--yt);color:#fff;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;margin-bottom:4px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;margin-top:14px;border:0;border-radius:999px;font:800 18px "Plus Jakarta Sans";text-decoration:none;cursor:pointer;width:100%}
+.btn.yt{background:var(--yt);color:#fff}
+.btn.lc{background:none;border:2px solid var(--cream);color:var(--cream);min-height:48px;font-size:16px;margin-top:10px}
+.soc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.soc a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:58px;border-radius:14px;background:#1c1816;border:1px solid #38302c;text-decoration:none;font-weight:800}
+.soc small{font-weight:600;font-size:12px;color:var(--mute)}
+/* nav */
+.nav{position:fixed;bottom:16px;z-index:10;width:48px;height:48px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:22px;cursor:pointer}
+#prev{left:14px}#next{right:14px}
+.nav[hidden]{display:none}
+/* le temps de lire l'état du vote (≤ 4 s), la page reste noire ; puis elle s'affiche d'un coup */
+#deck:empty::after{content:"";position:fixed;left:50%;top:50%;width:34px;height:34px;margin:-17px;border:4px solid #F6D40C44;border-top-color:var(--gold);border-radius:50%;animation:tourne .9s linear infinite}
+dialog{border:0;padding:0;background:transparent;max-width:min(560px,94vw);width:100%;color:var(--cream)}
+dialog::backdrop{background:#000d}
+dialog img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px}
+dialog .dt{padding:12px 2px}
+dialog .dt b{display:block;font:400 26px/1 "Bowlby One";text-transform:uppercase}
+dialog .dt small{color:var(--mute)}
+dialog .x{position:absolute;top:-46px;right:0;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111;font-size:20px;cursor:pointer}
+/* Sur PC, une affiche d'un mois s'ouvre en grand (classe zoom) : titre, match, cœur, « Voir l'émission », ‹ › pour
+   passer aux autres. --xh : la bande du haut où se tient la croix, pour qu'elle reste dans l'écran ; --ih : la
+   hauteur de l'image, relevée à l'ouverture, pour centrer les chevrons sur l'affiche. */
+dialog.zoom{--xh:60px;margin:auto;max-width:none;width:min(100vw - 190px,(100vh - 260px) * 16 / 9,1500px);padding-top:var(--xh);overflow:visible}
+dialog.zoom[open]{animation:zin .25s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes zin{from{opacity:0;scale:.94}}
+dialog.zoom img{border-radius:16px;box-shadow:0 30px 90px #000}
+dialog.zoom .x{top:0;right:0;z-index:2;display:grid;place-items:center;transition:transform .15s}
+dialog.zoom .x:hover{transform:scale(1.1)}
+dialog.zoom .dt{display:grid;grid-template-columns:1fr auto auto;column-gap:12px;align-items:center;padding:16px 2px 0}
+dialog.zoom .dt b{grid-column:1;font-size:30px;line-height:1.05}
+dialog.zoom .dt small{grid-column:1;font-size:15px;margin-top:6px}
+dialog.zoom .dt .zh{grid-column:2;grid-row:1/3;color:var(--cream);font-size:15px;width:auto;height:48px;padding:0 18px;gap:8px}
+dialog.zoom .dt .zh[aria-pressed="true"]{background:var(--cream);border-color:var(--cream);color:var(--ink)}
+dialog.zoom .dt .zh:disabled{opacity:1;cursor:default}
+dialog.zoom .dt .btn{grid-column:3;grid-row:1/3;margin:0;min-height:48px;padding:0 22px;width:auto;font-size:16px}
+dialog .zh,dialog .zv{display:none}
+dialog.zoom .zh{display:inline-flex}
+dialog.zoom .zv{display:grid;place-items:center;position:absolute;top:calc(var(--xh) + var(--ih,50%) / 2 - 28px);width:56px;height:56px;border-radius:50%;border:0;background:#fff;color:#111;cursor:pointer;transition:transform .15s,opacity .15s}
+dialog.zoom .zv:hover{transform:scale(1.1)}
+dialog.zoom .zv:disabled{opacity:.2;cursor:default;transform:none}
+dialog.zoom .zp{left:-80px}dialog.zoom .zs{right:-80px}
+#toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);z-index:20;max-width:90vw;background:#fff;color:#111;padding:12px 16px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s}
+#toast.v{opacity:1}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.o2 span,.top3 .p,.el,.dr{opacity:1!important;transform:none!important}.one{clip-path:none!important}}
+@media(min-height:820px){.marq img{height:var(--mh,100px)}}
+/* Mobile : les colonnes des écrans de fin ne sont que des boîtes de rangement, la page reste une colonne */
+.ca,.cb{display:contents}
+#rail,#prog,.souris{display:none}
+
+/* ===== Version PC (13/12/2026) : l'année défile de gauche à droite à la molette, une grande frise ===== */
+/* --ph : 252px pour les deux légendes (titre sur deux lignes, match) et leurs lignes de scores ; --gy : l'air entre
+   les deux rangs — variante A de « aérer les mois », choisie par Guillaume le 13/12/2026 */
+.pc{--top:86px;--gy:46px;--ph:clamp(160px,calc((100vh - var(--top) - 96px - 252px - var(--gy)) / 2),430px);--cw:calc(var(--ph) * 16 / 9);height:auto;overflow-x:hidden;overflow-y:auto;scrollbar-width:none}
+html:has(.pc){height:auto;scrollbar-width:none}
+.pc::-webkit-scrollbar{display:none}
+.pc #rail{display:block;width:1px}
+/* l'en-tête : une pilule flottante, logo, frise des mois, s'abonner, et la barre d'avancement */
+.pc header{inset:14px 24px auto;padding:0 10px 0 22px;height:58px;display:flex;align-items:center;gap:28px;background:#101010d9;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:999px;box-shadow:0 10px 30px #0006;overflow:hidden}
+.pc .hd{display:contents}
+.pc .hd img{height:34px;order:0}
+.pc .frise{order:1;flex:1;margin:0;gap:4px}
+.pc .frise button{font-size:12px;padding:6px 0 7px;border-bottom-width:3px;letter-spacing:.02em}
+.pc .frise button:hover{color:var(--cream)}
+.pc .men{order:2;margin-left:0}
+.pc .men button,.pc .men a{font-size:13px;padding:10px 12px;transition:background .2s,color .2s}
+.pc .men a:hover{background:#F6D40C33}
+.pc .sub{order:3;padding:10px 18px;transition:transform .2s}
+.pc .sub:hover{transform:scale(1.05)}
+.pc #prog{display:block;position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(0)}
+/* la piste : toutes les sections côte à côte, déplacées par la molette */
+.pc #deck{inset:0 auto 0 0;width:max-content;overflow:visible;scroll-snap-type:none;will-change:transform}
+.pc .sl{flex:0 0 auto;width:100vw;height:100vh;padding:calc(var(--top) + 26px) 6vw 70px;scroll-snap-align:none}
+.pc .in{max-width:1240px}
+/* ouverture */
+.pc [data-k=o] .in{max-width:none;margin:0;justify-content:flex-start}
+/* « 2026 » un peu moins haut (36vh avant) : de la place pour le bandeau sous la phrase « Fais défiler » (13/12/2026) */
+.pc .o1{font-size:min(30vh,26vw);line-height:.82;display:flex}
+.pc .o1 span{display:inline-block;transform:translateY(40%);opacity:0}
+.pc .on .o1 span{animation:up .7s cubic-bezier(.2,.9,.3,1.3) forwards}
+.pc .on .o1 span:nth-child(2){animation-delay:.08s}.pc .on .o1 span:nth-child(3){animation-delay:.16s}.pc .on .o1 span:nth-child(4){animation-delay:.24s}
+.pc .o1 span:hover{color:var(--cream);transform:rotate(-6deg) scale(1.06);transition:transform .2s,color .2s}
+.pc .o2{font-size:min(5.6vh,46px);margin-top:18px}
+.pc .hint{margin-top:22px;font-size:19px}
+.pc .hint i{display:none}
+.souris{width:24px;height:36px;border:3px solid currentColor;border-radius:14px;position:relative;flex:none}
+.souris::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:currentColor;animation:molette 1.4s ease-in-out infinite}
+@keyframes molette{60%{transform:translateY(9px);opacity:0}}
+.pc .souris{display:block}
+.pc .marq{left:-4vw;right:-4vw;bottom:72px;transform:rotate(-3deg);gap:14px}
+/* --mh : la hauteur des affiches du bandeau, réglée par ouverturePC() pour que la phrase du dessus reste visible */
+.pc .marq img{height:var(--mh,min(15vh,150px));border-radius:10px}
+.pc .marq div{animation-duration:160s}.pc .marq div+div{animation-duration:190s}
+/* un mois : son nom à la verticale, puis ses affiches sur deux rangs */
+.pc [data-k=m]{width:auto;padding-left:3vw;padding-right:7vw}
+.mo{flex:1;min-height:0;display:flex;align-items:stretch;gap:3vw}
+.mhd{display:flex;align-items:flex-end;gap:8px;flex:none}
+.mhd h2{writing-mode:vertical-rl;transform:rotate(180deg);font-size:min(calc((100vh - var(--top) - 110px) / (var(--len) * .86)),30vh);line-height:.8;white-space:nowrap}
+.mhd small{writing-mode:vertical-rl;transform:rotate(180deg);font:800 15px "Plus Jakarta Sans";letter-spacing:.14em;text-transform:uppercase;opacity:.75;white-space:nowrap}
+.grid{display:grid;grid-auto-flow:column dense;grid-template-rows:repeat(2,auto);grid-auto-columns:var(--cw);gap:var(--gy) 40px;align-content:center}
+.pc .grid{column-gap:60px}
+.pc .card{min-height:0;padding:0;gap:12px;scroll-snap-align:none;opacity:0;translate:0 50px;transition:opacity .6s calc(var(--k,0) * 70ms),translate .7s cubic-bezier(.2,.9,.3,1.2) calc(var(--k,0) * 70ms)}
+.pc .card.vu{opacity:1;translate:0 0}
+.pc .card.fav{grid-row:span 2;grid-column:span 2}
+.pc .pic img{border-radius:16px;transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(var(--r,0deg));transition:transform .35s cubic-bezier(.2,.9,.3,1.2),scale .35s,box-shadow .35s}
+.pc .card:nth-child(4n+1){--r:-1.4deg}.pc .card:nth-child(4n+2){--r:1.1deg}.pc .card:nth-child(4n+3){--r:.8deg}.pc .card:nth-child(4n){--r:-.9deg}
+.pc .card:hover .pic img,.pc .card:focus-within .pic img{--r:0deg;scale:1.03;box-shadow:0 24px 60px #000a}
+.pc .card.fav .pic img{border:5px solid var(--gold)}
+.pc .light .card.fav .pic img{border-color:#111}
+.pc .crown{top:-14px;left:18px;font-size:14px;padding:6px 14px;z-index:2}
+.stk{position:absolute;top:-11px;right:16px;z-index:2;background:var(--fg,var(--cream));color:var(--bg,var(--ink));font:400 13px/1 "Bowlby One";text-transform:uppercase;padding:6px 10px 5px;border-radius:6px;rotate:5deg;box-shadow:0 4px 12px #0005;transition:rotate .3s}
+.pc .card:hover .stk{rotate:-4deg}
+/* Un clic ouvre l'affiche en grand, un double-clic donne un cœur. --ag et --ag-pointeur : l'icône « en grand »,
+   un rond jaune à deux flèches qui s'écartent, posée par le script (pointeur sur les affiches, étiquette du survol). */
+.pc [data-k=m] .pic img{cursor:var(--ag-pointeur) 21 21,zoom-in}
+.dbl{position:absolute;right:14px;bottom:14px;z-index:2;display:flex;align-items:center;gap:7px;background:#000c;color:#fff;font:800 12px "Plus Jakarta Sans";padding:5px 12px 5px 6px;border-radius:999px;opacity:0;translate:0 6px;transition:opacity .25s,translate .25s;pointer-events:none;white-space:pre}
+.dbl::before{content:"";width:22px;height:22px;background:var(--ag) center/contain no-repeat}
+.pc .card:hover .dbl{opacity:1;translate:0 0}
+.pc .card:hover .dbl::before{animation:pouls 1.2s ease-in-out infinite}
+@keyframes pouls{50%{scale:1.18;rotate:-8deg}}
+.res .dbl .d2{display:none}
+.cap{display:flex;align-items:center;gap:10px}
+.cap .tx{flex:1;min-width:0}
+.cap b,.cap small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc .card b{font-size:17px}
+/* la légende sur PC : le titre peut passer sur deux lignes, le cœur devient un rond comme ▶ */
+.pc .cap{align-items:flex-start;gap:12px}
+.pc .cap b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25;font-size:18px}
+.pc .cap small{margin-top:5px}
+.pc .heart{font-size:0;gap:0;width:44px;height:44px;min-height:44px;padding:0;justify-content:center;flex:none;transition:transform .15s}
+.pc .heart span{font-size:20px}
+.pc .heart:hover{transform:scale(1.06)}
+.pc .scs{margin-top:0}
+.pl{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:var(--yt);color:#fff;text-decoration:none;font-size:15px;transition:transform .15s}
+.pl:hover{transform:scale(1.12)}
+.pc .vide{font:400 clamp(30px,5.4vh,52px)/1.05 "Bowlby One";text-transform:uppercase;max-width:13ch;margin:auto 0}
+.pc .vide b{display:block;font:600 20px/1.4 "Plus Jakarta Sans";text-transform:none;margin-top:14px;max-width:26ch}
+.soleil{font-size:min(22vh,180px);line-height:1;color:var(--gold);display:inline-block;animation:tourne 14s linear infinite;align-self:center}
+@keyframes tourne{to{transform:rotate(360deg)}}
+/* écrans de fin : deux colonnes */
+.pc [data-k=r] .in,.pc [data-k=d] .in,.pc [data-k=t] .in,.pc [data-k=s] .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:5vw;align-items:center;align-content:center}
+.pc .ca,.pc .cb{display:flex;flex-direction:column;min-width:0}
+.pc .rv h2{font-size:clamp(44px,5.4vw,84px)}
+.pc .vq{font-size:21px}
+.pc .mes{margin-top:0;padding:20px}
+.pc .mes p{font-size:18px}
+.pc .mg{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.pc .mg img,.pc .mg .plus{border-radius:8px}
+.pc .btn{max-width:440px}
+.pc .top3{margin-top:0;gap:16px}
+.pc .one{margin-top:22px}
+.pc .el{font-size:26px}
+.pc .du h2{font-size:clamp(44px,5.4vw,84px)}
+.pc .dq{font-size:21px}
+.pc .dp{margin-top:0;gap:18px}
+.pc .dr{grid-template-columns:minmax(0,min(46%,calc((100vh - 290px) * .59))) auto minmax(0,1fr);gap:20px}
+.pc .dr img{border-radius:12px;transition:transform .25s}.pc .dr button:hover img{transform:scale(1.04)}
+.pc .dr .rg{font-size:56px}
+.pc .dr b{font-size:19px}.pc .dr small{font-size:15px}
+.pc .dl{text-align:left;max-width:440px}
+.pc [data-k=t] .in{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.pc .mc{font-size:min(8.6vw,124px)}
+.pc .mt{font-size:19px;max-width:44ch}
+.pc .stats{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:0}
+.pc .stats b{font-size:clamp(56px,6.4vw,110px)}
+.pc .stats span{font-size:16px}
+.pc .h2{font-size:clamp(48px,5.6vw,92px)}
+.pc .vids{margin-top:0;gap:16px}
+.pc .vid{grid-template-columns:48% 1fr;padding:12px;gap:18px;transition:transform .2s,border-color .2s}
+.pc .vid:hover{transform:translateX(8px);border-color:var(--gold)}
+.pc .vid b{font-size:18px}.pc .vid small{font-size:14px}
+.pc .soc{max-width:440px}
+.pc .soc a{transition:border-color .2s}.pc .soc a:hover{border-color:var(--gold)}
+.pc .nav{bottom:20px;width:52px;height:52px;transition:background .2s,transform .2s}
+.pc .nav:hover{background:var(--gold);color:#111;transform:scale(1.08)}
+.pc #prev{left:24px}.pc #next{right:24px}
+.pc #toast{bottom:90px}
+@media(prefers-reduced-motion:reduce){.pc .card,.pc .o1 span{opacity:1!important;translate:none!important;transform:none!important}}
+
+/* DS-015, maquette coeurs.html, choix de Guillaume du 13/12/2026. À quoi servent les cœurs, dit dès l'ouverture,
+   pendant le vote (téléphone et PC). */
+.pq{max-width:34ch;margin-top:16px;font-weight:600;font-size:17px;line-height:1.4;color:var(--cream);opacity:0;transform:translateY(20px)}
+.on .pq{animation:up .6s .5s forwards}
+.pq b{color:var(--gold);font-weight:800}
+.pc .pq{max-width:none;font-size:min(2.6vh,21px)}
+@media(prefers-reduced-motion:reduce){.pq{opacity:1!important;transform:none!important}}
+/* Le plein écran sur PC : un rond ⛶ dans l'en-tête, avant « S'abonner », et « Plein écran F » au bout de la phrase
+   « Fais défiler ». */
+.pe,.pe2{display:none}
+.pc .pe{display:grid;place-items:center;order:3;flex:none;width:40px;height:40px;padding:0;border-radius:50%;border:2px solid var(--gold);background:none;color:var(--gold);cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.pc .pe:hover{background:var(--gold);color:#111;transform:scale(1.06)}
+.pc .sub{order:4}
+.pe svg,.pe2 svg{width:20px;height:20px;flex:none}
+.pc .pe2{display:inline-flex;align-items:center;gap:9px;margin-left:18px;font:800 15px "Plus Jakarta Sans";color:var(--cream);background:#ffffff14;border:2px solid #ffffff30;border-radius:999px;padding:8px 14px 8px 11px;cursor:pointer;transition:border-color .2s,background .2s}
+.pc .pe2:hover{border-color:var(--gold);background:#F6D40C22}
+.pe2 kbd{font:800 11px "Plus Jakarta Sans";border:1.5px solid currentColor;border-radius:5px;padding:1px 6px;opacity:.65}
+.plein .pe2{display:none}
+@media(max-width:1279px){.pc header{gap:14px}.pc .frise{gap:2px}}
+/* Montrer qu'on peut donner des cœurs, sur PC (variante D) : les ♡ du mois qui battent en vague, le compteur en bas
+   et le cœur qui s'y envole. */
+.heart.bat{animation:bat 1.15s ease-in-out var(--d,0s) 2}
+@keyframes bat{0%,60%,100%{transform:scale(1)}14%{transform:scale(1.3);color:var(--red);border-color:var(--red)}28%{transform:scale(1)}42%{transform:scale(1.16);color:var(--red);border-color:var(--red)}}
+.cpt{display:none}
+.pc .cpt{display:flex;position:fixed;z-index:9;left:50%;bottom:22px;translate:-50% 30px;opacity:0;align-items:center;gap:8px;background:#101010e6;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:2px solid #ffffff2a;color:var(--cream);font:800 15px "Plus Jakarta Sans";padding:9px 16px;border-radius:999px;box-shadow:0 10px 30px #0008;pointer-events:none;transition:opacity .4s,translate .5s cubic-bezier(.2,.9,.3,1.3)}
+.pc .cpt.v{opacity:1;translate:-50% 0}
+.cpt b{color:var(--red);font-size:19px;line-height:1;display:inline-block}
+.cpt.zero b{animation:bat2 2.6s ease-in-out infinite}
+@keyframes bat2{0%,30%,100%{transform:scale(1)}10%{transform:scale(1.35)}20%{transform:scale(1.15)}}
+.cpt .n{font-size:18px;min-width:1ch;text-align:center}
+.cpt .t{opacity:.75;font-weight:600}
+.cpt .aide{max-width:0;overflow:hidden;white-space:nowrap;opacity:0;transition:max-width .6s ease,opacity .4s}
+.cpt.ouvre .aide{max-width:420px;opacity:1}
+.cpt.bump{animation:bump .45s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes bump{40%{scale:1.18}}
+.vol{position:fixed;z-index:10;left:0;top:0;margin:-20px 0 0 -20px;width:40px;height:40px;display:grid;place-items:center;font:normal 34px/1 sans-serif;color:var(--red);text-shadow:0 4px 14px #000a;pointer-events:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd"><button class="lg" id="lg" title="Revenir au début de la rétro"><img src="logo.svg" alt="Le Racing Club : revenir au début"></button>
+    <nav class="men" aria-label="Le Racing Club"><button id="toRetro" aria-current="page" title="Revenir au début de la rétro">Rétro</button><a href="../../racing-club-podcast/">Duels</a><a href="../../racing-club-podcast/#classement">Classement</a></nav><a class="sub" href="https://www.youtube.com/@LeRacingClubPodcast?sub_confirmation=1">S'abonner ▶</a></div>
+  <nav class="frise" id="frise" aria-label="Mois de l'année"></nav>
+  <i id="prog" aria-hidden="true"></i>
+</header>
+<main id="deck" tabindex="-1"></main>
+<div id="rail" aria-hidden="true"></div>
+<button class="nav" id="prev" aria-label="Précédent" hidden>←</button>
+<button class="nav" id="next" aria-label="Suivant">→</button>
+<dialog id="dlg"><button class="x" aria-label="Fermer">✕</button><img id="dImg" alt=""><div class="dt"><b id="dPun"></b><small id="dMeta"></small><a class="btn yt" id="dLink" href="#">▶ Voir l'émission</a></div></dialog>
+<div id="toast" role="status"></div>
+<script>
+{
+// Toutes les vidéos longues de la chaîne qui ont une affiche (relevé du 13/12/2026 : liste des mises en ligne, puis
+// date et vues sur chaque page vidéo ; seul le total des vues s'affiche, sur l'écran Merci). Les points et défaites viennent du championnat des duels, qui ne compte que
+// 36 affiches : les autres sont à 0.
+// [épisode, date, vues, points du championnat, défaites, match, titre de l'affiche, vidéo]
+const D = [[1,"2026-01-12",1370,0,0,"FCSM vs RC Lens & Toulouse FC vs RC Lens","Le Racing Clutch !","4HP9s1aHc08"],
+[2,"2026-01-19",1104,0,0,"RC Lens vs AJ Auxerre","Dreamin' !","epTnIv-vygg"],
+[3,"2026-01-26",845,0,0,"OM vs RC Lens","Gagner le rebond !","r9hy8sPIWpk"],
+[4,"2026-02-02",684,9,2,"RC Lens vs Le Havre AC","Le caviar Udol !","lD60_dAE1q0"],
+[5,"2026-02-09",1765,0,0,"ESTAC vs RC Lens & RC Lens vs Stade Rennais, avec Florent Toniutti","Vu du banc !","h1m7bJ4_zbU"],
+[6,"2026-02-16",929,6,3,"Paris FC vs RC Lens","Paris fessé !","mBWssB3hgaU"],
+[7,"2026-02-23",550,0,5,"RC Lens vs AS Monaco","Un rocher dans la chaussure !","ylqUVng29dI"],
+[8,"2026-03-02",928,12,1,"RC Strasbourg vs RC Lens","Un bon matelas !","JKuB-8gZxkY"],
+[9,"2026-03-09",1384,3,4,"OL vs RC Lens & RC Lens vs FC Metz","Super Racing !","sRwmeJn_SBI"],
+[10,"2026-03-16",646,15,1,"FC Lorient vs RC Lens","À la pêche !","jUpT_iJrAq4"],
+[11,"2026-03-23",883,15,0,"RC Lens vs Angers SCO","SCOré !","seJRsCJQUOI"],
+[12,"2026-03-30",964,0,0,"Report de RC Lens vs PSG, avec David Gluzman","Soft Power !","ET_mCIe4nYU"],
+[13,"2026-04-13",866,9,3,"LOSC vs RC Lens","La clim ?","CLnawZyAArw"],
+[14,"2026-04-20",858,15,0,"RC Lens vs Toulouse FC","Big Flow & All-in !","tTYwTDlCShc"],
+[15,"2026-04-27",830,0,4,"RC Lens vs Toulouse FC & SB29 vs RC Lens","Contre-coup !","59AzMiy0yeA"],
+[16,"2026-05-04",950,6,3,"OGC Nice vs RC Lens","Objectif Ligue des champions !","9GzuWTukyXs"],
+[17,"2026-05-11",787,9,2,"RC Lens vs FC Nantes","The Champiooooons !","ybh6zHhtjC8"],
+[18,"2026-05-18",1444,0,5,"OL vs RC Lens","The Last Dance !","mgFAGKVQip0"],
+[19,"2026-05-20",1547,9,1,"Finale de la Coupe de France, avant-match","Bouquet final !","9JXcBjJsUbI"],
+[20,"2026-05-25",1672,3,3,"RC Lens vs OGC Nice, Coupe de France","Pour l'Histoire !","RQ17lX_ln9Y"],
+[21,"2026-06-01",1544,3,5,"Bilan de la saison","Le bilan, sagement !","UyFm7WpDZyQ"],
+[22,"2026-06-29",2358,6,3,"Nomination de Dino Toppmöller","Topp Coach !","ybovkCQ4w90"],
+[23,"2026-08-10",3096,9,2,"RC Lens vs Sunderland","RC Lens, Til I Die !","BHLJQkANCC8"],
+[24,"2026-08-17",2148,15,1,"RC Lens vs PSG","Culture de la gagne !","4g1_0i9CNuU"],
+[25,"2026-08-24",1950,9,2,"RC Lens vs AJ Auxerre","5-2 Méfie-te !","zq8WNWA5okU"],
+[26,"2026-08-31",2412,9,3,"RC Strasbourg vs RC Lens","Sous l'eau !","Jov8Yc87I6c"],
+[27,"2026-09-07",1588,9,2,"RC Lens vs FC Lorient","Vertige !","_0jgyGVvA7A"],
+[28,"2026-09-14",2023,6,3,"Le Mans FC vs RC Lens","Double face !","h1TfBiNo45E"],
+[29,"2026-09-15",5953,6,3,"Toppmöller licencié","Toppmöller licencié !","NHw1_0G2t6Q"],
+[30,"2026-09-21",2938,6,2,"AS Monaco vs RC Lens","Nouveau départ ?","I3vVXVyrwow"],
+[31,"2026-09-28",2919,3,4,"Analyse du mercato, avec Florent Toniutti","Le mercato","yOo4dVgEhGA"],
+[32,"2026-10-11",3031,6,2,"RC Lens vs OL","Avec la niaque !","QQBIIQRstxw"],
+[33,"2026-10-19",2302,15,0,"ESTAC vs RC Lens","GOAT !","jrSExiN5hjw"],
+[34,"2026-10-26",2083,0,5,"RC Lens vs Paris FC","Lancés !","uZOBuw7H_yA"],
+[35,"2026-11-02",2090,0,4,"LOSC vs RC Lens","Le néant !","Y_fi3D_rRBI"],
+[36,"2026-11-09",3266,6,2,"RC Lens vs OM","Bienvenue chez le psy !","gOo4AQUnRNw"],
+[37,"2026-11-12",3940,12,1,"Cahuzac débarqué, Sage en approche ?","Cahuzac débarqué","C49y47_LcTk"],
+[38,"2026-11-16",19311,9,2,"Didier Digard nommé entraîneur","Digard nommé !","Vn4i_YB2bxo"],
+[39,"2026-11-23",9491,12,1,"RC Lens vs Toulouse FC","Casse les c******s !","w4XjrYwK38s"],
+[40,"2026-11-30",4315,9,2,"Angers SCO - RC Lens (2-5)","High Five !","U6k9oob1JOc"],
+[41,"2026-12-07",8809,12,5,"RC Lens - Le Havre AC (0-1)","Clean Shit !","-D2MEFrk9KM"]];
+// Les émissions hors numérotation : débriefs de Ligue des champions (J1 à J6 ; l'affiche de la J5, RB Leipzig, fournie
+// par Guillaume le 13/12/2026). Le tuto du Racing Quiz n'est pas une émission : il sort de la rétro le 13/12/2026, et
+// juillet devient un mois vide. [image, titre, date, vues, match, vidéo]
+const X = [["ldc1","Ligue des champions · J1","2026-09-11",1791,"Slavia Prague vs RC Lens","Jmlra2hpXRM"],
+["ldc2","Ligue des champions · J2","2026-10-14",1007,"RC Lens vs Sporting","GvG9Z_I3XX4"],
+["ldc3","Ligue des champions · J3","2026-10-22",954,"Club Bruges vs RC Lens","f5anPtJQlVY"],
+["ldc4","Ligue des champions · J4","2026-11-05",6092,"RC Lens vs Como 1907","NNq1_JVc1Is"],
+["ldc5","Ligue des champions · J5","2026-11-25",1728,"RB Leipzig vs RC Lens","y7e1cMM5Tso"],
+["ldc6","Ligue des champions · J6","2026-12-10",1521,"RC Lens vs Bodø/Glimt (4-0)","arB1ACE1IRw"]];
+// Les matchs officiels du RC Lens en 2026 (retour de Guillaume du 13/12/2026 : « ajouter les scores des matchs qu'il y a eu
+// dans la semaine »), relevés le 13/12/2026 sur Wikipédia (« Saison 2025-2026 » et « Saison 2026-2027 du Racing Club de
+// Lens »). Les deux derniers n'y figuraient pas encore : score pris dans le titre des émissions (Ép. 41, débrief de la J6),
+// date du match contre Le Havre approchée. Les matchs amicaux n'y sont pas. Chaque émission montre les matchs joués
+// depuis l'émission précédente. [date, compétition, domicile, score, extérieur, tirs au but]
+const MATCHS = [["2026-01-02","L1","Toulouse","0-3","Lens"],["2026-01-11","CdF","Sochaux","0-3","Lens"],
+["2026-01-17","L1","Lens","1-0","Auxerre"],["2026-01-24","L1","Marseille","3-1","Lens"],["2026-01-30","L1","Lens","1-0","Le Havre"],
+["2026-02-04","CdF","Troyes","2-4","Lens"],["2026-02-07","L1","Lens","3-1","Rennes"],["2026-02-14","L1","Paris FC","0-5","Lens"],
+["2026-02-21","L1","Lens","2-3","Monaco"],["2026-02-27","L1","Strasbourg","1-1","Lens"],["2026-03-05","CdF","Lyon","2-2","Lens","4-5"],
+["2026-03-08","L1","Lens","3-0","Metz"],["2026-03-14","L1","Lorient","2-1","Lens"],["2026-03-21","L1","Lens","5-1","Angers"],
+["2026-04-04","L1","Lille","3-0","Lens"],["2026-04-17","L1","Lens","3-2","Toulouse"],["2026-04-21","CdF","Lens","4-1","Toulouse"],
+["2026-04-24","L1","Brest","3-3","Lens"],["2026-05-02","L1","Nice","1-1","Lens"],["2026-05-09","L1","Lens","1-0","Nantes"],
+["2026-05-13","L1","Lens","0-2","PSG"],["2026-05-16","L1","Lyon","0-4","Lens"],["2026-05-22","CdF","Lens","3-1","Nice"],
+["2026-08-16","TdC","Lens","1-0","PSG"],["2026-08-22","L1","Lens","5-2","Auxerre"],["2026-08-29","L1","Strasbourg","2-1","Lens"],
+["2026-09-05","L1","Lens","0-1","Lorient"],["2026-09-10","LdC","Slavia Prague","2-3","Lens"],["2026-09-13","L1","Le Mans","2-2","Lens"],
+["2026-09-18","L1","Monaco","2-1","Lens"],["2026-10-09","L1","Lens","2-1","Lyon"],["2026-10-13","LdC","Lens","0-2","Sporting"],
+["2026-10-17","L1","Troyes","1-3","Lens"],["2026-10-21","LdC","Bruges","3-0","Lens"],["2026-10-24","L1","Lens","2-1","Paris FC"],
+["2026-10-30","L1","Lille","1-0","Lens"],["2026-11-04","LdC","Lens","1-9","Como"],["2026-11-08","L1","Lens","1-2","Marseille"],
+["2026-11-21","L1","Lens","1-1","Toulouse"],["2026-11-24","LdC","Leipzig","3-1","Lens"],["2026-11-28","L1","Angers","2-5","Lens"],
+["2026-12-05","L1","Lens","0-1","Le Havre"],["2026-12-09","LdC","Lens","4-0","Bodø/Glimt"]];
+const COMP = { L1: 'Ligue 1', CdF: 'Coupe de France', LdC: 'Ligue des champions', TdC: 'Trophée des champions' };
+// Sur PC, une seule ligne sous l'affiche : le sigle de la compétition, son nom au survol.
+// Le résultat vu de Lens (aux tirs au but s'il y en a eu) : V, N ou D.
+const issue = ([, , dom, score, , tab]) => { const [a, b] = (tab || score).split('-').map(Number), d = dom === 'Lens' ? a - b : b - a; return d > 0 ? 'V' : d < 0 ? 'D' : 'N'; };
+const ISSUE = { V: 'Victoire', N: 'Match nul', D: 'Défaite' };
+const scores = (e, court) => e.matchs.length ? `<span class="scs">${e.matchs.map(m => { const r = issue(m);
+  const comp = court ? `<abbr title="${COMP[m[1]]}">${m[1]}</abbr>` : COMP[m[1]];
+  return `<span class="sc"><i class="${r}" title="${ISSUE[r]}" aria-label="${ISSUE[r]}">${r}</i><span>${comp} · <span class="s">${m[2]} ${m[3]} ${m[4]}</span>${m[5] ? ` <span class="s">(${m[5]} ${court ? 'tab' : 'aux t.a.b.'})</span>` : ''}</span></span>`; }).join('')}</span>` : '';
+
+// Les affiches : img/<id>.webp (960 px de large) et img/p/<id>.webp (320 px, pour le bandeau d'ouverture et les
+// vignettes), tirées de maquettes/racing-club/miniatures/ (Youtube_Thumbnail_EpNN, Youtube_Thumbnail_UCL_journéeN).
+const YT = 'https://www.youtube.com/watch?v=';
+const EP = [
+  ...D.map(([n, date, vues, pts, d, match, pun, v]) => { const id = 'ep' + String(n).padStart(2, '0');
+    return { id, t: `Ép. ${n} · ${pun}`, lab: `Épisode ${n}`, date, vues, pts, d, match, pun, v, url: YT + v, img: `img/${id}.webp`, mini: `img/p/${id}.webp` }; }),
+  ...X.map(([id, t, date, vues, match, v]) => ({ id, t, lab: t, date, vues, pts: 0, d: 0, match, pun: t.split(' · ').pop(), v, url: YT + v, img: `img/${id}.webp`, mini: `img/p/${id}.webp` })),
+].sort((a, b) => a.date.localeCompare(b.date));
+EP.forEach(e => { e.m = +e.date.slice(5, 7); });
+EP.forEach((e, i) => { const avant = i ? EP[i - 1].date : ''; e.matchs = MATCHS.filter(m => m[0] > avant && m[0] <= e.date); });
+// On compte les émissions, un seul chiffre (décision du 13/12/2026) : 41 épisodes et 6 débriefs de Ligue des champions.
+const NB_EMISSIONS = EP.length;
+const emissions = n => `${n} émission${n > 1 ? 's' : ''}`;
+
+// DS-015 (décision du 13/12/2026) : le public vote par cœurs — un par personne et par affiche, autant d'affiches
+// qu'on veut. Le n° 1 et le coup de cœur de chaque mois ont le plus de cœurs ; les points des duels départagent.
+// Chaque cœur part au programme des votes (POST /api/coeur) ; ce navigateur garde la liste des siens pour les
+// montrer. Les totaux restent cachés jusqu'à la révélation (GET /api/retro).
+// Le programme des votes : en ligne, ou sur l'ordinateur pour un essai (?api=http://127.0.0.1:8787, lu seulement sur
+// localhost, comme la page des duels).
+const API = (['localhost', '127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).get('api'))
+  || 'https://racing-club-votes.plaisantguillaume.workers.dev';
+const ADRESSE = 'https://dartois.studio/racing-club/2026/';
+async function appel(chemin, corps){
+  const r = await fetch(API + chemin, corps === undefined ? { cache: 'no-store' }
+    : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error(d.erreur || `erreur ${r.status}`); e.status = r.status; throw e; }
+  return d;
+}
+const sansAttendre = (p, ms) => Promise.race([p, new Promise((_, non) => setTimeout(() => non(new Error('trop long')), ms))]).catch(() => null);
+
+const CLE = 'racing-club-retro-coeurs';
+const mine = new Set((() => { try { return JSON.parse(localStorage.getItem(CLE)) || []; } catch { return []; } })()
+  .filter(x => EP.some(e => e.id === x)));
+const garder = () => { try { localStorage.setItem(CLE, JSON.stringify([...mine])); } catch {} };
+// Le votant : celui de la rétro s'il existe ; sinon celui des duels (même site, le back-office peut le bloquer),
+// sinon un tiré au sort. Une fois choisi, il ne change plus : les cœurs déjà posés restent les siens.
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+const VOTANT = (() => {
+  try { const r = localStorage.getItem('racing-club-retro-votant'); if (UUID.test(r)) return r; } catch {}
+  let id = null;
+  try { const v = JSON.parse(localStorage.getItem('racing-club-votant')); if (v && UUID.test(v.id)) id = v.id; } catch {}
+  if (!id && crypto.randomUUID) id = crypto.randomUUID();
+  if (!id) { const b = crypto.getRandomValues(new Uint8Array(16)); b[6] = b[6] & 0x0f | 0x40; b[8] = b[8] & 0x3f | 0x80;
+    const h = [...b].map(x => x.toString(16).padStart(2, '0')).join('');
+    id = `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`; }
+  try { localStorage.setItem('racing-club-retro-votant', id); } catch {}
+  return id;
+})();
+// Une fois révélé : les cœurs de tout le monde, les tiens compris.
+let TOTAUX = {};
+const coeurs = e => TOTAUX[e.id] || 0;
+// À égalité de cœurs, les points des duels départagent (lus en direct, sinon le relevé du 13/12 plus haut).
+const better = (a, b) => coeurs(b) - coeurs(a) || b.pts - a.pts || a.d - b.d || a.date.localeCompare(b.date);
+// Deux versions à la même adresse : « v » pendant le vote, « r » une fois le résultat révélé (back-office).
+let MODE = 'v';
+
+// Le classement des duels, même règle de rang que la page des duels (worker/src/index.js, rangs) : celles qui ont
+// joué, puis les points, le % de victoires, le moins de matchs ; à égalité parfaite, même rang.
+let CLASSEMENT = null;
+function lireDuels(etat){
+  const pts = m => 3 * m.V + m.N + m.X, pct = m => Math.round(100 * m.V / m.J);
+  // Les points en direct remplacent le relevé du 13/12 pour départager les égalités de cœurs.
+  EP.forEach(e => { e.pts = 0; e.d = 0; });
+  etat.miniatures.forEach(m => { const e = EP.find(x => x.id === m.id); if (e) { e.pts = pts(m); e.d = m.D; } });
+  const ms = etat.miniatures.filter(m => m.J > 0);
+  const devant = (a, b) => pts(b) - pts(a) || pct(b) - pct(a) || a.J - b.J;   // < 0 : a devant b
+  ms.forEach(m => { m.rg = 1 + ms.filter(o => devant(o, m) < 0).length; });
+  ms.sort((a, b) => a.rg - b.rg || a.ep - b.ep);
+  const top = ms.slice(0, 3).map(m => { const e = EP.find(x => x.id === m.id);
+    return { e, t: e ? e.t : `Ép. ${m.ep} · ${esc(m.titre)}`, img: API + '/img/' + encodeURIComponent(m.image),
+      rg: m.rg, V: m.V, N: m.N, D: m.D, exaequo: ms.filter(o => o.rg === m.rg).length > 1 }; });
+  // Un duel gagné compte une victoire ; un nul, deux nuls (un par affiche).
+  const nbDuels = ms.reduce((s, m) => s + m.V, 0) + ms.reduce((s, m) => s + m.N, 0) / 2;
+  CLASSEMENT = { top, nbDuels, enTete: ms.filter(m => m.rg === 1).length };
+}
+
+// « La saison continue » : les deux dernières vidéos de la chaîne (/api/videos) ; sans réponse, les deux dernières
+// émissions de la rétro.
+let VIDEOS = EP.slice(-2).reverse().map(e => ({ id: e.v, titre: `${e.match} : ${e.pun}`, publiee: Date.parse(e.date + 'T18:00') / 1000, lien: e.url }));
+// Une vidéo qui a son affiche dans la rétro la montre ; sinon, la vignette de YouTube.
+function vidsHtml(){
+  return `<div class="vids">${VIDEOS.map((x, i) => {
+    const e = EP.find(a => a.v === x.id), neuve = i === 0 && x.publiee && Date.now() / 1000 - x.publiee < 8 * 86400;
+    return `<a class="vid" href="${x.lien}"><span class="im"><img src="${e ? e.mini : x.vignette}" alt="" loading="lazy"></span><span>${neuve ? '<span class="nw">Nouveau</span>' : ''}<b>${esc(x.titre)}</b><small>${x.publiee ? new Date(x.publiee * 1000).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) : ''}</small></span></a>`;
+  }).join('')}</div>`;
+}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// Deux mises en page à la même adresse : téléphone (un écran à la fois, on glisse) et PC (écran large, souris :
+// l'année défile de gauche à droite à la molette, comme une frise).
+const PCQ = matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
+let PC = PCQ.matches;
+
+const MOIS = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+const MOIS_COURTS = ['Janv.','Févr.','Mars','Avril','Mai','Juin','Juil.','Août','Sept.','Oct.','Nov.','Déc.'];   // la frise sur PC
+const COUL = [['#101010'],['#A71B1C'],['#161311'],['#F6D40C','#111',1],['#A71B1C'],['#f7f1e6','#111',1],['#101010'],['#A71B1C'],['#F6D40C','#111',1],['#161311'],['#A71B1C'],['#101010']];
+const VIDE = 'La trêve. <b>Pas de match, pas d\'affiche</b> : on recharge les batteries.';   // un mois sans affiche
+const fmt = n => n.toLocaleString('fr-FR');
+const dateFr = s => new Date(s + 'T12:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
+const $ = s => document.querySelector(s);
+const thumb = (e, extra = '') => `<img src="${e.img}" alt="Affiche : ${e.t}" loading="lazy" ${extra}>`;
+const vignette = e => `<img src="${e.mini}" alt="Affiche : ${e.t}" loading="lazy">`;
+const nbCoeurs = n => `${fmt(n)} cœur${n > 1 ? 's' : ''}`;
+const libCoeur = e => MODE === 'r'
+  ? `<span>${mine.has(e.id) ? '♥' : '♡'}</span>${nbCoeurs(coeurs(e))}`
+  : `<span>${mine.has(e.id) ? '♥' : '♡'}</span>${mine.has(e.id) ? 'Dans tes cœurs' : 'J\'aime'}`;
+
+function carte(e, fav, seul){
+  const crown = fav ? `<span class="crown">${seul ? 'L\'affiche du mois' : '♛ Coup de cœur du public'}</span>` : '';
+  return `<article class="card" data-c="${e.id}"><div class="pic">${crown}${thumb(e, 'draggable="false"')}<i class="burst" aria-hidden="true">♥</i></div>
+    <div><b>${e.t}</b><small>${e.match} · ${dateFr(e.date)}</small>${scores(e)}</div>
+    <div class="row"><button class="heart" data-h="${e.id}" aria-pressed="${mine.has(e.id)}">${libCoeur(e)}</button><a class="ep" href="${e.url}">Voir l'émission ▶</a></div></article>`;
+}
+
+// PC : la même affiche, la légende sur une ligne (titre, cœur, lecture), la date en étiquette.
+function cartePC(e, fav, seul, k){
+  const crown = fav ? `<span class="crown">${seul ? 'L\'affiche du mois' : '♛ Coup de cœur du public'}</span>` : '';
+  const jour = new Date(e.date + 'T12:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+  return `<article class="card${fav ? ' fav' : ''}" data-c="${e.id}" style="--k:${k}"><div class="pic">${crown}<span class="stk">${jour}</span>${thumb(e, 'draggable="false"')}<span class="dbl">Clic : en grand<span class="d2">  ·  Double-clic : ♥</span></span><i class="burst" aria-hidden="true">♥</i></div>
+    <div class="cap"><div class="tx"><b title="${e.t}">${e.t}</b><small title="${e.match}">${e.match}</small></div>
+    <button class="heart" data-h="${e.id}" aria-pressed="${mine.has(e.id)}">${libCoeur(e)}</button><a class="pl" href="${e.url}" aria-label="Voir l'émission : ${e.t}" title="Voir l'émission">▶</a></div>${scores(e, true)}</article>`;
+}
+
+function mesCoeurs(){
+  const l = EP.filter(e => mine.has(e.id));
+  if (!l.length) return PC ? `<p>Tu n'as encore mis aucun cœur.<small>Reviens sur les mois et clique sur ♡ sous les affiches que tu préfères, ou double-clique sur l'image.</small></p>`
+    : `<p>Tu n'as encore mis aucun cœur.<small>Reviens sur les mois et touche ♡ sous les affiches que tu préfères, ou touche deux fois l'image.</small></p>`;
+  const vus = l.slice(0, l.length > 8 ? 7 : 8);
+  return `<p>Tes cœurs : ${l.length} affiche${l.length > 1 ? 's' : ''}<small>Tu peux en ajouter ou en retirer jusqu'à la révélation.</small></p>
+    <div class="mg">${vus.map(vignette).join('')}${l.length > vus.length ? `<span class="plus">+${l.length - vus.length}</span>` : ''}</div>`;
+}
+
+// ----- Plein écran sur PC (DS-015, maquette coeurs.html, choix de Guillaume du 13/12/2026) -----
+// Un rond ⛶ dans l'en-tête, avant « S'abonner », et une invitation au bout de la phrase « Fais défiler » de
+// l'ouverture. La touche F fait pareil ; Échap (le navigateur) en sort. La page se remet en place toute seule : plus
+// haute, les affiches grandissent. Rien là où le navigateur ne sait pas le faire (iPhone).
+const PLEIN = !!document.fullscreenEnabled;
+const iconePlein = dedans => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${dedans ? 'M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5' : 'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5'}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const basculerPlein = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});
+if (PLEIN) {
+  const b = document.createElement('button'); b.className = 'pe';
+  $('.sub').before(b);
+  const maj = () => { const p = !!document.fullscreenElement; document.body.classList.toggle('plein', p);
+    b.innerHTML = iconePlein(p); b.title = p ? 'Quitter le plein écran (F ou Échap)' : 'Plein écran (F)'; b.setAttribute('aria-label', b.title); };
+  maj(); b.addEventListener('click', basculerPlein); document.addEventListener('fullscreenchange', maj);
+}
+
+function slidesHtml(){
+  const vote = MODE === 'v', out = [];
+  // Sous « À toi de voter. », à quoi servent les cœurs (remarque de Guillaume du 13/12/2026 : « il faut rappeler au
+  // début aussi pourquoi on met des cœurs ») ; en mode résultat, la révélation dit déjà qui a gagné.
+  out.push(`<section class="sl" data-k="o"><div class="in">
+  <div class="o1 disp">${[...'2026'].map(c => `<span>${c}</span>`).join('')}</div>
+  <div class="o2 disp"><span>${emissions(NB_EMISSIONS)}.</span><span>${vote ? 'À toi de voter.' : 'Une première saison.'}</span></div>
+  ${vote ? '<p class="pq">Tes ♥ élisent <b>l\'affiche de l\'année</b> et le coup de cœur de chaque mois.</p>' : ''}
+  <div class="hint">${PC ? '<span class="souris"></span>' : ''}${PC ? (vote ? 'Fais défiler, et mets ♥ à tes affiches préférées' : 'Fais défiler pour revivre l\'année') : (vote ? 'Glisse, et mets ♥ à tes affiches préférées' : 'Glisse pour revivre l\'année')} <i>→</i>${PC && PLEIN ? `<button class="pe2" data-plein>${iconePlein(false)}Plein écran <kbd>F</kbd></button>` : ''}</div></div>
+  <div class="marq" aria-hidden="true"><div>${[...EP, ...EP].map(e => `<img src="${e.mini}" alt="">`).join('')}</div><div>${[...EP].reverse().concat([...EP].reverse()).map(e => `<img src="${e.mini}" alt="">`).join('')}</div></div></section>`);
+  MOIS.forEach((nom, i) => {
+    const m = i + 1, list = EP.filter(e => e.m === m), [bg, fg, light] = COUL[i];
+    const st = `style="--bg:${bg};${fg ? '--fg:' + fg : ''}"`;
+    if (PC) {
+      // PC : le nom du mois à la verticale, puis toutes ses affiches côte à côte sur deux rangs.
+      const fav = vote || !list.length ? null : [...list].sort(better)[0];
+      const ordre = fav ? [fav, ...list.filter(e => e !== fav)] : list;
+      const corps = list.length ? `<div class="grid">${ordre.map((e, k) => cartePC(e, e === fav, list.length === 1, k)).join('')}</div>`
+        : `<span class="soleil" aria-hidden="true">☀</span><p class="vide">La trêve.<b>Pas de match, pas d'affiche : on recharge les batteries.</b></p>`;
+      out.push(`<section class="sl${light ? ' light' : ''}" data-k="m" data-m="${m}" ${st}><div class="mo">
+        <div class="mhd"><h2 class="disp" style="--len:${nom.length}">${nom}</h2><small>${list.length ? emissions(list.length) : 'Saison 2026'}</small></div>${corps}</div></section>`);
+      return;
+    }
+    let body;
+    if (!list.length) body = `<p class="vide">${VIDE}</p>`;
+    else {
+      // Pendant le vote, l'ordre des épisodes ; après, le coup de cœur du mois en tête.
+      const fav = vote ? null : [...list].sort(better)[0];
+      const ordre = fav ? [fav, ...list.filter(e => e !== fav)] : list;
+      const suite = MOIS[i + 1] ? `${MOIS[i + 1]} →` : 'La suite →';
+      body = `${list.length > 1 ? `<span class="upk"><i>↓</i> ${list.length - 1} autre${list.length > 2 ? 's' : ''} affiche${list.length > 2 ? 's' : ''} en dessous</span>` : ''}
+        <div class="vw"><div class="vs" tabindex="0" aria-label="Affiches de ${nom.toLowerCase()}">${ordre.map(e => carte(e, e === fav, list.length === 1)).join('')}<div class="fin" aria-hidden="true">${suite}</div></div>
+        ${list.length > 1 ? `<div class="dots" aria-hidden="true">${ordre.map((_, j) => `<i${j ? '' : ' class="c"'}></i>`).join('')}</div>` : ''}</div>`;
+    }
+    out.push(`<section class="sl${light ? ' light' : ''}" data-k="m" data-m="${m}" ${st}><span class="mn disp" aria-hidden="true">${nom}</span><div class="in">
+    <h2 class="mh disp">${nom}<small>${list.length ? emissions(list.length) : 'Saison 2026'}</small></h2>${body}</div></section>`);
+  });
+  const [n1, n2, n3] = [...EP].sort(better);
+  // Les écrans de fin sont rangés en deux colonnes (.ca, .cb) : côte à côte sur PC, l'une sous l'autre sur téléphone.
+  if (vote) out.push(`<section class="sl rv" data-k="r"><div class="in"><div class="ca">
+    <h2 class="disp">Votre <em>affiche</em> de l'année&nbsp;?</h2>
+    <p class="vq">C'est vous qui l'élisez, à coups de cœur. <b>Le résultat sera révélé dans une prochaine émission.</b></p></div><div class="cb">
+    <div class="mes" id="mes">${mesCoeurs()}</div>
+    <a class="btn yt" href="https://www.youtube.com/@LeRacingClubPodcast?sub_confirmation=1">▶ S'abonner pour ne pas la rater</a>
+    <button class="btn lc" id="share2">Faire voter mes potes</button></div></div></section>`);
+  else {
+    const elue = `<p class="el">${n1.t}<small>Élue par vous · ${nbCoeurs(coeurs(n1))}</small></p>`;
+    out.push(`<section class="sl rv" data-k="r"><div class="conf" id="conf"></div><div class="in"><div class="ca">
+    <h2 class="disp">Votre <em>affiche</em> de l'année</h2>${PC ? elue : ''}</div><div class="cb">
+    <div class="top3"><div class="p r2"><span>2</span><button data-n="${n2.id}">${thumb(n2)}</button></div><div class="p r3"><span>3</span><button data-n="${n3.id}">${thumb(n3)}</button></div></div>
+    <div class="one"><button data-n="${n1.id}">${thumb(n1)}</button><span class="n">1</span></div>${PC ? '' : elue}</div></div></section>`);
+  }
+  // Les duels (décision du 13/12/2026) : la page des duels reste en ligne telle quelle, et la rétro montre son
+  // classement, dans les deux versions. Deux votes, deux classements : les cœurs élisent l'affiche de l'année, les
+  // duels gardent le leur. Lu en direct sur le programme des votes (/api/etat, lireDuels plus bas).
+  const DUELS = '../../racing-club-podcast/';
+  const jouer = `<a class="btn du" href="${DUELS}">⚔ Jouer aux duels</a><a class="dl" href="${DUELS}#classement">Voir tout le classement →</a>`;
+  const plur = (n, mot) => `${fmt(n)} ${mot}${n > 1 ? 's' : ''}`;
+  let dq = 'Deux affiches face à face, une seule gagne.', rangs = '';
+  if (CLASSEMENT && CLASSEMENT.top.length) {
+    const { top, nbDuels, enTete } = CLASSEMENT;
+    dq = `Deux affiches face à face, une seule gagne : <b>${plur(nbDuels, 'duel')}</b> joués par les auditeurs${enTete > 1 ? `, et ${['', '', 'deux', 'trois', 'quatre'][enTete] || enTete} affiches à égalité parfaite en tête` : ''}.`;
+    rangs = `<ol class="dp">${top.map(x => `<li class="dr">${x.e ? `<button data-n="${x.e.id}">${thumb(x.e)}</button>` : `<span><img src="${x.img}" alt="Affiche : ${x.t}" loading="lazy"></span>`}<span class="rg disp">${x.rg}</span>
+      <span><b>${x.t}</b><small>${plur(x.V, 'victoire')}${x.N ? ' · ' + plur(x.N, 'nul') : ''} · ${plur(x.D, 'défaite')}${x.exaequo ? ' · ex æquo' : ''}</small></span></li>`).join('')}</ol>`;
+  }
+  // Placé tout à la fin (retour de Guillaume du 13/12) : après la révélation, Merci et YouTube, les duels sont
+  // l'« encore une partie ? ». Le menu de l'en-tête y mène aussi, de partout.
+  const duels = `<section class="sl light du" data-k="d" style="--bg:#F6D40C;--fg:#111"><div class="in"><div class="ca">
+    <span class="kk">L'autre vote</span><h2 class="disp">Le classement <em>des duels</em></h2>
+    <p class="dq">${dq}</p>${PC ? jouer : ''}</div><div class="cb">
+    ${rangs}${PC ? '' : jouer}</div></div></section>`;
+  out.push(`<section class="sl" data-k="t" style="--bg:#A71B1C"><div class="in"><div class="ca">
+  <div class="mc disp">Merci.</div>
+  <!-- Mot des animateurs, écrit par Guillaume le 13/12/2026 (texte arrêté en séance, signé des prénoms de l'équipe). -->
+  <p class="mt">Pour la plupart d’entre nous, ça fait dix ans qu’on se connaît. En janvier, on a lancé ce podcast pour se faire plaisir et partager un bon moment avec vous. <b>Sérieusement, sans se prendre au sérieux.</b></p>
+  <p class="mt">Et quelle année&nbsp;! <b>Une Coupe de France soulevée</b>, la Ligue des champions, des entraîneurs qui arrivent, d’autres qui repartent…</p>
+  <p class="mt">Chaque semaine, <b>vous étiez là</b>, à écouter, commenter, partager. Merci de faire vivre ce rendez-vous avec nous.</p>
+  <p class="mt">En 2027, on remet ça. <b>Allez Lens, et son Racing Club&nbsp;!</b></p></div><div class="cb">
+  <div class="stats"><div><b data-to="${NB_EMISSIONS}">0</b><span>émissions</span></div><div><b data-to="${EP.reduce((s, e) => s + e.vues, 0)}">0</b><span>vues</span></div></div>
+  <p class="sig">L’équipe du Racing Club<small>Antoine, Guiche, Rémi, Val, Lucas, Guigui</small></p></div></div></section>`);
+  const vids = vidsHtml();
+  const liens = `<a class="btn yt" href="https://www.youtube.com/@LeRacingClubPodcast?sub_confirmation=1">▶ S'abonner à la chaîne</a>
+  <div class="soc"><a href="https://x.com/racingclub_pod">Suivre sur 𝕏<small>@racingclub_pod</small></a><a href="https://www.instagram.com/leracingclubpodcast/">Instagram<small>@leracingclubpodcast</small></a></div>
+  <button class="btn lc" id="share">Partager la rétro</button>`;
+  // Téléphone : les vidéos d'abord, puis les liens ; PC : les liens à gauche, les vidéos en grand à droite.
+  out.push(`<section class="sl" data-k="s"><div class="in"><div class="ca">
+  <h2 class="h2 disp">La saison continue</h2>${PC ? liens : vids}</div><div class="cb">${PC ? vids : liens}</div></div></section>`);
+  out.push(duels);
+  // L'écran « À gagner » (concours en commentant une vidéo) est retiré le 13/12/2026 : ce n'était qu'une idée, pas
+  // encore discutée par l'équipe. Il reste dans l'historique git (commit a5ec135) si le concours revient.
+  return out.join('');
+}
+
+const deck = $('#deck');
+let S = [], N = 0, cur = -1, tgt = 0;
+
+function render(){
+  const garde = Math.max(0, cur);
+  document.body.classList.toggle('pc', PC);
+  $('#frise').innerHTML = MOIS.map((m, i) => `<button data-m="${i + 1}" aria-label="${m}">${PC ? MOIS_COURTS[i] : m[0]}</button>`).join('');
+  deck.innerHTML = slidesHtml();
+  if (PC) { S = [...deck.querySelectorAll('.sl')]; N = S.length; cur = -1; tgt = garde; pcLayout(garde); return; }
+  deck.style.transform = ''; $('#rail').style.height = '';
+  S = [...document.querySelectorAll('.sl')]; N = S.length; cur = -1; tgt = garde;
+  ouvertureTel();
+  document.body.classList.toggle('res', MODE === 'r');
+  const conf = $('#conf');
+  if (conf) conf.innerHTML = Array.from({ length: 46 }, (_, i) => `<i style="left:${(i * 37) % 100}%;background:${['#F6D40C', '#A71B1C', '#f7f1e6'][i % 3]};--d:${2.4 + (i % 5) * .4}s;--w:${2 + (i % 7) * .12}s"></i>`).join('');
+  // Dans chaque mois, les points suivent l'affiche arrêtée au centre du défilé vertical.
+  document.querySelectorAll('.vs').forEach(vs => vs.addEventListener('scroll', () => {
+    const sl = vs.closest('.sl'); sl.classList.add('moved');
+    const cards = [...vs.querySelectorAll('.card')];
+    let k = 0; cards.forEach((c, j) => { if (Math.abs(c.offsetTop - vs.scrollTop) < Math.abs(cards[k].offsetTop - vs.scrollTop)) k = j; });
+    sl.querySelectorAll('.dots i').forEach((d, j) => d.classList.toggle('c', j === k));
+  }, { passive: true }));
+  deck.scrollLeft = garde * deck.clientWidth;
+  frame();
+}
+
+const go = i => { tgt = Math.max(0, Math.min(N - 1, i));
+  if (PC) { scrollTo({ top: Math.min(OFF[tgt], maxX()), behavior: 'instant' }); return; }   // le glissé doux vient du lissage
+  deck.scrollTo({ left: tgt * deck.clientWidth, behavior: 'smooth' }); };
+const step = k => go((PC ? cur : tgt) + k);
+let settle = 0;   // après un glissé du doigt, la cible des flèches suit l'écran où l'on s'est arrêté
+deck.addEventListener('scroll', () => { clearTimeout(settle); settle = setTimeout(() => { tgt = Math.round(deck.scrollLeft / deck.clientWidth); }, 160); }, { passive: true });
+
+// ----- PC : la page défile en hauteur, la piste glisse d'autant vers la gauche (avec un léger lissage) -----
+let OFF = [], CARTES = [], PX = 0, boucle = 0;
+const doux = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+const maxX = () => Math.max(0, deck.scrollWidth - innerWidth);
+// Ouverture sur PC (retour de Guillaume du 13/12/2026 : « selon la taille de l'écran on ne voit pas la phrase ») : le
+// bandeau d'affiches, penché et collé au bas de l'écran, prend la hauteur qui reste sous la phrase « Fais défiler »,
+// sans dépasser 150 px par affiche.
+function ouverturePC(){
+  const s = S[0], h = s && s.querySelector('.hint'), m = s && s.querySelector('.marq');
+  if (!PC || !h || !m) return;
+  const bas = h.getBoundingClientRect().bottom - s.getBoundingClientRect().top;
+  const penche = Math.sin(3 * Math.PI / 180) * m.offsetWidth / 2;   // ce que la rotation de 3° fait monter le bord haut
+  const reste = s.offsetHeight - 72 - penche - bas - 28;              // 72 : marge du bas ; 28 : l'air sous la phrase
+  m.style.setProperty('--mh', Math.round(Math.max(64, Math.min(150, (reste - 14) / 2))) + 'px');
+}
+// Ouverture sur téléphone (13/12/2026) : le bandeau, posé au-dessus de la phrase « Glisse… », recouvrait la phrase
+// « Tes ♥ élisent… » sur les écrans peu hauts (375 × 667 : 33 px). Ses affiches rapetissent pour tenir sous le texte,
+// sans jamais dépasser leur taille habituelle (84 px, 100 px dès 820 px de haut) : en 375 × 812, rien ne change.
+function ouvertureTel(){
+  const s = S[0], m = s && s.querySelector('.marq'), t = s && (s.querySelector('.pq') || s.querySelector('.o2'));
+  if (PC || !m || !t) return;
+  const penche = Math.sin(4 * Math.PI / 180) * m.offsetWidth / 2;   // ce que la rotation de 4° fait monter le bord haut
+  const bas = m.getBoundingClientRect().bottom;                       // le bas du bandeau ne bouge pas (bottom: 152px)
+  const place = bas - t.getBoundingClientRect().bottom - 14 - 2 * penche - 10;   // 14 : l'air sous le texte ; 10 : entre les rangs
+  const max = innerHeight >= 820 ? 100 : 84;
+  m.style.setProperty('--mh', Math.round(Math.max(48, Math.min(max, place / 2))) + 'px');
+}
+if (document.fonts) document.fonts.ready.then(() => { if (!S.length) return; if (PC) ouverturePC(); else ouvertureTel(); });
+function pcLayout(garde){
+  ouverturePC();
+  deck.style.transform = 'translate3d(0,0,0)';
+  OFF = S.map(s => s.offsetLeft);
+  CARTES = [...deck.querySelectorAll('.card')].map(el => ({ el, x: el.getBoundingClientRect().left }));
+  $('#rail').style.height = (maxX() + innerHeight) + 'px';
+  PX = Math.min(OFF[garde] || 0, maxX());
+  scrollTo({ top: PX, behavior: 'instant' });
+  pcFrame();
+}
+let t0 = 0;
+function pcFrame(t = performance.now()){
+  const but = Math.min(scrollY, maxX());
+  // lissage réglé sur le temps (≈ 120 ms), pas sur le nombre d'images : même glissé sur un écran lent ou rapide
+  const dt = boucle && t0 ? Math.min(100, t - t0) : 16; t0 = t;
+  PX = doux ? PX + (but - PX) * (1 - Math.exp(-dt / 120)) : but;
+  if (Math.abs(but - PX) < .5) PX = but;
+  deck.style.transform = `translate3d(${-PX}px,0,0)`;
+  const w = innerWidth;
+  $('#prog').style.transform = `scaleX(${maxX() ? PX / maxX() : 0})`;
+  // une section s'anime en entrant par la droite ; une affiche apparaît un peu avant d'arriver dans l'écran
+  S.forEach((s, i) => { if (OFF[i] < PX + w * .7) s.classList.add('on'); });
+  CARTES.forEach(c => { if (c.x < PX + w * .95) c.el.classList.add('vu'); });
+  // l'écran courant : la dernière section dont le bord gauche a passé le milieu de l'écran
+  let i = 0; OFF.forEach((o, j) => { if (o <= PX + w * .5) i = j; });
+  if (i !== cur) {
+    cur = i;
+    const m = S[i].dataset.m ? +S[i].dataset.m : (i === 0 ? 0 : 13);
+    document.querySelectorAll('.frise button').forEach(b => { const bm = +b.dataset.m; b.classList.toggle('f', bm <= m); b.classList.toggle('c', bm === m); });
+    $('#prev').hidden = i === 0; $('#next').hidden = i === N - 1;
+    if (S[i].dataset.k === 't') countUp(S[i]);
+    annoncer(S[i]);
+  }
+  boucle = PX !== but ? requestAnimationFrame(pcFrame) : 0;
+  if (!boucle) t0 = 0;
+}
+addEventListener('scroll', () => { if (PC && !boucle) boucle = requestAnimationFrame(pcFrame); }, { passive: true });
+// Pavé tactile : un geste de côté fait avancer aussi.
+addEventListener('wheel', e => { if (PC && Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); scrollBy(0, e.deltaX); } }, { passive: false });
+// Au clavier (Tab), l'élément atteint est ramené dans l'écran. Un clic sur une image ou dans le vide donne le focus à
+// la piste elle-même (tabindex="-1") : on l'ignore, sinon la piste, plus large que l'écran, ramenait au début.
+deck.addEventListener('focusin', e => { if (!PC || e.target === deck) return; const r = e.target.getBoundingClientRect();
+  if (r.left < 0 || r.right > innerWidth) scrollTo({ top: Math.max(0, PX + r.left - innerWidth * .3), behavior: 'instant' }); });
+// L'affiche suit un peu la souris.
+deck.addEventListener('pointermove', e => { if (!PC || !doux) return; const img = e.target.closest('.pic img'); if (!img) return;
+  const r = img.getBoundingClientRect(), dx = (e.clientX - r.left) / r.width - .5, dy = (e.clientY - r.top) / r.height - .5;
+  img.style.setProperty('--ry', (dx * 10).toFixed(2) + 'deg'); img.style.setProperty('--rx', (-dy * 8).toFixed(2) + 'deg'); });
+deck.addEventListener('pointerout', e => { const img = e.target.closest && e.target.closest('.pic img'); if (img) { img.style.removeProperty('--rx'); img.style.removeProperty('--ry'); } });
+let redim = 0;
+addEventListener('resize', () => { clearTimeout(redim); redim = setTimeout(() => {
+  if (!S.length) return;   // pas encore affichée : le premier affichage prendra la bonne mise en page
+  if (PCQ.matches !== PC) { PC = PCQ.matches; if (!PC) scrollTo(0, 0); render(); }
+  else if (PC) { const g = Math.max(0, cur); cur = -1; pcLayout(g); }
+  else ouvertureTel();
+}, 120); });
+
+function frame(){
+  if (PC) return;
+  const w = deck.clientWidth, x = deck.scrollLeft;
+  S.forEach((s, i) => s.style.setProperty('--p', ((i * w - x) / w).toFixed(3)));
+  const i = Math.round(x / w);
+  if (i !== cur && S[i]) {
+    cur = i;
+    S[i].classList.add('on');
+    const m = S[i].dataset.m ? +S[i].dataset.m : (i === 0 ? 0 : 13);
+    document.querySelectorAll('.frise button').forEach(b => { const bm = +b.dataset.m; b.classList.toggle('f', bm <= m); b.classList.toggle('c', bm === m); });
+    $('#prev').hidden = i === 0; $('#next').hidden = i === N - 1;
+    if (S[i].dataset.k === 't') countUp(S[i]);
+  }
+}
+let raf = 0;
+deck.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); }, { passive: true });
+addEventListener('resize', frame);
+$('#prev').addEventListener('click', () => step(-1));
+$('#next').addEventListener('click', () => step(1));
+$('#frise').addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(+b.dataset.m); });
+// Le logo et « Rétro » ramènent au début de la rétro.
+$('#lg').addEventListener('click', () => go(0));
+$('#toRetro').addEventListener('click', () => go(0));
+addEventListener('keydown', e => {
+  if ($('#dlg').open) return;
+  if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey && !e.altKey && PC && PLEIN) basculerPlein();
+  if (e.key === 'ArrowRight') step(1);
+  if (e.key === 'ArrowLeft') step(-1);
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    const vs = S[cur] && S[cur].querySelector('.vs'), c = vs && vs.querySelector('.card');
+    if (vs) { e.preventDefault(); vs.scrollBy({ top: (e.key === 'ArrowDown' ? 1 : -1) * c.offsetHeight, behavior: 'smooth' }); }
+  }
+});
+
+function countUp(s){
+  if (s.dataset.done) return; s.dataset.done = 1;
+  s.querySelectorAll('[data-to]').forEach(b => { const to = +b.dataset.to, t0 = performance.now();
+    const st = t => { const k = Math.min(1, (t - t0) / 1400); b.textContent = fmt(Math.round(to * (1 - (1 - k) ** 3))); if (k < 1) requestAnimationFrame(st); };
+    requestAnimationFrame(st); });
+}
+
+// ----- Montrer qu'on peut donner des cœurs, sur PC (DS-015, variante D de la maquette coeurs.html, choisie par
+// Guillaume le 13/12/2026) -----
+// À l'arrivée sur chaque mois, ses ♡ battent l'un après l'autre, comme une vague. En bas, un compteur « ♥ N tes
+// cœurs » s'ouvre un moment au premier mois pour dire comment faire ; chaque cœur donné s'envole de l'affiche jusqu'à
+// lui. Le battement et l'ouverture sont épargnés à qui arrive avec des cœurs déjà donnés, cessent au premier cœur
+// donné, et n'existent pas en mode résultat (le compteur non plus). Le téléphone ne change pas.
+const cpt = document.createElement('div'); cpt.className = 'cpt'; cpt.setAttribute('aria-live', 'polite');
+cpt.innerHTML = '<b>♥</b><span class="n"></span><span class="t">tes cœurs</span><span class="aide">· double-clic sur une affiche, ou ♡ dessous</span>';
+document.body.append(cpt);
+let inviter = mine.size === 0;
+const moisVus = new Set();
+const compter = () => { cpt.querySelector('.n').textContent = mine.size; cpt.classList.toggle('zero', mine.size === 0); };
+const sursaut = () => { cpt.classList.remove('bump'); void cpt.offsetWidth; cpt.classList.add('bump'); };
+compter();
+// appelé par pcFrame à chaque nouvel écran courant
+function annoncer(s){
+  if (!PC || MODE === 'r' || !s.dataset.m || !s.querySelector('.card')) return;
+  cpt.classList.add('v');
+  const m = +s.dataset.m; if (!inviter || moisVus.has(m)) return; moisVus.add(m);
+  if (moisVus.size === 1) setTimeout(() => { if (!inviter) return; cpt.classList.add('ouvre'); setTimeout(() => cpt.classList.remove('ouvre'), 5000); }, 600);
+  setTimeout(() => { if (!inviter) return;
+    s.querySelectorAll('.card .heart').forEach((h, i) => { h.style.setProperty('--d', (i * .16) + 's'); h.classList.remove('bat'); void h.offsetWidth; h.classList.add('bat');
+      h.addEventListener('animationend', () => h.classList.remove('bat'), { once: true }); });
+  }, 500);
+}
+// appelé par montrer à chaque cœur donné ou retiré
+function compteur(n, eclat, card){
+  const ajoute = eclat && mine.has(n);
+  if (ajoute) { inviter = false; cpt.classList.remove('ouvre'); }
+  if (!ajoute || !card || !doux || !PC) { compter(); if (ajoute) sursaut(); return; }
+  const a = card.querySelector('.pic').getBoundingClientRect(), b = cpt.querySelector('b').getBoundingClientRect();
+  const x0 = a.left + a.width / 2, y0 = a.top + a.height / 2, x1 = b.left + b.width / 2, y1 = b.top + b.height / 2;
+  const v = document.createElement('i'); v.className = 'vol'; v.textContent = '♥'; document.body.append(v);
+  v.animate([{ transform: `translate(${x0}px,${y0}px) scale(1.6)`, opacity: 1 },
+    { transform: `translate(${(x0 + x1) / 2}px,${Math.min(y0, y1) - 120}px) scale(1.2)`, opacity: 1, offset: .45 },
+    { transform: `translate(${x1}px,${y1}px) scale(.5)`, opacity: .9 }], { duration: 750, easing: 'cubic-bezier(.5,0,.6,1)' })
+    .onfinish = () => { v.remove(); compter(); sursaut(); };
+}
+
+const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('v'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('v'), 2600); };
+
+// Un cœur : le bouton sous l'affiche, ou deux touches sur l'image (qui ne fait qu'en ajouter). Il s'affiche tout
+// de suite, puis part au programme des votes ; refusé ou perdu, il est retiré et un message le dit.
+function montrer(n, eclat){
+  const e = EP.find(x => x.id === n), card = deck.querySelector(`.card[data-c="${n}"]`);
+  if (card) {
+    const b = card.querySelector('.heart');
+    b.setAttribute('aria-pressed', mine.has(n)); b.innerHTML = libCoeur(e);
+    if (eclat) { const bu = card.querySelector('.burst'); bu.classList.remove('go'); void bu.offsetWidth; bu.classList.add('go'); }
+  }
+  const mes = $('#mes'); if (mes) mes.innerHTML = mesCoeurs();
+  compteur(n, eclat, card);
+}
+// Une file par affiche : chaque envoi dit l'état du moment, si bien que des touches rapides finissent toujours
+// sur le bon état, quel que soit l'ordre d'arrivée.
+const files = {};
+function coeur(n, seulementAjouter){
+  if (MODE === 'r') { toast('Le vote est clos : voici le résultat.'); return; }
+  if (mine.has(n) && seulementAjouter) { montrer(n, true); return; }   // déjà aimée : on rejoue seulement l'animation
+  if (mine.has(n)) mine.delete(n); else mine.add(n);
+  garder(); montrer(n, mine.has(n));
+  files[n] = (files[n] || Promise.resolve()).then(async () => {
+    const voulu = mine.has(n);
+    try { await appel('/api/coeur', { votant: VOTANT, affiche: n, coeur: voulu }); }
+    catch (err) {
+      if (mine.has(n) === voulu) { if (voulu) mine.delete(n); else mine.add(n); garder(); montrer(n, false); }
+      toast(err.status === 409 ? 'Le vote est clos : recharge la page pour voir le résultat.'
+        : err.status ? `Cœur pas enregistré : ${err.message}.` : 'Pas de connexion : ton cœur n\'est pas parti, réessaie.');
+    }
+  });
+}
+deck.addEventListener('click', e => {
+  if (e.target.closest('[data-plein]')) { basculerPlein(); return; }
+  const h = e.target.closest('[data-h]'); if (h) { coeur(h.dataset.h); return; }
+  const b = e.target.closest('[data-n]'); if (!b) return;
+  const ep = EP.find(x => x.id === b.dataset.n);
+  $('#dImg').src = ep.img; $('#dImg').alt = `Affiche : ${ep.t}`;
+  $('#dPun').textContent = ep.t;
+  $('#dMeta').textContent = `${ep.lab} · ${ep.match} · ${dateFr(ep.date)}`;
+  $('#dLink').href = ep.url;
+  dlg.showModal();
+});
+deck.addEventListener('dblclick', e => { const p = e.target.closest('.pic'); if (p) coeur(p.closest('.card').dataset.c, true); });
+const dlg = $('#dlg');
+dlg.querySelector('.x').addEventListener('click', () => dlg.close());
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+// L'icône « en grand » : un rond jaune Racing Club, deux flèches qui s'écartent. Ombrée, elle sert de pointeur sur
+// les affiches des mois ; sans ombre, elle illustre l'étiquette qui apparaît au survol.
+const agrandir = ombre => 'url("data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44">${
+  ombre ? '<circle cx="23" cy="24" r="18" fill="#000" opacity=".35"/>' : ''}<circle cx="21" cy="21" r="18" fill="#F6D40C" stroke="#111" stroke-width="2.5"/>
+  <path d="M23.5 12.5h6v6M29.5 12.5l-6.5 6.5M18.5 29.5h-6v-6M12.5 29.5l6.5-6.5" fill="none" stroke="#111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`) + '")';
+document.documentElement.style.setProperty('--ag-pointeur', agrandir(true));
+document.documentElement.style.setProperty('--ag', agrandir(false));
+
+// Sur PC, un clic sur une affiche d'un mois l'ouvre en grand (un double-clic reste le cœur) ; dans la vue en grand,
+// ‹ › et les flèches du clavier passent d'une affiche à l'autre, dans l'ordre de l'année.
+(() => {
+  const img = $('#dImg'), dt = dlg.querySelector('.dt');
+  const bouton = (cl, lab) => { const b = document.createElement('button'); b.className = cl; if (lab) b.setAttribute('aria-label', lab); return b; };
+  // Les chevrons sont dessinés : le caractère ‹ › tombait sous le milieu du rond blanc.
+  const chevron = d => `<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const pr = bouton('zv zp', 'Affiche précédente'), sv = bouton('zv zs', 'Affiche suivante'), h = bouton('heart zh');
+  pr.innerHTML = chevron('M16 5l-8 8 8 8'); sv.innerHTML = chevron('M10 5l8 8-8 8');
+  dlg.append(pr, sv); dt.insertBefore(h, $('#dLink'));
+  const ordre = () => [...deck.querySelectorAll('[data-k=m] .card[data-c]')].map(c => c.dataset.c);
+  let n = null, t = null;
+  function voir(id){
+    const e = EP.find(x => x.id === id); n = id;
+    img.src = e.img; img.alt = 'Affiche : ' + e.t;
+    $('#dPun').textContent = e.t;
+    $('#dMeta').textContent = e.match + ' · ' + dateFr(e.date);
+    $('#dLink').href = e.url;
+    h.setAttribute('aria-pressed', mine.has(id)); h.innerHTML = libCoeur(e); h.disabled = MODE === 'r';
+    const l = ordre(), k = l.indexOf(id); pr.disabled = k <= 0; sv.disabled = k >= l.length - 1;
+  }
+  const pas = s => { const l = ordre(), k = l.indexOf(n) + s; if (k >= 0 && k < l.length) voir(l[k]); };
+  // Un double-clic commence par un clic : on attend un instant avant d'ouvrir, et le second clic annule.
+  deck.addEventListener('click', ev => {
+    if (!PC) return;
+    const p = ev.target.closest('[data-k=m] .card .pic'); if (!p) return;
+    clearTimeout(t); if (ev.detail > 1) return;
+    const id = p.closest('.card').dataset.c;
+    t = setTimeout(() => { dlg.classList.add('zoom'); voir(id); dlg.showModal(); dlg.style.setProperty('--ih', img.offsetHeight + 'px'); }, 260);
+  });
+  deck.addEventListener('dblclick', () => clearTimeout(t));
+  pr.addEventListener('click', () => pas(-1)); sv.addEventListener('click', () => pas(1));
+  h.addEventListener('click', () => { coeur(n); voir(n); });
+  dlg.addEventListener('keydown', ev => { if (!dlg.classList.contains('zoom')) return;
+    if (ev.key === 'ArrowLeft') { ev.preventDefault(); pas(-1); } if (ev.key === 'ArrowRight') { ev.preventDefault(); pas(1); } });
+  dlg.addEventListener('close', () => dlg.classList.remove('zoom'));
+})();
+
+// Partager : le menu de partage du téléphone ; sur PC (ou sans ce menu), le lien est copié.
+document.addEventListener('click', async e => {
+  if (e.target.id !== 'share' && e.target.id !== 'share2') return;
+  const texte = MODE === 'v' ? 'Vote pour l\'affiche de l\'année du Racing Club ♥' : 'L\'affiche de l\'année du Racing Club est élue !';
+  if (!PC && navigator.share) { try { await navigator.share({ title: document.title, text: texte, url: ADRESSE }); } catch {} return; }
+  try { await navigator.clipboard.writeText(ADRESSE); toast('Lien copié : ' + ADRESSE.replace('https://', '')); }
+  catch { toast('Le lien : ' + ADRESSE.replace('https://', '')); }
+});
+
+// Au départ : l'état du vote et le classement des duels, lus ensemble (4 s au plus). Sans réponse, la page s'ouvre
+// quand même, en version vote, sans classement des duels. Les vidéos (YouTube peut être lent) arrivent ensuite.
+const videos = sansAttendre(appel('/api/videos'), 8000);
+(async () => {
+  const [r, etat] = await Promise.all(['/api/retro', '/api/etat'].map(c => sansAttendre(appel(c), 4000)));
+  if (r && r.revelation) { MODE = 'r'; TOTAUX = r.coeurs || {}; }
+  if (etat && Array.isArray(etat.miniatures)) lireDuels(etat);
+  render();
+  const v = await videos;
+  if (v && Array.isArray(v.videos) && v.videos.length) { VIDEOS = v.videos; document.querySelectorAll('.vids').forEach(x => { x.outerHTML = vidsHtml(); }); }
+})();
+}
+</script>
+</body>
+</html>

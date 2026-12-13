@@ -5,12 +5,17 @@
 //   POST /api/duel   { votant, pseudo, gauche, droite, resultat: 'gauche' | 'droite' | 'nul' }
 //   POST /api/prix   { votant, pseudo, choix: { or, argent, bronze, image, drole, seum, titre, ref } }
 //   GET  /img/<nom>  l'image d'une miniature, rangée dans la base (DS-010, src/images.js)
+//   GET  /api/retro  la rétro 2026 (DS-015, src/retro.js) : { revelation } ; une fois révélée, les cœurs par affiche
+//   POST /api/coeur  { votant, affiche, coeur: true | false } — pose ou retire un cœur de la rétro 2026
+//   GET  /api/videos les deux dernières vidéos de la chaîne, sans les Shorts (src/youtube.js), pour la rétro 2026
 //
 // Pas d'inscription : le navigateur tire au sort un identifiant (votant) et garde le pseudo.
 // Rien ne prouve qui vote ; les limites ci-dessous freinent les abus, le back-office (DS-009) nettoie.
 // Les règles de points sont celles de la maquette : victoire 3, nul 1, exploit +1.
 
 import { servirImage } from './images.js';
+import { AFFICHES, estRevelee, lireRevelation, recompterAffiche } from './retro.js';
+import { dernieresVideos } from './youtube.js';
 
 const NOUVELLE_MIN = 12;       // sous ce nombre de matchs, une miniature n'a pas encore de vrai rang
 const ECART_EXPLOIT = 5;        // places d'écart pour qu'une victoire soit un exploit
@@ -28,7 +33,12 @@ const PRIX_PAR_ADRESSE = 300;
 // base (100 000 lignes par jour, environ 5 par duel) : 1 000 duels, c'est 55 journées complètes.
 const JOUR = 86400;
 const DUELS_PAR_ADRESSE_JOUR = 1000;
-const CORPS_MAX = 2000;          // taille maximale d'une demande, en caractères
+// La rétro 2026 : un cœur posé ou retiré compte pour un changement. 47 affiches en tout.
+const COEURS_PAR_VOTANT = 150;
+const COEURS_PAR_ADRESSE = 300;
+const COEURS_PAR_ADRESSE_JOUR = 1000;
+const VOTANTS_COEURS_PAR_ADRESSE = 20;   // votants différents qui posent des cœurs depuis une même adresse, par heure
+const CORPS_MAX = 2000;         // taille maximale d'une demande, en caractères
 
 class Refus extends Error {
   constructor(status, message) { super(message); this.status = status; }
@@ -44,6 +54,11 @@ export default {
       if (url.pathname === '/api/etat' && req.method === 'GET') return json(await etat(env), 200, cors);
       if (url.pathname === '/api/duel' && req.method === 'POST') return json(await duel(req, env), 200, cors);
       if (url.pathname === '/api/prix' && req.method === 'POST') return json(await prix(req, env), 200, cors);
+      if (url.pathname === '/api/retro' && req.method === 'GET') return json(await retro(env), 200, cors);
+      if (url.pathname === '/api/coeur' && req.method === 'POST') return json(await coeur(req, env), 200, cors);
+      // Le flux de YouTube est gardé 10 minutes par Cloudflare (src/youtube.js) ; s'il ne répond pas, la page
+      // garde les vidéos écrites en dur.
+      if (url.pathname === '/api/videos' && req.method === 'GET') return json({ videos: ((await dernieresVideos()) || []).slice(0, 2) }, 200, cors);
       if (url.pathname.startsWith('/img/') && req.method === 'GET') {
         const r = await servirImage(env, url.pathname);
         if (r) return r;
@@ -199,6 +214,61 @@ async function prix(req, env) {
     env.DB.prepare('DELETE FROM envois_prix WHERE votant = ? AND cree <= ?').bind(votant, t - HEURE),
     env.DB.prepare('INSERT INTO envois_prix (votant, ip, cree) VALUES (?, ?, ?)').bind(votant, ip, t));
   await env.DB.batch(ops);
+  return { ok: true };
+}
+
+/* ---------- La rétro 2026 (DS-015) ---------- */
+
+// Pendant le vote, rien que l'état : les totaux restent cachés jusqu'à la révélation.
+async function retro(env) {
+  if (!estRevelee(await lireRevelation(env.DB).first())) return { revelation: false };
+  const { results } = await env.DB.prepare('SELECT affiche, n FROM retro_totaux WHERE n > 0').all();
+  return { revelation: true, coeurs: Object.fromEntries(results.map(r => [r.affiche, r.n])) };
+}
+
+// Pose (coeur: true) ou retire (coeur: false) un cœur. La demande dit l'état voulu, pas un basculement :
+// renvoyer la même ne change rien. Pas de pseudo : le votant des duels est repris s'il existe (il peut être
+// bloqué au back-office), sinon la page en tire un au sort.
+async function coeur(req, env) {
+  const b = await lireCorps(req);
+  const votant = verifierVotant(b.votant);
+  if (!AFFICHES.includes(b.affiche)) throw new Refus(400, 'affiche inconnue');
+  if (typeof b.coeur !== 'boolean') throw new Refus(400, 'cœur invalide');
+  const [reg, v, deja] = await env.DB.batch([
+    lireRevelation(env.DB),
+    env.DB.prepare('SELECT bloque FROM votants WHERE id = ?').bind(votant),
+    env.DB.prepare('SELECT 1 AS x FROM retro_coeurs WHERE votant = ? AND affiche = ?').bind(votant, b.affiche),
+  ]);
+  if (estRevelee(reg.results[0])) throw new Refus(409, 'le vote est clos');
+  if (v.results[0] && v.results[0].bloque) throw new Refus(403, 'vote refusé');
+  // Déjà dans l'état voulu : rien à écrire, ni compté ni limité.
+  if ((deja.results.length > 0) === b.coeur) return { ok: true };
+
+  const ip = await empreinteAdresse(req, env);
+  const t = maintenant();
+  const [parVotant, parAdresse, parAdresseJour, votantsAdresse] = await env.DB.batch([
+    env.DB.prepare('SELECT COUNT(*) AS c FROM retro_envois WHERE votant = ? AND cree > ?').bind(votant, t - HEURE),
+    env.DB.prepare('SELECT COUNT(*) AS c FROM retro_envois WHERE ip = ? AND cree > ?').bind(ip, t - HEURE),
+    env.DB.prepare('SELECT COUNT(*) AS c FROM retro_envois WHERE ip = ? AND cree > ?').bind(ip, t - JOUR),
+    env.DB.prepare('SELECT COUNT(DISTINCT votant) AS c, SUM(votant = ?) AS moi FROM retro_envois WHERE ip = ? AND cree > ?')
+      .bind(votant, ip, t - HEURE),
+  ]);
+  if (parVotant.results[0].c >= COEURS_PAR_VOTANT) throw new Refus(429, 'trop de cœurs, reviens dans un moment');
+  if (parAdresse.results[0].c >= COEURS_PAR_ADRESSE) throw new Refus(429, 'trop de cœurs depuis cette adresse, reviens dans un moment');
+  if (parAdresseJour.results[0].c >= COEURS_PAR_ADRESSE_JOUR) throw new Refus(429, 'trop de cœurs depuis cette adresse aujourd\'hui, reviens demain');
+  const va = votantsAdresse.results[0];
+  if (!va.moi && va.c >= VOTANTS_COEURS_PAR_ADRESSE) throw new Refus(429, 'trop de nouveaux votants depuis cette adresse, reviens dans un moment');
+
+  // Un seul lot : le cœur, le total de l'affiche et le relevé s'écrivent ensemble ou pas du tout.
+  await env.DB.batch([
+    b.coeur
+      ? env.DB.prepare('INSERT INTO retro_coeurs (votant, affiche, ip, cree) VALUES (?, ?, ?, ?) ON CONFLICT DO NOTHING')
+          .bind(votant, b.affiche, ip, t)
+      : env.DB.prepare('DELETE FROM retro_coeurs WHERE votant = ? AND affiche = ?').bind(votant, b.affiche),
+    recompterAffiche(env.DB, b.affiche),
+    env.DB.prepare('DELETE FROM retro_envois WHERE ip = ? AND cree <= ?').bind(ip, t - JOUR),
+    env.DB.prepare('INSERT INTO retro_envois (votant, ip, cree) VALUES (?, ?, ?)').bind(votant, ip, t),
+  ]);
   return { ok: true };
 }
 

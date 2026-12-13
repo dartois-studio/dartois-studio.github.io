@@ -1,0 +1,116 @@
+// Essai des cœurs de la rétro 2026 (DS-015) sur l'ordinateur, contre « npm run dev » (http://127.0.0.1:8787).
+// Vide les cœurs de la base d'essai LOCALE (jamais celle en ligne) et remet le vote ouvert à la fin.
+// Usage : npm run retro:essai
+import { randomUUID } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+
+const BASE = process.env.BASE || 'http://127.0.0.1:8787';
+const ORIGINE = 'http://localhost:8080';
+let ok = 0, ko = 0;
+
+function verifier(nom, cond, detail) {
+  if (cond) { ok++; console.log('  ✔ ' + nom); }
+  else { ko++; console.log('  ✘ ' + nom + (detail !== undefined ? ' — ' + JSON.stringify(detail) : '')); }
+}
+
+async function api(chemin, { methode = 'GET', corps, origine = ORIGINE, ip } = {}) {
+  const h = {};
+  if (origine) h.Origin = origine;
+  if (ip) h['CF-Connecting-IP'] = ip;
+  if (corps !== undefined) h['Content-Type'] = 'application/json';
+  const r = await fetch(BASE + chemin, { method: methode, headers: h, body: corps !== undefined ? JSON.stringify(corps) : undefined });
+  let data = null;
+  try { data = await r.json(); } catch { /* réponse vide */ }
+  return { status: r.status, data };
+}
+
+// Même porte que test/essai.mjs : la base d'essai se lit et s'écrit par le serveur d'essai lui-même.
+const BASE_ID = readFileSync(new URL('../wrangler.toml', import.meta.url), 'utf8').match(/^database_id\s*=\s*"([^"]+)"/m)[1];
+async function sql(commandes) {
+  const batch = commandes.split(';').map(s => s.trim()).filter(Boolean).map(sql => ({ sql }));
+  const r = await fetch(`${BASE}/cdn-cgi/local/explorer/api/d1/database/${BASE_ID}/raw`,
+    { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ batch }) });
+  const j = await r.json();
+  if (!j.success) throw new Error('requête refusée : ' + JSON.stringify(j.errors));
+  const { columns, rows } = j.result[j.result.length - 1].results;
+  return rows.map(row => Object.fromEntries(columns.map((c, i) => [c, row[i]])));
+}
+const reveler = oui => sql(`UPDATE reglages SET valeur = '${oui ? 'oui' : 'non'}' WHERE cle = 'retro_revelation'`);
+const viderRetro = () => sql(`DELETE FROM retro_coeurs; DELETE FROM retro_totaux; DELETE FROM retro_envois;
+                              UPDATE reglages SET valeur = 'non' WHERE cle = 'retro_revelation'`);
+const coeur = (votant, affiche, oui = true, extra = {}) =>
+  api('/api/coeur', { methode: 'POST', corps: { votant, affiche, coeur: oui }, ip: extra.ip || '10.0.0.1', origine: extra.origine });
+const total = async affiche => ((await sql(`SELECT n FROM retro_totaux WHERE affiche = '${affiche}'`))[0] || { n: 0 }).n;
+
+/* ------------------------------------------------------------------ */
+console.log('\nPendant le vote');
+await viderRetro();
+const r0 = await api('/api/retro');
+verifier('GET /api/retro répond', r0.status === 200, r0.status);
+verifier('vote ouvert, totaux cachés', r0.data.revelation === false && !('coeurs' in r0.data), r0.data);
+
+const a = randomUUID(), b = randomUUID();
+let r = await coeur(a, 'ep33');
+verifier('un cœur posé', r.status === 200 && r.data.ok, r);
+verifier('total de l\'affiche : 1', await total('ep33') === 1);
+r = await coeur(a, 'ep33');
+verifier('le même cœur renvoyé ne compte pas deux fois', r.status === 200 && await total('ep33') === 1);
+await coeur(b, 'ep33');
+await coeur(b, 'ldc4');
+verifier('deux votants sur la même affiche : 2', await total('ep33') === 2);
+verifier('un débrief de Ligue des champions accepte un cœur', await total('ldc4') === 1);
+r = await coeur(b, 'ldc4', false);
+verifier('un cœur retiré', r.status === 200 && await total('ldc4') === 0);
+r = await coeur(b, 'ldc4', false);
+verifier('retirer un cœur absent ne fait rien', r.status === 200 && await total('ldc4') === 0);
+const envois = (await sql(`SELECT COUNT(*) AS c FROM retro_envois`))[0].c;
+verifier('relevé : 4 changements (les renvois sans effet ne comptent pas)', envois === 4, envois);
+
+console.log('\nDemandes refusées');
+r = await coeur(a, 'ep42');
+verifier('affiche inconnue : 400', r.status === 400, r);
+r = await coeur(a, 'ldc7');
+verifier('débrief inconnu : 400', r.status === 400, r);
+r = await api('/api/coeur', { methode: 'POST', corps: { votant: a, affiche: 'ep01', coeur: 'oui' } });
+verifier('cœur ni vrai ni faux : 400', r.status === 400, r);
+r = await coeur('pas-un-identifiant', 'ep01');
+verifier('identifiant invalide : 400', r.status === 400, r);
+r = await coeur(randomUUID(), 'ep01', true, { origine: 'https://ailleurs.example' });
+verifier('origine refusée : 403', r.status === 403, r);
+const bloque = randomUUID();
+await sql(`INSERT INTO votants (id, pseudo, ip, cree, bloque) VALUES ('${bloque}', 'Bloqué', 'x', 0, 1)`);
+r = await coeur(bloque, 'ep01');
+verifier('votant bloqué au back-office : 403', r.status === 403, r);
+await sql(`DELETE FROM votants WHERE id = '${bloque}'`);
+
+console.log('\nLimites');
+const ipFoule = '10.0.0.99';
+let refus = null;
+for (let i = 0; i < 21 && !refus; i++) {
+  const x = await coeur(randomUUID(), 'ep10', true, { ip: ipFoule });
+  if (x.status !== 200) refus = { i, ...x };
+}
+verifier('le 21e nouveau votant d\'une même adresse en une heure : 429', refus && refus.i === 20 && refus.status === 429, refus);
+r = await coeur(a, 'ep10', true, { ip: ipFoule });
+verifier('un votant venu d\'ailleurs, nouveau sur cette adresse : 429 aussi', r.status === 429, r);
+const venu = (await sql(`SELECT votant FROM retro_coeurs WHERE affiche = 'ep10' LIMIT 1`))[0].votant;
+r = await coeur(venu, 'ep11', true, { ip: ipFoule });
+verifier('un votant déjà venu de cette adresse continue', r.status === 200, r);
+verifier('les cœurs refusés ne sont pas comptés', await total('ep10') === 20);
+
+console.log('\nRévélation');
+await reveler(true);
+const r1 = await api('/api/retro');
+verifier('révélé : les totaux sont publics', r1.data.revelation === true && r1.data.coeurs.ep33 === 2 && r1.data.coeurs.ep10 === 20, r1.data);
+verifier('une affiche sans cœur n\'apparaît pas', !('ldc4' in r1.data.coeurs), r1.data.coeurs);
+r = await coeur(randomUUID(), 'ep01');
+verifier('vote clos : 409', r.status === 409, r);
+r = await coeur(a, 'ep33', false);
+verifier('retirer après la révélation : 409 aussi', r.status === 409 && await total('ep33') === 2, r);
+await reveler(false);
+const r2 = await api('/api/retro');
+verifier('retour au vote : totaux de nouveau cachés', r2.data.revelation === false && !('coeurs' in r2.data), r2.data);
+
+await viderRetro();
+console.log(`\n${ok} réussis, ${ko} en échec`);
+process.exit(ko ? 1 : 0);
