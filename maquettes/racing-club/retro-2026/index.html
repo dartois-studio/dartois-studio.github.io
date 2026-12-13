@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Le Racing Club · 2026 en affiches</title>
-<meta name="claude:search" content="Maquette d'une rétrospective animée de la première année d'un podcast de supporters, à parcourir en glissant vers la gauche, mois par mois ; dans chaque mois, on glisse vers le haut pour voir chaque affiche en grand et lui donner un cœur. Deux versions : le vote (le résultat sera révélé dans une prochaine émission) puis la révélation de l'affiche préférée, un remerciement, les dernières vidéos et un concours. Grandes typographies, fonds jaune, rouge et noir.">
+<meta name="claude:search" content="Maquette d'une rétrospective animée de la première année d'un podcast de supporters, à parcourir en glissant vers la gauche, mois par mois ; dans chaque mois, on glisse vers le haut pour voir chaque affiche en grand et lui donner un cœur. Deux versions : le vote (le résultat sera révélé dans une prochaine émission) puis la révélation de l'affiche préférée, un remerciement des animateurs avec le total de l'année, puis les dernières vidéos et les réseaux. Grandes typographies, fonds jaune, rouge et noir.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -107,12 +107,13 @@ header{position:fixed;inset:0 0 auto;z-index:10;padding:10px 16px 8px;background
 .mg .plus{display:grid;place-items:center;font-weight:800;font-size:13px;background:#2c2622;border-radius:5px;aspect-ratio:16/9}
 /* merci */
 .mc{font-size:clamp(60px,19vw,120px);color:var(--gold)}
-.mt{font-size:19px;margin-top:10px;max-width:32ch}
+.mt{font-size:17px;margin-top:10px;max-width:38ch}
 .stats{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr) minmax(0,.8fr);gap:14px;margin-top:22px}
 .stats div{border-top:3px solid var(--gold);padding-top:8px}
 .stats b{display:block;font:400 clamp(22px,6.4vw,34px)/1 "Bowlby One";white-space:nowrap}
 .stats span{font-size:13px;opacity:.8}
-.sig{margin-top:28px;font-size:14px;opacity:.75;border-left:3px solid var(--gold);padding-left:10px}
+.sig{margin-top:22px;font:400 18px "Bowlby One";border-left:3px solid var(--gold);padding-left:10px}
+.sig small{display:block;margin-top:4px;font:600 13px "Plus Jakarta Sans";opacity:.7}
 /* suite */
 .h2{font-size:clamp(30px,9vw,44px)}
 .vids{display:grid;gap:10px;margin-top:14px}
@@ -129,14 +130,6 @@ header{position:fixed;inset:0 0 auto;z-index:10;padding:10px 16px 8px;background
 .soc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
 .soc a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:58px;border-radius:14px;background:#1c1816;border:1px solid #38302c;text-decoration:none;font-weight:800}
 .soc small{font-weight:600;font-size:12px;color:var(--mute)}
-/* cadeau */
-.poster{position:relative;margin:18px auto 0;width:86%;transform:rotate(-3deg);background:#fff;padding:10px 10px 34px;box-shadow:0 18px 40px #0008}
-.poster img,.poster .myst{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
-.poster .myst{display:grid;place-items:center;background:#111;color:var(--gold);font:400 64px/1 "Bowlby One"}
-.poster span{position:absolute;bottom:8px;right:12px;font:400 15px "Bowlby One";color:#111}
-.ct{font-size:18px;margin-top:20px}
-.btn.dk{background:#111;color:#fff}.btn.ln{background:none;border:2px solid #111;color:#111;min-height:48px;font-size:16px}
-.small{font-size:12px;opacity:.7;margin-top:10px}
 /* nav */
 .nav{position:fixed;bottom:16px;z-index:10;width:48px;height:48px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:22px;cursor:pointer}
 #prev{left:14px}#next{right:14px}
@@ -173,7 +166,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 <script>
 {
 // Toutes les vidéos longues de la chaîne qui ont une affiche (relevé du 13/12/2026 : liste des mises en ligne, puis
-// date et vues sur chaque page vidéo). Les points et défaites viennent du championnat des duels, qui ne compte que
+// date et vues sur chaque page vidéo ; seul le total des vues s'affiche, sur l'écran Merci). Les points et défaites viennent du championnat des duels, qui ne compte que
 // 36 affiches : les autres sont à 0.
 // [épisode, date, vues, points du championnat, défaites, match, titre de l'affiche, vidéo]
 const D = [[1,"2026-01-12",1370,0,0,"FCSM vs RC Lens & Toulouse FC vs RC Lens","Le Racing Clutch !","4HP9s1aHc08"],
@@ -267,7 +260,7 @@ const libCoeur = e => MODE === 'r'
 function carte(e, fav, seul){
   const crown = fav ? `<span class="crown">${seul ? 'L\'affiche du mois' : '♛ Coup de cœur du public'}</span>` : '';
   return `<article class="card" data-c="${e.id}"><div class="pic">${crown}${thumb(e, 'draggable="false"')}<i class="burst" aria-hidden="true">♥</i></div>
-    <div><b>${e.t}</b><small>${e.match} · ${dateFr(e.date)} · ${fmt(e.vues)} vues</small></div>
+    <div><b>${e.t}</b><small>${e.match} · ${dateFr(e.date)}</small></div>
     <div class="row"><button class="heart" data-h="${e.id}" aria-pressed="${mine.has(e.id)}">${libCoeur(e)}</button><a class="ep" href="${e.url}">Voir l'émission ▶</a></div></article>`;
 }
 
@@ -301,7 +294,7 @@ function slidesHtml(){
         ${list.length > 1 ? `<div class="dots" aria-hidden="true">${ordre.map((_, j) => `<i${j ? '' : ' class="c"'}></i>`).join('')}</div>` : ''}</div>`;
     }
     out.push(`<section class="sl${light ? ' light' : ''}" data-k="m" data-m="${m}" ${st}><span class="mn disp" aria-hidden="true">${nom}</span><div class="in">
-    <h2 class="mh disp">${nom}<small>${list.length ? `${list.length} affiche${list.length > 1 ? 's' : ''} · ${fmt(list.reduce((s, e) => s + e.vues, 0))} vues` : 'Saison 2026'}</small></h2>${body}</div></section>`);
+    <h2 class="mh disp">${nom}<small>${list.length ? `${list.length} affiche${list.length > 1 ? 's' : ''}` : 'Saison 2026'}</small></h2>${body}</div></section>`);
   });
   const [n1, n2, n3] = [...EP].sort(better);
   if (vote) out.push(`<section class="sl rv" data-k="r"><div class="in">
@@ -317,9 +310,10 @@ function slidesHtml(){
     <p class="el">${n1.t}<small>Élue par vous · ${coeurs(n1)} cœurs · cœurs simulés pour la maquette, plus les tiens</small></p></div></section>`);
   out.push(`<section class="sl" data-k="t" style="--bg:#A71B1C"><div class="in">
   <div class="mc disp">Merci.</div>
-  <p class="mt">Ce podcast, on le fait par passion : des supporters, pour des supporters. Chaque écoute, chaque vote, chaque commentaire compte.</p>
+  <p class="mt">En janvier, on a lancé le premier épisode sans savoir si quelqu'un l'écouterait. Un an plus tard, il y a eu une finale de Coupe de France, une campagne de Ligue des champions, des entraîneurs qui arrivent et qui repartent… et vous, chaque semaine, au rendez-vous.</p>
+  <p class="mt">Merci d'avoir écouté, commenté, partagé, voté, râlé parfois : c'est ça, être supporter. En 2027, on remet ça. Allez Lens&nbsp;!</p>
   <div class="stats"><div><b data-to="${NB_EPISODES}">0</b><span>épisodes</span></div><div><b data-to="${EP.reduce((s, e) => s + e.vues, 0)}">0</b><span>vues</span></div><div><b data-to="${EP.length}">0</b><span>affiches</span></div></div>
-  <p class="sig">Le mot des animateurs, leurs signatures ou une photo viendront ici.</p></div></section>`);
+  <p class="sig">L'équipe du Racing Club<small>Brouillon proposé pour la maquette, à relire et à signer par les animateurs.</small></p></div></section>`);
   out.push(`<section class="sl" data-k="s"><div class="in">
   <h2 class="h2 disp">La saison continue</h2>
   <div class="vids">
@@ -328,14 +322,10 @@ function slidesHtml(){
   </div>
   <a class="btn yt" href="https://www.youtube.com/@LeRacingClubPodcast?sub_confirmation=1">▶ S'abonner à la chaîne</a>
   <div class="soc"><a href="https://x.com/racingclub_pod">Suivre sur 𝕏<small>@racingclub_pod</small></a><a href="https://www.instagram.com/leracingclubpodcast/">Instagram<small>@leracingclubpodcast</small></a></div>
+  <button class="btn lc" id="share">Partager la rétro</button>
 </div></section>`);
-  out.push(`<section class="sl light" data-k="c" style="--bg:#F6D40C;--fg:#111"><div class="in">
-  <h2 class="h2 disp">À gagner</h2>
-  <div class="poster">${vote ? '<div class="myst" role="img" aria-label="L\'affiche n° 1, encore secrète">?</div>' : thumb(n1)}<span>Signée</span></div>
-  <p class="ct"><b>L'affiche n° 1${vote ? ', celle que vous allez élire,' : ''} imprimée en grand format et signée.</b> Pour participer : dis en commentaire sous notre vidéo de fin d'année quelle est ton affiche de 2026.</p>
-  <a class="btn dk" href="https://www.youtube.com/@LeRacingClubPodcast/videos">Commenter sur YouTube</a>
-  <button class="btn ln" id="share">Partager la rétro</button>
-  <p class="small">Exemple pour la maquette : vidéo, date du tirage et règlement à définir.</p></div></section>`);
+  // L'écran « À gagner » (concours en commentant une vidéo) est retiré le 13/12/2026 : ce n'était qu'une idée, pas
+  // encore discutée par l'équipe. Il reste dans l'historique git (commit a5ec135) si le concours revient.
   return out.join('');
 }
 
@@ -423,7 +413,7 @@ deck.addEventListener('click', e => {
   const ep = EP.find(x => x.id === b.dataset.n);
   $('#dImg').src = ep.img; $('#dImg').alt = `Affiche : ${ep.t}`;
   $('#dPun').textContent = ep.t;
-  $('#dMeta').textContent = `${ep.lab} · ${ep.match} · ${dateFr(ep.date)} · ${fmt(ep.vues)} vues`;
+  $('#dMeta').textContent = `${ep.lab} · ${ep.match} · ${dateFr(ep.date)}`;
   $('#dLink').href = ep.url;
   dlg.showModal();
 });
