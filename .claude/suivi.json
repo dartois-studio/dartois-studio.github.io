@@ -246,9 +246,9 @@
       "dom": "",
       "lot": "L-racing-club-retro-2026",
       "prio": "P2",
-      "stat": "À faire",
+      "stat": "En cours",
       "captures": [],
-      "updated": "2026-12-13T14:21:11.949Z"
+      "updated": "2026-12-13T15:40:00.000Z"
     }
   ],
   "categories": [
@@ -481,6 +481,10 @@
         {
           "date": "2026-12-13",
           "txt": "Le brouillon maquettes/racing-club/apres-vote/ (8 duels, affiche du jour) est écarté : construit avant validation, il retirait le classement. Il reste comme trace. La maquette retenue est maquettes/racing-club/retro-2026/ (artifact « Le Racing Club · 2026 en affiches »), jugée « la bonne voie » par Guillaume."
+        },
+        {
+          "date": "2026-12-13",
+          "txt": "DS-015, tranché par Guillaume : dans chaque mois, défilé vertical des affiches (glisser à gauche = mois suivant, glisser vers le haut = affiche suivante du mois, chacune en grand, la suivante dépasse en bas). Vote par cœurs : un cœur par personne et par affiche, autant d'affiches qu'on veut ; le n° 1 et le coup de cœur de chaque mois sont les plus de cœurs, les points des duels départagent les égalités. Le vote se fait dans la rétro elle-même, en deux temps : version « vote » d'abord (la révélation est remplacée par « résultat dans une prochaine émission, abonne-toi »), puis la même adresse montre la révélation. Pas de date limite affichée : Guillaume décidera du moment de la révélation (constat du 13/12 : 91 duels et 2 podiums en ligne, trop peu pour départager)."
         }
       ],
       "reprise": {

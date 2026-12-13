@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Le Racing Club · 2026 en affiches</title>
-<meta name="claude:search" content="Maquette d'une rétrospective animée de la première année d'un podcast de supporters, à parcourir en glissant vers la gauche, mois par mois. Chaque mois montre ses affiches d'épisodes et le coup de cœur du public, puis la révélation de l'affiche préférée, un remerciement, les dernières vidéos et un concours. Grandes typographies, fonds jaune, rouge et noir.">
+<meta name="claude:search" content="Maquette d'une rétrospective animée de la première année d'un podcast de supporters, à parcourir en glissant vers la gauche, mois par mois ; dans chaque mois, on glisse vers le haut pour voir chaque affiche en grand et lui donner un cœur. Deux versions : le vote (le résultat sera révélé dans une prochaine émission) puis la révélation de l'affiche préférée, un remerciement, les dernières vidéos et un concours. Grandes typographies, fonds jaune, rouge et noir.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -25,7 +25,7 @@ header{position:fixed;inset:0 0 auto;z-index:10;padding:10px 16px 8px;background
 #deck{position:fixed;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 #deck::-webkit-scrollbar{display:none}
 .sl{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden;padding:calc(var(--top) + 14px) 20px 76px;display:flex;flex-direction:column;background:var(--bg,var(--ink));color:var(--fg,var(--cream))}
-.in{max-width:520px;width:100%;margin:0 auto;display:flex;flex-direction:column;flex:1;position:relative}
+.in{max-width:520px;width:100%;margin:0 auto;display:flex;flex-direction:column;flex:1;min-height:0;position:relative}
 /* ouverture */
 .o1{font-size:clamp(92px,30vw,170px);color:var(--gold);letter-spacing:-.02em}
 .o2{font-size:clamp(24px,7vw,36px);margin-top:10px}
@@ -42,18 +42,38 @@ header{position:fixed;inset:0 0 auto;z-index:10;padding:10px 16px 8px;background
 @keyframes nudge{50%{transform:translateX(10px)}}
 /* mois */
 .mn{position:absolute;top:calc(var(--top) - 10px);left:12px;font-size:clamp(84px,26vw,150px);white-space:nowrap;opacity:.16;transform:translateX(calc(var(--p,0) * 55%));pointer-events:none}
-.mh{position:relative;font-size:clamp(34px,10vw,52px)}
+.mh{position:relative;font-size:clamp(30px,9vw,46px)}
 .mh small{display:block;font:600 15px "Plus Jakarta Sans";text-transform:none;opacity:.75;margin-top:6px}
-.hero{position:relative;margin-top:16px;padding:0;border:0;background:none;cursor:pointer;text-align:left;color:inherit;transform:translateX(calc(var(--p,0) * -18%))}
-.hero img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;box-shadow:0 14px 40px #0008}
+.upk{font-weight:800;font-size:13px;margin-top:6px;opacity:.85;display:flex;gap:6px;align-items:center;transition:opacity .4s}
+.upk i{font-style:normal;display:inline-block;animation:nudgeY 1.2s ease-in-out infinite}
+@keyframes nudgeY{50%{transform:translateY(-5px)}}
+.moved .upk{opacity:0}
+/* le défilé vertical d'un mois : une affiche en grand à la fois, la suivante dépasse en bas */
+.vw{position:relative;flex:1;min-height:0;margin-top:12px;transform:translateX(calc(var(--p,0) * -12%))}
+.vs{position:absolute;inset:0 22px 0 0;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior-y:contain;scrollbar-width:none}
+.vs::-webkit-scrollbar{display:none}
+.card{min-height:74%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;gap:8px;padding-top:14px}
+.pic{position:relative}
+.pic img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;box-shadow:0 14px 40px #0008;-webkit-user-select:none;user-select:none}
 .crown{position:absolute;top:-12px;left:12px;background:var(--gold);color:#111;font-weight:800;font-size:13px;padding:5px 12px;border-radius:999px;box-shadow:0 4px 14px #0006}
 .light .crown{background:#111;color:var(--gold)}
-.hero b{display:block;margin-top:8px;font-size:17px}.hero small{opacity:.75;font-size:13px}
-.fan{display:flex;justify-content:center;margin-top:26px;padding:10px 0 4px}
-.fan button{all:unset;cursor:pointer;width:var(--w);margin:0 -4%;transform:rotate(var(--r)) translateY(40px);opacity:0;transition:transform .5s cubic-bezier(.2,.9,.3,1.3),opacity .4s;transition-delay:calc(var(--i) * 90ms)}
-.on .fan button{transform:rotate(var(--r));opacity:1}
-.fan button:focus-visible{outline:3px solid var(--gold)}
-.fan img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;box-shadow:0 6px 18px #0009;border:2px solid #fff3}
+.burst{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:96px;color:#fff;text-shadow:0 6px 24px #000a;opacity:0;pointer-events:none}
+.burst.go{animation:burst .7s ease-out}
+@keyframes burst{0%{opacity:0;transform:scale(.4)}30%{opacity:1;transform:scale(1.1)}100%{opacity:0;transform:scale(1)}}
+.card b{display:block;font-size:18px;line-height:1.25}
+.card small{display:block;opacity:.75;font-size:13px}
+.row{display:flex;align-items:center;gap:12px;margin-top:2px}
+.heart{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid currentColor;background:none;color:inherit;font:800 15px "Plus Jakarta Sans";cursor:pointer;white-space:nowrap}
+.heart span{font-size:20px;line-height:1}
+.heart[aria-pressed="true"]{background:var(--fg,var(--cream));border-color:var(--fg,var(--cream));color:var(--bg,var(--ink))}
+.heart[aria-pressed="true"] span{color:var(--red)}
+.light .heart[aria-pressed="true"] span{color:var(--gold)}
+.res .heart{cursor:default}
+.ep{font-weight:800;font-size:14px;opacity:.85;white-space:nowrap}
+.dots{position:absolute;right:4px;top:50%;transform:translateY(-50%);display:grid;gap:7px}
+.dots i{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.3;transition:opacity .25s,transform .25s}
+.dots i.c{opacity:1;transform:scale(1.35)}
+.fin{height:26%;display:flex;align-items:center;justify-content:flex-end;gap:6px;font-weight:800;font-size:14px;opacity:.6}
 .vide{margin-top:24px;font-size:19px;max-width:30ch}
 .vide b{color:var(--gold)}
 .light .vide b{color:var(--red)}
@@ -62,6 +82,7 @@ header{position:fixed;inset:0 0 auto;z-index:10;padding:10px 16px 8px;background
 .top3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
 .top3 .p{opacity:0;transform:scale(.8);transition:all .5s cubic-bezier(.2,.9,.3,1.3)}
 .on .top3 .p{opacity:1;transform:none}.on .top3 .p.r3{transition-delay:.2s}.on .top3 .p.r2{transition-delay:.6s}
+.top3 button{all:unset;cursor:pointer;display:block}
 .top3 img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
 .top3 span{font:400 22px "Bowlby One";color:var(--mute)}
 .one{position:relative;margin-top:16px;clip-path:circle(0% at 50% 50%);transition:clip-path 1s cubic-bezier(.6,0,.2,1) 1.2s}
@@ -75,6 +96,15 @@ header{position:fixed;inset:0 0 auto;z-index:10;padding:10px 16px 8px;background
 .conf i{position:absolute;top:-20px;width:9px;height:14px;opacity:0}
 .on .conf i{animation:fall var(--d) linear var(--w) forwards}
 @keyframes fall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:1;transform:translateY(110vh) rotate(720deg)}}
+/* version vote : l'écran qui attend la révélation */
+.vq{font-size:18px;margin-top:12px;max-width:32ch}
+.vq b{color:var(--gold)}
+.mes{margin-top:16px;background:#1c1816;border:1px solid #38302c;border-radius:14px;padding:12px}
+.mes p{font-weight:800;font-size:15px}
+.mes p small{display:block;font-weight:600;font-size:13px;color:var(--mute)}
+.mg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+.mg img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:5px}
+.mg .plus{display:grid;place-items:center;font-weight:800;font-size:13px;background:#2c2622;border-radius:5px;aspect-ratio:16/9}
 /* merci */
 .mc{font-size:clamp(60px,19vw,120px);color:var(--gold)}
 .mt{font-size:19px;margin-top:10px;max-width:32ch}
@@ -95,12 +125,14 @@ header{position:fixed;inset:0 0 auto;z-index:10;padding:10px 16px 8px;background
 .vid .nw{display:inline-block;background:var(--yt);color:#fff;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;margin-bottom:4px}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;margin-top:14px;border:0;border-radius:999px;font:800 18px "Plus Jakarta Sans";text-decoration:none;cursor:pointer;width:100%}
 .btn.yt{background:var(--yt);color:#fff}
+.btn.lc{background:none;border:2px solid var(--cream);color:var(--cream);min-height:48px;font-size:16px;margin-top:10px}
 .soc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
 .soc a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:58px;border-radius:14px;background:#1c1816;border:1px solid #38302c;text-decoration:none;font-weight:800}
 .soc small{font-weight:600;font-size:12px;color:var(--mute)}
 /* cadeau */
 .poster{position:relative;margin:18px auto 0;width:86%;transform:rotate(-3deg);background:#fff;padding:10px 10px 34px;box-shadow:0 18px 40px #0008}
-.poster img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.poster img,.poster .myst{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.poster .myst{display:grid;place-items:center;background:#111;color:var(--gold);font:400 64px/1 "Bowlby One"}
 .poster span{position:absolute;bottom:8px;right:12px;font:400 15px "Bowlby One";color:#111}
 .ct{font-size:18px;margin-top:20px}
 .btn.dk{background:#111;color:#fff}.btn.ln{background:none;border:2px solid #111;color:#111;min-height:48px;font-size:16px}
@@ -109,7 +141,10 @@ header{position:fixed;inset:0 0 auto;z-index:10;padding:10px 16px 8px;background
 .nav{position:fixed;bottom:16px;z-index:10;width:48px;height:48px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:22px;cursor:pointer}
 #prev{left:14px}#next{right:14px}
 .nav[hidden]{display:none}
-.note{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:9;font-size:12px;color:#fffa;background:#0009;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.mode{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:9;display:flex;align-items:center;gap:2px;font-size:12px;color:#fffc;background:#000b;padding:3px;border-radius:999px;white-space:nowrap}
+.mode span{padding:0 8px}
+.mode button{border:0;background:none;color:inherit;font:800 12px "Plus Jakarta Sans";padding:6px 10px;border-radius:999px;cursor:pointer}
+.mode button[aria-pressed="true"]{background:var(--cream);color:#111}
 dialog{border:0;padding:0;background:transparent;max-width:min(560px,94vw);width:100%;color:var(--cream)}
 dialog::backdrop{background:#000d}
 dialog img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px}
@@ -120,7 +155,7 @@ dialog .x{position:absolute;top:-46px;right:0;width:44px;height:44px;border-radi
 #toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);z-index:20;max-width:90vw;background:#fff;color:#111;padding:12px 16px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s}
 #toast.v{opacity:1}
 button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.o2 span,.fan button,.top3 .p,.el{opacity:1!important;transform:none!important}.one{clip-path:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.o2 span,.top3 .p,.el{opacity:1!important;transform:none!important}.one{clip-path:none!important}}
 @media(min-height:820px){.marq img{height:100px}}
 </style>
 </head>
@@ -132,7 +167,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 <main id="deck" tabindex="-1"></main>
 <button class="nav" id="prev" aria-label="Précédent" hidden>←</button>
 <button class="nav" id="next" aria-label="Suivant">→</button>
-<span class="note" id="note">Maquette · votes provisoires au 13/12</span>
+<div class="mode" role="group" aria-label="Version de la maquette"><span>Maquette</span><button data-mode="v">Vote</button><button data-mode="r">Résultat</button></div>
 <dialog id="dlg"><button class="x" aria-label="Fermer">✕</button><img id="dImg" alt=""><div class="dt"><b id="dPun"></b><small id="dMeta"></small><a class="btn yt" id="dLink" href="#">▶ Voir l'émission</a></div></dialog>
 <div id="toast" role="status"></div>
 <script>
@@ -178,47 +213,87 @@ const D = [[4,"2026-02-02",684,9,2,"RC Lens vs Le Havre AC","Le caviar Udol !","
 // dossier. Pour essayer en local, recopier ../miniatures/Youtube_Thumbnail_EpNN.webp en img/epNN.webp et
 // ../logos/logo_LRC_yellow.svg en logo.svg dans un dossier à part, et le servir.
 const EP = D.map(([n, date, vues, pts, d, match, pun, v]) => ({ n, date, vues, pts, d, match, pun, url: 'https://www.youtube.com/watch?v=' + v, img: `img/ep${String(n).padStart(2, '0')}.webp`, m: +date.slice(5, 7) }));
-const better = (a, b) => b.pts - a.pts || a.d - b.d || a.n - b.n;
-const RANK = [...EP].sort(better);
+
+// DS-015 (décision du 13/12/2026) : le public vote par cœurs — un par personne et par affiche, autant d'affiches
+// qu'on veut. Le n° 1 et le coup de cœur de chaque mois ont le plus de cœurs ; les points des duels départagent.
+// Maquette : les cœurs sont gardés dans ce navigateur ; ceux des autres auditeurs sont simulés (h0).
+const CLE = 'racing-club-retro-coeurs';
+const mine = new Set((() => { try { return JSON.parse(localStorage.getItem(CLE)) || []; } catch { return []; } })());
+const garder = () => { try { localStorage.setItem(CLE, JSON.stringify([...mine])); } catch {} };
+EP.forEach(e => { e.h0 = e.pts * 2 + e.vues % 7; });
+const coeurs = e => e.h0 + (mine.has(e.n) ? 1 : 0);
+const better = (a, b) => coeurs(b) - coeurs(a) || b.pts - a.pts || a.d - b.d || a.n - b.n;
+// Deux versions à la même adresse : « v » pendant le vote, « r » une fois le résultat révélé.
+let MODE = new URLSearchParams(location.search).get('mode') === 'resultat' ? 'r' : 'v';
+
 const MOIS = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
 const COUL = [['#101010'],['#A71B1C'],['#161311'],['#F6D40C','#111',1],['#A71B1C'],['#f7f1e6','#111',1],['#101010'],['#A71B1C'],['#F6D40C','#111',1],['#161311'],['#A71B1C'],['#101010']];
 const VIDE = { 1: 'Le coup d\'envoi. <b>Les épisodes 1 à 3</b> lancent le podcast. Leurs affiches sont à ajouter.', 7: 'La trêve. <b>Pas de match, pas d\'affiche</b> : on recharge les batteries avant la nouvelle saison.' };
 const fmt = n => n.toLocaleString('fr-FR');
 const dateFr = s => new Date(s + 'T12:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
 const $ = s => document.querySelector(s);
-const thumb = (e, cls = '') => `<img src="${e.img}" alt="Affiche de l'épisode ${e.n}, ${e.pun}" loading="lazy" ${cls}>`;
+const thumb = (e, extra = '') => `<img src="${e.img}" alt="Affiche de l'épisode ${e.n}, ${e.pun}" loading="lazy" ${extra}>`;
+const libCoeur = e => MODE === 'r'
+  ? `<span>${mine.has(e.n) ? '♥' : '♡'}</span>${coeurs(e)} cœurs`
+  : `<span>${mine.has(e.n) ? '♥' : '♡'}</span>${mine.has(e.n) ? 'Dans tes cœurs' : 'J\'aime'}`;
 
-const slides = [];
-slides.push(`<section class="sl" data-k="o"><div class="in">
+function carte(e, fav, seul){
+  const crown = fav ? `<span class="crown">${seul ? 'L\'affiche du mois' : '♛ Coup de cœur du public'}</span>` : '';
+  return `<article class="card" data-c="${e.n}"><div class="pic">${crown}${thumb(e, 'draggable="false"')}<i class="burst" aria-hidden="true">♥</i></div>
+    <div><b>Ép. ${e.n} · ${e.pun}</b><small>${e.match} · ${dateFr(e.date)} · ${fmt(e.vues)} vues</small></div>
+    <div class="row"><button class="heart" data-h="${e.n}" aria-pressed="${mine.has(e.n)}">${libCoeur(e)}</button><a class="ep" href="${e.url}">Voir l'émission ▶</a></div></article>`;
+}
+
+function mesCoeurs(){
+  const l = EP.filter(e => mine.has(e.n));
+  if (!l.length) return `<p>Tu n'as encore mis aucun cœur.<small>Reviens sur les mois et touche ♡ sous les affiches que tu préfères, ou touche deux fois l'image.</small></p>`;
+  const vus = l.slice(0, l.length > 8 ? 7 : 8);
+  return `<p>Tes cœurs : ${l.length} affiche${l.length > 1 ? 's' : ''}<small>Tu peux en ajouter ou en retirer jusqu'à la révélation.</small></p>
+    <div class="mg">${vus.map(e => thumb(e)).join('')}${l.length > vus.length ? `<span class="plus">+${l.length - vus.length}</span>` : ''}</div>`;
+}
+
+function slidesHtml(){
+  const vote = MODE === 'v', out = [];
+  out.push(`<section class="sl" data-k="o"><div class="in">
   <div class="o1 disp">2026</div>
-  <div class="o2 disp"><span>41 épisodes.</span><span>36 affiches.</span><span>Une première saison.</span></div>
-  <div class="hint">Glisse pour revivre l'année <i>→</i></div></div>
+  <div class="o2 disp"><span>41 épisodes.</span><span>36 affiches.</span><span>${vote ? 'À toi de voter.' : 'Une première saison.'}</span></div>
+  <div class="hint">${vote ? 'Glisse, et mets ♥ à tes affiches préférées' : 'Glisse pour revivre l\'année'} <i>→</i></div></div>
   <div class="marq" aria-hidden="true"><div>${[...EP, ...EP].map(e => `<img src="${e.img}" alt="">`).join('')}</div><div>${[...EP].reverse().concat([...EP].reverse()).map(e => `<img src="${e.img}" alt="" loading="lazy">`).join('')}</div></div></section>`);
-MOIS.forEach((nom, i) => {
-  const m = i + 1, list = EP.filter(e => e.m === m), [bg, fg, light] = COUL[i];
-  const st = `style="--bg:${bg};${fg ? '--fg:' + fg : ''}"`;
-  let body;
-  if (!list.length) body = `<p class="vide">${VIDE[m]}</p>`;
-  else {
-    const fav = [...list].sort(better)[0], rest = list.filter(e => e !== fav);
-    body = `<button class="hero" data-n="${fav.n}"><span class="crown">${list.length > 1 ? '♛ Coup de cœur du public' : 'L\'affiche du mois'}</span>${thumb(fav)}<b>Ép. ${fav.n} · ${fav.pun}</b><small>${fav.match}</small></button>
-      <div class="fan" style="--w:${Math.min(46, 130 / rest.length)}%">${rest.map((e, j) => `<button data-n="${e.n}" style="--r:${(j - (rest.length - 1) / 2) * 7}deg;--i:${j}" aria-label="Épisode ${e.n}, ${e.pun}">${thumb(e)}</button>`).join('')}</div>`;
-  }
-  slides.push(`<section class="sl${light ? ' light' : ''}" data-k="m" data-m="${m}" ${st}><span class="mn disp" aria-hidden="true">${nom}</span><div class="in">
+  MOIS.forEach((nom, i) => {
+    const m = i + 1, list = EP.filter(e => e.m === m), [bg, fg, light] = COUL[i];
+    const st = `style="--bg:${bg};${fg ? '--fg:' + fg : ''}"`;
+    let body;
+    if (!list.length) body = `<p class="vide">${VIDE[m]}</p>`;
+    else {
+      // Pendant le vote, l'ordre des épisodes ; après, le coup de cœur du mois en tête.
+      const fav = vote ? null : [...list].sort(better)[0];
+      const ordre = fav ? [fav, ...list.filter(e => e !== fav)] : list;
+      const suite = MOIS[i + 1] ? `${MOIS[i + 1]} →` : 'La suite →';
+      body = `${list.length > 1 ? `<span class="upk"><i>↑</i> Glisse vers le haut · ${list.length - 1} autre${list.length > 2 ? 's' : ''} affiche${list.length > 2 ? 's' : ''}</span>` : ''}
+        <div class="vw"><div class="vs" tabindex="0" aria-label="Affiches de ${nom.toLowerCase()}">${ordre.map(e => carte(e, e === fav, list.length === 1)).join('')}<div class="fin" aria-hidden="true">${suite}</div></div>
+        ${list.length > 1 ? `<div class="dots" aria-hidden="true">${ordre.map((_, j) => `<i${j ? '' : ' class="c"'}></i>`).join('')}</div>` : ''}</div>`;
+    }
+    out.push(`<section class="sl${light ? ' light' : ''}" data-k="m" data-m="${m}" ${st}><span class="mn disp" aria-hidden="true">${nom}</span><div class="in">
     <h2 class="mh disp">${nom}<small>${list.length ? `${list.length} affiche${list.length > 1 ? 's' : ''} · ${fmt(list.reduce((s, e) => s + e.vues, 0))} vues` : 'Saison 2026'}</small></h2>${body}</div></section>`);
-});
-const [n1, n2, n3] = RANK;
-slides.push(`<section class="sl rv" data-k="r"><div class="conf" id="conf"></div><div class="in">
-  <h2 class="disp">Votre <em>affiche</em> de l'année</h2>
-  <div class="top3"><div class="p r2"><span>2</span>${thumb(n2)}</div><div class="p r3"><span>3</span>${thumb(n3)}</div></div>
-  <div class="one"><button data-n="${n1.n}">${thumb(n1)}</button><span class="n">1</span></div>
-  <p class="el">Ép. ${n1.n} · ${n1.pun}<small>Élue par vous · ${n1.pts} pts en ${n1.pts / 3} matchs · classement provisoire, ex æquo départagés pour la maquette</small></p></div></section>`);
-slides.push(`<section class="sl" data-k="t" style="--bg:#A71B1C"><div class="in">
+  });
+  const [n1, n2, n3] = [...EP].sort(better);
+  if (vote) out.push(`<section class="sl rv" data-k="r"><div class="in">
+    <h2 class="disp">Votre <em>affiche</em> de l'année&nbsp;?</h2>
+    <p class="vq">C'est vous qui l'élisez, à coups de cœur. <b>Le résultat sera révélé dans une prochaine émission.</b></p>
+    <div class="mes" id="mes">${mesCoeurs()}</div>
+    <a class="btn yt" href="https://www.youtube.com/@LeRacingClubPodcast?sub_confirmation=1">▶ S'abonner pour ne pas la rater</a>
+    <button class="btn lc" id="share2">Faire voter mes potes</button></div></section>`);
+  else out.push(`<section class="sl rv" data-k="r"><div class="conf" id="conf"></div><div class="in">
+    <h2 class="disp">Votre <em>affiche</em> de l'année</h2>
+    <div class="top3"><div class="p r2"><span>2</span><button data-n="${n2.n}">${thumb(n2)}</button></div><div class="p r3"><span>3</span><button data-n="${n3.n}">${thumb(n3)}</button></div></div>
+    <div class="one"><button data-n="${n1.n}">${thumb(n1)}</button><span class="n">1</span></div>
+    <p class="el">Ép. ${n1.n} · ${n1.pun}<small>Élue par vous · ${coeurs(n1)} cœurs · cœurs simulés pour la maquette, plus les tiens</small></p></div></section>`);
+  out.push(`<section class="sl" data-k="t" style="--bg:#A71B1C"><div class="in">
   <div class="mc disp">Merci.</div>
   <p class="mt">Ce podcast, on le fait par passion : des supporters, pour des supporters. Chaque écoute, chaque vote, chaque commentaire compte.</p>
   <div class="stats"><div><b data-to="41">0</b><span>épisodes</span></div><div><b data-to="${EP.reduce((s, e) => s + e.vues, 0)}">0</b><span>vues</span></div><div><b data-to="36">0</b><span>affiches</span></div></div>
   <p class="sig">Le mot des animateurs, leurs signatures ou une photo viendront ici.</p></div></section>`);
-slides.push(`<section class="sl" data-k="s"><div class="in">
+  out.push(`<section class="sl" data-k="s"><div class="in">
   <h2 class="h2 disp">La saison continue</h2>
   <div class="vids">
     <a class="vid" href="https://www.youtube.com/watch?v=arB1ACE1IRw"><span class="im"><span class="ph">Lens 4-0 Bodø/Glimt</span></span><span><span class="nw">Nouveau</span><b>Débrief RC Lens - Bodø/Glimt (4-0) : nos réactions !</b><small>10 décembre</small></span></a>
@@ -227,18 +302,39 @@ slides.push(`<section class="sl" data-k="s"><div class="in">
   <a class="btn yt" href="https://www.youtube.com/@LeRacingClubPodcast?sub_confirmation=1">▶ S'abonner à la chaîne</a>
   <div class="soc"><a href="https://x.com/racingclub_pod">Suivre sur 𝕏<small>@racingclub_pod</small></a><a href="https://www.instagram.com/leracingclubpodcast/">Instagram<small>@leracingclubpodcast</small></a></div>
 </div></section>`);
-slides.push(`<section class="sl light" data-k="c" style="--bg:#F6D40C;--fg:#111"><div class="in">
+  out.push(`<section class="sl light" data-k="c" style="--bg:#F6D40C;--fg:#111"><div class="in">
   <h2 class="h2 disp">À gagner</h2>
-  <div class="poster">${thumb(n1)}<span>Signée</span></div>
-  <p class="ct"><b>L'affiche n° 1 imprimée en grand format et signée.</b> Pour participer : dis en commentaire sous notre vidéo de fin d'année quelle est ton affiche de 2026.</p>
+  <div class="poster">${vote ? '<div class="myst" role="img" aria-label="L\'affiche n° 1, encore secrète">?</div>' : thumb(n1)}<span>Signée</span></div>
+  <p class="ct"><b>L'affiche n° 1${vote ? ', celle que vous allez élire,' : ''} imprimée en grand format et signée.</b> Pour participer : dis en commentaire sous notre vidéo de fin d'année quelle est ton affiche de 2026.</p>
   <a class="btn dk" href="https://www.youtube.com/@LeRacingClubPodcast/videos">Commenter sur YouTube</a>
   <button class="btn ln" id="share">Partager la rétro</button>
   <p class="small">Exemple pour la maquette : vidéo, date du tirage et règlement à définir.</p></div></section>`);
-$('#deck').innerHTML = slides.join('');
+  return out.join('');
+}
 
-const deck = $('#deck'), S = [...document.querySelectorAll('.sl')], N = S.length;
+const deck = $('#deck');
+let S = [], N = 0, cur = -1, tgt = 0;
 $('#frise').innerHTML = MOIS.map((m, i) => `<button data-m="${i + 1}" aria-label="${m}">${m[0]}</button>`).join('');
-let cur = -1, tgt = 0;
+
+function render(){
+  const garde = Math.max(0, cur);
+  deck.innerHTML = slidesHtml();
+  S = [...document.querySelectorAll('.sl')]; N = S.length; cur = -1; tgt = garde;
+  document.body.classList.toggle('res', MODE === 'r');
+  document.querySelectorAll('.mode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === MODE));
+  const conf = $('#conf');
+  if (conf) conf.innerHTML = Array.from({ length: 46 }, (_, i) => `<i style="left:${(i * 37) % 100}%;background:${['#F6D40C', '#A71B1C', '#f7f1e6'][i % 3]};--d:${2.4 + (i % 5) * .4}s;--w:${2 + (i % 7) * .12}s"></i>`).join('');
+  // Dans chaque mois, les points suivent l'affiche arrêtée au centre du défilé vertical.
+  document.querySelectorAll('.vs').forEach(vs => vs.addEventListener('scroll', () => {
+    const sl = vs.closest('.sl'); sl.classList.add('moved');
+    const cards = [...vs.querySelectorAll('.card')];
+    let k = 0; cards.forEach((c, j) => { if (Math.abs(c.offsetTop - vs.scrollTop) < Math.abs(cards[k].offsetTop - vs.scrollTop)) k = j; });
+    sl.querySelectorAll('.dots i').forEach((d, j) => d.classList.toggle('c', j === k));
+  }, { passive: true }));
+  deck.scrollLeft = garde * deck.clientWidth;
+  frame();
+}
+
 const go = i => { tgt = Math.max(0, Math.min(N - 1, i)); deck.scrollTo({ left: tgt * deck.clientWidth, behavior: 'smooth' }); };
 const step = k => go(tgt + k);
 let settle = 0;   // après un glissé du doigt, la cible des flèches suit l'écran où l'on s'est arrêté
@@ -247,13 +343,12 @@ function frame(){
   const w = deck.clientWidth, x = deck.scrollLeft;
   S.forEach((s, i) => s.style.setProperty('--p', ((i * w - x) / w).toFixed(3)));
   const i = Math.round(x / w);
-  if (i !== cur) {
+  if (i !== cur && S[i]) {
     cur = i;
-    S.forEach((s, j) => { if (j === i) s.classList.add('on'); });
+    S[i].classList.add('on');
     const m = S[i].dataset.m ? +S[i].dataset.m : (i === 0 ? 0 : 13);
     document.querySelectorAll('.frise button').forEach(b => { const bm = +b.dataset.m; b.classList.toggle('f', bm <= m); b.classList.toggle('c', bm === m); });
     $('#prev').hidden = i === 0; $('#next').hidden = i === N - 1;
-    $('#note').style.display = i === 0 ? '' : 'none';
     if (S[i].dataset.k === 't') countUp(S[i]);
   }
 }
@@ -263,19 +358,40 @@ addEventListener('resize', frame);
 $('#prev').addEventListener('click', () => step(-1));
 $('#next').addEventListener('click', () => step(1));
 $('#frise').addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(+b.dataset.m); });
-addEventListener('keydown', e => { if ($('#dlg').open) return; if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
-
-$('#conf').innerHTML = Array.from({ length: 46 }, (_, i) => `<i style="left:${(i * 37) % 100}%;background:${['#F6D40C', '#A71B1C', '#f7f1e6'][i % 3]};--d:${2.4 + (i % 5) * .4}s;--w:${2 + (i % 7) * .12}s"></i>`).join('');
+addEventListener('keydown', e => {
+  if ($('#dlg').open) return;
+  if (e.key === 'ArrowRight') step(1);
+  if (e.key === 'ArrowLeft') step(-1);
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    const vs = S[cur] && S[cur].querySelector('.vs'), c = vs && vs.querySelector('.card');
+    if (vs) { e.preventDefault(); vs.scrollBy({ top: (e.key === 'ArrowDown' ? 1 : -1) * c.offsetHeight, behavior: 'smooth' }); }
+  }
+});
 
 function countUp(s){
   if (s.dataset.done) return; s.dataset.done = 1;
   s.querySelectorAll('[data-to]').forEach(b => { const to = +b.dataset.to, t0 = performance.now();
-    const step = t => { const k = Math.min(1, (t - t0) / 1400); b.textContent = fmt(Math.round(to * (1 - (1 - k) ** 3))); if (k < 1) requestAnimationFrame(step); };
-    requestAnimationFrame(step); });
+    const st = t => { const k = Math.min(1, (t - t0) / 1400); b.textContent = fmt(Math.round(to * (1 - (1 - k) ** 3))); if (k < 1) requestAnimationFrame(st); };
+    requestAnimationFrame(st); });
 }
 
-const dlg = $('#dlg');
+const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('v'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('v'), 2600); };
+
+// Un cœur : le bouton sous l'affiche, ou deux touches sur l'image (qui ne fait qu'en ajouter).
+function coeur(n, seulementAjouter){
+  const e = EP.find(x => x.n === n), card = deck.querySelector(`.card[data-c="${n}"]`);
+  if (MODE === 'r') { toast('Le vote est clos : voici le résultat.'); return; }
+  if (mine.has(n) && seulementAjouter) { /* déjà aimée : on rejoue seulement l'animation */ }
+  else if (mine.has(n)) mine.delete(n);
+  else mine.add(n);
+  garder();
+  const b = card.querySelector('.heart');
+  b.setAttribute('aria-pressed', mine.has(n)); b.innerHTML = libCoeur(e);
+  if (mine.has(n)) { const bu = card.querySelector('.burst'); bu.classList.remove('go'); void bu.offsetWidth; bu.classList.add('go'); }
+  const mes = $('#mes'); if (mes) mes.innerHTML = mesCoeurs();
+}
 deck.addEventListener('click', e => {
+  const h = e.target.closest('[data-h]'); if (h) { coeur(+h.dataset.h); return; }
   const b = e.target.closest('[data-n]'); if (!b) return;
   const ep = EP.find(x => x.n === +b.dataset.n);
   $('#dImg').src = ep.img; $('#dImg').alt = `Affiche de l'épisode ${ep.n}`;
@@ -284,12 +400,23 @@ deck.addEventListener('click', e => {
   $('#dLink').href = ep.url;
   dlg.showModal();
 });
+deck.addEventListener('dblclick', e => { const p = e.target.closest('.pic'); if (p) coeur(+p.closest('.card').dataset.c, true); });
+const dlg = $('#dlg');
 dlg.querySelector('.x').addEventListener('click', () => dlg.close());
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
-const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('v'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('v'), 2600); };
-$('#share').addEventListener('click', () => toast('Vraie page : le menu de partage du téléphone s\'ouvre, l\'aperçu montre l\'affiche n° 1.'));
-frame();
+document.addEventListener('click', e => {
+  if (e.target.id === 'share') toast(MODE === 'v' ? 'Vraie page : le menu de partage du téléphone s\'ouvre, avec « Vote pour l\'affiche de l\'année ».' : 'Vraie page : le menu de partage du téléphone s\'ouvre, l\'aperçu montre l\'affiche n° 1.');
+  if (e.target.id === 'share2') toast('Vraie page : le menu de partage du téléphone s\'ouvre, avec « Vote pour l\'affiche de l\'année ».');
+});
+document.querySelector('.mode').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.dataset.mode === MODE) return;
+  MODE = b.dataset.mode;
+  // Dans l'artifact, l'adresse ne garde pas ce paramètre : l'essai se fait par ce sélecteur.
+  try { const u = new URL(location.href); if (MODE === 'r') u.searchParams.set('mode', 'resultat'); else u.searchParams.delete('mode'); history.replaceState(null, '', u); } catch {}
+  render();
+});
+render();
 }
 </script>
 </body>

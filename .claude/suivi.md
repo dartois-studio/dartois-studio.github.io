@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 13/12/2026 15:21:24 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 13/12/2026 15:26:31 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -8,8 +8,8 @@ _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticke
 
 | Statut | P0 | P1 | P2 | P3 | Total |
 |---|---:|---:|---:|---:|---:|
-| À faire | 0 | 0 | 1 | 0 | 1 |
-| En cours | 0 | 0 | 0 | 0 | 0 |
+| À faire | 0 | 0 | 0 | 0 | 0 |
+| En cours | 0 | 0 | 1 | 0 | 1 |
 | En PR | 0 | 0 | 0 | 0 | 0 |
 | Fait | 0 | 0 | 14 | 0 | 14 |
 | Parké | 0 | 0 | 0 | 0 | 0 |
@@ -93,11 +93,12 @@ Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé 
 > 📌 2026-12-13 — Objectifs fixés par Guillaume : pour le podcast, faire regarder les dernières émissions et s'abonner à la chaîne YouTube, puis suivre X (@racingclub_pod) et Instagram (@leracingclubpodcast) ; pour Dartois Studio, mettre en avant les plus belles affiches ; le cadeau n'est qu'une carotte. Le taux de clic n'intéresse pas le public : il ne figure pas sur la page.
 > 📌 2026-12-13 — Concept validé : rétrospective one shot de l'année, et non refonte de l'après-vote. Parcours en écrans successifs (ouverture, 12 mois, révélation de l'affiche n° 1 élue par le public, merci, la saison continue, à gagner), un seul geste, glisser. Les « vidéos à regarder » sont les deux dernières vidéos longues de la chaîne (flux RSS YouTube, Shorts écartés), pas les miniatures du jeu. Pas de quiz : Guillaume n'en veut pas.
 > 📌 2026-12-13 — Le brouillon maquettes/racing-club/apres-vote/ (8 duels, affiche du jour) est écarté : construit avant validation, il retirait le classement. Il reste comme trace. La maquette retenue est maquettes/racing-club/retro-2026/ (artifact « Le Racing Club · 2026 en affiches »), jugée « la bonne voie » par Guillaume.
-- DS-015 · P2 · **À faire** · _Feature_ — Rétrospective 2026 : affiches en grand par mois et vote des coups de cœur
+> 📌 2026-12-13 — DS-015, tranché par Guillaume : dans chaque mois, défilé vertical des affiches (glisser à gauche = mois suivant, glisser vers le haut = affiche suivante du mois, chacune en grand, la suivante dépasse en bas). Vote par cœurs : un cœur par personne et par affiche, autant d'affiches qu'on veut ; le n° 1 et le coup de cœur de chaque mois sont les plus de cœurs, les points des duels départagent les égalités. Le vote se fait dans la rétro elle-même, en deux temps : version « vote » d'abord (la révélation est remplacée par « résultat dans une prochaine émission, abonne-toi »), puis la même adresse montre la révélation. Pas de date limite affichée : Guillaume décidera du moment de la révélation (constat du 13/12 : 91 duels et 2 podiums en ligne, trop peu pour départager).
+- DS-015 · P2 · **En cours** · _Feature_ — Rétrospective 2026 : affiches en grand par mois et vote des coups de cœur
 
 ## Détail par statut
 
-### À faire (1)
+### En cours (1)
 
 #### DS-015 · Feature · P2 · 
 **Rétrospective 2026 : affiches en grand par mois et vote des coups de cœur**
@@ -108,7 +109,7 @@ Retours de Guillaume du 13/12/2026 sur la maquette maquettes/racing-club/retro-2
 Restent à fournir par Guillaume : le mot des animateurs, la vidéo du concours, la date du tirage, les affiches des épisodes 1 à 3, et le choix de montrer ou non les vues par affiche.
 Modèle recommandé : Opus 5.5 (conception à trancher).
 
-<sub>créé le 2026-12-13T14:21:11.949Z</sub>
+<sub>créé le 2026-12-13T14:21:11.949Z · maj 2026-12-13T15:40:00.000Z</sub>
 
 ### Fait (14)
 
