@@ -262,9 +262,9 @@
       "dom": "",
       "lot": "L-racing-club-site-unique",
       "prio": "P2",
-      "stat": "À faire",
+      "stat": "En cours",
       "captures": [],
-      "updated": "2026-12-13T22:05:00.000Z"
+      "updated": "2026-12-13T23:30:00.000Z"
     },
     {
       "n": 17,
@@ -629,6 +629,14 @@
         {
           "date": "2026-12-13",
           "txt": "Découpage accepté par Guillaume : deux lots. Celui-ci regroupe le site (en-tête, onglets, frise complète, redirections, bascule du back-office) ; les duels simplifiés suivent dans L-racing-club-duels-simples (DS-017). Le choix technique (une page ou plusieurs sous un même en-tête) reste à Claude, tant que les principes ci-dessus tiennent."
+        },
+        {
+          "date": "2026-12-13",
+          "txt": "Choix technique de Claude, montré dans la maquette maquettes/racing-club/site-unique/ : une seule page à racing-club/, les trois onglets sont des calques de la même page (changer d'onglet ne recharge rien). Chaque écran a son adresse (#2026, #janvier… #decembre, #elue, #merci, #la-suite, #duels, #classement, #awards) ; un clic ajoute une étape à l'historique du navigateur, glisser d'un écran à l'autre ne fait que mettre l'adresse à jour. L'adresse nue ouvre l'écran d'arrivée réglé au back-office."
+        },
+        {
+          "date": "2026-12-13",
+          "txt": "En-tête sur PC, tranché par Guillaume sur la maquette : variante B, logo, frise, Rétro · Duels · Classement et S'abonner sur une seule ligne. Mesuré : elle tient dès 1280 px de large ; en dessous (1024 px), la frise repasse sous le menu, sans libellé coupé. Sur téléphone, la frise est toujours sous le menu ; en 360 px, l'en-tête tient sur une ligne grâce à des marges réduites."
         }
       ],
       "reprise": {

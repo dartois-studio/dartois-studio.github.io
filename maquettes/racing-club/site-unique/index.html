@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le Racing Club · un seul site (maquette)</title>
+<!-- Lot L-racing-club-site-unique, DS-016. Maquette de l'en-tête commun « Rétro · Duels · Classement » et de la
+     frise complète de la rétro (un onglet par écran), à faire valider par Guillaume avant de toucher aux pages en
+     ligne. Seuls l'en-tête, la frise et le passage d'un onglet à l'autre sont à juger : le contenu des écrans est
+     simplifié (la vraie rétro et la vraie page des duels gardent le leur). Le panneau « Maquette » règle l'écran
+     d'arrivée, l'avant/après révélation et la variante PC ; « Voir sur deux téléphones » montre la page en 360 et
+     390 px de large. Servie par le serveur d'essai : http://localhost:8080/maquettes/racing-club/site-unique/ -->
+<meta name="robots" content="noindex">
+<link rel="icon" href="../logos/fav_blason_colors_round.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#101010;--ink2:#1b1817;--line:#38302c;--gold:#F6D40C;--red:#A71B1C;--cream:#f7f1e6;--mute:#a99f96;--yt:#e62117;--top:96px}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{height:100%}
+body{background:var(--ink);color:var(--cream);font:16px/1.45 "Plus Jakarta Sans",system-ui,sans-serif;overflow:hidden}
+a{color:inherit}
+.disp{font-family:"Bowlby One",sans-serif;font-weight:400;text-transform:uppercase;line-height:.95}
+
+/* ===== L'en-tête commun : logo · Rétro · Duels · Classement · S'abonner, puis la frise (onglet Rétro seulement) ===== */
+header{position:fixed;inset:0 0 auto;z-index:10;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 16px 8px;background:linear-gradient(#101010 78%,#10101000)}
+.lg{display:block;flex:none;cursor:pointer}
+.lg img{height:38px;display:block}
+.men{display:flex;margin-left:auto;border:2px solid var(--gold);border-radius:999px;overflow:hidden;flex:none}
+.men a{color:var(--gold);text-decoration:none;font:800 12px/1 "Plus Jakarta Sans";padding:9px 8px;white-space:nowrap;transition:background .2s,color .2s}
+.men [aria-current]{background:var(--gold);color:#111}
+.men a:focus-visible{outline:3px solid var(--cream);outline-offset:-3px}
+.sub{flex:none;background:var(--yt);color:#fff;text-decoration:none;font-weight:800;font-size:15px;padding:8px 14px;border-radius:999px;white-space:nowrap}
+@media(max-width:400px){.lg img{height:32px}.men a{padding:9px 6px}.sub{font-size:14px;padding:8px 11px}}
+/* 360 px (les Android les plus courants) : un peu moins de marge, pour que « S'abonner » reste sur la ligne */
+@media(max-width:374px){header{padding-inline:12px;column-gap:6px}}
+/* la frise : 2026 | douze mois | l'élue, merci, la suite — trois groupes séparés d'un peu d'air */
+.frise{order:5;flex:1 0 100%;display:flex;gap:2px;margin-top:4px}
+body:not([data-tab=retro]) .frise{display:none}
+.frise a{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;height:22px;padding-bottom:3px;text-decoration:none;font:800 10px/1 "Plus Jakarta Sans";color:#6d655e;border-bottom:4px solid #2c2622;transition:color .3s,border-color .3s;white-space:nowrap}
+.frise a.f{color:var(--cream);border-color:var(--gold)}
+.frise a.c{color:var(--gold)}
+.frise i{flex:0 0 5px}
+.frise svg{width:11px;height:11px;flex:none;fill:currentColor}
+.frise a:focus-visible{outline:2px solid var(--cream);outline-offset:1px}
+
+/* ===== PC : l'en-tête flotte ; variante A, la frise sur une seconde ligne ; variante B, tout sur une ligne ===== */
+.pc header{inset:14px 24px auto;padding:9px 10px 9px 20px;column-gap:22px;row-gap:4px;background:#101010d9;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:24px;box-shadow:0 10px 30px #0006}
+.pc .lg img{height:36px;transition:transform .6s}
+.pc .lg:hover img{transform:rotate(-360deg)}
+.pc .men a{font-size:13px;padding:10px 14px}
+.pc .men a:not([aria-current]):hover{background:#F6D40C33}
+.pc .sub{padding:10px 18px;transition:transform .2s}
+.pc .sub:hover{transform:scale(1.05)}
+.pc .frise{gap:4px;margin:2px 4px 0 0}
+.pc .frise a{font-size:12px;height:auto;padding:7px 0 7px;border-bottom-width:3px;letter-spacing:.02em}
+.pc .frise a:hover{color:var(--cream)}
+.pc .frise i{flex-basis:14px}
+/* Variante B, choisie par Guillaume le 13/12/2026 : tout sur une ligne. Elle ne tient qu'à partir de 1280 px de large
+   (mesuré : en 1024 px, tous les libellés de la frise sont coupés) ; en dessous, la frise repasse sous le menu (A). */
+@media(min-width:1280px){
+.pc.vB header{flex-wrap:nowrap;border-radius:999px}
+.pc.vB .frise{order:1;flex:1 1 auto;margin:0}
+.pc.vB .men{order:2;margin-left:0}
+.pc.vB .sub{order:3}
+.pc.vB .frise i{flex-basis:8px}
+.pc.vB .frise a{flex:1 1 auto;padding-inline:3px}
+.pc.vB:not([data-tab=retro]) .men{margin-left:auto}
+}
+
+/* ===== Les trois onglets : des calques fixes ; changer d'onglet ne recharge rien, l'en-tête ne bouge pas ===== */
+.vue{position:fixed;inset:0;visibility:hidden;opacity:0;transition:opacity .22s,visibility 0s .22s}
+.vue.on{visibility:visible;opacity:1;transition:opacity .22s}
+.page{overflow-y:auto;padding:calc(var(--top) + 22px) 20px 90px;scrollbar-width:thin}
+.pg{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.pc .pg{max-width:1100px}
+
+/* ----- Rétro : les écrans défilent de côté ----- */
+#deck{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+#deck::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden;padding:calc(var(--top) + 14px) 20px 86px;display:flex;flex-direction:column;background:var(--bg,var(--ink));color:var(--fg,var(--cream))}
+.in{max-width:520px;width:100%;margin:0 auto;display:flex;flex-direction:column;justify-content:center;gap:16px;flex:1;min-height:0}
+.pc .sl{padding:calc(var(--top) + 26px) 7vw 90px}
+.pc .in{max-width:1180px}
+.o1{font-size:clamp(92px,30vw,170px);color:var(--gold);letter-spacing:-.02em}
+.pc .o1{font-size:min(28vh,24vw);line-height:.82}
+.o2{font-size:clamp(24px,7vw,36px)}
+.o2 span{display:block}.o2 span+span{color:var(--gold)}
+.hint{font-weight:600;opacity:.8}
+.strip{display:flex;gap:8px;overflow:hidden;transform:rotate(-4deg);margin:10px -40px 0}
+.strip img{height:clamp(56px,11vh,110px);border-radius:8px;flex:none}
+.mh{font-size:clamp(46px,15vw,84px)}
+.pc .mh{font-size:min(14vh,120px)}
+.mh small{display:block;font:800 13px "Plus Jakarta Sans";letter-spacing:.14em;opacity:.75;margin-top:8px}
+.affs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pc .affs{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;max-width:min(100%,calc((100vh - var(--top) - 330px) * 16 / 9 * 3 / 2 + 44px))}
+.affs img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:block}
+.pc .affs img{border-radius:14px}
+.plus{font-weight:800;opacity:.75}
+.vide{font:400 clamp(30px,9vw,52px)/1.05 "Bowlby One";text-transform:uppercase}
+.vide b{display:block;font:600 17px/1.4 "Plus Jakarta Sans";text-transform:none;margin-top:12px;max-width:30ch}
+.h2{font-size:clamp(38px,11vw,72px)}
+.h2 em{font-style:normal;color:var(--gold)}
+.light .h2 em{color:var(--red)}
+.lead{font-size:18px;max-width:40ch}
+.lead b{color:var(--gold)}
+.one{max-width:440px;position:relative}
+.one img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:5px solid var(--gold);display:block}
+.one b{display:block;margin-top:10px;font-size:20px}
+.secret{width:100%;max-width:440px;aspect-ratio:16/9;border-radius:12px;border:3px dashed #F6D40C88;display:grid;place-items:center;font:400 72px "Bowlby One";color:var(--gold)}
+.mc{font-size:clamp(72px,24vw,140px)}
+.mt{max-width:42ch;font-size:17px}
+.mt b{color:var(--gold)}
+.stats{display:flex;gap:28px}
+.stats b{display:block;font:400 clamp(40px,12vw,72px)/1 "Bowlby One"}
+.stats span{font-weight:800;opacity:.8}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 20px;border-radius:999px;font:800 16px "Plus Jakarta Sans";text-decoration:none;border:0;cursor:pointer;max-width:440px;width:100%}
+.btn.yt{background:var(--yt);color:#fff}
+.btn.or{background:var(--gold);color:#111}
+.btn.lc{background:none;border:2px solid #ffffff40;color:inherit}
+.btn.or:hover{filter:brightness(1.06)}
+.soc{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:440px}
+.soc a{border:2px solid #ffffff30;border-radius:14px;padding:10px 12px;text-decoration:none;font-weight:800}
+.soc small{display:block;font-weight:600;opacity:.7;font-size:12px}
+.nav{position:fixed;z-index:5;bottom:18px;width:48px;height:48px;border-radius:50%;border:2px solid currentColor;background:#101010aa;color:var(--cream);font-size:20px;cursor:pointer;display:grid;place-items:center}
+#prev{left:16px}#next{right:16px}
+.nav[hidden]{display:none}
+.pc #prev{left:24px}.pc #next{right:24px}
+.pc .nav:hover{background:var(--gold);color:#111}
+
+/* ----- Duels et Classement : des pages qui défilent en hauteur ----- */
+.kk{font:800 12px "Plus Jakarta Sans";letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.pg h1{font-size:clamp(34px,10vw,64px)}
+.duel{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}
+.dc{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:8px;text-align:center;font-weight:800;font-size:14px}
+.dc img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:3px solid transparent;transition:border-color .2s,transform .2s}
+.dc:hover img,.dc:focus-visible img{border-color:var(--gold);transform:scale(1.02)}
+.vs{color:var(--gold);font-size:22px}
+.pc .vs{font-size:40px}
+.pc .duel{gap:28px}
+.pc .dc{font-size:18px}
+.mqn{font-size:13px;color:var(--mute);border-left:3px solid var(--line);padding-left:10px}
+.blk{background:var(--ink2);border:1px solid var(--line);border-radius:16px;padding:18px}
+.blk h2{font:400 22px "Bowlby One";text-transform:uppercase}
+.blk p{color:var(--mute);margin-top:6px}
+.suite{display:flex;flex-wrap:wrap;gap:10px}
+.suite .btn{width:auto;flex:1 1 220px}
+/* sur téléphone, l'affiche élue tient sur une bande, pour que le championnat commence au premier écran */
+.elue{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:14px;align-items:start;background:linear-gradient(135deg,#2a2410,#151311);border:2px solid var(--gold);border-radius:18px;padding:12px}
+.elue.cache{grid-template-columns:64px minmax(0,1fr)}
+.elue.cache .secret{aspect-ratio:1;font-size:34px;border-width:2px}
+.pc .elue.cache{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.pc .elue.cache .secret{aspect-ratio:16/9;font-size:64px;border-width:3px}
+@media(max-width:600px){.elue .kk{font-size:10px}.elue h2{font-size:24px}.elue b{font-size:16px}.elue p{font-size:14px}}
+.pc .elue{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center;gap:28px;padding:22px}
+.elue img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block}
+.elue h2{font-size:clamp(28px,8vw,46px);margin:6px 0 4px}
+.elue b{font-size:19px}
+.elue p{color:var(--mute);margin-top:6px}
+.elue a{display:inline-block;margin-top:10px;color:var(--gold);font-weight:800;text-decoration:none}
+.elue .secret{max-width:none;font-size:64px}
+.live{display:inline-flex;align-items:center;gap:6px;font:800 12px "Plus Jakarta Sans";color:#36d27a;letter-spacing:.08em;text-transform:uppercase}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;animation:pouls 1.4s infinite}
+@keyframes pouls{50%{opacity:.3}}
+.champ{list-style:none;padding:0;display:flex;flex-direction:column;gap:6px}
+.champ li{display:grid;grid-template-columns:34px 96px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--ink2);border-radius:12px;padding:8px 12px 8px 8px}
+.champ .rg{font:400 22px "Bowlby One";text-align:center;color:var(--gold)}
+.champ img{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:6px;display:block}
+.champ b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.champ .pts{font:800 15px "Plus Jakarta Sans";white-space:nowrap}
+.champ .pts small{opacity:.6;font-weight:600}
+@media(max-width:400px){.champ li{grid-template-columns:26px 72px minmax(0,1fr) auto;gap:8px}.champ img{width:72px}}
+#toast{position:fixed;z-index:20;left:50%;bottom:84px;translate:-50% 20px;opacity:0;background:var(--cream);color:#111;font-weight:800;padding:10px 16px;border-radius:999px;transition:opacity .3s,translate .3s;pointer-events:none}
+#toast.v{opacity:1;translate:-50% 0}
+
+/* ===== Le panneau de la maquette (absent du vrai site) ===== */
+.mq{position:fixed;z-index:30;left:50%;translate:-50% 0;bottom:22px;font:600 13px/1.35 "Plus Jakarta Sans"}
+.mq>button{all:unset;cursor:pointer;background:#fff;color:#111;font-weight:800;padding:8px 14px;border-radius:999px;box-shadow:0 6px 20px #0008}
+.mqp{position:absolute;bottom:46px;left:50%;translate:-50% 0;width:min(340px,calc(100vw - 24px));background:#fff;color:#111;border-radius:16px;padding:14px;box-shadow:0 14px 40px #000a;display:none;flex-direction:column;gap:12px}
+.mq.o .mqp{display:flex}
+.mqp h3{font:800 11px "Plus Jakarta Sans";letter-spacing:.12em;text-transform:uppercase;color:#777;margin-bottom:5px}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+.seg button{font:800 12px "Plus Jakarta Sans";border:2px solid #111;background:#fff;color:#111;border-radius:999px;padding:6px 10px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#111;color:var(--gold)}
+.mqp p{color:#555;font-size:12px}
+.mqp a{color:#111;font-weight:800}
+.mqp ul{padding-left:16px;font-size:12px;color:#444}
+.cadre .mq{display:none}
+/* la vitrine : la même page dans deux téléphones */
+.vit{overflow:auto;height:auto;min-height:100%}
+.vit .bar{display:flex;flex-wrap:wrap;align-items:center;gap:18px;padding:12px 20px;border-bottom:2px solid var(--gold)}
+.vit .bar h1{font:400 18px "Bowlby One";text-transform:uppercase;color:var(--gold)}
+.vit .bar .mqp{display:flex;position:static;translate:none;width:auto;flex-direction:row;flex-wrap:wrap;gap:18px;box-shadow:none;padding:10px 14px}
+.vit .tels{display:flex;gap:40px;justify-content:center;flex-wrap:wrap;padding:24px}
+.vit figure{display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:800;color:var(--mute)}
+.vit iframe{border:10px solid #2a2a2a;border-radius:34px;background:#101010;display:block}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header id="hd">
+  <a class="lg" id="lg" href="./" title="Le Racing Club : l'écran d'arrivée"><img src="../../../racing-club/2026/logo.svg" alt="Le Racing Club"></a>
+  <nav class="men" aria-label="Le Racing Club"><a href="#2026" data-tab="retro">Rétro</a><a href="#duels" data-tab="duels">Duels</a><a href="#classement" data-tab="classement">Classement</a></nav>
+  <a class="sub" href="https://www.youtube.com/@LeRacingClubPodcast?sub_confirmation=1">S'abonner ▶</a>
+  <nav class="frise" id="frise" aria-label="Les écrans de la rétro 2026"></nav>
+</header>
+
+<section class="vue" id="v-retro" aria-label="Rétro 2026"><main id="deck" tabindex="-1"></main>
+  <button class="nav" id="prev" aria-label="Écran précédent" hidden>←</button><button class="nav" id="next" aria-label="Écran suivant">→</button></section>
+
+<section class="vue page" id="v-duels" aria-label="Duels"><div class="pg">
+  <span class="kk">Les duels · toute l'année</span>
+  <h1 class="disp">Laquelle est la plus belle&nbsp;?</h1>
+  <p>Deux affiches face à face, une seule gagne. Chaque duel compte au championnat.</p>
+  <div class="duel" id="duel"></div>
+  <p class="mqn">Maquette : dans ce lot, la page des duels garde son contenu actuel, seul son en-tête change. Elle se simplifie au lot suivant (L-racing-club-duels-simples).</p>
+  <div class="blk" id="awards"><h2>Les Racing Awards du public</h2><p>Les prix de tous les auditeurs additionnés, comme aujourd'hui, en bas de la page des duels.</p></div>
+  <div class="suite"><a class="btn or" href="#classement">Voir le classement →</a><a class="btn lc" href="#2026">Revoir la rétro 2026</a></div>
+</div></section>
+
+<section class="vue page" id="v-classement" aria-label="Classement"><div class="pg">
+  <div id="elueBlk"></div>
+  <div><span class="live">En direct</span><h1 class="disp" style="margin-top:6px">Le championnat des duels</h1>
+    <p style="color:var(--mute);margin-top:6px">Les duels de tous les auditeurs additionnés · victoire 3 pts, nul 1.</p></div>
+  <ol class="champ" id="champ"></ol>
+  <div class="suite"><a class="btn or" href="#duels">⚔ Jouer un duel</a><a class="btn lc" href="#2026">Revoir la rétro 2026</a></div>
+</div></section>
+
+<div id="toast" role="status"></div>
+<div class="mq" id="mq"><button type="button" id="mqB" aria-expanded="false">Maquette ▴</button><div class="mqp" id="mqP"></div></div>
+
+<script>
+site: {
+const $ = s => document.querySelector(s);
+const IMG = '../../../racing-club/2026/img/';
+// [épisode, mois, points du championnat, défaites, titre de l'affiche] — repris de la rétro (racing-club/2026/index.html)
+const EP = [[1,1,0,0,"Le Racing Clutch !"],[2,1,0,0,"Dreamin' !"],[3,1,0,0,"Gagner le rebond !"],[4,2,9,2,"Le caviar Udol !"],[5,2,0,0,"Vu du banc !"],[6,2,6,3,"Paris fessé !"],[7,2,0,5,"Un rocher dans la chaussure !"],[8,3,12,1,"Un bon matelas !"],[9,3,3,4,"Super Racing !"],[10,3,15,1,"À la pêche !"],[11,3,15,0,"SCOré !"],[12,3,0,0,"Soft Power !"],[13,4,9,3,"La clim ?"],[14,4,15,0,"Big Flow & All-in !"],[15,4,0,4,"Contre-coup !"],[16,5,6,3,"Objectif Ligue des champions !"],[17,5,9,2,"The Champiooooons !"],[18,5,0,5,"The Last Dance !"],[19,5,9,1,"Bouquet final !"],[20,5,3,3,"Pour l'Histoire !"],[21,6,3,5,"Le bilan, sagement !"],[22,6,6,3,"Topp Coach !"],[23,8,9,2,"RC Lens, Til I Die !"],[24,8,15,1,"Culture de la gagne !"],[25,8,9,2,"5-2 Méfie-te !"],[26,8,9,3,"Sous l'eau !"],[27,9,9,2,"Vertige !"],[28,9,6,3,"Double face !"],[29,9,6,3,"Toppmöller licencié !"],[30,9,6,2,"Nouveau départ ?"],[31,9,3,4,"Le mercato"],[32,10,6,2,"Avec la niaque !"],[33,10,15,0,"GOAT !"],[34,10,0,5,"Lancés !"],[35,11,0,4,"Le néant !"],[36,11,6,2,"Bienvenue chez le psy !"],[37,11,12,1,"Cahuzac débarqué"],[38,11,9,2,"Digard nommé !"],[39,11,12,1,"Casse les c******s !"],[40,11,9,2,"High Five !"],[41,12,12,5,"Clean Shit !"]];
+const img = e => `${IMG}ep${String(e[0]).padStart(2, '0')}.webp`;
+const ELUE = EP[32];   // l'affiche « élue » de la maquette : un exemple, le vrai résultat vient des cœurs
+const MOIS = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+const IDS = ['janvier','fevrier','mars','avril','mai','juin','juillet','aout','septembre','octobre','novembre','decembre'];
+const COURTS = ['Janv.','Févr.','Mars','Avril','Mai','Juin','Juil.','Août','Sept.','Oct.','Nov.','Déc.'];
+const COUL = [['#101010'],['#A71B1C'],['#161311'],['#F6D40C','#111',1],['#A71B1C'],['#f7f1e6','#111',1],['#101010'],['#A71B1C'],['#F6D40C','#111',1],['#161311'],['#A71B1C'],['#101010']];
+// Les pictos de la frise sur téléphone, dessinés en SVG : les caractères ▶ et ✉ sortent en émoji en couleur sur
+// iPhone et Android.
+const svg = d => `<svg viewBox="0 0 12 12" aria-hidden="true">${d}</svg>`;
+const ICO = {
+  rond: svg('<circle cx="6" cy="6" r="3.4"/>'),
+  etoile: svg('<path d="M6 .6l1.62 3.5 3.83.42-2.86 2.6.8 3.78L6 8.98 2.61 10.9l.8-3.78L.55 4.52l3.83-.42z"/>'),
+  lettre: svg('<path d="M.8 2.2h10.4v7.6H.8z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1.3 2.8L6 6.6l4.7-3.8" fill="none" stroke="currentColor" stroke-width="1.5"/>'),
+  lecture: svg('<path d="M2.6 1.2L11 6l-8.4 4.8z"/>')
+};
+// Les écrans de la rétro, dans l'ordre : chacun a son onglet dans la frise et son adresse (#janvier, #elue…).
+const ECRANS = [{ id: '2026', pc: '2026', tel: ICO.rond, nom: 'Ouverture : 2026' },
+  ...MOIS.map((m, i) => ({ id: IDS[i], pc: COURTS[i], tel: m[0], nom: m })),
+  { id: 'elue', pc: ICO.etoile + "L'élue", tel: ICO.etoile, nom: "L'affiche de l'année" },
+  { id: 'merci', pc: 'Merci', tel: ICO.lettre, nom: 'Merci' },
+  { id: 'la-suite', pc: 'La suite', tel: ICO.lecture, nom: 'La suite' }];
+const N = ECRANS.length;
+
+// Les réglages de la maquette, gardés par ce navigateur : écran d'arrivée (le bouton du back-office), avant ou après
+// la révélation, variante de l'en-tête sur PC.
+const CLE = 'rc-maquette-site-unique';
+const R = Object.assign({ arrivee: 'retro', rev: false, pc: 'B' }, JSON.parse(localStorage.getItem(CLE) || '{}'));
+const garder = () => localStorage.setItem(CLE, JSON.stringify(R));
+const Q = new URLSearchParams(location.search);
+
+function panneau(){
+  const seg = (k, opts) => `<div class="seg">${opts.map(([v, t]) => `<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${String(R[k]) === String(v)}">${t}</button>`).join('')}</div>`;
+  return `<div><h3>Écran d'arrivée (bouton du back-office)</h3>${seg('arrivee', [['retro', 'Rétro'], ['duels', 'Duels']])}
+    <p>S'applique à l'adresse nue : <a href="./" data-nue>ouvrir dartois.studio/racing-club/</a></p></div>
+  <div><h3>Rétro 2026</h3>${seg('rev', [['false', 'Pendant le vote'], ['true', 'Après la révélation']])}</div>
+  <div><h3>En-tête sur PC</h3>${seg('pc', [['B', 'B · une ligne (retenue)'], ['A', 'A · frise dessous']])}<p>B tient dès 1280 px ; en dessous, la frise repasse sous le menu.</p></div>
+  <div><h3>Anciennes adresses, demain</h3><ul><li>racing-club-podcast/ → <a href="#duels">#duels</a></li><li>racing-club-podcast/#classement → <a href="#classement">#classement</a></li><li>racing-club-podcast/#awards → <a href="#awards">#awards</a></li><li>racing-club/2026/ → <a href="#2026">#2026</a></li></ul></div>
+  ${Q.has('tel') ? '<p><a href="./">← Revenir à la version PC</a></p>' : '<p><a href="?tel">Voir sur deux téléphones (360 et 390 px) →</a></p>'}`;
+}
+function brancherPanneau(el, apres){
+  el.innerHTML = panneau();
+  el.addEventListener('click', e => {
+    const b = e.target.closest('[data-k]');
+    if (b) { R[b.dataset.k] = b.dataset.k === 'rev' ? b.dataset.v === 'true' : b.dataset.v; garder(); el.innerHTML = panneau(); apres(); return; }
+    // « ouvrir l'adresse nue » : sans ancre, l'écran d'arrivée décide
+    if (e.target.closest('[data-nue]') && !Q.has('tel')) { e.preventDefault(); history.pushState(null, '', location.pathname + location.search); route(depuis(''), false); }
+  });
+}
+
+// ===== La vitrine : la même page dans deux téléphones =====
+if (Q.has('tel')) {
+  document.body.className = 'vit';
+  document.body.innerHTML = `<div class="bar"><h1>Un seul site · téléphones</h1><div class="mqp" id="mqP"></div></div>
+    <div class="tels">${[[360, 740], [390, 844]].map(([w, h]) => `<figure><iframe src="./?cadre" width="${w + 20}" height="${h + 20}" title="Téléphone de ${w} px de large"></iframe><figcaption>${w} × ${h}</figcaption></figure>`).join('')}</div>`;
+  brancherPanneau($('#mqP'), () => document.querySelectorAll('iframe').forEach(f => f.contentWindow.location.reload()));
+  break site;   // le reste du script ne sert qu'au site
+}
+if (Q.has('cadre')) document.body.classList.add('cadre');
+
+// ===== Le site =====
+const PCQ = matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
+let PC = PCQ.matches;
+const deck = $('#deck'), frise = $('#frise');
+let tab = null, idx = 0, dernierRetro = 0;
+
+function slides(){
+  const vote = !R.rev, out = [];
+  out.push(`<section class="sl" data-i="0"><div class="in">
+    <div class="o1 disp">2026</div><div class="o2 disp"><span>47 émissions.</span><span>${vote ? 'À toi de voter.' : 'Une première saison.'}</span></div>
+    <p class="hint">${PC ? 'Fais défiler' : 'Glisse'}${vote ? ', et mets ♥ à tes affiches préférées' : ' pour revivre l\'année'} →</p>
+    <div class="strip" aria-hidden="true">${EP.slice(0, 16).map(e => `<img src="${img(e)}" alt="">`).join('')}</div></div></section>`);
+  MOIS.forEach((nom, i) => {
+    const list = EP.filter(e => e[1] === i + 1), [bg, fg, light] = COUL[i], max = PC ? 6 : 4;
+    const corps = list.length ? `<div class="affs">${list.slice(0, max).map(e => `<img src="${img(e)}" alt="Affiche : ${e[4]}" loading="lazy">`).join('')}</div>${list.length > max ? `<p class="plus">+ ${list.length - max} autre${list.length - max > 1 ? 's' : ''}</p>` : ''}`
+      : `<p class="vide">La trêve.<b>Pas de match, pas d'affiche : on recharge les batteries.</b></p>`;
+    out.push(`<section class="sl${light ? ' light' : ''}" data-i="${i + 1}" style="--bg:${bg};${fg ? '--fg:' + fg : ''}"><div class="in">
+      <h2 class="mh disp">${nom}<small>${list.length ? list.length + ' émission' + (list.length > 1 ? 's' : '') : 'Saison 2026'}</small></h2>${corps}</div></section>`);
+  });
+  out.push(vote ? `<section class="sl" data-i="13"><div class="in">
+      <h2 class="h2 disp">Votre <em>affiche</em> de l'année&nbsp;?</h2>
+      <p class="lead">C'est vous qui l'élisez, à coups de cœur. <b>Le résultat sera révélé dans une prochaine émission.</b></p>
+      <div class="secret" aria-hidden="true">?</div></div></section>`
+    : `<section class="sl" data-i="13"><div class="in">
+      <h2 class="h2 disp">Votre <em>affiche</em> de l'année</h2>
+      <div class="one"><img src="${img(ELUE)}" alt="Affiche : ${ELUE[4]}"><b>${ELUE[4]}</b></div>
+      <p class="lead">Élue par vos cœurs. <b>Elle trône aussi en tête de l'onglet Classement.</b></p></div></section>`);
+  out.push(`<section class="sl" data-i="14" style="--bg:#A71B1C"><div class="in">
+    <div class="mc disp">Merci.</div>
+    <p class="mt">Le mot des animateurs reste celui d'aujourd'hui. <b>Allez Lens, et son Racing Club&nbsp;!</b></p>
+    <div class="stats"><div><b>47</b><span>émissions</span></div><div><b>134 k</b><span>vues</span></div></div></div></section>`);
+  // Le dernier écran : le classement des duels n'est plus à la fin de la rétro (il a son onglet) ; un bouton mène
+  // aux duels, pour que la rétro ne finisse pas en impasse.
+  out.push(`<section class="sl" data-i="15"><div class="in">
+    <h2 class="h2 disp">La saison <em>continue</em></h2>
+    <a class="btn or" href="#duels">Passer aux duels →</a>
+    <a class="btn yt" href="https://www.youtube.com/@LeRacingClubPodcast?sub_confirmation=1">▶ S'abonner à la chaîne</a>
+    <div class="soc"><a href="https://x.com/racingclub_pod">Suivre sur 𝕏<small>@racingclub_pod</small></a><a href="https://www.instagram.com/leracingclubpodcast/">Instagram<small>@leracingclubpodcast</small></a></div></div></section>`);
+  return out.join('');
+}
+function remplirFrise(){
+  frise.innerHTML = ECRANS.map((e, i) => `${i === 1 || i === 13 ? '<i></i>' : ''}<a href="#${e.id}" data-i="${i}" aria-label="${e.nom}" title="${e.nom}">${PC ? e.pc : e.tel}</a>`).join('');
+  marquer();
+}
+function classement(){
+  $('#elueBlk').innerHTML = R.rev
+    ? `<div class="elue"><img src="${img(ELUE)}" alt="Affiche : ${ELUE[4]}"><div><span class="kk">Rétro 2026 · élue par vos cœurs</span>
+        <h2 class="disp">L'affiche de l'année</h2><b>${ELUE[4]}</b>
+        <p>Un vote à part : elle a été élue avec les ♥ de la rétro. Le championnat ci-dessous, lui, se joue aux duels.</p>
+        <a href="#elue">Revoir la révélation →</a></div></div>`
+    : `<div class="elue cache"><div class="secret" aria-hidden="true">?</div><div><span class="kk">Rétro 2026 · élue par vos cœurs</span>
+        <h2 class="disp">L'affiche de l'année</h2>
+        <p>Secrète jusqu'à sa révélation, dans une prochaine émission. Elle s'élit avec vos ♥, dans la rétro.</p>
+        <a href="#2026">Mettre mes cœurs →</a></div></div>`;
+  const top = [...EP].sort((a, b) => b[2] - a[2] || a[3] - b[3]).slice(0, 8);
+  $('#champ').innerHTML = top.map((e, k) => `<li><span class="rg">${k + 1}</span><img src="${img(e)}" alt="" loading="lazy"><b>${e[4]}</b><span class="pts">${e[2]} <small>pts</small></span></li>`).join('');
+}
+let paire = [23, 32];
+function duel(){
+  $('#duel').innerHTML = `<button class="dc" data-j="0"><img src="${img(EP[paire[0]])}" alt=""><span>${EP[paire[0]][4]}</span></button><span class="vs disp">VS</span>
+    <button class="dc" data-j="1"><img src="${img(EP[paire[1]])}" alt=""><span>${EP[paire[1]][4]}</span></button>`;
+}
+$('#duel').addEventListener('click', e => {
+  if (!e.target.closest('.dc')) return;
+  toast('Vote compté (maquette) · duel suivant');
+  const tire = () => Math.floor(Math.random() * EP.length); let a = tire(), b = tire(); while (b === a) b = tire();
+  paire = [a, b]; duel();
+});
+function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add('v'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('v'), 1800); }
+
+// ===== L'adresse : chaque écran a la sienne, le bouton retour du navigateur marche =====
+// Un clic (onglet, frise, bouton) ajoute une étape à l'historique ; glisser d'un écran à l'autre met seulement
+// l'adresse à jour, pour que « retour » ne remonte pas la rétro écran par écran.
+function depuis(h){
+  h = decodeURIComponent(h.replace(/^#/, '')).toLowerCase();
+  if (h === 'duels' || h === 'jouer') return { tab: 'duels' };
+  if (h === 'awards') return { tab: 'duels', ancre: 'awards' };
+  if (h === 'classement') return { tab: 'classement' };
+  if (h === 'retro') return { tab: 'retro', i: 0 };
+  const i = ECRANS.findIndex(e => e.id === h);
+  if (i >= 0) return { tab: 'retro', i };
+  return R.arrivee === 'duels' ? { tab: 'duels' } : { tab: 'retro', i: 0 };   // l'adresse nue : l'écran d'arrivée
+}
+function route(r, doux){
+  const change = r.tab !== tab;
+  tab = r.tab; document.body.dataset.tab = tab;
+  ['retro', 'duels', 'classement'].forEach(t => { const v = $('#v-' + t); v.classList.toggle('on', t === tab); v.inert = t !== tab; });
+  document.querySelectorAll('.men a').forEach(a => a.toggleAttribute('aria-current', a.dataset.tab === tab));
+  if (tab === 'retro') aller(r.i ?? dernierRetro, doux && !change);
+  if (r.ancre) $('#' + r.ancre).scrollIntoView({ behavior: doux ? 'smooth' : 'instant', block: 'center' });
+  else if (change && tab !== 'retro') $('#v-' + tab).scrollTop = 0;
+  majLiens(); hauteur();
+}
+function majLiens(){
+  // « Rétro » ramène où l'on en était ; depuis la rétro, il ramène au début (comme aujourd'hui).
+  $('.men [data-tab=retro]').href = '#' + ECRANS[tab === 'retro' ? 0 : dernierRetro].id;
+}
+function aller(i, doux){
+  i = Math.max(0, Math.min(N - 1, i));
+  deck.scrollTo({ left: i * deck.clientWidth, behavior: doux ? 'smooth' : 'instant' });
+  poser(i);
+}
+function poser(i){ idx = dernierRetro = i; marquer(); majLiens(); $('#prev').hidden = i === 0; $('#next').hidden = i === N - 1; }
+function marquer(){
+  frise.querySelectorAll('a').forEach(a => { const k = +a.dataset.i; a.classList.toggle('f', k <= idx); a.classList.toggle('c', k === idx); a.toggleAttribute('aria-current', k === idx); });
+}
+addEventListener('hashchange', () => route(depuis(location.hash), true));
+$('#lg').addEventListener('click', e => { e.preventDefault(); if (location.hash) history.pushState(null, '', location.pathname + location.search); route(depuis(''), true); });
+let pose = 0;
+deck.addEventListener('scroll', () => {
+  const i = Math.round(deck.scrollLeft / deck.clientWidth);
+  if (i !== idx && i >= 0 && i < N) poser(i);
+  clearTimeout(pose);
+  pose = setTimeout(() => { if (tab === 'retro' && location.hash !== '#' + ECRANS[idx].id && (location.hash || idx)) history.replaceState(null, '', '#' + ECRANS[idx].id); }, 180);
+}, { passive: true });
+$('#prev').addEventListener('click', () => aller(idx - 1, true));
+$('#next').addEventListener('click', () => aller(idx + 1, true));
+addEventListener('keydown', e => {
+  if (tab !== 'retro' || e.target.closest('input,textarea')) return;
+  if (e.key === 'ArrowRight') aller(idx + 1, true); else if (e.key === 'ArrowLeft') aller(idx - 1, true);
+});
+// Sur PC, la molette fait passer d'un écran à l'autre (la vraie rétro garde son défilé continu ; la maquette simplifie).
+let verrou = false;
+deck.addEventListener('wheel', e => {
+  if (!PC) return; e.preventDefault();
+  const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+  if (verrou || Math.abs(d) < 8) return;
+  verrou = true; aller(idx + Math.sign(d), true); setTimeout(() => verrou = false, 650);
+}, { passive: false });
+
+// La hauteur de l'en-tête (une ou deux lignes selon l'onglet) règle le haut des pages.
+function hauteur(){ const h = $('#hd'); document.documentElement.style.setProperty('--top', Math.round(h.getBoundingClientRect().bottom) + 'px'); }
+new ResizeObserver(hauteur).observe($('#hd'));
+addEventListener('resize', () => { if (tab === 'retro') aller(idx, false); });
+
+function appliquer(){
+  PC = PCQ.matches;
+  document.body.classList.toggle('pc', PC);
+  document.body.classList.toggle('vB', R.pc === 'B');
+  deck.innerHTML = slides(); remplirFrise(); classement();
+  if (tab === 'retro') aller(idx, false);
+  hauteur();
+}
+PCQ.addEventListener('change', appliquer);
+const mq = $('#mq');
+brancherPanneau($('#mqP'), appliquer);
+$('#mqB').addEventListener('click', () => { const o = mq.classList.toggle('o'); $('#mqB').setAttribute('aria-expanded', o); $('#mqB').textContent = o ? 'Maquette ▾' : 'Maquette ▴'; });
+duel(); appliquer();
+route(depuis(location.hash), false);
+}
+</script>
+</body>
+</html>
