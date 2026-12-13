@@ -164,6 +164,11 @@ header{position:fixed;inset:0 0 auto;z-index:10;padding:10px 16px 8px;background
 .stats span{font-size:13px;opacity:.8}
 .sig{margin-top:22px;font:400 18px "Bowlby One";border-left:3px solid var(--gold);padding-left:10px}
 .sig small{display:block;margin-top:4px;font:600 13px "Plus Jakarta Sans";opacity:.7}
+/* le mot des animateurs (cinq paragraphes et les prénoms, 13/12/2026) : resserré pour tenir au-dessus des flèches du
+   téléphone ; le PC reprend sa taille de texte et ses marges plus bas (.pc .mt, .pc .stats) */
+[data-k=t] .mt{font-size:15.5px;margin-top:8px}
+[data-k=t] .mt b{color:var(--gold);font-weight:800}
+[data-k=t] .stats,[data-k=t] .sig{margin-top:16px}
 /* suite */
 .h2{font-size:clamp(30px,9vw,44px)}
 .vids{display:grid;gap:10px;margin-top:14px}
@@ -710,10 +715,14 @@ function slidesHtml(){
     ${rangs}${PC ? '' : jouer}</div></div></section>`;
   out.push(`<section class="sl" data-k="t" style="--bg:#A71B1C"><div class="in"><div class="ca">
   <div class="mc disp">Merci.</div>
-  <p class="mt">En janvier, on a lancé le premier épisode sans savoir si quelqu'un l'écouterait. Un an plus tard, il y a eu une finale de Coupe de France, une campagne de Ligue des champions, des entraîneurs qui arrivent et qui repartent… et vous, chaque semaine, au rendez-vous.</p>
-  <p class="mt">Merci d'avoir écouté, commenté, partagé, voté, râlé parfois : c'est ça, être supporter. En 2027, on remet ça. Allez Lens&nbsp;!</p></div><div class="cb">
+  <!-- Mot des animateurs, écrit par Guillaume le 13/12/2026 (texte arrêté en séance, signé des prénoms de l'équipe). -->
+  <p class="mt">Pour la plupart d’entre nous, ça fait dix ans qu’on se connaît. En janvier, on a lancé ce podcast pour se faire plaisir et partager un bon moment avec vous. Avec une idée simple&nbsp;: <b>faire les choses sérieusement, sans se prendre au sérieux.</b></p>
+  <p class="mt">Et quelle année&nbsp;! <b>Une Coupe de France soulevée</b>, une campagne de Ligue des champions, des entraîneurs qui arrivent, d’autres qui repartent… On en a eu, des choses à raconter.</p>
+  <p class="mt">Et vous, chaque semaine, <b>vous étiez là</b>. À écouter, commenter, partager.</p>
+  <p class="mt">Alors merci de faire vivre ce rendez-vous avec nous.</p>
+  <p class="mt">En 2027, on remet ça. <b>Allez Lens, et son Racing Club&nbsp;!</b></p></div><div class="cb">
   <div class="stats"><div><b data-to="${NB_EMISSIONS}">0</b><span>émissions</span></div><div><b data-to="${EP.reduce((s, e) => s + e.vues, 0)}">0</b><span>vues</span></div></div>
-  <p class="sig">L'équipe du Racing Club</p></div></div></section>`);
+  <p class="sig">L’équipe du Racing Club<small>Antoine, Guiche, Rémi, Val, Lucas, Guigui</small></p></div></div></section>`);
   const vids = vidsHtml();
   const liens = `<a class="btn yt" href="https://www.youtube.com/@LeRacingClubPodcast?sub_confirmation=1">▶ S'abonner à la chaîne</a>
   <div class="soc"><a href="https://x.com/racingclub_pod">Suivre sur 𝕏<small>@racingclub_pod</small></a><a href="https://www.instagram.com/leracingclubpodcast/">Instagram<small>@leracingclubpodcast</small></a></div>

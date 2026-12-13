@@ -1,6 +1,6 @@
 # L-racing-club-retro-2026 · Racing Club Podcast — rétrospective 2026 en affiches
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 13/12/2026 21:42. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 13/12/2026 22:13. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
 _En cours · Moyen · branche `lot/racing-club-retro-2026` · 1 ticket(s) ouvert(s) · 0 % fait (0/2 points)_
 
@@ -26,7 +26,7 @@ Page one shot de fin d'année : la première saison du podcast (janvier à déce
   Modèle recommandé : Opus 5.5 (conception à trancher).
 
 
-## Décisions (18)
+## Décisions (19)
 
 - 📌 2026-12-13 — Objectifs fixés par Guillaume : pour le podcast, faire regarder les dernières émissions et s'abonner à la chaîne YouTube, puis suivre X (@racingclub_pod) et Instagram (@leracingclubpodcast) ; pour Dartois Studio, mettre en avant les plus belles affiches ; le cadeau n'est qu'une carotte. Le taux de clic n'intéresse pas le public : il ne figure pas sur la page.
 - 📌 2026-12-13 — Concept validé : rétrospective one shot de l'année, et non refonte de l'après-vote. Parcours en écrans successifs (ouverture, 12 mois, révélation de l'affiche n° 1 élue par le public, merci, la saison continue, à gagner), un seul geste, glisser. Les « vidéos à regarder » sont les deux dernières vidéos longues de la chaîne (flux RSS YouTube, Shorts écartés), pas les miniatures du jeu. Pas de quiz : Guillaume n'en veut pas.
@@ -46,3 +46,4 @@ Page one shot de fin d'année : la première saison du podcast (janvier à déce
 - 📌 2026-12-13 — DS-015 : Guillaume retient la variante D de coeurs.html (« D, je valide ») — les ♡ de chaque mois battent en vague, sans bulle, et le compteur « ♥ N tes cœurs » en bas, ouvert un moment au premier mois, où chaque cœur donné s'envole. Sur sa remarque (« il faut rappeler au début aussi pourquoi on met des cœurs »), l'ouverture dit pendant le vote, sous « À toi de voter. » : « Tes ♥ élisent l'affiche de l'année et le coup de cœur de chaque mois. » (téléphone et PC). Reportés dans la vraie page racing-club/2026/index.html avec le plein écran : battement et ouverture du compteur épargnés à qui arrive avec des cœurs, arrêtés au premier cœur donné, absents en mode résultat ; animation et plein écran sur PC seulement, le téléphone ne gagne que la phrase. coeurs.html reste comme trace.
 - 📌 2026-12-13 — DS-015 : vraie page avec la variante D, le plein écran et la phrase « Tes ♥ élisent… » validée par Guillaume (« ça me va », commit 0d1b838).
 - 📌 2026-12-13 — DS-015, tranché par Guillaume : la copie maquettes/racing-club/retro-2026/index.html (celle de l'artifact « Le Racing Club · 2026 en affiches ») est figée comme trace, sans la variante A ni la suite ; une note en tête renvoie à la vraie page racing-club/2026/, seule référence. Plus rien à y reporter.
+- 📌 2026-12-13 — DS-015 : mot des animateurs de l'écran Merci arrêté par Guillaume, qui l'a écrit lui-même après plusieurs tours (« une bande de potes », « faire les choses sérieusement, sans se prendre au sérieux », fin « Allez Lens, et son Racing Club ! »). Signé « L'équipe du Racing Club » avec les prénoms : Antoine, Guiche, Rémi, Val, Lucas, Guigui. En jaune gras : la devise, « Une Coupe de France soulevée », « vous étiez là » et la dernière ligne. Sur téléphone, cet écran est resserré (texte 15,5 px) pour tenir au-dessus des flèches. Les textes se retouchent désormais en chat, la page n'est modifiée qu'une fois le texte arrêté.
