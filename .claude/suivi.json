@@ -497,6 +497,10 @@
         {
           "date": "2026-12-13",
           "txt": "DS-015, retours de Guillaume : « glisse vers le haut, c'est pas logique » — l'indication de chaque mois dit où sont les affiches (« ↓ N autres affiches en dessous »), jamais un geste. Et « 41 épisodes, 48 affiches, ça n'a pas de sens » : on compte les émissions, un seul chiffre, plus de compte d'affiches ; le tuto du Racing Quiz sort de la rétro (juillet devient un mois vide)."
+        },
+        {
+          "date": "2026-12-13",
+          "txt": "DS-015, compte confirmé par Guillaume : « 47 émissions » (41 épisodes et 6 débriefs de Ligue des champions). Fait dans la maquette : ouverture « 47 émissions. », tête de chaque mois « N émissions », écran Merci à deux chiffres (émissions, vues : 121 666) ; l'indication « ↓ N autres affiches en dessous » reste, elle dit où sont les affiches et ne compte rien."
         }
       ],
       "reprise": {

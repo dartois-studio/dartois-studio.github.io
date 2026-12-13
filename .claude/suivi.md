@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 13/12/2026 16:42:51 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 13/12/2026 16:45:46 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -97,6 +97,7 @@ Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé 
 > 📌 2026-12-13 — Maquette du défilé et du vote validée par Guillaume (« ça me va »). Rétrospective oblige, toutes les vidéos qui ont une affiche y entrent, fournies par Guillaume dans miniatures-png/ : les 41 épisodes (les Ép. 1, 2, 3, 5 et 12 s'ajoutent), 5 débriefs de Ligue des champions (J1 à J4 et J6 ; la J5, RB Leipzig, n'a pas d'affiche) et le tuto du Racing Quiz, qui remplit juillet. 47 affiches, chacune avec son lien YouTube, relevées sur la chaîne le 13/12.
 > 📌 2026-12-13 — DS-015, tranché par Guillaume : l'affiche de la J5 (RB Leipzig vs RC Lens, 25/11) est fournie et entre dans la rétro, qui compte 48 affiches. Les vues ne s'affichent plus par affiche ni par mois : seul le total cumulé de l'année reste, sur l'écran Merci. Le mot des animateurs est un brouillon de Claude, à relire et signer par eux. Le concours n'était qu'une idée, pas encore discutée par l'équipe : l'écran « À gagner » est retiré de la maquette (« Partager la rétro » passe sur l'écran La saison continue) ; il reviendra seulement si l'équipe le décide.
 > 📌 2026-12-13 — DS-015, retours de Guillaume : « glisse vers le haut, c'est pas logique » — l'indication de chaque mois dit où sont les affiches (« ↓ N autres affiches en dessous »), jamais un geste. Et « 41 épisodes, 48 affiches, ça n'a pas de sens » : on compte les émissions, un seul chiffre, plus de compte d'affiches ; le tuto du Racing Quiz sort de la rétro (juillet devient un mois vide).
+> 📌 2026-12-13 — DS-015, compte confirmé par Guillaume : « 47 émissions » (41 épisodes et 6 débriefs de Ligue des champions). Fait dans la maquette : ouverture « 47 émissions. », tête de chaque mois « N émissions », écran Merci à deux chiffres (émissions, vues : 121 666) ; l'indication « ↓ N autres affiches en dessous » reste, elle dit où sont les affiches et ne compte rien.
 - DS-015 · P2 · **En cours** · _Feature_ — Rétrospective 2026 : affiches en grand par mois et vote des coups de cœur
 
 ## Détail par statut

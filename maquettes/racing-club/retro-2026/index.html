@@ -30,7 +30,7 @@ header{position:fixed;inset:0 0 auto;z-index:10;padding:10px 16px 8px;background
 .o1{font-size:clamp(92px,30vw,170px);color:var(--gold);letter-spacing:-.02em}
 .o2{font-size:clamp(24px,7vw,36px);margin-top:10px}
 .o2 span{display:block;opacity:0;transform:translateY(20px)}
-.on .o2 span{animation:up .6s forwards}.on .o2 span:nth-child(2){animation-delay:.25s}.on .o2 span:nth-child(3){animation-delay:.5s;color:var(--gold)}
+.on .o2 span{animation:up .6s forwards}.on .o2 span:nth-child(2){animation-delay:.25s}.on .o2 span:last-child{color:var(--gold)}
 @keyframes up{to{opacity:1;transform:none}}
 .marq{position:absolute;left:-20px;right:-20px;bottom:120px;overflow:hidden;transform:rotate(-4deg);display:grid;gap:10px}
 .marq div{display:flex;gap:10px;width:max-content;animation:mq 40s linear infinite}
@@ -108,7 +108,7 @@ header{position:fixed;inset:0 0 auto;z-index:10;padding:10px 16px 8px;background
 /* merci */
 .mc{font-size:clamp(60px,19vw,120px);color:var(--gold)}
 .mt{font-size:17px;margin-top:10px;max-width:38ch}
-.stats{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr) minmax(0,.8fr);gap:14px;margin-top:22px}
+.stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:14px;margin-top:22px}
 .stats div{border-top:3px solid var(--gold);padding-top:8px}
 .stats b{display:block;font:400 clamp(22px,6.4vw,34px)/1 "Bowlby One";white-space:nowrap}
 .stats span{font-size:13px;opacity:.8}
@@ -210,10 +210,10 @@ const D = [[1,"2026-01-12",1370,0,0,"FCSM vs RC Lens & Toulouse FC vs RC Lens","
 [39,"2026-11-23",9491,12,1,"RC Lens vs Toulouse FC","Casse les c******s !","w4XjrYwK38s"],
 [40,"2026-11-30",4315,9,2,"Angers SCO - RC Lens (2-5)","High Five !","U6k9oob1JOc"],
 [41,"2026-12-07",8809,12,5,"RC Lens - Le Havre AC (0-1)","Clean Shit !","-D2MEFrk9KM"]];
-// Les vidéos hors numérotation qui ont une affiche : débriefs de Ligue des champions (J1 à J6 ; l'affiche de la J5,
-// RB Leipzig, fournie par Guillaume le 13/12/2026) et le tuto du Racing Quiz. [image, titre, date, vues, match, vidéo]
-const X = [["quiz","Hors-série · Le Racing Quiz","2026-07-20",164,"Le tuto du jeu de l'été","dFQuK0Lbatg"],
-["ldc1","Ligue des champions · J1","2026-09-11",1791,"Slavia Prague vs RC Lens","Jmlra2hpXRM"],
+// Les émissions hors numérotation : débriefs de Ligue des champions (J1 à J6 ; l'affiche de la J5, RB Leipzig, fournie
+// par Guillaume le 13/12/2026). Le tuto du Racing Quiz n'est pas une émission : il sort de la rétro le 13/12/2026, et
+// juillet devient un mois vide. [image, titre, date, vues, match, vidéo]
+const X = [["ldc1","Ligue des champions · J1","2026-09-11",1791,"Slavia Prague vs RC Lens","Jmlra2hpXRM"],
 ["ldc2","Ligue des champions · J2","2026-10-14",1007,"RC Lens vs Sporting","GvG9Z_I3XX4"],
 ["ldc3","Ligue des champions · J3","2026-10-22",954,"Club Bruges vs RC Lens","f5anPtJQlVY"],
 ["ldc4","Ligue des champions · J4","2026-11-05",6092,"RC Lens vs Como 1907","NNq1_JVc1Is"],
@@ -221,8 +221,7 @@ const X = [["quiz","Hors-série · Le Racing Quiz","2026-07-20",164,"Le tuto du 
 ["ldc6","Ligue des champions · J6","2026-12-10",1521,"RC Lens vs Bodø/Glimt (4-0)","arB1ACE1IRw"]];
 // img/<id>.webp et logo.svg sont les noms donnés dans l'artifact (publish_files, « as ») : ils n'existent pas dans ce
 // dossier. Pour essayer en local, recopier ../miniatures/Youtube_Thumbnail_EpNN.webp en img/epNN.webp,
-// Youtube_Thumbnail_UCL_journéeN.webp en img/ldcN.webp, Youtube_Thumbnail_LeRacingClubQuiz.webp en img/quiz.webp et
-// ../logos/logo_LRC_yellow.svg en logo.svg dans un dossier à part, et le servir.
+// Youtube_Thumbnail_UCL_journéeN.webp en img/ldcN.webp et ../logos/logo_LRC_yellow.svg en logo.svg dans un dossier à part, et le servir.
 const YT = 'https://www.youtube.com/watch?v=';
 const EP = [
   ...D.map(([n, date, vues, pts, d, match, pun, v]) => { const id = 'ep' + String(n).padStart(2, '0');
@@ -230,7 +229,9 @@ const EP = [
   ...X.map(([id, t, date, vues, match, v]) => ({ id, t, lab: t, date, vues, pts: 0, d: 0, match, pun: t.split(' · ').pop(), url: YT + v, img: `img/${id}.webp` })),
 ].sort((a, b) => a.date.localeCompare(b.date));
 EP.forEach(e => { e.m = +e.date.slice(5, 7); });
-const NB_EPISODES = D.length;
+// On compte les émissions, un seul chiffre (décision du 13/12/2026) : 41 épisodes et 6 débriefs de Ligue des champions.
+const NB_EMISSIONS = EP.length;
+const emissions = n => `${n} émission${n > 1 ? 's' : ''}`;
 
 // DS-015 (décision du 13/12/2026) : le public vote par cœurs — un par personne et par affiche, autant d'affiches
 // qu'on veut. Le n° 1 et le coup de cœur de chaque mois ont le plus de cœurs ; les points des duels départagent.
@@ -276,7 +277,7 @@ function slidesHtml(){
   const vote = MODE === 'v', out = [];
   out.push(`<section class="sl" data-k="o"><div class="in">
   <div class="o1 disp">2026</div>
-  <div class="o2 disp"><span>${NB_EPISODES} épisodes.</span><span>${EP.length} affiches.</span><span>${vote ? 'À toi de voter.' : 'Une première saison.'}</span></div>
+  <div class="o2 disp"><span>${emissions(NB_EMISSIONS)}.</span><span>${vote ? 'À toi de voter.' : 'Une première saison.'}</span></div>
   <div class="hint">${vote ? 'Glisse, et mets ♥ à tes affiches préférées' : 'Glisse pour revivre l\'année'} <i>→</i></div></div>
   <div class="marq" aria-hidden="true"><div>${[...EP, ...EP].map(e => `<img src="${e.img}" alt="">`).join('')}</div><div>${[...EP].reverse().concat([...EP].reverse()).map(e => `<img src="${e.img}" alt="" loading="lazy">`).join('')}</div></div></section>`);
   MOIS.forEach((nom, i) => {
@@ -294,7 +295,7 @@ function slidesHtml(){
         ${list.length > 1 ? `<div class="dots" aria-hidden="true">${ordre.map((_, j) => `<i${j ? '' : ' class="c"'}></i>`).join('')}</div>` : ''}</div>`;
     }
     out.push(`<section class="sl${light ? ' light' : ''}" data-k="m" data-m="${m}" ${st}><span class="mn disp" aria-hidden="true">${nom}</span><div class="in">
-    <h2 class="mh disp">${nom}<small>${list.length ? `${list.length} affiche${list.length > 1 ? 's' : ''}` : 'Saison 2026'}</small></h2>${body}</div></section>`);
+    <h2 class="mh disp">${nom}<small>${list.length ? emissions(list.length) : 'Saison 2026'}</small></h2>${body}</div></section>`);
   });
   const [n1, n2, n3] = [...EP].sort(better);
   if (vote) out.push(`<section class="sl rv" data-k="r"><div class="in">
@@ -312,7 +313,7 @@ function slidesHtml(){
   <div class="mc disp">Merci.</div>
   <p class="mt">En janvier, on a lancé le premier épisode sans savoir si quelqu'un l'écouterait. Un an plus tard, il y a eu une finale de Coupe de France, une campagne de Ligue des champions, des entraîneurs qui arrivent et qui repartent… et vous, chaque semaine, au rendez-vous.</p>
   <p class="mt">Merci d'avoir écouté, commenté, partagé, voté, râlé parfois : c'est ça, être supporter. En 2027, on remet ça. Allez Lens&nbsp;!</p>
-  <div class="stats"><div><b data-to="${NB_EPISODES}">0</b><span>épisodes</span></div><div><b data-to="${EP.reduce((s, e) => s + e.vues, 0)}">0</b><span>vues</span></div><div><b data-to="${EP.length}">0</b><span>affiches</span></div></div>
+  <div class="stats"><div><b data-to="${NB_EMISSIONS}">0</b><span>émissions</span></div><div><b data-to="${EP.reduce((s, e) => s + e.vues, 0)}">0</b><span>vues</span></div></div>
   <p class="sig">L'équipe du Racing Club<small>Brouillon proposé pour la maquette, à relire et à signer par les animateurs.</small></p></div></section>`);
   out.push(`<section class="sl" data-k="s"><div class="in">
   <h2 class="h2 disp">La saison continue</h2>
