@@ -720,8 +720,9 @@ function pcFrame(t = performance.now()){
 addEventListener('scroll', () => { if (PC && !boucle) boucle = requestAnimationFrame(pcFrame); }, { passive: true });
 // Pavé tactile : un geste de côté fait avancer aussi.
 addEventListener('wheel', e => { if (PC && Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); scrollBy(0, e.deltaX); } }, { passive: false });
-// Au clavier (Tab), l'élément atteint est ramené dans l'écran.
-deck.addEventListener('focusin', e => { if (!PC) return; const r = e.target.getBoundingClientRect();
+// Au clavier (Tab), l'élément atteint est ramené dans l'écran. Un clic sur une image ou dans le vide donne le focus à
+// la piste elle-même (tabindex="-1") : on l'ignore, sinon la piste, plus large que l'écran, ramenait au début.
+deck.addEventListener('focusin', e => { if (!PC || e.target === deck) return; const r = e.target.getBoundingClientRect();
   if (r.left < 0 || r.right > innerWidth) scrollTo({ top: Math.max(0, PX + r.left - innerWidth * .3), behavior: 'instant' }); });
 // L'affiche suit un peu la souris.
 deck.addEventListener('pointermove', e => { if (!PC || !doux) return; const img = e.target.closest('.pic img'); if (!img) return;

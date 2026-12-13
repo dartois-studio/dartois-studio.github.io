@@ -32,6 +32,11 @@ iframe{flex:1;width:100%;border:0;display:block}
 </div>
 <iframe id="vue" title="La rétro 2026 avec la variante choisie"></iframe>
 <script>
+// L'icône « en grand » : un rond jaune Racing Club, deux flèches qui s'écartent. Ombrée, elle sert de pointeur sur
+// les affiches ; sans ombre, elle illustre l'étiquette qui apparaît au survol.
+const AGRANDIR = ombre => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44">${
+  ombre ? '<circle cx="23" cy="24" r="18" fill="#000" opacity=".35"/>' : ''}<circle cx="21" cy="21" r="18" fill="#F6D40C" stroke="#111" stroke-width="2.5"/>
+  <path d="M23.5 12.5h6v6M29.5 12.5l-6.5 6.5M18.5 29.5h-6v-6M12.5 29.5l6.5-6.5" fill="none" stroke="#111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
 const V = {
   actuelle: { nom: 'Actuelle', dit: '<b>La page d\'aujourd\'hui</b>, pour comparer : deux rangs serrés, titres coupés, gros bouton « J\'aime ».', css: '' },
   A: { nom: 'A · Légende dégagée', dit: '<b>Le cœur devient un rond</b> comme ▶ : le titre a toute la ligne et peut passer sur deux lignes. Plus d\'air entre les rangs et les colonnes ; les affiches perdent environ 10 % de taille. <b>Un clic sur une affiche l\'ouvre en grand</b> (‹ › pour passer aux autres).',
@@ -44,8 +49,13 @@ const V = {
       .pc .heart{font-size:0;gap:0;width:44px;height:44px;padding:0;justify-content:center;flex:none}
       .pc .heart span{font-size:20px}
       .pc .scs{margin-top:0}
-      .pc [data-k=m] .pic img{cursor:zoom-in}
-      .pc .dbl{font-size:0}.pc .dbl::after{content:"Clic : en grand · Double-clic : ♥";font-size:12px}
+      .pc [data-k=m] .pic img{cursor:url("${AGRANDIR(true)}") 21 21,zoom-in}
+      .pc .dbl{font-size:0;display:flex;align-items:center;gap:7px;padding:5px 12px 5px 6px}
+      .pc .dbl::before{content:"";width:22px;height:22px;background:url("${AGRANDIR(false)}") center/contain no-repeat}
+      .pc .dbl::after{content:"Clic : en grand  ·  Double-clic : ♥";font-size:12px;white-space:pre}
+      .pc .card:hover .dbl::before{animation:pouls 1.2s ease-in-out infinite}
+      @keyframes pouls{50%{scale:1.18;rotate:-8deg}}
+      .res.pc .dbl::after{content:"Clic : en grand"}
       dialog.zoom{margin:auto;max-width:none;width:min(100vw - 190px,(100vh - 200px) * 16 / 9,1500px);overflow:visible}
       dialog.zoom[open]{animation:zin .25s cubic-bezier(.2,.9,.3,1.2)}
       @keyframes zin{from{opacity:0;scale:.94}}
