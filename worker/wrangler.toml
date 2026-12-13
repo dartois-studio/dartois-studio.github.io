@@ -1,5 +1,11 @@
 # Programme des votes du Racing Club Podcast (lot L-racing-club-podcast).
-# Essai sur l'ordinateur : npm run base:locale, puis npm run dev, puis npm run essai.
+# Essai sur l'ordinateur : npm run base:locale, puis npm run dev, puis npm run essai (et npm run retro:essai).
+#
+# Rétro 2026 (lot L-racing-club-retro-2026, DS-015 : cœurs, révélation, /api/retro, /api/coeur, /api/videos).
+# Mise en ligne, dans cet ordre, AVANT d'intégrer la page racing-club/2026/ dans main :
+#  1. npx wrangler d1 migrations apply racing-club-votes --remote   (migration 0006 : tables des cœurs, réglages)
+#  2. npx wrangler deploy                                           (ce programme)
+#  3. npx wrangler deploy -c wrangler.admin.toml                     (le back-office : onglet Rétro 2026)
 name = "racing-club-votes"
 main = "src/index.js"
 compatibility_date = "2026-12-01"

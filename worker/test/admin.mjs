@@ -267,6 +267,41 @@ if (yt.status === 200) {
   verifier('YouTube injoignable : 502 avec un message, pas une erreur interne', yt.status === 502 && /YouTube/.test(yt.data?.erreur), yt);
 }
 
+/* ------------------------------------------------------------------ */
+// DS-015 : la rétro 2026, ses cœurs et le bouton qui révèle le résultat.
+console.log('\nRétro 2026');
+const viderRetro = () => sql(`DELETE FROM retro_coeurs; DELETE FROM retro_totaux; DELETE FROM retro_envois;
+                              UPDATE reglages SET valeur = 'non' WHERE cle = 'retro_revelation'`);
+await viderRetro();
+const coeur = (votant, affiche, oui = true) => appel(VOTES, '/api/coeur', { corps: { votant, affiche, coeur: oui }, origine: ORIGINE, ip: '203.0.113.7' });
+// fan joue aussi aux duels : c'est ainsi qu'il apparaît dans l'onglet Votants, d'où on peut le bloquer (la page
+// de la rétro reprend l'identifiant des duels). Un votant qui n'a posé que des cœurs n'y figure pas.
+const fan = randomUUID(), autre = randomUUID();
+const deux = (await etat()).miniatures.slice(0, 2).map(m => m.id);
+await duel(fan, 'Fan', deux[0], deux[1], 'gauche', '203.0.113.7');
+await coeur(fan, 'ep33'); await coeur(fan, 'ldc2'); await coeur(autre, 'ep33');
+verifier('sans session, la rétro est refusée (401)', (await appel(ADMIN, '/api/retro', { cookie: '' })).status === 401);
+verifier('sans session, la révélation aussi (401)', (await appel(ADMIN, '/api/retro/revelation', { corps: { revelation: true }, origine: ADMIN, cookie: '' })).status === 401);
+let rt = (await admin('/api/retro')).data;
+verifier('avant la révélation, le back-office voit les totaux', rt.revelation === false && rt.coeurs === 3 && rt.votants === 2 && rt.affiches.length === 47
+  && rt.affiches[0].id === 'ep33' && rt.affiches[0].n === 2 && rt.affiches[0].nom === 'Épisode 33' && rt.affiches[1].nom === 'Ligue des champions · J2', rt);
+verifier('… le public, non', (await appel(VOTES, '/api/retro')).data.revelation === false && !('coeurs' in (await appel(VOTES, '/api/retro')).data));
+verifier('révélation depuis un autre site refusée (403)', (await admin('/api/retro/revelation', { revelation: true }, { origine: 'https://pirate.example' })).status === 403);
+verifier('révélation mal formée refusée (400)', (await admin('/api/retro/revelation', { revelation: 'oui' })).status === 400);
+let rv = await admin('/api/retro/revelation', { revelation: true });
+verifier('Révéler le résultat', rv.status === 200 && rv.data.revelation === true, rv);
+const pub = (await appel(VOTES, '/api/retro')).data;
+verifier('… la page publique voit le résultat', pub.revelation === true && pub.coeurs.ep33 === 2 && pub.coeurs.ldc2 === 1, pub);
+verifier('… et le vote est clos (409)', (await coeur(randomUUID(), 'ep01')).status === 409);
+await admin('/api/retro/revelation', { revelation: false });
+verifier('Revenir au vote : la page cache de nouveau le résultat', (await appel(VOTES, '/api/retro')).data.revelation === false);
+const sup = await admin('/api/supprimer', { votants: [fan], bloquer: true });
+verifier('bloquer un votant retire ses cœurs et recalcule les totaux', sup.status === 200 && sup.data.coeurs === 2, sup);
+rt = (await admin('/api/retro')).data;
+verifier('… il ne reste que le cœur de l\'autre', rt.coeurs === 1 && rt.affiches[0].id === 'ep33' && rt.affiches[0].n === 1 && rt.affiches.find(a => a.id === 'ldc2').n === 0, rt.affiches.slice(0, 3));
+verifier('… et le votant bloqué ne peut plus en poser (403)', (await coeur(fan, 'ep01')).status === 403);
+await viderRetro();
+
 await viderVotes();
 console.log(`\n${ok} vérifications réussies, ${ko} en échec.`);
 process.exit(ko ? 1 : 0);

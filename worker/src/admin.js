@@ -15,6 +15,9 @@
 //   POST /api/miniature/modifier   { id, ep?, titre?, lien?, active? } — active: false = retirée du site
 //   POST /api/miniature/image      formulaire : id, image (WebP) — remplace l'image
 //   GET  /img/<nom>                une image, pour les vignettes de cette page
+// DS-015 : la rétro 2026 (dartois.studio/racing-club/2026/, src/retro.js).
+//   GET  /api/retro                l'état du vote et les cœurs de chaque affiche, même avant la révélation
+//   POST /api/retro/revelation     { revelation: true | false } — révèle le résultat (vote clos) ou revient au vote
 //   GET  /api/youtube              les dernières vidéos de la chaîne, sans les Shorts (src/youtube.js), pour relier
 //                                  une miniature à son épisode sans recopier le lien
 //
@@ -26,6 +29,7 @@
 
 import PAGE from './admin.html';
 import { recalculer } from './compteurs.js';
+import { AFFICHES, estRevelee, lireRevelation, nomAffiche, recalculerRetro } from './retro.js';
 import { servirImage } from './images.js';
 import { dernieresVideos } from './youtube.js';
 import {
@@ -66,6 +70,8 @@ export default {
       if (url.pathname === '/api/miniature/ajouter' && req.method === 'POST') return json(await ajouter(env, await lireFormulaire(req)));
       if (url.pathname === '/api/miniature/modifier' && req.method === 'POST') return json(await modifier(env, await lireCorps(req)));
       if (url.pathname === '/api/miniature/image' && req.method === 'POST') return json(await remplacerImage(env, await lireFormulaire(req)));
+      if (url.pathname === '/api/retro' && req.method === 'GET') return json(await retro(env));
+      if (url.pathname === '/api/retro/revelation' && req.method === 'POST') return json(await reveler(env, await lireCorps(req)));
       if (url.pathname === '/api/youtube' && req.method === 'GET') {
         const videos = await dernieresVideos();
         if (!videos) throw new Refus(502, 'YouTube ne répond pas : coller le lien à la main');
@@ -150,9 +156,34 @@ async function supprimer(env, b) {
       : env.DB.prepare(`DELETE FROM votants WHERE id IN (${marques})`).bind(...uniques),
     ...(bloquer ? [] : [env.DB.prepare(`DELETE FROM envois_prix WHERE votant IN (${marques})`).bind(...uniques)]),
     ...recalculer(env.DB),
+    // La rétro 2026 (DS-015) : leurs cœurs sortent aussi des totaux.
+    env.DB.prepare(`DELETE FROM retro_coeurs WHERE votant IN (${marques})`).bind(...uniques),
+    ...recalculerRetro(env.DB),
   ]);
-  const n = res[2].meta.changes;
-  return { ok: true, duels: res[0].meta.changes, choix: res[1].meta.changes, bloques: bloquer ? n : 0, effaces: bloquer ? 0 : n };
+  const n = res[2].meta.changes, coeurs = res[res.length - 3].meta.changes;
+  return { ok: true, duels: res[0].meta.changes, choix: res[1].meta.changes, coeurs, bloques: bloquer ? n : 0, effaces: bloquer ? 0 : n };
+}
+
+/* ---------- La rétro 2026 (DS-015) ---------- */
+
+// Toutes les affiches, même sans cœur, la plus aimée d'abord ; à égalité, l'ordre de la saison.
+async function retro(env) {
+  const [reg, totaux, resume] = await env.DB.batch([
+    lireRevelation(env.DB),
+    env.DB.prepare('SELECT affiche, n FROM retro_totaux'),
+    env.DB.prepare('SELECT COUNT(*) AS coeurs, COUNT(DISTINCT votant) AS votants FROM retro_coeurs'),
+  ]);
+  const n = Object.fromEntries(totaux.results.map(r => [r.affiche, r.n]));
+  const affiches = AFFICHES.map((id, ordre) => ({ id, nom: nomAffiche(id), n: n[id] || 0, ordre }))
+    .sort((a, b) => b.n - a.n || a.ordre - b.ordre).map(({ ordre, ...a }) => a);
+  return { revelation: estRevelee(reg.results[0]), ...resume.results[0], affiches };
+}
+
+async function reveler(env, b) {
+  if (typeof b.revelation !== 'boolean') throw new Refus(400, 'revelation : true ou false');
+  await env.DB.prepare(`INSERT INTO reglages (cle, valeur) VALUES ('retro_revelation', ?)
+                        ON CONFLICT(cle) DO UPDATE SET valeur = excluded.valeur`).bind(b.revelation ? 'oui' : 'non').run();
+  return { ok: true, revelation: b.revelation };
 }
 
 async function debloquer(env, b) {

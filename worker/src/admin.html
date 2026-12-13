@@ -112,7 +112,21 @@ td .boutons button{padding:4px 9px;font-size:13px}
 <nav class="onglets" role="tablist">
   <button role="tab" aria-selected="true" data-onglet="votants">Votants</button>
   <button role="tab" aria-selected="false" data-onglet="miniatures">Miniatures</button>
+  <button role="tab" aria-selected="false" data-onglet="retro">Rétro 2026</button>
 </nav>
+
+<!-- DS-015 : la rétro 2026 (dartois.studio/racing-club/2026/). Les totaux se voient ici avant la révélation ;
+     le public ne les voit qu'après. -->
+<main id="vRetro" hidden>
+  <div class="resume" id="rResume"></div>
+  <div class="bloc" id="rEtat"></div>
+  <table>
+    <thead><tr><th class="n">Rang</th><th>Affiche</th><th class="n">Cœurs</th></tr></thead>
+    <tbody id="rListe"><tr><td colspan="3" class="vide">Chargement…</td></tr></tbody>
+  </table>
+  <p class="note">À égalité de cœurs, la page départage par les points des duels : l'ordre de ce tableau peut donc différer du sien sur une égalité.
+    Supprimer ou bloquer un votant (onglet Votants) retire aussi ses cœurs.</p>
+</main>
 
 <main id="vMiniatures" hidden>
   <div class="resume" id="mResume"></div>
@@ -304,8 +318,8 @@ async function supprimer(ids, bloquer){
   if (!confirm(`${question}\n\nLe classement et les Racing Awards seront recalculés sans eux. On ne pourra pas revenir en arrière.`)) return;
   try {
     const r = await api('/api/supprimer', { votants: ids, bloquer });
-    message(bloquer ? `${r.duels} duel(s) et ${r.choix} choix retirés, ${r.bloques} votant(s) bloqué(s). Classement et Racing Awards recalculés.`
-      : `${r.effaces} votant(s) supprimé(s), avec ${r.duels} duel(s) et ${r.choix} choix. Classement et Racing Awards recalculés.`);
+    message(bloquer ? `${r.duels} duel(s), ${r.choix} choix et ${r.coeurs} cœur(s) retirés, ${r.bloques} votant(s) bloqué(s). Classement, Racing Awards et rétro recalculés.`
+      : `${r.effaces} votant(s) supprimé(s), avec ${r.duels} duel(s), ${r.choix} choix et ${r.coeurs} cœur(s). Classement, Racing Awards et rétro recalculés.`);
     ids.forEach(id => choisis.delete(id));
     if ($('#fiche').open) $('#fiche').close();
     charger();
@@ -352,14 +366,50 @@ async function voir(id){
 const SOUS_TITRES = {
   votants: $('#sousTitre').textContent,
   miniatures: 'Les miniatures du site : ajouter celle de la semaine, changer un numéro, un titre, un lien ou une image, en retirer une.',
+  retro: 'La rétro 2026 : les cœurs du public sur les affiches de l\'année, et le bouton qui révèle le résultat.',
 };
 document.querySelector('.onglets').addEventListener('click', ev => {
   const b = ev.target.closest('[data-onglet]'); if (!b) return;
   document.querySelectorAll('[data-onglet]').forEach(x => x.setAttribute('aria-selected', x === b));
   $('#vVotants').hidden = b.dataset.onglet !== 'votants';
   $('#vMiniatures').hidden = b.dataset.onglet !== 'miniatures';
+  $('#vRetro').hidden = b.dataset.onglet !== 'retro';
   $('#sousTitre').textContent = SOUS_TITRES[b.dataset.onglet];
   if (b.dataset.onglet === 'miniatures' && !MINIS) chargerMinis();
+  if (b.dataset.onglet === 'retro') chargerRetro();
+});
+
+/* ================= La rétro 2026 (DS-015) ================= */
+
+async function chargerRetro(){
+  try {
+    const r = await api('/api/retro');
+    $('#rResume').innerHTML = `<div><b>${r.coeurs}</b><span>cœurs posés</span></div><div><b>${r.votants}</b><span>votants</span></div>
+      <div><b>${r.revelation ? 'Révélé' : 'Vote ouvert'}</b><span>dartois.studio/racing-club/2026</span></div>`;
+    $('#rEtat').innerHTML = r.revelation
+      ? `<h2>Le résultat est révélé</h2><p>Le vote est clos : la page montre l'affiche n° 1 et le coup de cœur de chaque mois, et refuse les nouveaux cœurs.</p>
+         <button type="button" data-reveler="non">Revenir au vote</button>`
+      : `<h2>Le vote est ouvert</h2><p>Le public pose ses cœurs ; il ne voit pas les totaux. Le jour de l'émission, un clic : la page montre le résultat à tous.</p>
+         <button type="button" class="danger" data-reveler="oui">Révéler le résultat</button>`;
+    let rang = 0, avant = null;
+    $('#rListe').innerHTML = r.affiches.map((a, i) => {
+      if (a.n !== avant) { rang = i + 1; avant = a.n; }
+      return `<tr><td class="n">${a.n ? rang : ''}</td><td>${esc(a.nom)}</td><td class="n">${a.n}</td></tr>`;
+    }).join('');
+  } catch (e) { message('Rétro illisible : ' + e.message, true); }
+}
+$('#rEtat').addEventListener('click', async ev => {
+  const b = ev.target.closest('[data-reveler]'); if (!b) return;
+  const oui = b.dataset.reveler === 'oui';
+  const question = oui
+    ? 'Révéler le résultat de la rétro 2026 ?\nTout le monde verra l\'affiche n° 1 et les cœurs de chaque affiche, et le vote sera clos.'
+    : 'Revenir au vote ?\nLa page cache à nouveau le résultat et accepte de nouveau les cœurs.';
+  if (!confirm(question)) return;
+  try {
+    await api('/api/retro/revelation', { revelation: oui });
+    message(oui ? 'Résultat révélé : la page le montre dès qu\'on la recharge.' : 'Vote rouvert : la page cache de nouveau le résultat.');
+    chargerRetro();
+  } catch (e) { message('Rien n\'a changé : ' + e.message, true); }
 });
 
 let MINIS = null, NOUVELLE = null;
