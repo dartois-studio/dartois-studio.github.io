@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Le Racing Club · 2026 en affiches</title>
-<meta name="claude:search" content="Maquette d'une rétrospective animée de la première année d'un podcast de supporters, à parcourir en glissant vers la gauche, mois par mois ; dans chaque mois, on glisse vers le haut pour voir chaque affiche en grand et lui donner un cœur. Deux versions : le vote (le résultat sera révélé dans une prochaine émission) puis la révélation de l'affiche préférée, un remerciement des animateurs avec le total de l'année, puis les dernières vidéos et les réseaux. Grandes typographies, fonds jaune, rouge et noir.">
+<meta name="claude:search" content="Maquette d'une rétrospective animée de la première année d'un podcast de supporters, à parcourir en glissant vers la gauche, mois par mois ; dans chaque mois, les affiches défilent de haut en bas, chacune en grand, et on donne un cœur à celles qu'on aime. Deux versions : le vote (le résultat sera révélé dans une prochaine émission) puis la révélation de l'affiche préférée, un remerciement des animateurs avec le total de l'année, puis les dernières vidéos et les réseaux. Grandes typographies, fonds jaune, rouge et noir.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -46,7 +46,7 @@ header{position:fixed;inset:0 0 auto;z-index:10;padding:10px 16px 8px;background
 .mh small{display:block;font:600 15px "Plus Jakarta Sans";text-transform:none;opacity:.75;margin-top:6px}
 .upk{font-weight:800;font-size:13px;margin-top:6px;opacity:.85;display:flex;gap:6px;align-items:center;transition:opacity .4s}
 .upk i{font-style:normal;display:inline-block;animation:nudgeY 1.2s ease-in-out infinite}
-@keyframes nudgeY{50%{transform:translateY(-5px)}}
+@keyframes nudgeY{50%{transform:translateY(5px)}}
 .moved .upk{opacity:0}
 /* le défilé vertical d'un mois : une affiche en grand à la fois, la suivante dépasse en bas */
 .vw{position:relative;flex:1;min-height:0;margin-top:12px;transform:translateX(calc(var(--p,0) * -12%))}
@@ -289,7 +289,7 @@ function slidesHtml(){
       const fav = vote ? null : [...list].sort(better)[0];
       const ordre = fav ? [fav, ...list.filter(e => e !== fav)] : list;
       const suite = MOIS[i + 1] ? `${MOIS[i + 1]} →` : 'La suite →';
-      body = `${list.length > 1 ? `<span class="upk"><i>↑</i> Glisse vers le haut · ${list.length - 1} autre${list.length > 2 ? 's' : ''} affiche${list.length > 2 ? 's' : ''}</span>` : ''}
+      body = `${list.length > 1 ? `<span class="upk"><i>↓</i> ${list.length - 1} autre${list.length > 2 ? 's' : ''} affiche${list.length > 2 ? 's' : ''} en dessous</span>` : ''}
         <div class="vw"><div class="vs" tabindex="0" aria-label="Affiches de ${nom.toLowerCase()}">${ordre.map(e => carte(e, e === fav, list.length === 1)).join('')}<div class="fin" aria-hidden="true">${suite}</div></div>
         ${list.length > 1 ? `<div class="dots" aria-hidden="true">${ordre.map((_, j) => `<i${j ? '' : ' class="c"'}></i>`).join('')}</div>` : ''}</div>`;
     }
