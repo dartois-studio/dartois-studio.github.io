@@ -655,8 +655,8 @@
       ],
       "reprise": {
         "date": "2026-12-13",
-        "arret": "PR #6 intégrée le 13/12/2026 à 22:56 UTC (fusion 43e7c21) ; GitHub Pages publiait encore, rien vérifié en ligne. Site regroupé vérifié sur serveur d'essai (PC 1440 px, 360 px, onglets, retour navigateur, trois renvois) ; deux défauts trouvés puis corrigés dans racing-club/index.html (3d0e20e) : survol de l'onglet actif illisible sur PC, aria-current vide. Suivi : prState passé à merged ; cette modification et ce point d'arrêt sont sur main, non rangés.",
-        "reste": "1. Vérifier dartois.studio/racing-club en ligne une fois la publication finie (gh api repos/dartois-studio/dartois-studio.github.io/pages/builds/latest : status built ; le cache du site dure 10 min, recharger avec ?v=1 si l'ancien renvoi s'affiche) : onglets, renvois racing-club-podcast/ et racing-club/2026/, PC et 360 px. 2. Guillaume marque le lot Déployé, puis Terminé. 3. Bloc « Le site s'ouvre sur la rétro » du back-office en ligne : pas confirmé par Guillaume. 4. Lot suivant : L-racing-club-duels-simples (DS-017)."
+        "arret": "Lot déployé : PR #6 intégrée le 13/12/2026 (fusion 43e7c21), GitHub Pages publié (built). dartois.studio/racing-club/ vérifié en ligne le 14/12/2026 : pages identiques au dépôt, onglets Rétro/Duels/Classement, retour navigateur, survol de l'onglet actif lisible, renvois racing-club-podcast/ (→ #duels, #classement, #awards) et racing-club/2026/ (→ #2026), en 360 px, 1024 px et 1440 px. Passage à Déployé écrit dans suivi.json, rangé (8673735) et envoyé sur GitHub.",
+        "reste": "Rien d'obligatoire sur ce lot. Seul le bloc « Le site s'ouvre sur la rétro » du back-office en ligne (bouton de bascule de l'écran d'arrivée) reste à confirmer par Guillaume, seul à avoir le mot de passe. Non vérifiés en ligne : un vote réel, le défilement de #awards, le plein écran. LOT SUIVANT, à part : L-racing-club-duels-simples (DS-017), à lancer depuis la main locale."
       }
     },
     {
