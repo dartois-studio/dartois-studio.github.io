@@ -533,8 +533,8 @@
       ],
       "reprise": {
         "date": "2026-12-13",
-        "arret": "DS-015 : maquettes/racing-club/retro-2026/aerer.html, variante A — affiche en grand au clic (commit 0885e14) et pointeur « en grand » maison, validés par Guillaume. Retour au début sur clic corrigé dans racing-club/2026/index.html et la maquette retro-2026/index.html (commit 9af7751). Vérifié PC 1440 et 1024, rien d'envoyé.",
-        "reste": "1. Premier geste : en vue agrandie (aerer.html, variante A), sortir la croix hors de l'affiche, au-dessus à droite, fenêtre dans l'écran même en 1024 × 700 ; puis centrer en hauteur les chevrons ‹ › des ronds blancs (les dessiner en SVG). Vérifier, ranger, faire essayer : serveur d'essai 8080 + npm run dev (8787), http://localhost:8080/maquettes/racing-club/retro-2026/aerer.html#A. 2. Choix de la variante (A pressentie), report dans la vraie page. 3. Points de la reprise précédente : mot des animateurs (écran Merci), bandeau d'ouverture sur téléphone 375 × 812, clôture de DS-015."
+        "arret": "DS-015 : variante A d'« aérer les mois » reportée dans racing-club/2026/index.html (commit d18da44), validée par Guillaume. Maquette maquettes/racing-club/retro-2026/coeurs.html (commit 10f71a1) : plein écran PC commun + trois animations cœurs (A cœur qui bat, B démo, C compteur), vérifiées dans le navigateur intégré ; plein écran non vérifiable là. Rien d'envoyé.",
+        "reste": "1. Premier geste : dans coeurs.html, ajouter une variante D = A « le cœur qui bat » sans la bulle, plus le compteur de C en bas ; plein écran inchangé. Vérifier, ranger, faire essayer dans Chrome/Edge : http://localhost:8080/maquettes/racing-club/retro-2026/coeurs.html#D (serveurs 8080 et 8787). 2. Report dans la vraie page : plein écran + animation retenue, épargnée à qui a déjà des cœurs et en mode résultat. 3. Copie maquettes/racing-club/retro-2026/index.html sans la variante A ; mot des animateurs (écran Merci) ; bandeau d'ouverture téléphone 375 × 812 ; clôture de DS-015."
       }
     }
   ],
