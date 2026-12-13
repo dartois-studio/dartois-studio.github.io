@@ -172,14 +172,22 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 <div id="toast" role="status"></div>
 <script>
 {
+// Toutes les vidéos longues de la chaîne qui ont une affiche (relevé du 13/12/2026 : liste des mises en ligne, puis
+// date et vues sur chaque page vidéo). Les points et défaites viennent du championnat des duels, qui ne compte que
+// 36 affiches : les autres sont à 0.
 // [épisode, date, vues, points du championnat, défaites, match, titre de l'affiche, vidéo]
-const D = [[4,"2026-02-02",684,9,2,"RC Lens vs Le Havre AC","Le caviar Udol !","lD60_dAE1q0"],
+const D = [[1,"2026-01-12",1370,0,0,"FCSM vs RC Lens & Toulouse FC vs RC Lens","Le Racing Clutch !","4HP9s1aHc08"],
+[2,"2026-01-19",1104,0,0,"RC Lens vs AJ Auxerre","Dreamin' !","epTnIv-vygg"],
+[3,"2026-01-26",845,0,0,"OM vs RC Lens","Gagner le rebond !","r9hy8sPIWpk"],
+[4,"2026-02-02",684,9,2,"RC Lens vs Le Havre AC","Le caviar Udol !","lD60_dAE1q0"],
+[5,"2026-02-09",1765,0,0,"ESTAC vs RC Lens & RC Lens vs Stade Rennais, avec Florent Toniutti","Vu du banc !","h1m7bJ4_zbU"],
 [6,"2026-02-16",929,6,3,"Paris FC vs RC Lens","Paris fessé !","mBWssB3hgaU"],
 [7,"2026-02-23",550,0,5,"RC Lens vs AS Monaco","Un rocher dans la chaussure !","ylqUVng29dI"],
 [8,"2026-03-02",928,12,1,"RC Strasbourg vs RC Lens","Un bon matelas !","JKuB-8gZxkY"],
 [9,"2026-03-09",1384,3,4,"OL vs RC Lens & RC Lens vs FC Metz","Super Racing !","sRwmeJn_SBI"],
 [10,"2026-03-16",646,15,1,"FC Lorient vs RC Lens","À la pêche !","jUpT_iJrAq4"],
 [11,"2026-03-23",883,15,0,"RC Lens vs Angers SCO","SCOré !","seJRsCJQUOI"],
+[12,"2026-03-30",964,0,0,"Report de RC Lens vs PSG, avec David Gluzman","Soft Power !","ET_mCIe4nYU"],
 [13,"2026-04-13",866,9,3,"LOSC vs RC Lens","La clim ?","CLnawZyAArw"],
 [14,"2026-04-20",858,15,0,"RC Lens vs Toulouse FC","Big Flow & All-in !","tTYwTDlCShc"],
 [15,"2026-04-27",830,0,4,"RC Lens vs Toulouse FC & SB29 vs RC Lens","Contre-coup !","59AzMiy0yeA"],
@@ -208,44 +216,62 @@ const D = [[4,"2026-02-02",684,9,2,"RC Lens vs Le Havre AC","Le caviar Udol !","
 [38,"2026-11-16",19311,9,2,"Didier Digard nommé entraîneur","Digard nommé !","Vn4i_YB2bxo"],
 [39,"2026-11-23",9491,12,1,"RC Lens vs Toulouse FC","Casse les c******s !","w4XjrYwK38s"],
 [40,"2026-11-30",4315,9,2,"Angers SCO - RC Lens (2-5)","High Five !","U6k9oob1JOc"],
-[41,"2026-12-07",8828,12,5,"RC Lens - Le Havre AC (0-1)","Clean Shit !","-D2MEFrk9KM"]];
-// img/epNN.webp et logo.svg sont les noms donnés dans l'artifact (publish_files, « as ») : ils n'existent pas dans ce
-// dossier. Pour essayer en local, recopier ../miniatures/Youtube_Thumbnail_EpNN.webp en img/epNN.webp et
+[41,"2026-12-07",8809,12,5,"RC Lens - Le Havre AC (0-1)","Clean Shit !","-D2MEFrk9KM"]];
+// Les vidéos hors numérotation qui ont une affiche : débriefs de Ligue des champions (la J5, RB Leipzig, n'en a pas)
+// et le tuto du Racing Quiz. [image, titre, date, vues, match, vidéo]
+const X = [["quiz","Hors-série · Le Racing Quiz","2026-07-20",164,"Le tuto du jeu de l'été","dFQuK0Lbatg"],
+["ldc1","Ligue des champions · J1","2026-09-11",1791,"Slavia Prague vs RC Lens","Jmlra2hpXRM"],
+["ldc2","Ligue des champions · J2","2026-10-14",1007,"RC Lens vs Sporting","GvG9Z_I3XX4"],
+["ldc3","Ligue des champions · J3","2026-10-22",954,"Club Bruges vs RC Lens","f5anPtJQlVY"],
+["ldc4","Ligue des champions · J4","2026-11-05",6092,"RC Lens vs Como 1907","NNq1_JVc1Is"],
+["ldc6","Ligue des champions · J6","2026-12-10",1521,"RC Lens vs Bodø/Glimt (4-0)","arB1ACE1IRw"]];
+// img/<id>.webp et logo.svg sont les noms donnés dans l'artifact (publish_files, « as ») : ils n'existent pas dans ce
+// dossier. Pour essayer en local, recopier ../miniatures/Youtube_Thumbnail_EpNN.webp en img/epNN.webp,
+// Youtube_Thumbnail_UCL_journéeN.webp en img/ldcN.webp, Youtube_Thumbnail_LeRacingClubQuiz.webp en img/quiz.webp et
 // ../logos/logo_LRC_yellow.svg en logo.svg dans un dossier à part, et le servir.
-const EP = D.map(([n, date, vues, pts, d, match, pun, v]) => ({ n, date, vues, pts, d, match, pun, url: 'https://www.youtube.com/watch?v=' + v, img: `img/ep${String(n).padStart(2, '0')}.webp`, m: +date.slice(5, 7) }));
+const YT = 'https://www.youtube.com/watch?v=';
+const EP = [
+  ...D.map(([n, date, vues, pts, d, match, pun, v]) => { const id = 'ep' + String(n).padStart(2, '0');
+    return { id, t: `Ép. ${n} · ${pun}`, lab: `Épisode ${n}`, date, vues, pts, d, match, pun, url: YT + v, img: `img/${id}.webp` }; }),
+  ...X.map(([id, t, date, vues, match, v]) => ({ id, t, lab: t, date, vues, pts: 0, d: 0, match, pun: t.split(' · ').pop(), url: YT + v, img: `img/${id}.webp` })),
+].sort((a, b) => a.date.localeCompare(b.date));
+EP.forEach(e => { e.m = +e.date.slice(5, 7); });
+const NB_EPISODES = D.length;
 
 // DS-015 (décision du 13/12/2026) : le public vote par cœurs — un par personne et par affiche, autant d'affiches
 // qu'on veut. Le n° 1 et le coup de cœur de chaque mois ont le plus de cœurs ; les points des duels départagent.
 // Maquette : les cœurs sont gardés dans ce navigateur ; ceux des autres auditeurs sont simulés (h0).
 const CLE = 'racing-club-retro-coeurs';
-const mine = new Set((() => { try { return JSON.parse(localStorage.getItem(CLE)) || []; } catch { return []; } })());
+// Les premiers cœurs étaient gardés par numéro d'épisode (8) : ils deviennent des identifiants (ep08).
+const mine = new Set((() => { try { return JSON.parse(localStorage.getItem(CLE)) || []; } catch { return []; } })()
+  .map(x => typeof x === 'number' ? 'ep' + String(x).padStart(2, '0') : x));
 const garder = () => { try { localStorage.setItem(CLE, JSON.stringify([...mine])); } catch {} };
 EP.forEach(e => { e.h0 = e.pts * 2 + e.vues % 7; });
-const coeurs = e => e.h0 + (mine.has(e.n) ? 1 : 0);
-const better = (a, b) => coeurs(b) - coeurs(a) || b.pts - a.pts || a.d - b.d || a.n - b.n;
+const coeurs = e => e.h0 + (mine.has(e.id) ? 1 : 0);
+const better = (a, b) => coeurs(b) - coeurs(a) || b.pts - a.pts || a.d - b.d || a.date.localeCompare(b.date);
 // Deux versions à la même adresse : « v » pendant le vote, « r » une fois le résultat révélé.
 let MODE = new URLSearchParams(location.search).get('mode') === 'resultat' ? 'r' : 'v';
 
 const MOIS = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
 const COUL = [['#101010'],['#A71B1C'],['#161311'],['#F6D40C','#111',1],['#A71B1C'],['#f7f1e6','#111',1],['#101010'],['#A71B1C'],['#F6D40C','#111',1],['#161311'],['#A71B1C'],['#101010']];
-const VIDE = { 1: 'Le coup d\'envoi. <b>Les épisodes 1 à 3</b> lancent le podcast. Leurs affiches sont à ajouter.', 7: 'La trêve. <b>Pas de match, pas d\'affiche</b> : on recharge les batteries avant la nouvelle saison.' };
+const VIDE = 'La trêve. <b>Pas de match, pas d\'affiche</b> : on recharge les batteries.';   // un mois sans affiche
 const fmt = n => n.toLocaleString('fr-FR');
 const dateFr = s => new Date(s + 'T12:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
 const $ = s => document.querySelector(s);
-const thumb = (e, extra = '') => `<img src="${e.img}" alt="Affiche de l'épisode ${e.n}, ${e.pun}" loading="lazy" ${extra}>`;
+const thumb = (e, extra = '') => `<img src="${e.img}" alt="Affiche : ${e.t}" loading="lazy" ${extra}>`;
 const libCoeur = e => MODE === 'r'
-  ? `<span>${mine.has(e.n) ? '♥' : '♡'}</span>${coeurs(e)} cœurs`
-  : `<span>${mine.has(e.n) ? '♥' : '♡'}</span>${mine.has(e.n) ? 'Dans tes cœurs' : 'J\'aime'}`;
+  ? `<span>${mine.has(e.id) ? '♥' : '♡'}</span>${coeurs(e)} cœurs`
+  : `<span>${mine.has(e.id) ? '♥' : '♡'}</span>${mine.has(e.id) ? 'Dans tes cœurs' : 'J\'aime'}`;
 
 function carte(e, fav, seul){
   const crown = fav ? `<span class="crown">${seul ? 'L\'affiche du mois' : '♛ Coup de cœur du public'}</span>` : '';
-  return `<article class="card" data-c="${e.n}"><div class="pic">${crown}${thumb(e, 'draggable="false"')}<i class="burst" aria-hidden="true">♥</i></div>
-    <div><b>Ép. ${e.n} · ${e.pun}</b><small>${e.match} · ${dateFr(e.date)} · ${fmt(e.vues)} vues</small></div>
-    <div class="row"><button class="heart" data-h="${e.n}" aria-pressed="${mine.has(e.n)}">${libCoeur(e)}</button><a class="ep" href="${e.url}">Voir l'émission ▶</a></div></article>`;
+  return `<article class="card" data-c="${e.id}"><div class="pic">${crown}${thumb(e, 'draggable="false"')}<i class="burst" aria-hidden="true">♥</i></div>
+    <div><b>${e.t}</b><small>${e.match} · ${dateFr(e.date)} · ${fmt(e.vues)} vues</small></div>
+    <div class="row"><button class="heart" data-h="${e.id}" aria-pressed="${mine.has(e.id)}">${libCoeur(e)}</button><a class="ep" href="${e.url}">Voir l'émission ▶</a></div></article>`;
 }
 
 function mesCoeurs(){
-  const l = EP.filter(e => mine.has(e.n));
+  const l = EP.filter(e => mine.has(e.id));
   if (!l.length) return `<p>Tu n'as encore mis aucun cœur.<small>Reviens sur les mois et touche ♡ sous les affiches que tu préfères, ou touche deux fois l'image.</small></p>`;
   const vus = l.slice(0, l.length > 8 ? 7 : 8);
   return `<p>Tes cœurs : ${l.length} affiche${l.length > 1 ? 's' : ''}<small>Tu peux en ajouter ou en retirer jusqu'à la révélation.</small></p>
@@ -256,14 +282,14 @@ function slidesHtml(){
   const vote = MODE === 'v', out = [];
   out.push(`<section class="sl" data-k="o"><div class="in">
   <div class="o1 disp">2026</div>
-  <div class="o2 disp"><span>41 épisodes.</span><span>36 affiches.</span><span>${vote ? 'À toi de voter.' : 'Une première saison.'}</span></div>
+  <div class="o2 disp"><span>${NB_EPISODES} épisodes.</span><span>${EP.length} affiches.</span><span>${vote ? 'À toi de voter.' : 'Une première saison.'}</span></div>
   <div class="hint">${vote ? 'Glisse, et mets ♥ à tes affiches préférées' : 'Glisse pour revivre l\'année'} <i>→</i></div></div>
   <div class="marq" aria-hidden="true"><div>${[...EP, ...EP].map(e => `<img src="${e.img}" alt="">`).join('')}</div><div>${[...EP].reverse().concat([...EP].reverse()).map(e => `<img src="${e.img}" alt="" loading="lazy">`).join('')}</div></div></section>`);
   MOIS.forEach((nom, i) => {
     const m = i + 1, list = EP.filter(e => e.m === m), [bg, fg, light] = COUL[i];
     const st = `style="--bg:${bg};${fg ? '--fg:' + fg : ''}"`;
     let body;
-    if (!list.length) body = `<p class="vide">${VIDE[m]}</p>`;
+    if (!list.length) body = `<p class="vide">${VIDE}</p>`;
     else {
       // Pendant le vote, l'ordre des épisodes ; après, le coup de cœur du mois en tête.
       const fav = vote ? null : [...list].sort(better)[0];
@@ -285,18 +311,18 @@ function slidesHtml(){
     <button class="btn lc" id="share2">Faire voter mes potes</button></div></section>`);
   else out.push(`<section class="sl rv" data-k="r"><div class="conf" id="conf"></div><div class="in">
     <h2 class="disp">Votre <em>affiche</em> de l'année</h2>
-    <div class="top3"><div class="p r2"><span>2</span><button data-n="${n2.n}">${thumb(n2)}</button></div><div class="p r3"><span>3</span><button data-n="${n3.n}">${thumb(n3)}</button></div></div>
-    <div class="one"><button data-n="${n1.n}">${thumb(n1)}</button><span class="n">1</span></div>
-    <p class="el">Ép. ${n1.n} · ${n1.pun}<small>Élue par vous · ${coeurs(n1)} cœurs · cœurs simulés pour la maquette, plus les tiens</small></p></div></section>`);
+    <div class="top3"><div class="p r2"><span>2</span><button data-n="${n2.id}">${thumb(n2)}</button></div><div class="p r3"><span>3</span><button data-n="${n3.id}">${thumb(n3)}</button></div></div>
+    <div class="one"><button data-n="${n1.id}">${thumb(n1)}</button><span class="n">1</span></div>
+    <p class="el">${n1.t}<small>Élue par vous · ${coeurs(n1)} cœurs · cœurs simulés pour la maquette, plus les tiens</small></p></div></section>`);
   out.push(`<section class="sl" data-k="t" style="--bg:#A71B1C"><div class="in">
   <div class="mc disp">Merci.</div>
   <p class="mt">Ce podcast, on le fait par passion : des supporters, pour des supporters. Chaque écoute, chaque vote, chaque commentaire compte.</p>
-  <div class="stats"><div><b data-to="41">0</b><span>épisodes</span></div><div><b data-to="${EP.reduce((s, e) => s + e.vues, 0)}">0</b><span>vues</span></div><div><b data-to="36">0</b><span>affiches</span></div></div>
+  <div class="stats"><div><b data-to="${NB_EPISODES}">0</b><span>épisodes</span></div><div><b data-to="${EP.reduce((s, e) => s + e.vues, 0)}">0</b><span>vues</span></div><div><b data-to="${EP.length}">0</b><span>affiches</span></div></div>
   <p class="sig">Le mot des animateurs, leurs signatures ou une photo viendront ici.</p></div></section>`);
   out.push(`<section class="sl" data-k="s"><div class="in">
   <h2 class="h2 disp">La saison continue</h2>
   <div class="vids">
-    <a class="vid" href="https://www.youtube.com/watch?v=arB1ACE1IRw"><span class="im"><span class="ph">Lens 4-0 Bodø/Glimt</span></span><span><span class="nw">Nouveau</span><b>Débrief RC Lens - Bodø/Glimt (4-0) : nos réactions !</b><small>10 décembre</small></span></a>
+    <a class="vid" href="https://www.youtube.com/watch?v=arB1ACE1IRw"><span class="im"><img src="img/ldc6.webp" alt=""></span><span><span class="nw">Nouveau</span><b>Débrief RC Lens - Bodø/Glimt (4-0) : nos réactions !</b><small>10 décembre</small></span></a>
     <a class="vid" href="https://www.youtube.com/watch?v=-D2MEFrk9KM"><span class="im"><img src="img/ep41.webp" alt=""></span><span><b>Débrief RC Lens - Le Havre AC (0-1) : Clean Shit !</b><small>7 décembre</small></span></a>
   </div>
   <a class="btn yt" href="https://www.youtube.com/@LeRacingClubPodcast?sub_confirmation=1">▶ S'abonner à la chaîne</a>
@@ -379,7 +405,7 @@ const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.ad
 
 // Un cœur : le bouton sous l'affiche, ou deux touches sur l'image (qui ne fait qu'en ajouter).
 function coeur(n, seulementAjouter){
-  const e = EP.find(x => x.n === n), card = deck.querySelector(`.card[data-c="${n}"]`);
+  const e = EP.find(x => x.id === n), card = deck.querySelector(`.card[data-c="${n}"]`);
   if (MODE === 'r') { toast('Le vote est clos : voici le résultat.'); return; }
   if (mine.has(n) && seulementAjouter) { /* déjà aimée : on rejoue seulement l'animation */ }
   else if (mine.has(n)) mine.delete(n);
@@ -391,16 +417,16 @@ function coeur(n, seulementAjouter){
   const mes = $('#mes'); if (mes) mes.innerHTML = mesCoeurs();
 }
 deck.addEventListener('click', e => {
-  const h = e.target.closest('[data-h]'); if (h) { coeur(+h.dataset.h); return; }
+  const h = e.target.closest('[data-h]'); if (h) { coeur(h.dataset.h); return; }
   const b = e.target.closest('[data-n]'); if (!b) return;
-  const ep = EP.find(x => x.n === +b.dataset.n);
-  $('#dImg').src = ep.img; $('#dImg').alt = `Affiche de l'épisode ${ep.n}`;
-  $('#dPun').textContent = ep.pun;
-  $('#dMeta').textContent = `Épisode ${ep.n} · ${ep.match} · ${dateFr(ep.date)} · ${fmt(ep.vues)} vues`;
+  const ep = EP.find(x => x.id === b.dataset.n);
+  $('#dImg').src = ep.img; $('#dImg').alt = `Affiche : ${ep.t}`;
+  $('#dPun').textContent = ep.t;
+  $('#dMeta').textContent = `${ep.lab} · ${ep.match} · ${dateFr(ep.date)} · ${fmt(ep.vues)} vues`;
   $('#dLink').href = ep.url;
   dlg.showModal();
 });
-deck.addEventListener('dblclick', e => { const p = e.target.closest('.pic'); if (p) coeur(+p.closest('.card').dataset.c, true); });
+deck.addEventListener('dblclick', e => { const p = e.target.closest('.pic'); if (p) coeur(p.closest('.card').dataset.c, true); });
 const dlg = $('#dlg');
 dlg.querySelector('.x').addEventListener('click', () => dlg.close());
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
