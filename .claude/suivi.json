@@ -601,12 +601,12 @@
       "name": "Racing Club — un seul site : rétro, duels et classement",
       "goal": "Regrouper la rétro 2026 (racing-club/2026/) et la page des duels et du classement (racing-club-podcast/) en un seul site à dartois.studio/racing-club/, avec un en-tête commun « Rétro · Duels · Classement », pour qu'on sache toujours où on est et qu'aucune page ne soit une impasse. Les duels ne changent pas encore (lot suivant, L-racing-club-duels-simples). Le lot se clôt quand le site regroupé est en ligne et que les anciennes adresses mènent au bon onglet.",
       "order": 6,
-      "status": "Mergé — à déployer",
+      "status": "Déployé",
       "difficulty": "Difficile",
       "branch": "lot/racing-club-site-unique",
       "pr": 6,
       "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/6",
-      "prState": "open",
+      "prState": "merged",
       "decisions": [
         {
           "date": "2026-12-13",
@@ -655,8 +655,8 @@
       ],
       "reprise": {
         "date": "2026-12-13",
-        "arret": "PR #6 ouverte, dernier commit de clôture (DS-016 à Fait, lot à Mergé — à déployer). Programme des votes et back-office mis en ligne le 13/12/2026 (npx wrangler deploy, puis -c wrangler.admin.toml) : /api/retro en ligne répond arrivee « retro ». Le bloc d'arrivée du back-office n'est pas vérifié derrière la connexion (mot de passe de Guillaume).",
-        "reste": "1. Guillaume : dans le back-office en ligne, onglet Rétro 2026, voir le bloc « Le site s'ouvre sur la rétro » (sans cliquer), puis intégrer la PR #6. 2. Vérifier dartois.studio/racing-club en ligne (onglets, renvois de racing-club-podcast/ et racing-club/2026/, téléphone et PC), puis Guillaume marque le lot Déployé. 3. Lot suivant : L-racing-club-duels-simples (DS-017)."
+        "arret": "PR #6 intégrée le 13/12/2026 à 22:56 UTC (fusion 43e7c21) ; GitHub Pages publiait encore, rien vérifié en ligne. Site regroupé vérifié sur serveur d'essai (PC 1440 px, 360 px, onglets, retour navigateur, trois renvois) ; deux défauts trouvés puis corrigés dans racing-club/index.html (3d0e20e) : survol de l'onglet actif illisible sur PC, aria-current vide. Suivi : prState passé à merged ; cette modification et ce point d'arrêt sont sur main, non rangés.",
+        "reste": "1. Vérifier dartois.studio/racing-club en ligne une fois la publication finie (gh api repos/dartois-studio/dartois-studio.github.io/pages/builds/latest : status built ; le cache du site dure 10 min, recharger avec ?v=1 si l'ancien renvoi s'affiche) : onglets, renvois racing-club-podcast/ et racing-club/2026/, PC et 360 px. 2. Guillaume marque le lot Déployé, puis Terminé. 3. Bloc « Le site s'ouvre sur la rétro » du back-office en ligne : pas confirmé par Guillaume. 4. Lot suivant : L-racing-club-duels-simples (DS-017)."
       }
     },
     {

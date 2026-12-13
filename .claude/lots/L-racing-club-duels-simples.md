@@ -1,6 +1,6 @@
 # L-racing-club-duels-simples · Racing Club — duels simplifiés
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 13/12/2026 23:48. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 14/12/2026 00:04. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
 _Planifié · Moyen · 1 ticket(s) ouvert(s) · 0 % fait (0/2 points)_
 

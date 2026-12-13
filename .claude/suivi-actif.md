@@ -1,17 +1,12 @@
 # dartois-studio — suivi actif
 
-_Sommaire dérivé de `suivi.json` le 13/12/2026 23:48. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
+_Sommaire dérivé de `suivi.json` le 14/12/2026 00:04. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
 
-**Résumé** — 1 ouverts · 2 lots non clos · en cours : L-racing-club-site-unique · branche : lot/racing-club-site-unique
+**Résumé** — 1 ouverts · 1 lots non clos · en cours : — · branche : —
 **Avancement** — 94 % (31 points faits sur 33, pondéré par la difficulté ; 1 ticket(s) sans difficulté, comptés Moyen)
 
-## Reprise
+## Lots non clos (1)
 
-- **L-racing-club-site-unique** (2026-12-13) — PR #6 ouverte, dernier commit de clôture (DS-016 à Fait, lot à Mergé — à déployer). → `.claude/lots/L-racing-club-site-unique.md`
-
-## Lots non clos (2)
-
-- **L-racing-club-site-unique** · Racing Club — un seul site : rétro, duels et classement · Mergé — à déployer · au travail · 0 ticket(s) ouvert(s) · reprise du 2026-12-13
 - **L-racing-club-duels-simples** · Racing Club — duels simplifiés · Planifié · en attente · 1 ticket(s) ouvert(s)
 
 ## Tickets ouverts (1)
