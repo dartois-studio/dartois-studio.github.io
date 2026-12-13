@@ -49,6 +49,9 @@
   `http://localhost:8080/racing-club/2026/?api=http://127.0.0.1:8787`. Ses cœurs se lisent et se révèlent dans
   le back-office local, onglet « Rétro 2026 ». Vérification : `npm run retro:essai`. Ce navigateur garde ses cœurs
   (`racing-club-retro-coeurs`) et son votant (`racing-club-retro-votant`).
+- Sans `?api=`, une page servie sur `http://localhost:8080` parle au programme des votes en ligne, qui la
+  refuse (CORS, relevé le 13/12/2026 sur la rétro) : rien ne s'y écrit, et les erreurs CORS de la console
+  sont attendues. Pour essayer les cœurs, passer par le programme local ci-dessus.
 - Lancer `npm run dev` et `npm run admin:dev` l'un **après** l'autre, jamais ensemble : la base locale
   se bloque (SQLITE_BUSY), le programme des votes s'arrête et le back-office se fige (relevé le 12/12/2026).
 

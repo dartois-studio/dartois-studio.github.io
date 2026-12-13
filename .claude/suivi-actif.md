@@ -7,7 +7,7 @@ _Sommaire dérivé de `suivi.json` le 13/12/2026 22:25. **Ne pas éditer** (`.cl
 
 ## Reprise
 
-- **L-racing-club-retro-2026** (2026-12-13) — DS-015 : variante D de coeurs.html (cœurs qui battent sans bulle + compteur), plein écran PC et ligne « Tes ♥ élisent l'affiche de l'année… » […] → `.claude/lots/L-racing-club-retro-2026.md`
+- **L-racing-club-retro-2026** (2026-12-13) — DS-015 : écran Merci de racing-club/2026/index.html avec le mot des animateurs écrit et raccourci par Guillaume (4 paragraphes, passages en jaune gras, […] → `.claude/lots/L-racing-club-retro-2026.md`
 
 ## Lots non clos (1)
 

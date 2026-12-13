@@ -553,8 +553,8 @@
       ],
       "reprise": {
         "date": "2026-12-13",
-        "arret": "DS-015 : variante D de coeurs.html (cœurs qui battent sans bulle + compteur), plein écran PC et ligne « Tes ♥ élisent l'affiche de l'année… » reportés dans racing-club/2026/index.html (commit 0d1b838), validés par Guillaume. coeurs.html reste comme trace ; maquettes/racing-club/retro-2026/index.html figée comme trace (df1b006). Tout rangé, rien d'envoyé.",
-        "reste": "1. Premier geste : relire avec Guillaume le mot des animateurs (écran Merci de racing-club/2026/index.html, brouillon de Claude à faire signer). 2. Bandeau d'ouverture téléphone 375 × 812. 3. Clôture de DS-015 : codedWith/model/difficulty, envoi (push) et PR du lot."
+        "arret": "DS-015 : écran Merci de racing-club/2026/index.html avec le mot des animateurs écrit et raccourci par Guillaume (4 paragraphes, passages en jaune gras, prénoms sous la signature) ; bandeau d'ouverture téléphone corrigé (ouvertureTel : les affiches rapetissent sous 812 px de haut, mesuré de 360 × 640 à 414 × 896). Rangés (6babf10, bdfe4b1), rien d'envoyé.",
+        "reste": "1. Premier geste : clôture de DS-015 — codedWith/model/difficulty, ticket à Fait et lot à Mergé — à déployer dans le dernier commit, envoi (push, via gh) et PR du lot lot/racing-club-retro-2026. 2. LOT À PART, à cadrer avec Guillaume : regrouper rétro, duels et classement en un seul site (duels simplifiés)."
       }
     }
   ],
