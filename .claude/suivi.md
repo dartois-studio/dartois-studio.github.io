@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 13/12/2026 18:24:34 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 13/12/2026 18:26:48 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -8,13 +8,13 @@ _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticke
 
 | Statut | P0 | P1 | P2 | P3 | Total |
 |---|---:|---:|---:|---:|---:|
-| À faire | 0 | 0 | 0 | 0 | 0 |
+| À faire | 0 | 0 | 3 | 0 | 3 |
 | En cours | 0 | 0 | 1 | 0 | 1 |
 | En PR | 0 | 0 | 0 | 0 | 0 |
 | Fait | 0 | 0 | 14 | 0 | 14 |
 | Parké | 0 | 0 | 0 | 0 | 0 |
 | Abandonné | 0 | 0 | 0 | 0 | 0 |
-| **Total** | 0 | 0 | 15 | 0 | **15** |
+| **Total** | 0 | 0 | 18 | 0 | **18** |
 
 ## Par lot
 
@@ -103,7 +103,61 @@ Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé 
 > 📌 2026-12-13 — DS-015 : écran Duels à la fin validé par Guillaume (« ça me va »). À sa demande (un clic pour revenir au début, un accès au classement), le bouton « ⚔ Duels » devient un menu « Rétro · Duels · Classement » dans l'en-tête, en contour jaune, validé lui aussi (« ça me va ») : « Rétro » et le logo ramènent au début de la rétro, Duels et Classement ouvrent la page des duels (Classement à son ancre #classement). Son idée de tout regrouper (rétro, duels, classement en un seul site, avec des duels simplifiés) est retenue mais sort de ce lot : un lot à part, à cadrer avec lui ; d'ici là, la page des duels ne change pas.
 - DS-015 · P2 · **En cours** · _Feature_ — Rétrospective 2026 : affiches en grand par mois et vote des coups de cœur
 
+### Racing Club — un seul site : rétro, duels, classement — 3
+_Objectif : Regrouper en une seule page, à l'adresse actuelle dartois.studio/racing-club-podcast/, la rétrospective 2026, des duels simplifiés et le classement, reliés par le menu « Rétro · Duels · Classement » de l'en-tête. Mêmes objectifs que la rétro : faire regarder les dernières émissions et s'abonner à YouTube, puis suivre X et Instagram ; pour Dartois Studio, mettre en avant les plus belles affiches. Le lot se clôt quand le site regroupé est en ligne, sur une base de votes remise à zéro._
+_statut : Planifié · branche `lot/racing-club-site`_
+Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé (PR) → Intégré (merge) → Déployé (déploiement) → Terminé
+> 📌 2026-12-13 — Organisation tranchée par Guillaume : une seule adresse, l'actuelle dartois.studio/racing-club-podcast/ (les liens déjà partagés sur X et Instagram continuent de marcher), en une seule page à trois onglets « Rétro · Duels · Classement » dans l'en-tête. Chaque onglet s'ouvre sur place, sans recharger la page ; la rétro est l'accueil. Écartées : tout à la suite dans la rétro (duels et classement en derniers écrans) et deux pages reliées par un même menu.
+> 📌 2026-12-13 — Duels « plus simples », sur la recommandation de Claude validée par Guillaume (« Oui, les quatre ») : 1. plus de pseudo, on vote dès le premier clic et le navigateur reconnaît la personne en silence ; 2. plus de journée de 18 duels ni de bilan, les duels s'enchaînent sans fin avec un petit compteur « N duels joués », chaque clic compte, on s'arrête quand on veut ; 3. plus de « Ton podium, et tes prix », d'image à partager ni de « Racing Awards du public » (les cœurs de la rétro font ce travail ; 2 podiums seulement faits en ligne) ; 4. plus d'exploit +1 ni de tableau J/V/N/D/% : le classement montre le rang, l'affiche et ses victoires. Le bouton « Impossible de choisir » reste.
+> 📌 2026-12-13 — Votes déjà en ligne, tranché par Guillaume : tout est remis à zéro le jour de la mise en ligne du site regroupé (duels, classement, votants, podiums, prix), sans copie gardée (une copie cachée lui a été proposée, il a répondu « Non, on efface tout »). Conséquence : les égalités de cœurs de la rétro se départagent alors par les points des nouveaux duels.
+> 📌 2026-12-13 — Ordre, décidé par Claude à la demande de Guillaume (« décide pour moi ») : ce lot passe après la mise en ligne de la rétro (lot L-racing-club-retro-2026, DS-015), liée à la fin de l'année, qui ne doit pas attendre. La branche lot/racing-club-site part de lot/racing-club-retro-2026 (522a444) pour que la numérotation des tickets suive DS-015 ; elle reprendra la rétro mise en ligne avant de coder. D'ici là, la page des duels en ligne ne change pas.
+- DS-016 · P2 · **À faire** · _Feature_ — Un seul site : la rétro à l'accueil de racing-club-podcast/, onglets Rétro · Duels · Classement
+- DS-017 · P2 · **À faire** · _Feature_ — Duels simplifiés : sans pseudo, sans journée de 18, sans podium ni prix, classement réduit
+- DS-018 · P2 · **À faire** · _Feature_ — Remise à zéro des votes en ligne à la mise en ligne du site regroupé
+
 ## Détail par statut
+
+### À faire (3)
+
+#### DS-016 · Feature · P2 · 
+**Un seul site : la rétro à l'accueil de racing-club-podcast/, onglets Rétro · Duels · Classement**
+
+Une seule page à l'adresse actuelle racing-club-podcast/, à trois onglets « Rétro · Duels · Classement » dans l'en-tête (décision du lot, 13/12/2026).
+- La rétro (maquettes/racing-club/retro-2026/, telle que mise en ligne par DS-015) devient l'accueil de racing-club-podcast/.
+- Chaque onglet s'ouvre sur place, sans recharger la page ; l'onglet ouvert a sa propre adresse (#duels, #classement) pour qu'un lien partagé ou le bouton Retour mène au bon endroit. L'ancien lien racing-club-podcast/#classement ouvre l'onglet Classement.
+- Le menu de l'en-tête, en contour jaune, garde « S'abonner » comme bouton principal ; « Rétro » et le logo ramènent au début de la rétro.
+- L'écran Duels de la fin de la rétro (« Jouer aux duels », « Voir tout le classement ») ouvre les onglets au lieu de changer de page.
+- À vérifier : téléphone 360/375 et PC 1024 ; les onglets ne cassent ni le glisser de la rétro sur téléphone, ni sa frise à la molette sur PC.
+Modèle recommandé : Opus 5.5 (assemblage de deux pages).
+
+<sub>créé le 2026-12-13T17:26:39.856Z</sub>
+
+#### DS-017 · Feature · P2 · 
+**Duels simplifiés : sans pseudo, sans journée de 18, sans podium ni prix, classement réduit**
+
+Duels simplifiés, onglets Duels et Classement (décision du lot, 13/12/2026, recommandation de Claude validée par Guillaume) :
+1. Plus de pseudo : on vote dès le premier clic. Le navigateur garde un identifiant en silence (localStorage) ; le programme des votes (worker/src/index.js, POST /api/duel) n'exige plus de pseudo ; le back-office (worker/src/admin.*) cesse d'en montrer.
+2. Plus de journée de 18 duels ni de bilan : les duels s'enchaînent sans fin, un petit compteur « N duels joués », chaque clic compte tout de suite. Gardés : gauche/droite au sort, jamais deux fois le même duel pour une personne, les nouvelles affiches jouent d'abord.
+3. Plus de « Ton podium, et tes prix », d'image à partager (story, post Instagram, post X) ni de « Racing Awards du public » : retirer l'écran, la section, POST /api/prix et ce que /api/etat en renvoie.
+4. Plus d'exploit +1 ni de tableau J/V/N/D/% : le classement montre le rang, l'affiche et ses victoires, « En direct ».
+Le bouton « Impossible de choisir » reste (match nul).
+Point à trancher avec Guillaume en début de ticket : la règle de rang. Aujourd'hui ce sont les points (victoire 3, nul 1), puis le % de victoires ; si seul le nombre de victoires s'affiche, une affiche peut sembler mal placée. Proposer une règle qui se lit d'un coup d'œil.
+Garder à jour les vérifications de worker/ (npm run essai, npm run admin:essai) ; essais seulement en local, jamais de vote dans la base en ligne (CLAUDE.md du dépôt).
+Modèle recommandé : Opus 5.5 (page et programme des votes).
+
+<sub>créé le 2026-12-13T17:26:40.105Z</sub>
+
+#### DS-018 · Feature · P2 · 
+**Remise à zéro des votes en ligne à la mise en ligne du site regroupé**
+
+Remise à zéro des votes en ligne le jour de la mise en ligne du site regroupé (décision de Guillaume du 13/12/2026 : « Non, on efface tout », sans copie).
+- Vider dans la base en ligne (D1) les duels, le classement (scores), les votants, les podiums et prix (choix, palmarès, envois_prix). Les affiches (miniatures, images) restent.
+- Préparer l'opération en local (une migration ou une commande npm dans worker/), l'essayer sur la base locale, puis la faire passer en ligne en même temps que la page, pas avant : la page des duels actuelle continue de tourner jusque-là.
+- Effacement définitif d'une base en ligne : redemander le feu vert de Guillaume juste avant de le lancer, en disant ce qui sera effacé et que rien ne se récupère.
+- Conséquence à rappeler : les égalités de cœurs de la rétro se départagent ensuite par les points des nouveaux duels.
+Modèle recommandé : Sonnet 5.5 (opération courte, bien bornée).
+
+<sub>créé le 2026-12-13T17:26:40.345Z</sub>
 
 ### En cours (1)
 
