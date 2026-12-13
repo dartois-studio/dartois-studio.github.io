@@ -7,7 +7,7 @@ _Sommaire dérivé de `suivi.json` le 13/12/2026 21:42. **Ne pas éditer** (`.cl
 
 ## Reprise
 
-- **L-racing-club-retro-2026** (2026-12-13) — DS-015 : variante A d'« aérer les mois » reportée dans racing-club/2026/index.html (commit d18da44), validée par Guillaume. → `.claude/lots/L-racing-club-retro-2026.md`
+- **L-racing-club-retro-2026** (2026-12-13) — DS-015 : variante D de coeurs.html (cœurs qui battent sans bulle + compteur), plein écran PC et ligne « Tes ♥ élisent l'affiche de l'année… » […] → `.claude/lots/L-racing-club-retro-2026.md`
 
 ## Lots non clos (1)
 

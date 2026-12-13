@@ -545,8 +545,8 @@
       ],
       "reprise": {
         "date": "2026-12-13",
-        "arret": "DS-015 : variante A d'« aérer les mois » reportée dans racing-club/2026/index.html (commit d18da44), validée par Guillaume. Maquette maquettes/racing-club/retro-2026/coeurs.html (commit 10f71a1) : plein écran PC commun + trois animations cœurs (A cœur qui bat, B démo, C compteur), vérifiées dans le navigateur intégré ; plein écran non vérifiable là. Rien d'envoyé.",
-        "reste": "1. Premier geste : dans coeurs.html, ajouter une variante D = A « le cœur qui bat » sans la bulle, plus le compteur de C en bas ; plein écran inchangé. Vérifier, ranger, faire essayer dans Chrome/Edge : http://localhost:8080/maquettes/racing-club/retro-2026/coeurs.html#D (serveurs 8080 et 8787). 2. Report dans la vraie page : plein écran + animation retenue, épargnée à qui a déjà des cœurs et en mode résultat. 3. Copie maquettes/racing-club/retro-2026/index.html sans la variante A ; mot des animateurs (écran Merci) ; bandeau d'ouverture téléphone 375 × 812 ; clôture de DS-015."
+        "arret": "DS-015 : variante D de coeurs.html (cœurs qui battent sans bulle + compteur), plein écran PC et ligne « Tes ♥ élisent l'affiche de l'année… » reportés dans racing-club/2026/index.html (commit 0d1b838), validés par Guillaume. coeurs.html reste comme trace ; maquettes/racing-club/retro-2026/index.html figée comme trace (df1b006). Tout rangé, rien d'envoyé.",
+        "reste": "1. Premier geste : relire avec Guillaume le mot des animateurs (écran Merci de racing-club/2026/index.html, brouillon de Claude à faire signer). 2. Bandeau d'ouverture téléphone 375 × 812. 3. Clôture de DS-015 : codedWith/model/difficulty, envoi (push) et PR du lot."
       }
     }
   ],
