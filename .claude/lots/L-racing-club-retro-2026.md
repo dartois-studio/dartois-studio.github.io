@@ -1,6 +1,6 @@
 # L-racing-club-retro-2026 · Racing Club Podcast — rétrospective 2026 en affiches
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 13/12/2026 17:05. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 13/12/2026 17:09. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
 _En cours · Moyen · branche `lot/racing-club-retro-2026` · 1 ticket(s) ouvert(s) · 0 % fait (0/2 points)_
 
@@ -8,8 +8,8 @@ Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé 
 
 ## Reprise (2026-12-13)
 
-- **Arrêt** — DS-015, maquette retro-2026/index.html et artifact « Le Racing Club · 2026 en affiches » à jour, validés par Guillaume : tuto du quiz retiré (juillet vide), ouverture « 47 émissions. », tête de mois « N émissions », écran Merci à deux chiffres (47 émissions, 121 666 vues). Commits a5ec135 à 879a714 rangés, rien d'envoyé.
-- **Reste** — 1. Attendre la relecture du mot de l'écran Merci par les animateurs (Guillaume la transmet) ; premier geste : remplacer le brouillon par leur texte et retirer la mention « Brouillon proposé pour la maquette », republier l'artifact, ranger. 2. Clore DS-015 (Claude Code, Opus 5.5, Moyen). 3. Ensuite la vraie page.
+- **Arrêt** — DS-015 : version PC de maquettes/racing-club/retro-2026/index.html faite et validée par Guillaume (frise horizontale à la molette, écran ≥ 1024 px avec souris ; téléphone inchangé, mesuré). Artifact « Le Racing Club · 2026 en affiches » republié. Commits 19f58e7 (page) et 7163abe (décision au suivi) rangés, rien d'envoyé.
+- **Reste** — 1. Premier geste : confirmer avec Guillaume le sens de sa demande du 13/12 « on va quand même garder en mémoire ce qu'on a fait mais qui est en ligne. on continue de travailler sur cette version rétrospective » (garder une trace de ce qui est en ligne aujourd'hui ?), puis continuer la rétro. 2. Mot des animateurs reçu : remplacer le brouillon de l'écran Merci (téléphone et PC), retirer « Brouillon proposé pour la maquette », republier l'artifact, ranger. 3. Défaut déjà présent sur téléphone 375 × 812 : le bandeau d'affiches de l'ouverture mord de 22 px sur la phrase du bas, à corriger si Guillaume le veut. 4. Clore DS-015 (Claude Code, Opus 5.5, Moyen). 5. La vraie page.
 
 ## But
 
