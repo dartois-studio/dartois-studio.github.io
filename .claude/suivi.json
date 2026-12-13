@@ -262,12 +262,12 @@
       "dom": "",
       "lot": "L-racing-club-site-unique",
       "prio": "P2",
-      "stat": "En cours",
+      "stat": "Fait",
       "codedWith": "Claude Code",
       "model": "Opus 5.5",
       "difficulty": "Difficile",
       "captures": [],
-      "updated": "2026-12-13T23:30:00.000Z"
+      "updated": "2026-12-13T23:50:00.000Z"
     },
     {
       "n": 17,
@@ -601,9 +601,12 @@
       "name": "Racing Club — un seul site : rétro, duels et classement",
       "goal": "Regrouper la rétro 2026 (racing-club/2026/) et la page des duels et du classement (racing-club-podcast/) en un seul site à dartois.studio/racing-club/, avec un en-tête commun « Rétro · Duels · Classement », pour qu'on sache toujours où on est et qu'aucune page ne soit une impasse. Les duels ne changent pas encore (lot suivant, L-racing-club-duels-simples). Le lot se clôt quand le site regroupé est en ligne et que les anciennes adresses mènent au bon onglet.",
       "order": 6,
-      "status": "Planifié",
+      "status": "Mergé — à déployer",
       "difficulty": "Difficile",
       "branch": "lot/racing-club-site-unique",
+      "pr": 6,
+      "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/6",
+      "prState": "open",
       "decisions": [
         {
           "date": "2026-12-13",

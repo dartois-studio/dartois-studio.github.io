@@ -1,10 +1,10 @@
 # L-racing-club-site-unique · Racing Club — un seul site : rétro, duels et classement
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 13/12/2026 23:35. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 13/12/2026 23:43. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
-_Planifié · Difficile · branche `lot/racing-club-site-unique` · 1 ticket(s) ouvert(s) · 0 % fait (0/3 points)_
+_Mergé — à déployer · Difficile · branche `lot/racing-club-site-unique` · PR #6 (ouverte) · 0 ticket(s) ouvert(s) · 100 % fait (3/3 points)_
 
-Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé (PR) → Intégré (merge) → Déployé (déploiement) → Terminé
+Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → **[ Intégré (merge) ]** → Déployé (déploiement) → Terminé
 
 ## Reprise (2026-12-13)
 
@@ -15,14 +15,13 @@ Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé 
 
 Regrouper la rétro 2026 (racing-club/2026/) et la page des duels et du classement (racing-club-podcast/) en un seul site à dartois.studio/racing-club/, avec un en-tête commun « Rétro · Duels · Classement », pour qu'on sache toujours où on est et qu'aucune page ne soit une impasse. Les duels ne changent pas encore (lot suivant, L-racing-club-duels-simples). Le lot se clôt quand le site regroupé est en ligne et que les anciennes adresses mènent au bon onglet.
 
-## Tickets ouverts (1)
+## Tickets ouverts (0)
 
-- DS-016 · P2 · En cours · L-racing-club-site-unique · Difficile (conseillé : Opus 5.5) — Racing Club : regrouper rétro, duels et classement en un seul site
+_Aucun._
 
-  Idée de Guillaume du 13/12/2026, retenue mais sortie du lot L-racing-club-retro-2026 (voir ses décisions) : regrouper la rétro 2026 (racing-club/2026/), les duels et le classement (racing-club-podcast/) en un seul site, avec des duels simplifiés. À cadrer avec Guillaume avant tout code : quelle adresse, ce que deviennent les duels, et le sort de la page actuelle. D'ici là, la page des duels ne change pas.
-  Cadré avec Guillaume le 13/12/2026 (décisions du lot L-racing-club-site-unique) : un seul site à dartois.studio/racing-club/, un en-tête commun « Rétro · Duels · Classement », la frise de la rétro devient son sommaire complet, l'onglet Classement montre le championnat des duels. La simplification des duels part dans un second lot (DS-017).
-  Modèle recommandé : Opus 5.5 (conception à trancher).
+## Livrés (1)
 
+- DS-016 · Fait — Racing Club : regrouper rétro, duels et classement en un seul site
 
 ## Décisions (11)
 

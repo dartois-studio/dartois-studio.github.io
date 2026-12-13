@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 13/12/2026 23:35:51 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 13/12/2026 23:43:27 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -9,9 +9,9 @@ _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticke
 | Statut | P0 | P1 | P2 | P3 | Total |
 |---|---:|---:|---:|---:|---:|
 | À faire | 0 | 0 | 1 | 0 | 1 |
-| En cours | 0 | 0 | 1 | 0 | 1 |
+| En cours | 0 | 0 | 0 | 0 | 0 |
 | En PR | 0 | 0 | 0 | 0 | 0 |
-| Fait | 0 | 0 | 15 | 0 | 15 |
+| Fait | 0 | 0 | 16 | 0 | 16 |
 | Parké | 0 | 0 | 0 | 0 | 0 |
 | Abandonné | 0 | 0 | 0 | 0 | 0 |
 | **Total** | 0 | 0 | 17 | 0 | **17** |
@@ -114,8 +114,8 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Pro
 
 ### Racing Club — un seul site : rétro, duels et classement — 1
 _Objectif : Regrouper la rétro 2026 (racing-club/2026/) et la page des duels et du classement (racing-club-podcast/) en un seul site à dartois.studio/racing-club/, avec un en-tête commun « Rétro · Duels · Classement », pour qu'on sache toujours où on est et qu'aucune page ne soit une impasse. Les duels ne changent pas encore (lot suivant, L-racing-club-duels-simples). Le lot se clôt quand le site regroupé est en ligne et que les anciennes adresses mènent au bon onglet._
-_statut : Planifié · branche `lot/racing-club-site-unique`_
-Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé (PR) → Intégré (merge) → Déployé (déploiement) → Terminé
+_statut : Mergé — à déployer · PR #6 (ouverte) · branche `lot/racing-club-site-unique`_
+Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → **[ Intégré (merge) ]** → Déployé (déploiement) → Terminé
 > ↩ **Reprise** 2026-12-13 — arrêt : DS-016 codé et rangé (commits 3e1761c maquette, e018080 site) sur lot/racing-club-site-unique, rien envoyé : racing-club/index.html (rétro + duels en racine fantôme, onglets, frise 16 écrans, adresses par écran), renvois racing-club-podcast/ et racing-club/2026/, bascule d'arrivée (worker : /api/retro, POST /api/site/arrivee, admin.html). Essais locaux verts : retro:essai 27/27, admin:essai 115/115, navigateur téléphone et PC. · reste : 1. Envoyer (push) la branche et ouvrir la PR du lot, accord de Guillaume donné (« Oui, envoie et propose ») ; dernier commit de la PR : DS-016 à Fait, lot à « Mergé — à déployer ». 2. Avec Guillaume, mettre en ligne programme des votes et back-office (npx wrangler deploy, puis -c wrangler.admin.toml ; pas de migration, voir worker/wrangler.toml).
 > 📌 2026-12-13 — Constats du cadrage (DS-016) : la page des duels a son propre en-tête (« Jouer · Classement · Racing Awards ») sans lien vers la rétro, c'est une impasse ; la frise de la rétro ne couvre que les 12 mois sur 17 écrans (l'ouverture et les écrans de fin, dont Merci, n'ont pas d'onglet, remarque de Guillaume) ; trois votes se ressemblent (cœurs, duels, Racing Awards) ; la rétro est un événement de fin d'année, les duels vivent toute l'année.
 > 📌 2026-12-13 — Principes acceptés par Guillaume (« faire ça de manière pro, que ce soit fluide ») : un seul en-tête partout (logo, Rétro · Duels · Classement, S'abonner) ; on sait toujours où on est (onglet actif marqué, frise sur l'écran en cours) ; chaque écran a son lien, partageable, et le bouton retour du navigateur marche ; jamais d'impasse ; changer d'onglet ne fait pas clignoter la page ; le téléphone d'abord (les visiteurs viennent de X et d'Instagram).
@@ -128,7 +128,7 @@ Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé 
 > 📌 2026-12-13 — En-tête sur PC, tranché par Guillaume sur la maquette : variante B, logo, frise, Rétro · Duels · Classement et S'abonner sur une seule ligne. Mesuré : elle tient dès 1280 px de large ; en dessous (1024 px), la frise repasse sous le menu, sans libellé coupé. Sur téléphone, la frise est toujours sous le menu ; en 360 px, l'en-tête tient sur une ligne grâce à des marges réduites.
 > 📌 2026-12-13 — Maquette validée par Guillaume (« on regroupe ») : les pictos de la frise sur téléphone (● ★ ✉ ▶) et, avant la révélation, un « ? » avec « Mettre mes cœurs → » en tête de l'onglet Classement.
 > 📌 2026-12-13 — Réalisation (choix de Claude) : la rétro devient racing-club/index.html ; la page des duels y vit dans une racine fantôme (<template shadowrootmode>), pour que ses styles et ses identifiants ne se mêlent pas à ceux de la rétro, et le script de la rétro la pilote par RC_DUELS (onglet montré, affiche élue). racing-club-podcast/ et racing-club/2026/ deviennent des renvois (#jouer et l'adresse nue → #duels, #classement, #awards ; la rétro → #2026), ?api= gardé. L'écran d'arrivée est le réglage site_arrivee de la table reglages (pas de migration), dit par GET /api/retro et basculé au back-office (POST /api/site/arrivee, onglet Rétro 2026).
-- DS-016 · P2 · **En cours** · _Feature_ — Racing Club : regrouper rétro, duels et classement en un seul site · Codé avec **Claude Code** · Modèle **Opus 5.5** · Difficulté **Difficile** · Conseillé **Opus 5.5**
+- DS-016 · P2 · **Fait** · _Feature_ — Racing Club : regrouper rétro, duels et classement en un seul site · Codé avec **Claude Code** · Modèle **Opus 5.5** · Difficulté **Difficile** · Conseillé **Opus 5.5**
 
 ### Racing Club — duels simplifiés — 1
 _Objectif : Raccourcir le parcours des duels sur le site regroupé : une partie de 10 duels, le pseudo demandé à la fin, les Racing Awards en bonus facultatif. Commence après L-racing-club-site-unique. Le lot se clôt quand les duels simplifiés sont en ligne._
@@ -150,18 +150,7 @@ Modèle recommandé : Opus 5.5 (changement du programme des votes).
 
 <sub>créé le 2026-12-13T21:56:51.965Z · maj 2026-12-13T22:05:00.000Z</sub>
 
-### En cours (1)
-
-#### DS-016 · Feature · P2 · 
-**Racing Club : regrouper rétro, duels et classement en un seul site**
-
-Idée de Guillaume du 13/12/2026, retenue mais sortie du lot L-racing-club-retro-2026 (voir ses décisions) : regrouper la rétro 2026 (racing-club/2026/), les duels et le classement (racing-club-podcast/) en un seul site, avec des duels simplifiés. À cadrer avec Guillaume avant tout code : quelle adresse, ce que deviennent les duels, et le sort de la page actuelle. D'ici là, la page des duels ne change pas.
-Cadré avec Guillaume le 13/12/2026 (décisions du lot L-racing-club-site-unique) : un seul site à dartois.studio/racing-club/, un en-tête commun « Rétro · Duels · Classement », la frise de la rétro devient son sommaire complet, l'onglet Classement montre le championnat des duels. La simplification des duels part dans un second lot (DS-017).
-Modèle recommandé : Opus 5.5 (conception à trancher).
-
-<sub>créé le 2026-12-13T21:44:10.827Z · maj 2026-12-13T23:30:00.000Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Difficile · Conseillé Opus 5.5</sub>
-
-### Fait (15)
+### Fait (16)
 
 #### DS-001 · Idée · P2 · Maquettes
 **Repenser les catégories de trophées**
@@ -272,3 +261,12 @@ Modèle recommandé : Opus 5.5 (conception à trancher).
 Fait (PR #5) : page racing-club/2026/index.html, 47 émissions (41 épisodes, 6 débriefs de Ligue des champions) mois par mois. Téléphone : glisser d'un mois à l'autre, défilé vertical des affiches du mois. PC (≥ 1024 px, souris) : frise horizontale à la molette, affiche en grand au clic (‹ ›, flèches), pointeur maison, plein écran (touche F). Vote par cœurs (un par personne et par affiche, ♡ qui battent et compteur « ♥ N tes cœurs »), puis révélation de l'affiche n° 1 et du coup de cœur de chaque mois, déclenchée depuis le back-office (onglet « Rétro 2026 »). Écrans Merci (mot des animateurs, émissions et vues), La saison continue (deux dernières vidéos longues de la chaîne), Duels (haut du classement en direct) ; menu « Rétro · Duels · Classement » dans l'en-tête. Programme des votes : /api/retro, /api/coeur, /api/videos, migration 0006_retro.sql, essai npm run retro:essai. Mise en ligne avant le merge : migration distante, puis déploiement des deux programmes (ordre écrit en tête de worker/wrangler.toml).
 
 <sub>créé le 2026-12-13T14:21:11.949Z · maj 2026-12-13T23:00:00.000Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Difficile · Conseillé Opus 5.5</sub>
+
+#### DS-016 · Feature · P2 · 
+**Racing Club : regrouper rétro, duels et classement en un seul site**
+
+Idée de Guillaume du 13/12/2026, retenue mais sortie du lot L-racing-club-retro-2026 (voir ses décisions) : regrouper la rétro 2026 (racing-club/2026/), les duels et le classement (racing-club-podcast/) en un seul site, avec des duels simplifiés. À cadrer avec Guillaume avant tout code : quelle adresse, ce que deviennent les duels, et le sort de la page actuelle. D'ici là, la page des duels ne change pas.
+Cadré avec Guillaume le 13/12/2026 (décisions du lot L-racing-club-site-unique) : un seul site à dartois.studio/racing-club/, un en-tête commun « Rétro · Duels · Classement », la frise de la rétro devient son sommaire complet, l'onglet Classement montre le championnat des duels. La simplification des duels part dans un second lot (DS-017).
+Modèle recommandé : Opus 5.5 (conception à trancher).
+
+<sub>créé le 2026-12-13T21:44:10.827Z · maj 2026-12-13T23:50:00.000Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Difficile · Conseillé Opus 5.5</sub>
