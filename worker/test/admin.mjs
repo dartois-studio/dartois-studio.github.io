@@ -302,6 +302,19 @@ verifier('… il ne reste que le cœur de l\'autre', rt.coeurs === 1 && rt.affic
 verifier('… et le votant bloqué ne peut plus en poser (403)', (await coeur(fan, 'ep01')).status === 403);
 await viderRetro();
 
+console.log('\nL\'écran d\'arrivée du site (DS-016)');
+await sql("DELETE FROM reglages WHERE cle = 'site_arrivee'");
+verifier('sans réglage, le site s\'ouvre sur la rétro', (await appel(VOTES, '/api/retro')).data.arrivee === 'retro' && (await admin('/api/retro')).data.arrivee === 'retro');
+verifier('sans session, la bascule est refusée (401)', (await appel(ADMIN, '/api/site/arrivee', { corps: { arrivee: 'duels' }, origine: ADMIN, cookie: '' })).status === 401);
+verifier('bascule depuis un autre site refusée (403)', (await admin('/api/site/arrivee', { arrivee: 'duels' }, { origine: 'https://pirate.example' })).status === 403);
+verifier('écran inconnu refusé (400)', (await admin('/api/site/arrivee', { arrivee: 'accueil' })).status === 400);
+let ar = await admin('/api/site/arrivee', { arrivee: 'duels' });
+verifier('bascule sur les duels', ar.status === 200 && ar.data.arrivee === 'duels', ar);
+verifier('… la page publique le lit', (await appel(VOTES, '/api/retro')).data.arrivee === 'duels');
+await admin('/api/site/arrivee', { arrivee: 'retro' });
+verifier('… et revient sur la rétro', (await appel(VOTES, '/api/retro')).data.arrivee === 'retro');
+await sql("DELETE FROM reglages WHERE cle = 'site_arrivee'");
+
 await viderVotes();
 console.log(`\n${ok} vérifications réussies, ${ko} en échec.`);
 process.exit(ko ? 1 : 0);

@@ -1,5 +1,5 @@
 {
-  "nextId": 16,
+  "nextId": 18,
   "entries": [
     {
       "n": 1,
@@ -252,6 +252,35 @@
       "codedWith": "Claude Code",
       "model": "Opus 5.5",
       "difficulty": "Difficile"
+    },
+    {
+      "n": 16,
+      "created": "2026-12-13T21:44:10.827Z",
+      "title": "Racing Club : regrouper rétro, duels et classement en un seul site",
+      "desc": "Idée de Guillaume du 13/12/2026, retenue mais sortie du lot L-racing-club-retro-2026 (voir ses décisions) : regrouper la rétro 2026 (racing-club/2026/), les duels et le classement (racing-club-podcast/) en un seul site, avec des duels simplifiés. À cadrer avec Guillaume avant tout code : quelle adresse, ce que deviennent les duels, et le sort de la page actuelle. D'ici là, la page des duels ne change pas.\nCadré avec Guillaume le 13/12/2026 (décisions du lot L-racing-club-site-unique) : un seul site à dartois.studio/racing-club/, un en-tête commun « Rétro · Duels · Classement », la frise de la rétro devient son sommaire complet, l'onglet Classement montre le championnat des duels. La simplification des duels part dans un second lot (DS-017).\nModèle recommandé : Opus 5.5 (conception à trancher).",
+      "type": "Feature",
+      "dom": "",
+      "lot": "L-racing-club-site-unique",
+      "prio": "P2",
+      "stat": "Fait",
+      "codedWith": "Claude Code",
+      "model": "Opus 5.5",
+      "difficulty": "Difficile",
+      "captures": [],
+      "updated": "2026-12-13T23:50:00.000Z"
+    },
+    {
+      "n": 17,
+      "created": "2026-12-13T21:56:51.965Z",
+      "title": "Racing Club : duels simplifiés (partie de 10 duels, pseudo à la fin, Racing Awards en bonus facultatif)",
+      "desc": "Né du cadrage de DS-016 le 13/12/2026 (décisions du lot L-racing-club-duels-simples). Une partie de duels est longue : pseudo demandé au premier clic, une partie = la moitié des émissions (23 duels le 13/12), puis bilan, podium, prix et partage, soit quatre étapes. Recommandations acceptées par Guillaume : une partie de 10 duels (« Arrêter là » reste) ; le pseudo demandé à la fin pour signer, et non au premier clic (touche le programme des votes, worker/) ; les Racing Awards (podium et prix) deviennent un bonus facultatif après le bilan, car c'est la seule image à partager depuis les duels.\nÀ faire après le lot L-racing-club-site-unique, sur le site regroupé.\nModèle recommandé : Opus 5.5 (changement du programme des votes).",
+      "type": "Feature",
+      "dom": "",
+      "lot": "L-racing-club-duels-simples",
+      "prio": "P2",
+      "stat": "À faire",
+      "captures": [],
+      "updated": "2026-12-13T22:05:00.000Z"
     }
   ],
   "categories": [
@@ -355,7 +384,7 @@
       "branch": "lot/racing-club-podcast",
       "pr": 2,
       "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/2",
-      "prState": "open",
+      "prState": "merged",
       "decisions": [
         {
           "date": "2026-12-11",
@@ -400,7 +429,8 @@
         "reste": "1) Guillaume intègre la PR #2 : la page racing-club-podcast/ passe en ligne sur dartois.studio (GitHub Pages). 2) Essai de la page sur téléphone, en ligne : vote, podium, partage, bandeau « Dernier épisode » (doit ouvrir la vidéo de l'épisode 41). 3) Guillaume marque le lot Déployé.",
         "tente": "Lire la liste de la chaîne par youtubei/v1/browse depuis Claude : refusé par le mode auto, même après l'accord de Guillaume ; il l'a lancée lui-même dans son terminal."
       },
-      "builtSw": "2026-12-12T20:00:22.521Z"
+      "builtSw": "2026-12-12T20:00:22.521Z",
+      "merged": "2026-12-12"
     },
     {
       "id": "L-racing-club-mobile",
@@ -427,7 +457,8 @@
           "date": "2026-12-12",
           "txt": "Fenêtre d'un prix : plus de bouton « Voir les autres », toutes les miniatures montrées d'office, deux colonnes sur téléphone. En tête, celles que l'auditeur a choisies dans un duel (un match nul ne compte pas), gardées par le navigateur d'une visite à l'autre (clé racing-club-choisies)."
         }
-      ]
+      ],
+      "merged": "2026-12-12"
     },
     {
       "id": "L-racing-club-duel-epure",
@@ -462,19 +493,20 @@
         "date": "2026-12-12",
         "arret": "Lot déployé : PR #4 intégrée le 12/12/2026 (titre en Bowlby One, « Impossible de choisir » en bouton contour), page validée par Guillaume sur son téléphone. L-racing-club-mobile aussi passé à Déployé. Ces deux passages sont rangés en local sur main (577c32d, b730ecb), pas envoyés.",
         "reste": "Rien sur ce lot. Le prochain lot part de la main locale pour emporter les deux commits du suivi dans sa PR."
-      }
+      },
+      "merged": "2026-12-12"
     },
     {
       "id": "L-racing-club-retro-2026",
       "name": "Racing Club Podcast — rétrospective 2026 en affiches",
       "goal": "Page one shot de fin d'année : la première saison du podcast (janvier à décembre 2026) racontée par ses affiches, à parcourir d'un seul geste (glisser), frise des mois en haut. Met en avant le choix des auditeurs pour la plus belle affiche, remercie, pousse vers les dernières émissions et l'abonnement YouTube, puis X et Instagram, et propose un cadeau à gagner en commentant une vidéo YouTube. Le lot se clôt quand la rétrospective est en ligne.",
       "order": 5,
-      "status": "Mergé — à déployer",
+      "status": "Déployé",
       "difficulty": "Moyen",
       "branch": "lot/racing-club-retro-2026",
       "pr": 5,
       "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/5",
-      "prState": "open",
+      "prState": "merged",
       "decisions": [
         {
           "date": "2026-12-13",
@@ -559,9 +591,87 @@
       ],
       "reprise": {
         "date": "2026-12-13",
-        "arret": "Lot soldé dans la PR #5 (envoyée, pas intégrée) : DS-015 à Fait, lot à Mergé — à déployer. Programme en ligne le 13/12 : migration 0006 appliquée sur la base distante, racing-club-votes et racing-club-admin déployés ; /api/retro (revelation false), /api/videos, /api/etat et le back-office répondent 200.",
-        "reste": "1. Intégrer la PR #5 (Guillaume), puis vérifier dartois.studio/racing-club/2026/ et passer le lot à Déployé. 2. LOT À PART, à cadrer avec Guillaume : regrouper rétro, duels et classement en un seul site (duels simplifiés)."
+        "arret": "Lot déployé : PR #5 intégrée le 13/12/2026, page dartois.studio/racing-club/2026/ vérifiée en ligne (téléphone et PC, programme des votes joint, 95 images en 200, console sans erreur) ; passage à Déployé rangé en local sur main, pas envoyé.",
+        "reste": "Rien sur ce lot. LOT À PART, à cadrer avec Guillaume : regrouper rétro, duels et classement en un seul site (duels simplifiés). Le prochain lot part de la main locale pour emporter le commit du suivi dans sa PR."
+      },
+      "merged": "2026-12-13"
+    },
+    {
+      "id": "L-racing-club-site-unique",
+      "name": "Racing Club — un seul site : rétro, duels et classement",
+      "goal": "Regrouper la rétro 2026 (racing-club/2026/) et la page des duels et du classement (racing-club-podcast/) en un seul site à dartois.studio/racing-club/, avec un en-tête commun « Rétro · Duels · Classement », pour qu'on sache toujours où on est et qu'aucune page ne soit une impasse. Les duels ne changent pas encore (lot suivant, L-racing-club-duels-simples). Le lot se clôt quand le site regroupé est en ligne et que les anciennes adresses mènent au bon onglet.",
+      "order": 6,
+      "status": "Mergé — à déployer",
+      "difficulty": "Difficile",
+      "branch": "lot/racing-club-site-unique",
+      "pr": 6,
+      "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/6",
+      "prState": "open",
+      "decisions": [
+        {
+          "date": "2026-12-13",
+          "txt": "Constats du cadrage (DS-016) : la page des duels a son propre en-tête (« Jouer · Classement · Racing Awards ») sans lien vers la rétro, c'est une impasse ; la frise de la rétro ne couvre que les 12 mois sur 17 écrans (l'ouverture et les écrans de fin, dont Merci, n'ont pas d'onglet, remarque de Guillaume) ; trois votes se ressemblent (cœurs, duels, Racing Awards) ; la rétro est un événement de fin d'année, les duels vivent toute l'année."
+        },
+        {
+          "date": "2026-12-13",
+          "txt": "Principes acceptés par Guillaume (« faire ça de manière pro, que ce soit fluide ») : un seul en-tête partout (logo, Rétro · Duels · Classement, S'abonner) ; on sait toujours où on est (onglet actif marqué, frise sur l'écran en cours) ; chaque écran a son lien, partageable, et le bouton retour du navigateur marche ; jamais d'impasse ; changer d'onglet ne fait pas clignoter la page ; le téléphone d'abord (les visiteurs viennent de X et d'Instagram)."
+        },
+        {
+          "date": "2026-12-13",
+          "txt": "Adresse, tranché par Guillaume : dartois.studio/racing-club/ (déjà imprimée sur les images partagées) devient le site. racing-club-podcast/ et racing-club/2026/ renvoient au bon onglet, en gardant #classement et le paramètre ?api= des essais locaux, pour que les liens déjà partagés marchent toujours."
+        },
+        {
+          "date": "2026-12-13",
+          "txt": "Écran d'arrivée, tranché par Guillaume : la rétro tant que dure le vote et quelques semaines après la révélation, puis les duels. La bascule se fait par un bouton du back-office, comme la révélation. Pas de page d'accueil intermédiaire (un clic de plus)."
+        },
+        {
+          "date": "2026-12-13",
+          "txt": "Frise de la rétro, tranché par Guillaume : elle devient le sommaire complet, un onglet par écran. PC : « 2026 · Janv. … Déc. · ★ L'élue · Merci · La suite » ; téléphone : « ● J F M A M J J A S O N D ★ ✉ ▶ » (pictos à dessiner, à vérifier en 360 px de large). L'écran « classement des duels » quitte la fin de la rétro, puisqu'il a son onglet : le dernier écran mène aux duels par un bouton « Passer aux duels → »."
+        },
+        {
+          "date": "2026-12-13",
+          "txt": "Onglet Classement, tranché par Guillaume : le championnat des duels en direct. Après la révélation, l'affiche de l'année élue par les cœurs s'affiche en tête, sous un titre qui dit clairement quel vote l'a élue ; avant, elle reste secrète."
+        },
+        {
+          "date": "2026-12-13",
+          "txt": "Découpage accepté par Guillaume : deux lots. Celui-ci regroupe le site (en-tête, onglets, frise complète, redirections, bascule du back-office) ; les duels simplifiés suivent dans L-racing-club-duels-simples (DS-017). Le choix technique (une page ou plusieurs sous un même en-tête) reste à Claude, tant que les principes ci-dessus tiennent."
+        },
+        {
+          "date": "2026-12-13",
+          "txt": "Choix technique de Claude, montré dans la maquette maquettes/racing-club/site-unique/ : une seule page à racing-club/, les trois onglets sont des calques de la même page (changer d'onglet ne recharge rien). Chaque écran a son adresse (#2026, #janvier… #decembre, #elue, #merci, #la-suite, #duels, #classement, #awards) ; un clic ajoute une étape à l'historique du navigateur, glisser d'un écran à l'autre ne fait que mettre l'adresse à jour. L'adresse nue ouvre l'écran d'arrivée réglé au back-office."
+        },
+        {
+          "date": "2026-12-13",
+          "txt": "En-tête sur PC, tranché par Guillaume sur la maquette : variante B, logo, frise, Rétro · Duels · Classement et S'abonner sur une seule ligne. Mesuré : elle tient dès 1280 px de large ; en dessous (1024 px), la frise repasse sous le menu, sans libellé coupé. Sur téléphone, la frise est toujours sous le menu ; en 360 px, l'en-tête tient sur une ligne grâce à des marges réduites."
+        },
+        {
+          "date": "2026-12-13",
+          "txt": "Maquette validée par Guillaume (« on regroupe ») : les pictos de la frise sur téléphone (● ★ ✉ ▶) et, avant la révélation, un « ? » avec « Mettre mes cœurs → » en tête de l'onglet Classement."
+        },
+        {
+          "date": "2026-12-13",
+          "txt": "Réalisation (choix de Claude) : la rétro devient racing-club/index.html ; la page des duels y vit dans une racine fantôme (<template shadowrootmode>), pour que ses styles et ses identifiants ne se mêlent pas à ceux de la rétro, et le script de la rétro la pilote par RC_DUELS (onglet montré, affiche élue). racing-club-podcast/ et racing-club/2026/ deviennent des renvois (#jouer et l'adresse nue → #duels, #classement, #awards ; la rétro → #2026), ?api= gardé. L'écran d'arrivée est le réglage site_arrivee de la table reglages (pas de migration), dit par GET /api/retro et basculé au back-office (POST /api/site/arrivee, onglet Rétro 2026)."
+        }
+      ],
+      "reprise": {
+        "date": "2026-12-13",
+        "arret": "PR #6 ouverte, dernier commit de clôture (DS-016 à Fait, lot à Mergé — à déployer). Programme des votes et back-office mis en ligne le 13/12/2026 (npx wrangler deploy, puis -c wrangler.admin.toml) : /api/retro en ligne répond arrivee « retro ». Le bloc d'arrivée du back-office n'est pas vérifié derrière la connexion (mot de passe de Guillaume).",
+        "reste": "1. Guillaume : dans le back-office en ligne, onglet Rétro 2026, voir le bloc « Le site s'ouvre sur la rétro » (sans cliquer), puis intégrer la PR #6. 2. Vérifier dartois.studio/racing-club en ligne (onglets, renvois de racing-club-podcast/ et racing-club/2026/, téléphone et PC), puis Guillaume marque le lot Déployé. 3. Lot suivant : L-racing-club-duels-simples (DS-017)."
       }
+    },
+    {
+      "id": "L-racing-club-duels-simples",
+      "name": "Racing Club — duels simplifiés",
+      "goal": "Raccourcir le parcours des duels sur le site regroupé : une partie de 10 duels, le pseudo demandé à la fin, les Racing Awards en bonus facultatif. Commence après L-racing-club-site-unique. Le lot se clôt quand les duels simplifiés sont en ligne.",
+      "order": 7,
+      "status": "Planifié",
+      "difficulty": "Moyen",
+      "decisions": [
+        {
+          "date": "2026-12-13",
+          "txt": "Recommandations acceptées par Guillaume au cadrage de DS-016 : une partie de 10 duels au lieu de la moitié des émissions (« Arrêter là » reste) ; le pseudo demandé à la fin pour signer, pas au premier clic, où l'on perd le plus de monde (changement du programme des votes) ; les Racing Awards (podium et prix) restent, en bonus facultatif après le bilan, car c'est la seule image à partager depuis les duels."
+        }
+      ]
     }
   ],
   "defaults": {

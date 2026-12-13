@@ -14,7 +14,7 @@
 // Les règles de points sont celles de la maquette : victoire 3, nul 1, exploit +1.
 
 import { servirImage } from './images.js';
-import { AFFICHES, estRevelee, lireRevelation, recompterAffiche } from './retro.js';
+import { AFFICHES, arrivee, estRevelee, lireArrivee, lireRevelation, recompterAffiche } from './retro.js';
 import { dernieresVideos } from './youtube.js';
 
 const NOUVELLE_MIN = 12;       // sous ce nombre de matchs, une miniature n'a pas encore de vrai rang
@@ -150,7 +150,7 @@ async function duel(req, env) {
   return { ok: true, exploit: !!exploit };
 }
 
-// Rang de chaque miniature (DS-008), même règle que la page (racing-club-podcast/index.html, devant et
+// Rang de chaque miniature (DS-008), même règle que la page (racing-club/index.html depuis DS-016, devant et
 // rankMap) : celles qui ont joué d'abord, puis les points, le % de victoires, le moins de matchs joués.
 // À égalité parfaite, même rang : un rang = 1 + le nombre de miniatures devant. Le numéro d'épisode ne
 // départage plus : deux miniatures à égalité ne sont jamais à 5 places l'une de l'autre, donc pas d'exploit.
@@ -219,11 +219,14 @@ async function prix(req, env) {
 
 /* ---------- La rétro 2026 (DS-015) ---------- */
 
-// Pendant le vote, rien que l'état : les totaux restent cachés jusqu'à la révélation.
+// Pendant le vote, rien que l'état : les totaux restent cachés jusqu'à la révélation. Et l'écran d'arrivée du site
+// (DS-016), que la page lit avant de s'afficher.
 async function retro(env) {
-  if (!estRevelee(await lireRevelation(env.DB).first())) return { revelation: false };
+  const [reg, arr] = await env.DB.batch([lireRevelation(env.DB), lireArrivee(env.DB)]);
+  const site = arrivee(arr.results[0]);
+  if (!estRevelee(reg.results[0])) return { revelation: false, arrivee: site };
   const { results } = await env.DB.prepare('SELECT affiche, n FROM retro_totaux WHERE n > 0').all();
-  return { revelation: true, coeurs: Object.fromEntries(results.map(r => [r.affiche, r.n])) };
+  return { revelation: true, arrivee: site, coeurs: Object.fromEntries(results.map(r => [r.affiche, r.n])) };
 }
 
 // Pose (coeur: true) ou retire (coeur: false) un cœur. La demande dit l'état voulu, pas un basculement :

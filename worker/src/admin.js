@@ -18,6 +18,8 @@
 // DS-015 : la rétro 2026 (dartois.studio/racing-club/2026/, src/retro.js).
 //   GET  /api/retro                l'état du vote et les cœurs de chaque affiche, même avant la révélation
 //   POST /api/retro/revelation     { revelation: true | false } — révèle le résultat (vote clos) ou revient au vote
+// DS-016 : le site regroupé dartois.studio/racing-club/.
+//   POST /api/site/arrivee         { arrivee: 'retro' | 'duels' } — l'onglet qu'ouvre l'adresse nue du site
 //   GET  /api/youtube              les dernières vidéos de la chaîne, sans les Shorts (src/youtube.js), pour relier
 //                                  une miniature à son épisode sans recopier le lien
 //
@@ -29,7 +31,7 @@
 
 import PAGE from './admin.html';
 import { recalculer } from './compteurs.js';
-import { AFFICHES, estRevelee, lireRevelation, nomAffiche, recalculerRetro } from './retro.js';
+import { AFFICHES, ARRIVEES, arrivee, estRevelee, lireArrivee, lireRevelation, nomAffiche, recalculerRetro } from './retro.js';
 import { servirImage } from './images.js';
 import { dernieresVideos } from './youtube.js';
 import {
@@ -72,6 +74,7 @@ export default {
       if (url.pathname === '/api/miniature/image' && req.method === 'POST') return json(await remplacerImage(env, await lireFormulaire(req)));
       if (url.pathname === '/api/retro' && req.method === 'GET') return json(await retro(env));
       if (url.pathname === '/api/retro/revelation' && req.method === 'POST') return json(await reveler(env, await lireCorps(req)));
+      if (url.pathname === '/api/site/arrivee' && req.method === 'POST') return json(await choisirArrivee(env, await lireCorps(req)));
       if (url.pathname === '/api/youtube' && req.method === 'GET') {
         const videos = await dernieresVideos();
         if (!videos) throw new Refus(502, 'YouTube ne répond pas : coller le lien à la main');
@@ -168,15 +171,24 @@ async function supprimer(env, b) {
 
 // Toutes les affiches, même sans cœur, la plus aimée d'abord ; à égalité, l'ordre de la saison.
 async function retro(env) {
-  const [reg, totaux, resume] = await env.DB.batch([
+  const [reg, totaux, resume, arr] = await env.DB.batch([
     lireRevelation(env.DB),
     env.DB.prepare('SELECT affiche, n FROM retro_totaux'),
     env.DB.prepare('SELECT COUNT(*) AS coeurs, COUNT(DISTINCT votant) AS votants FROM retro_coeurs'),
+    lireArrivee(env.DB),
   ]);
   const n = Object.fromEntries(totaux.results.map(r => [r.affiche, r.n]));
   const affiches = AFFICHES.map((id, ordre) => ({ id, nom: nomAffiche(id), n: n[id] || 0, ordre }))
     .sort((a, b) => b.n - a.n || a.ordre - b.ordre).map(({ ordre, ...a }) => a);
-  return { revelation: estRevelee(reg.results[0]), ...resume.results[0], affiches };
+  return { revelation: estRevelee(reg.results[0]), arrivee: arrivee(arr.results[0]), ...resume.results[0], affiches };
+}
+
+// L'écran d'arrivée du site (DS-016) : la rétro ou les duels.
+async function choisirArrivee(env, b) {
+  if (!ARRIVEES.includes(b.arrivee)) throw new Refus(400, 'arrivee : retro ou duels');
+  await env.DB.prepare(`INSERT INTO reglages (cle, valeur) VALUES ('site_arrivee', ?)
+                        ON CONFLICT(cle) DO UPDATE SET valeur = excluded.valeur`).bind(b.arrivee).run();
+  return { ok: true, arrivee: b.arrivee };
 }
 
 async function reveler(env, b) {
