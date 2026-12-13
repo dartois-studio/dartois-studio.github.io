@@ -493,12 +493,16 @@
         {
           "date": "2026-12-13",
           "txt": "DS-015, tranché par Guillaume : l'affiche de la J5 (RB Leipzig vs RC Lens, 25/11) est fournie et entre dans la rétro, qui compte 48 affiches. Les vues ne s'affichent plus par affiche ni par mois : seul le total cumulé de l'année reste, sur l'écran Merci. Le mot des animateurs est un brouillon de Claude, à relire et signer par eux. Le concours n'était qu'une idée, pas encore discutée par l'équipe : l'écran « À gagner » est retiré de la maquette (« Partager la rétro » passe sur l'écran La saison continue) ; il reviendra seulement si l'équipe le décide."
+        },
+        {
+          "date": "2026-12-13",
+          "txt": "DS-015, retours de Guillaume : « glisse vers le haut, c'est pas logique » — l'indication de chaque mois dit où sont les affiches (« ↓ N autres affiches en dessous »), jamais un geste. Et « 41 épisodes, 48 affiches, ça n'a pas de sens » : on compte les émissions, un seul chiffre, plus de compte d'affiches ; le tuto du Racing Quiz sort de la rétro (juillet devient un mois vide)."
         }
       ],
       "reprise": {
         "date": "2026-12-13",
-        "arret": "DS-015 : maquette retro-2026/index.html validée par Guillaume (défilé vertical par mois, vote par cœurs Vote/Résultat, sans date limite). 47 affiches avec liens YouTube vérifiés sur la chaîne le 13/12 (41 épisodes, LDC J1-J4 et J6, Racing Quiz) ; WebP dans miniatures/. Artifact « Le Racing Club · 2026 en affiches » republié. Commits 567ad83 et fcb0565, rien d'envoyé.",
-        "reste": "1. Intégrer l'affiche LDC J5 (RB Leipzig, 25/11, vidéo y7e1cMM5Tso, 1 728 vues au 13/12), fournie dans miniatures-png/ (Youtube_Thumbnail_UCL_journée5.png et 720x720) : WebP qualité 80 par sharp de worker/node_modules, ligne ldc5 dans le tableau X de retro-2026/index.html, republier img/ldc5.webp et index.html dans l'artifact, ranger. 2. Clore DS-015 (Claude Code, Opus 5.5, Moyen). 3. Recueillir auprès de Guillaume : mot des animateurs, vidéo et date du concours, montrer ou non les vues par affiche. 4. Ensuite seulement la vraie page."
+        "arret": "DS-015, maquette retro-2026/index.html et artifact « Le Racing Club · 2026 en affiches » à jour : affiche LDC J5 (RB Leipzig) ajoutée ; vues retirées sauf le total de l'écran Merci ; brouillon du mot des animateurs ; écran « À gagner » retiré ; indication « ↓ N autres affiches en dessous ». Commits a5ec135, 451756a, 9756cc2, rien d'envoyé.",
+        "reste": "1. Compter les émissions : retirer quiz du tableau X (juillet vide), ouverture « 47 émissions » (41 épisodes + 6 LDC, compte à confirmer d'un mot par Guillaume), écran Merci à deux chiffres (émissions, vues), tête de mois « N émissions » ; vérifier, republier index.html dans l'artifact, ranger. 2. Recueillir la relecture du mot par les animateurs. 3. Clore DS-015 (Claude Code, Opus 5.5, Moyen). 4. Ensuite la vraie page."
       }
     }
   ],
