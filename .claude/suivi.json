@@ -525,6 +525,10 @@
         {
           "date": "2026-12-13",
           "txt": "DS-015, « aérer les mois » : Guillaume choisit la variante A. Elle est reportée dans la vraie page racing-club/2026/index.html (légende dégagée, cœur en rond, plus d'air entre rangs et colonnes, affiche en grand au clic avec croix au-dessus et chevrons ‹ ›, pointeur maison) ; le téléphone ne change pas. La maquette aerer.html ne garde que B et C, posées désormais sur A, comme trace."
+        },
+        {
+          "date": "2026-12-13",
+          "txt": "DS-015 : vraie page avec la variante A validée par Guillaume (« oui ! »). À sa demande, maquette maquettes/racing-club/retro-2026/coeurs.html, à trancher : un bouton plein écran sur PC (rond ⛶ dans l'en-tête, invitation « Plein écran F » sur l'ouverture, touche F), commun à trois idées pour montrer qu'on peut donner des cœurs — A « le cœur qui bat » (les ♡ du mois battent en vague, bulle), B « la démo » (pointeur fantôme qui double-clique la première affiche, pour de faux), C « le compteur » (« ♥ N tes cœurs » en bas, chaque cœur s'y envole)."
         }
       ],
       "reprise": {

@@ -1,6 +1,6 @@
 # L-racing-club-retro-2026 · Racing Club Podcast — rétrospective 2026 en affiches
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 13/12/2026 21:09. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 13/12/2026 21:20. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
 _En cours · Moyen · branche `lot/racing-club-retro-2026` · 1 ticket(s) ouvert(s) · 0 % fait (0/2 points)_
 
@@ -26,7 +26,7 @@ Page one shot de fin d'année : la première saison du podcast (janvier à déce
   Modèle recommandé : Opus 5.5 (conception à trancher).
 
 
-## Décisions (14)
+## Décisions (15)
 
 - 📌 2026-12-13 — Objectifs fixés par Guillaume : pour le podcast, faire regarder les dernières émissions et s'abonner à la chaîne YouTube, puis suivre X (@racingclub_pod) et Instagram (@leracingclubpodcast) ; pour Dartois Studio, mettre en avant les plus belles affiches ; le cadeau n'est qu'une carotte. Le taux de clic n'intéresse pas le public : il ne figure pas sur la page.
 - 📌 2026-12-13 — Concept validé : rétrospective one shot de l'année, et non refonte de l'après-vote. Parcours en écrans successifs (ouverture, 12 mois, révélation de l'affiche n° 1 élue par le public, merci, la saison continue, à gagner), un seul geste, glisser. Les « vidéos à regarder » sont les deux dernières vidéos longues de la chaîne (flux RSS YouTube, Shorts écartés), pas les miniatures du jeu. Pas de quiz : Guillaume n'en veut pas.
@@ -42,3 +42,4 @@ Page one shot de fin d'année : la première saison du podcast (janvier à déce
 - 📌 2026-12-13 — DS-015, maquette « aérer les mois » (variante A) : l'affiche en grand au clic validée par Guillaume (« super, ça me va »). Sur PC, un clic ouvre l'affiche en grand (titre, match, cœur, « Voir l'émission », ‹ › et flèches du clavier pour passer aux autres dans l'ordre de l'année) ; le double-clic reste le cœur, sans ouvrir. Pointeur maison : rond jaune à deux flèches qui s'écartent, repris dans l'étiquette du survol.
 - 📌 2026-12-13 — DS-015, maquette « aérer les mois » (variante A), vue en grand retouchée et validée par Guillaume (« ça me va ») : la croix sort de l'affiche, au-dessus à droite, dans une bande réservée en haut de la fenêtre (dans l'écran même en 1024 × 700) ; les chevrons ‹ › sont dessinés en SVG, centrés dans leur rond blanc et sur le milieu de l'affiche (commit 7aa49da).
 - 📌 2026-12-13 — DS-015, « aérer les mois » : Guillaume choisit la variante A. Elle est reportée dans la vraie page racing-club/2026/index.html (légende dégagée, cœur en rond, plus d'air entre rangs et colonnes, affiche en grand au clic avec croix au-dessus et chevrons ‹ ›, pointeur maison) ; le téléphone ne change pas. La maquette aerer.html ne garde que B et C, posées désormais sur A, comme trace.
+- 📌 2026-12-13 — DS-015 : vraie page avec la variante A validée par Guillaume (« oui ! »). À sa demande, maquette maquettes/racing-club/retro-2026/coeurs.html, à trancher : un bouton plein écran sur PC (rond ⛶ dans l'en-tête, invitation « Plein écran F » sur l'ouverture, touche F), commun à trois idées pour montrer qu'on peut donner des cœurs — A « le cœur qui bat » (les ♡ du mois battent en vague, bulle), B « la démo » (pointeur fantôme qui double-clique la première affiche, pour de faux), C « le compteur » (« ♥ N tes cœurs » en bas, chaque cœur s'y envole).

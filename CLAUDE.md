@@ -22,6 +22,9 @@
   du navigateur intégré de Claude : là, les boutons sont cachés. Tester la logique avec un faux fichier
   (objet à `queryPermission`, `requestPermission`, `createWritable`), puis faire essayer Guillaume dans
   Chrome ou Edge.
+- Le plein écran (`requestFullscreen`, maquette `retro-2026/coeurs.html`) ne s'obtient pas dans le navigateur
+  intégré de Claude : la demande part et reste en attente, sans erreur (relevé le 13/12/2026). Vérifier que le clic
+  la déclenche, puis faire essayer Guillaume dans Chrome ou Edge.
 
 ## Essayer `racing-club-podcast/` sans écrire de vote en ligne
 

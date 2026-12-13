@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 13/12/2026 21:09:04 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 13/12/2026 21:20:03 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -104,6 +104,7 @@ Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé 
 > 📌 2026-12-13 — DS-015, maquette « aérer les mois » (variante A) : l'affiche en grand au clic validée par Guillaume (« super, ça me va »). Sur PC, un clic ouvre l'affiche en grand (titre, match, cœur, « Voir l'émission », ‹ › et flèches du clavier pour passer aux autres dans l'ordre de l'année) ; le double-clic reste le cœur, sans ouvrir. Pointeur maison : rond jaune à deux flèches qui s'écartent, repris dans l'étiquette du survol.
 > 📌 2026-12-13 — DS-015, maquette « aérer les mois » (variante A), vue en grand retouchée et validée par Guillaume (« ça me va ») : la croix sort de l'affiche, au-dessus à droite, dans une bande réservée en haut de la fenêtre (dans l'écran même en 1024 × 700) ; les chevrons ‹ › sont dessinés en SVG, centrés dans leur rond blanc et sur le milieu de l'affiche (commit 7aa49da).
 > 📌 2026-12-13 — DS-015, « aérer les mois » : Guillaume choisit la variante A. Elle est reportée dans la vraie page racing-club/2026/index.html (légende dégagée, cœur en rond, plus d'air entre rangs et colonnes, affiche en grand au clic avec croix au-dessus et chevrons ‹ ›, pointeur maison) ; le téléphone ne change pas. La maquette aerer.html ne garde que B et C, posées désormais sur A, comme trace.
+> 📌 2026-12-13 — DS-015 : vraie page avec la variante A validée par Guillaume (« oui ! »). À sa demande, maquette maquettes/racing-club/retro-2026/coeurs.html, à trancher : un bouton plein écran sur PC (rond ⛶ dans l'en-tête, invitation « Plein écran F » sur l'ouverture, touche F), commun à trois idées pour montrer qu'on peut donner des cœurs — A « le cœur qui bat » (les ♡ du mois battent en vague, bulle), B « la démo » (pointeur fantôme qui double-clique la première affiche, pour de faux), C « le compteur » (« ♥ N tes cœurs » en bas, chaque cœur s'y envole).
 - DS-015 · P2 · **En cours** · _Feature_ — Rétrospective 2026 : affiches en grand par mois et vote des coups de cœur
 
 ## Détail par statut
