@@ -690,6 +690,10 @@
         },
         {
           "date": "2026-12-14",
+          "txt": "TRANCHÉ par Guillaume sur les points « À TRANCHER » ci-dessus — (2) le classement des duels A-contre-B en direct est SUPPRIMÉ ; (3) une seule liste, les 47 affiches de la rétro (41 épisodes + 6 débriefs Ligue des champions), les anciens votes restent en base sans être affichés ; (6) anti-triche MODESTE + CLÔTURE : on garde l'existant (votant anonyme, blocage et suppression par le back-office) et, une fois la révélation déclenchée, plus aucun ♥, duel ni podium n'est accepté ; (1) prix du tirage et date de révélation PAS ENCORE DÉCIDÉS : ils ne bloquent pas la construction (le ticket est un simple code, la révélation reste le bouton du back-office), mais doivent être connus avant la mise en ligne ; (4) un seul votant pour les ♥ et le tournoi et (7) l'onglet « Mon tournoi » : défauts retenus, non contestés. (5) la formule du classement (3-2-1 + ♥ proposée) est EN PAUSE : Guillaume veut d'abord explorer une autre idée de vote ; ne pas construire le calcul du classement avant d'avoir comparé les deux maquettes."
+        },
+        {
+          "date": "2026-12-14",
           "txt": "À reprendre de l'audit technique, indépendamment de la direction : adresse mal formée (#%E0%A4%A) qui laisse la page noire (decodeURIComponent sans try/catch) ; duels et classement chargés dès l'arrivée sur la rétro (36 images, /api/etat appelé deux fois) ; zones tactiles du menu et de la frise sous 44 px ; titre de page identique à tous les onglets ; « Chargement du championnat… » sans délai maximum ; lien et vignette de /api/videos injectés sans contrôle (https, échappement) ; code dupliqué entre la rétro et la racine fantôme des duels."
         }
       ],
