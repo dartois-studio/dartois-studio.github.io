@@ -529,6 +529,10 @@
         {
           "date": "2026-12-13",
           "txt": "DS-015 : vraie page avec la variante A validée par Guillaume (« oui ! »). À sa demande, maquette maquettes/racing-club/retro-2026/coeurs.html, à trancher : un bouton plein écran sur PC (rond ⛶ dans l'en-tête, invitation « Plein écran F » sur l'ouverture, touche F), commun à trois idées pour montrer qu'on peut donner des cœurs — A « le cœur qui bat » (les ♡ du mois battent en vague, bulle), B « la démo » (pointeur fantôme qui double-clique la première affiche, pour de faux), C « le compteur » (« ♥ N tes cœurs » en bas, chaque cœur s'y envole)."
+        },
+        {
+          "date": "2026-12-13",
+          "txt": "DS-015 : Guillaume retient la variante D de coeurs.html (« D, je valide ») — les ♡ de chaque mois battent en vague, sans bulle, et le compteur « ♥ N tes cœurs » en bas, ouvert un moment au premier mois, où chaque cœur donné s'envole. Sur sa remarque (« il faut rappeler au début aussi pourquoi on met des cœurs »), l'ouverture dit pendant le vote, sous « À toi de voter. » : « Tes ♥ élisent l'affiche de l'année et le coup de cœur de chaque mois. » (téléphone et PC). Reportés dans la vraie page racing-club/2026/index.html avec le plein écran : battement et ouverture du compteur épargnés à qui arrive avec des cœurs, arrêtés au premier cœur donné, absents en mode résultat ; animation et plein écran sur PC seulement, le téléphone ne gagne que la phrase. coeurs.html reste comme trace."
         }
       ],
       "reprise": {

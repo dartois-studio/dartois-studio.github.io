@@ -9,7 +9,9 @@
      maquette) ». Comme aerer.html, cette maquette charge la vraie page (racing-club/2026/index.html) et lui ajoute le
      style et le script d'une variante : rien n'est changé dans la vraie page tant qu'une variante n'est pas choisie.
      Le plein écran est le même dans toutes les variantes. À ouvrir sur PC (écran d'au moins 1024 px, souris), servie
-     par le serveur d'essai : http://localhost:8080/maquettes/racing-club/retro-2026/coeurs.html -->
+     par le serveur d'essai : http://localhost:8080/maquettes/racing-club/retro-2026/coeurs.html
+     Le 13/12/2026, Guillaume retient D ; elle est reportée dans la vraie page avec le plein écran et la ligne « Tes ♥
+     élisent… ». La maquette reste comme trace : chaque variante retire le D de la vraie page avant d'ajouter le sien. -->
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}
@@ -35,52 +37,10 @@ iframe{flex:1;width:100%;border:0;display:block}
 </div>
 <iframe id="vue" title="La rétro 2026 avec la variante choisie" allow="fullscreen"></iframe>
 <script>
-// ----- Commun à toutes les variantes : proposer le plein écran (PC) -----
-// Un rond ⛶ dans l'en-tête, à côté de « S'abonner », et une invitation sur l'écran d'ouverture, au bout de la phrase
-// « Fais défiler ». La touche F fait pareil ; Échap (le navigateur) en sort. La page se remet en place toute seule :
-// plus haute, les affiches grandissent. Caché là où le navigateur ne sait pas le faire (iPhone).
-const PLEIN_CSS = `.pe,.pe2{display:none}
-  .pc .pe{display:grid;place-items:center;order:3;flex:none;width:40px;height:40px;padding:0;border-radius:50%;border:2px solid var(--gold);background:none;color:var(--gold);cursor:pointer;transition:background .2s,color .2s,transform .2s}
-  .pc .pe:hover{background:var(--gold);color:#111;transform:scale(1.06)}
-  .pc .sub{order:4}
-  .pe svg,.pe2 svg{width:20px;height:20px;flex:none}
-  .pc .pe2{display:inline-flex;align-items:center;gap:9px;margin-left:18px;font:800 15px "Plus Jakarta Sans";color:var(--cream);background:#ffffff14;border:2px solid #ffffff30;border-radius:999px;padding:8px 14px 8px 11px;cursor:pointer;transition:border-color .2s,background .2s}
-  .pc .pe2:hover{border-color:var(--gold);background:#F6D40C22}
-  .pe2 kbd{font:800 11px "Plus Jakarta Sans";border:1.5px solid currentColor;border-radius:5px;padding:1px 6px;opacity:.65}
-  .plein .pe2{display:none}
-  @media(max-width:1279px){.pc header{gap:14px}.pc .frise{gap:2px}}`;
-function plein(){
-  if (!document.fullscreenEnabled) return;
-  const icone = dedans => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${dedans ? 'M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5' : 'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5'}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-  const basculer = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});
-  const b = document.createElement('button'); b.className = 'pe';
-  document.querySelector('.sub').before(b);
-  const maj = () => { const p = !!document.fullscreenElement; document.body.classList.toggle('plein', p);
-    b.innerHTML = icone(p); b.title = p ? 'Quitter le plein écran (F ou Échap)' : 'Plein écran (F)'; b.setAttribute('aria-label', b.title); };
-  maj(); b.addEventListener('click', basculer); document.addEventListener('fullscreenchange', maj);
-  // l'invitation de l'ouverture : remise à chaque affichage (la page refait ses écrans en changeant de taille)
-  const inviter = () => { const h = deck.querySelector('[data-k=o] .hint'); if (!h || h.querySelector('.pe2')) return;
-    const i = document.createElement('button'); i.className = 'pe2'; i.innerHTML = icone(false) + 'Plein écran <kbd>F</kbd>';
-    i.addEventListener('click', basculer); h.append(i); };
-  new MutationObserver(inviter).observe(deck, { childList: true }); inviter();
-  addEventListener('keydown', e => { if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey && !e.altKey && PC && !$('#dlg').open) basculer(); });
-}
-
-// ----- Commun à toutes les variantes : dire dès l'ouverture à quoi servent les cœurs -----
-// Remarque de Guillaume du 13/12/2026 : « il faut rappeler au début aussi pourquoi on met des cœurs (pour élire les
-// meilleures affiches) ». L'ouverture disait quoi faire (« mets ♥ à tes affiches préférées »), pas pourquoi. Une
-// ligne sous « À toi de voter. », pendant le vote seulement ; en mode résultat, la révélation dit déjà qui a gagné.
-const POURQUOI_CSS = `.pq{max-width:34ch;margin-top:16px;font:600 17px/1.4 "Plus Jakarta Sans";color:var(--cream);opacity:0;animation:up .6s .55s forwards}
-  .pq b{color:var(--gold);font-weight:800}
-  .pc .pq{max-width:none;font-size:min(2.6vh,21px);margin-top:16px}
-  @media(prefers-reduced-motion:reduce){.pq{opacity:1!important}}`;
-function pourquoi(){
-  const dire = () => { if (MODE !== 'v') return; const o = deck.querySelector('[data-k=o] .o2'); if (!o || o.nextElementSibling?.classList.contains('pq')) return;
-    const p = document.createElement('p'); p.className = 'pq';
-    p.innerHTML = 'Tes ♥ élisent <b>l\'affiche de l\'année</b> et le coup de cœur de chaque mois.';
-    o.after(p); };
-  new MutationObserver(dire).observe(deck, { childList: true }); dire();
-}
+// ----- Le plein écran et la ligne « Tes ♥ élisent… », communs à toutes les variantes, sont dans la vraie page
+// depuis le 13/12/2026, avec la variante D choisie par Guillaume. Pour comparer, chaque variante retire d'abord le D
+// de la vraie page (ses deux fonctions vidées, son compteur ôté), puis ajoute le sien.
+const SANS_D = 'annoncer = () => {}; compteur = () => {}; cpt.remove();';
 
 // ----- Outils des animations (copiés dans chaque variante, qui doit se suffire) -----
 // quandMois(f) : appelle f(section, rang) la première fois qu'un mois avec des affiches devient le mois courant
@@ -122,7 +82,7 @@ const CPT_CSS = `.cpt{position:fixed;z-index:9;left:50%;bottom:22px;translate:-5
   .res .cpt{display:none}`;
 
 const V = {
-  sans: { nom: 'Sans animation', dit: '<b>La page d\'aujourd\'hui, avec le plein écran</b> : un rond ⛶ dans l\'en-tête, et « Plein écran F » au bout de la phrase « Fais défiler ». Et, sous « À toi de voter. », une ligne qui dit à quoi servent les cœurs : « Tes ♥ élisent l\'affiche de l\'année et le coup de cœur de chaque mois. » Les deux sont communs aux quatre idées.' },
+  sans: { nom: 'Sans animation', dit: '<b>La vraie page sans animation des cœurs</b>. Elle a désormais le plein écran (rond ⛶ dans l\'en-tête, « Plein écran F » au bout de « Fais défiler ») et, sous « À toi de voter. », la ligne « Tes ♥ élisent l\'affiche de l\'année et le coup de cœur de chaque mois. » D, retenue le 13/12, y est reportée : cette maquette reste comme trace.' },
 
   A: { nom: 'A · Le cœur qui bat',
     dit: '<b>À l\'arrivée sur chaque mois</b>, ses ♡ battent l\'un après l\'autre, comme une vague, et une bulle dit « Un ♥ pour tes préférées ». Ça se répète à chaque nouveau mois, et s\'arrête dès le premier cœur donné.',
@@ -203,7 +163,7 @@ const V = {
 
   // Demande de Guillaume du 13/12/2026 (point d'arrêt) : A sans la bulle, plus le compteur de C en bas. Le compteur
   // dit comment faire (il s'ouvre un moment au premier mois), les ♡ qui battent montrent où cliquer.
-  D: { nom: 'D · Cœur qui bat + compteur',
+  D: { nom: 'D · Cœur qui bat + compteur (retenue)',
     dit: '<b>A sans la bulle, avec le compteur de C.</b> À l\'arrivée sur chaque mois, ses ♡ battent en vague ; en bas, « ♥ 0 tes cœurs » s\'ouvre un moment au premier mois pour dire comment faire. Chaque cœur donné s\'envole jusqu\'au compteur, et les ♡ cessent de battre.',
     css: `${BAT_CSS}\n${CPT_CSS}`,
     js: function(){
@@ -247,10 +207,10 @@ async function montrer(k){
   let h = html;
   // Le code de la page vit dans un bloc { … } : le script de la maquette y entre, juste avant l'accolade qui le
   // ferme, pour voir ses outils (deck, mine, montrer, MODE…).
-  const js = `(${plein})();\n(${pourquoi})();\n` +(V[k].js ? `(${String(V[k].js).replace('/*OUTILS*/', OUTILS)})();\n` : '');
+  const js = SANS_D + '\n' + (V[k].js ? `(${String(V[k].js).replace('/*OUTILS*/', OUTILS)})();\n` : '');
   const fin = h.lastIndexOf('<\/script>'), acc = h.lastIndexOf('}', fin); h = h.slice(0, acc) + js + h.slice(acc);
   h = h.replace('<head>', `<head><base href="${new URL('../../../racing-club/2026/', location.href).href}">`)
-    .replace('</head>', `<style>${PLEIN_CSS}\n${POURQUOI_CSS}\n${V[k].css || ''}</style></head>`);
+    .replace('</head>', `<style>${V[k].css || ''}</style></head>`);
   if (LOCAL) h = h.replace("'https://racing-club-votes.plaisantguillaume.workers.dev'", "'http://127.0.0.1:8787'");
   document.getElementById('vue').srcdoc = h;
   document.getElementById('dit').innerHTML = V[k].dit;
