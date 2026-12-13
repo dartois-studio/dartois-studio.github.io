@@ -42,6 +42,10 @@
   `cli.js dev`) et l'enfant `workerd.exe` gardent le port (8787, 8788). Relevé le 12/12/2026 : arrêter
   le `node.exe` parent par son numéro, puis vérifier le port, avant de relancer ou d'appliquer une
   migration locale.
+- La rétro 2026 (`racing-club/2026/`, DS-015) parle au même programme : même essai, adresse
+  `http://localhost:8080/racing-club/2026/?api=http://127.0.0.1:8787`. Ses cœurs se lisent et se révèlent dans
+  le back-office local, onglet « Rétro 2026 ». Vérification : `npm run retro:essai`. Ce navigateur garde ses cœurs
+  (`racing-club-retro-coeurs`) et son votant (`racing-club-retro-votant`).
 - Lancer `npm run dev` et `npm run admin:dev` l'un **après** l'autre, jamais ensemble : la base locale
   se bloque (SQLITE_BUSY), le programme des votes s'arrête et le back-office se fige (relevé le 12/12/2026).
 
