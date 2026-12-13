@@ -1,13 +1,13 @@
 # dartois-studio — suivi actif
 
-_Sommaire dérivé de `suivi.json` le 13/12/2026 22:33. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
+_Sommaire dérivé de `suivi.json` le 13/12/2026 22:36. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
 
 **Résumé** — 0 ouverts · 1 lots non clos · en cours : L-racing-club-retro-2026 · branche : lot/racing-club-retro-2026
 **Avancement** — 100 % (28 points faits sur 28, pondéré par la difficulté)
 
 ## Reprise
 
-- **L-racing-club-retro-2026** (2026-12-13) — Lot soldé dans la PR #5 (envoyée, pas intégrée) : DS-015 à Fait (Claude Code, Opus 5.5, Difficile), lot à Mergé — à déployer, dans le dernier […] → `.claude/lots/L-racing-club-retro-2026.md`
+- **L-racing-club-retro-2026** (2026-12-13) — Lot soldé dans la PR #5 (envoyée, pas intégrée) : DS-015 à Fait, lot à Mergé — à déployer. → `.claude/lots/L-racing-club-retro-2026.md`
 
 ## Lots non clos (1)
 

@@ -1,6 +1,6 @@
 # L-racing-club-retro-2026 · Racing Club Podcast — rétrospective 2026 en affiches
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 13/12/2026 22:33. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 13/12/2026 22:36. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
 _Mergé — à déployer · Moyen · branche `lot/racing-club-retro-2026` · PR #5 (ouverte) · 0 ticket(s) ouvert(s) · 100 % fait (3/3 points)_
 
@@ -8,8 +8,8 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Pro
 
 ## Reprise (2026-12-13)
 
-- **Arrêt** — Lot soldé dans la PR #5 (envoyée, pas intégrée) : DS-015 à Fait (Claude Code, Opus 5.5, Difficile), lot à Mergé — à déployer, dans le dernier commit de la branche lot/racing-club-retro-2026. Tests worker non relancés pour la clôture.
-- **Reste** — 1. AVANT d'intégrer la PR #5, mise en ligne du programme dans worker/ : npx wrangler d1 migrations apply racing-club-votes --remote, puis npx wrangler deploy, puis npx wrangler deploy -c wrangler.admin.toml (ordre en tête de wrangler.toml). 2. Intégrer la PR #5, vérifier dartois.studio/racing-club/2026/, passer le lot à Déployé. 3. LOT À PART, à cadrer avec Guillaume : regrouper rétro, duels et classement en un seul site (duels simplifiés).
+- **Arrêt** — Lot soldé dans la PR #5 (envoyée, pas intégrée) : DS-015 à Fait, lot à Mergé — à déployer. Programme en ligne le 13/12 : migration 0006 appliquée sur la base distante, racing-club-votes et racing-club-admin déployés ; /api/retro (revelation false), /api/videos, /api/etat et le back-office répondent 200.
+- **Reste** — 1. Intégrer la PR #5 (Guillaume), puis vérifier dartois.studio/racing-club/2026/ et passer le lot à Déployé. 2. LOT À PART, à cadrer avec Guillaume : regrouper rétro, duels et classement en un seul site (duels simplifiés).
 
 ## But
 
