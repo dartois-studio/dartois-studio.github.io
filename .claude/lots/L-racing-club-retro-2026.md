@@ -1,30 +1,27 @@
 # L-racing-club-retro-2026 · Racing Club Podcast — rétrospective 2026 en affiches
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 13/12/2026 22:25. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 13/12/2026 22:33. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
-_En cours · Moyen · branche `lot/racing-club-retro-2026` · 1 ticket(s) ouvert(s) · 0 % fait (0/2 points)_
+_Mergé — à déployer · Moyen · branche `lot/racing-club-retro-2026` · PR #5 (ouverte) · 0 ticket(s) ouvert(s) · 100 % fait (3/3 points)_
 
-Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé (PR) → Intégré (merge) → Déployé (déploiement) → Terminé
+Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → **[ Intégré (merge) ]** → Déployé (déploiement) → Terminé
 
 ## Reprise (2026-12-13)
 
-- **Arrêt** — DS-015 : écran Merci de racing-club/2026/index.html avec le mot des animateurs écrit et raccourci par Guillaume (4 paragraphes, passages en jaune gras, prénoms sous la signature) ; bandeau d'ouverture téléphone corrigé (ouvertureTel : les affiches rapetissent sous 812 px de haut, mesuré de 360 × 640 à 414 × 896). Rangés (6babf10, bdfe4b1), rien d'envoyé.
-- **Reste** — 1. Premier geste : clôture de DS-015 — codedWith/model/difficulty, ticket à Fait et lot à Mergé — à déployer dans le dernier commit, envoi (push, via gh) et PR du lot lot/racing-club-retro-2026. 2. LOT À PART, à cadrer avec Guillaume : regrouper rétro, duels et classement en un seul site (duels simplifiés).
+- **Arrêt** — Lot soldé dans la PR #5 (envoyée, pas intégrée) : DS-015 à Fait (Claude Code, Opus 5.5, Difficile), lot à Mergé — à déployer, dans le dernier commit de la branche lot/racing-club-retro-2026. Tests worker non relancés pour la clôture.
+- **Reste** — 1. AVANT d'intégrer la PR #5, mise en ligne du programme dans worker/ : npx wrangler d1 migrations apply racing-club-votes --remote, puis npx wrangler deploy, puis npx wrangler deploy -c wrangler.admin.toml (ordre en tête de wrangler.toml). 2. Intégrer la PR #5, vérifier dartois.studio/racing-club/2026/, passer le lot à Déployé. 3. LOT À PART, à cadrer avec Guillaume : regrouper rétro, duels et classement en un seul site (duels simplifiés).
 
 ## But
 
 Page one shot de fin d'année : la première saison du podcast (janvier à décembre 2026) racontée par ses affiches, à parcourir d'un seul geste (glisser), frise des mois en haut. Met en avant le choix des auditeurs pour la plus belle affiche, remercie, pousse vers les dernières émissions et l'abonnement YouTube, puis X et Instagram, et propose un cadeau à gagner en commentant une vidéo YouTube. Le lot se clôt quand la rétrospective est en ligne.
 
-## Tickets ouverts (1)
+## Tickets ouverts (0)
 
-- DS-015 · P2 · En cours · L-racing-club-retro-2026 — Rétrospective 2026 : affiches en grand par mois et vote des coups de cœur
+_Aucun._
 
-  Retours de Guillaume du 13/12/2026 sur la maquette maquettes/racing-club/retro-2026/ (artifact « Le Racing Club · 2026 en affiches ») :
-  1. Certaines affiches ne sont vues qu'en petit (l'éventail des autres affiches du mois). Piste de Guillaume : un mini carrousel vertical par mois, pour voir chaque affiche en grand.
-  2. Les coups de cœur et l'affiche n° 1 viennent aujourd'hui du championnat des duels (91 duels comptés le 13/12, trois affiches à égalité parfaite : Ép. 11, 14 et 33). Proposer comment faire voter le public avant la sortie (période de vote, date de clôture), à trancher avec Guillaume avant de coder.
-  Restent à fournir par Guillaume : le mot des animateurs, la vidéo du concours, la date du tirage, les affiches des épisodes 1 à 3, et le choix de montrer ou non les vues par affiche.
-  Modèle recommandé : Opus 5.5 (conception à trancher).
+## Livrés (1)
 
+- DS-015 · Fait — Rétrospective 2026 : affiches en grand par mois et vote des coups de cœur
 
 ## Décisions (20)
 

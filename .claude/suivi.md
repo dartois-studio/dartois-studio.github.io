@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 13/12/2026 22:25:46 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 13/12/2026 22:33:54 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -9,9 +9,9 @@ _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticke
 | Statut | P0 | P1 | P2 | P3 | Total |
 |---|---:|---:|---:|---:|---:|
 | À faire | 0 | 0 | 0 | 0 | 0 |
-| En cours | 0 | 0 | 1 | 0 | 1 |
+| En cours | 0 | 0 | 0 | 0 | 0 |
 | En PR | 0 | 0 | 0 | 0 | 0 |
-| Fait | 0 | 0 | 14 | 0 | 14 |
+| Fait | 0 | 0 | 15 | 0 | 15 |
 | Parké | 0 | 0 | 0 | 0 | 0 |
 | Abandonné | 0 | 0 | 0 | 0 | 0 |
 | **Total** | 0 | 0 | 15 | 0 | **15** |
@@ -87,9 +87,9 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Pro
 
 ### Racing Club Podcast — rétrospective 2026 en affiches — 1
 _Objectif : Page one shot de fin d'année : la première saison du podcast (janvier à décembre 2026) racontée par ses affiches, à parcourir d'un seul geste (glisser), frise des mois en haut. Met en avant le choix des auditeurs pour la plus belle affiche, remercie, pousse vers les dernières émissions et l'abonnement YouTube, puis X et Instagram, et propose un cadeau à gagner en commentant une vidéo YouTube. Le lot se clôt quand la rétrospective est en ligne._
-_statut : En cours · branche `lot/racing-club-retro-2026`_
-Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé (PR) → Intégré (merge) → Déployé (déploiement) → Terminé
-> ↩ **Reprise** 2026-12-13 — arrêt : DS-015 : écran Merci de racing-club/2026/index.html avec le mot des animateurs écrit et raccourci par Guillaume (4 paragraphes, passages en jaune gras, prénoms sous la signature) ; bandeau d'ouverture téléphone corrigé (ouvertureTel : les affiches rapetissent sous 812 px de haut, mesuré de 360 × 640 à 414 × 896). Rangés (6babf10, bdfe4b1), rien d'envoyé. · reste : 1. Premier geste : clôture de DS-015 — codedWith/model/difficulty, ticket à Fait et lot à Mergé — à déployer dans le dernier commit, envoi (push, via gh) et PR du lot lot/racing-club-retro-2026. 2. LOT À PART, à cadrer avec Guillaume : regrouper rétro, duels et classement en un seul site (duels simplifiés).
+_statut : Mergé — à déployer · PR #5 (ouverte) · branche `lot/racing-club-retro-2026`_
+Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → **[ Intégré (merge) ]** → Déployé (déploiement) → Terminé
+> ↩ **Reprise** 2026-12-13 — arrêt : Lot soldé dans la PR #5 (envoyée, pas intégrée) : DS-015 à Fait (Claude Code, Opus 5.5, Difficile), lot à Mergé — à déployer, dans le dernier commit de la branche lot/racing-club-retro-2026. Tests worker non relancés pour la clôture. · reste : 1. AVANT d'intégrer la PR #5, mise en ligne du programme dans worker/ : npx wrangler d1 migrations apply racing-club-votes --remote, puis npx wrangler deploy, puis npx wrangler deploy -c wrangler.admin.toml (ordre en tête de wrangler.toml). 2. Intégrer la PR #5, vérifier dartois.studio/racing-club/2026/, passer le lot à Déployé. 3. LOT À PART, à cadrer avec Guillaume : regrouper rétro, duels et classement en un seul site (duels simplifiés).
 > 📌 2026-12-13 — Objectifs fixés par Guillaume : pour le podcast, faire regarder les dernières émissions et s'abonner à la chaîne YouTube, puis suivre X (@racingclub_pod) et Instagram (@leracingclubpodcast) ; pour Dartois Studio, mettre en avant les plus belles affiches ; le cadeau n'est qu'une carotte. Le taux de clic n'intéresse pas le public : il ne figure pas sur la page.
 > 📌 2026-12-13 — Concept validé : rétrospective one shot de l'année, et non refonte de l'après-vote. Parcours en écrans successifs (ouverture, 12 mois, révélation de l'affiche n° 1 élue par le public, merci, la saison continue, à gagner), un seul geste, glisser. Les « vidéos à regarder » sont les deux dernières vidéos longues de la chaîne (flux RSS YouTube, Shorts écartés), pas les miniatures du jeu. Pas de quiz : Guillaume n'en veut pas.
 > 📌 2026-12-13 — Le brouillon maquettes/racing-club/apres-vote/ (8 duels, affiche du jour) est écarté : construit avant validation, il retirait le classement. Il reste comme trace. La maquette retenue est maquettes/racing-club/retro-2026/ (artifact « Le Racing Club · 2026 en affiches »), jugée « la bonne voie » par Guillaume.
@@ -110,24 +110,11 @@ Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé 
 > 📌 2026-12-13 — DS-015, tranché par Guillaume : la copie maquettes/racing-club/retro-2026/index.html (celle de l'artifact « Le Racing Club · 2026 en affiches ») est figée comme trace, sans la variante A ni la suite ; une note en tête renvoie à la vraie page racing-club/2026/, seule référence. Plus rien à y reporter.
 > 📌 2026-12-13 — DS-015 : mot des animateurs de l'écran Merci arrêté par Guillaume, qui l'a écrit lui-même après plusieurs tours (« une bande de potes », « faire les choses sérieusement, sans se prendre au sérieux », fin « Allez Lens, et son Racing Club ! »). Signé « L'équipe du Racing Club » avec les prénoms : Antoine, Guiche, Rémi, Val, Lucas, Guigui. En jaune gras : la devise, « Une Coupe de France soulevée », « vous étiez là » et la dernière ligne. Sur téléphone, cet écran est resserré (texte 15,5 px) pour tenir au-dessus des flèches. Les textes se retouchent désormais en chat, la page n'est modifiée qu'une fois le texte arrêté.
 > 📌 2026-12-13 — DS-015 : mot des animateurs raccourci par Guillaume (quatre paragraphes, PC et téléphone) : « Sérieusement, sans se prendre au sérieux. », « la Ligue des champions », « Chaque semaine, vous étiez là… Merci de faire vivre ce rendez-vous avec nous. ». Mêmes passages en jaune gras (devise, Coupe de France, « vous étiez là », dernière ligne). Bandeau d'ouverture téléphone : en 375 × 812 il tenait déjà ; sur les téléphones moins hauts (375 × 667), la bande d'affiches cachait « Tes ♥ élisent… » de 33 px. Ses affiches rapetissent désormais pour tenir sous le texte (ouvertureTel, comme ouverturePC), sans dépasser leur taille habituelle : 60 px en 375 × 667, 50 px en 360 × 640, inchangées dès 375 × 812.
-- DS-015 · P2 · **En cours** · _Feature_ — Rétrospective 2026 : affiches en grand par mois et vote des coups de cœur
+- DS-015 · P2 · **Fait** · _Feature_ — Rétrospective 2026 : affiches en grand par mois et vote des coups de cœur · Codé avec **Claude Code** · Modèle **Opus 5.5** · Difficulté **Difficile** · Conseillé **Opus 5.5**
 
 ## Détail par statut
 
-### En cours (1)
-
-#### DS-015 · Feature · P2 · 
-**Rétrospective 2026 : affiches en grand par mois et vote des coups de cœur**
-
-Retours de Guillaume du 13/12/2026 sur la maquette maquettes/racing-club/retro-2026/ (artifact « Le Racing Club · 2026 en affiches ») :
-1. Certaines affiches ne sont vues qu'en petit (l'éventail des autres affiches du mois). Piste de Guillaume : un mini carrousel vertical par mois, pour voir chaque affiche en grand.
-2. Les coups de cœur et l'affiche n° 1 viennent aujourd'hui du championnat des duels (91 duels comptés le 13/12, trois affiches à égalité parfaite : Ép. 11, 14 et 33). Proposer comment faire voter le public avant la sortie (période de vote, date de clôture), à trancher avec Guillaume avant de coder.
-Restent à fournir par Guillaume : le mot des animateurs, la vidéo du concours, la date du tirage, les affiches des épisodes 1 à 3, et le choix de montrer ou non les vues par affiche.
-Modèle recommandé : Opus 5.5 (conception à trancher).
-
-<sub>créé le 2026-12-13T14:21:11.949Z · maj 2026-12-13T15:40:00.000Z</sub>
-
-### Fait (14)
+### Fait (15)
 
 #### DS-001 · Idée · P2 · Maquettes
 **Repenser les catégories de trophées**
@@ -226,3 +213,15 @@ Relevé par Guillaume le 12/12/2026 sur son téléphone, page en ligne. (1) Duel
 Appliquer la piste A · Épuré (maquettes/racing-club/duel-mobile.html, choisie par Guillaume le 12/12/2026) à racing-club-podcast/index.html, sur téléphone (≤ 760 px). Retirer la retouche de largeur de DS-013 (ajusterDuel, --hors-duel, .pic à 62 %) : les miniatures reprennent toute la largeur. Garder le reste de DS-013 (fenêtre d'un prix). Essayer en 360 × 603 (zone visible du téléphone de Guillaume) : la seconde miniature et le lien « Impossible de choisir » visibles sans défiler. Sur ordinateur : à demander à Guillaume s'il veut aussi l'épurer. Fait, à toutes les tailles (Guillaume a retenu l'épuré aussi sur ordinateur) : en-tête réduit au logo, aux liens et à S'abonner (disque Dartois Studio et sous-titre retirés) ; question courte avec « Duel 1 / 18 » à droite ; fil de 18 segments ; miniatures en cartes arrondies sans bordure, côte à côte sur ordinateur (jusqu'à 1400 px de large), l'une sous l'autre en 328 px sur téléphone ; « VS », titres et rappel du clavier retirés (les touches ← → ↓ se lisent au survol) ; « Impossible de choisir » en bouton contour (pilule à bord fin, bord doré au survol). Titre en Bowlby One, capitales, « la meilleure » en doré (20 px sur téléphone, jusqu'à 38 px). Sous le duel, une ligne de texte sans pastilles pour le dernier vote (« Ép. 41 ▼ 1 », estompée au duel suivant), puis une ligne « pseudo · changer de pseudo · Arrêter là » ; bandeau « Dernier épisode » déplacé après la section Jouer. ajusterDuel et --hors-duel retirés. Essayé sur la base locale : en 360 × 603, seconde miniature finie à 509 px, bouton « Impossible de choisir » à 560 px ; en 1280 × 800, miniatures de 572 px, tout le duel et le bandeau dans l'écran ; le match nul passe au duel suivant ; rien ne déborde, console sans erreur.
 
 <sub>créé le 2026-12-12T20:21:59.397Z · maj 2026-12-12T22:30:00.000Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Moyen · Conseillé Sonnet 5.5</sub>
+
+#### DS-015 · Feature · P2 · 
+**Rétrospective 2026 : affiches en grand par mois et vote des coups de cœur**
+
+Retours de Guillaume du 13/12/2026 sur la maquette maquettes/racing-club/retro-2026/ (artifact « Le Racing Club · 2026 en affiches ») :
+1. Certaines affiches ne sont vues qu'en petit (l'éventail des autres affiches du mois). Piste de Guillaume : un mini carrousel vertical par mois, pour voir chaque affiche en grand.
+2. Les coups de cœur et l'affiche n° 1 viennent aujourd'hui du championnat des duels (91 duels comptés le 13/12, trois affiches à égalité parfaite : Ép. 11, 14 et 33). Proposer comment faire voter le public avant la sortie (période de vote, date de clôture), à trancher avec Guillaume avant de coder.
+Restent à fournir par Guillaume : le mot des animateurs, la vidéo du concours, la date du tirage, les affiches des épisodes 1 à 3, et le choix de montrer ou non les vues par affiche.
+Modèle recommandé : Opus 5.5 (conception à trancher).
+Fait (PR #5) : page racing-club/2026/index.html, 47 émissions (41 épisodes, 6 débriefs de Ligue des champions) mois par mois. Téléphone : glisser d'un mois à l'autre, défilé vertical des affiches du mois. PC (≥ 1024 px, souris) : frise horizontale à la molette, affiche en grand au clic (‹ ›, flèches), pointeur maison, plein écran (touche F). Vote par cœurs (un par personne et par affiche, ♡ qui battent et compteur « ♥ N tes cœurs »), puis révélation de l'affiche n° 1 et du coup de cœur de chaque mois, déclenchée depuis le back-office (onglet « Rétro 2026 »). Écrans Merci (mot des animateurs, émissions et vues), La saison continue (deux dernières vidéos longues de la chaîne), Duels (haut du classement en direct) ; menu « Rétro · Duels · Classement » dans l'en-tête. Programme des votes : /api/retro, /api/coeur, /api/videos, migration 0006_retro.sql, essai npm run retro:essai. Mise en ligne avant le merge : migration distante, puis déploiement des deux programmes (ordre écrit en tête de worker/wrangler.toml).
+
+<sub>créé le 2026-12-13T14:21:11.949Z · maj 2026-12-13T23:00:00.000Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Difficile · Conseillé Opus 5.5</sub>
