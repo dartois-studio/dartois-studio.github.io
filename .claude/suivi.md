@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 13/12/2026 17:27:46 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 13/12/2026 17:39:34 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -100,6 +100,7 @@ Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé 
 > 📌 2026-12-13 — DS-015, compte confirmé par Guillaume : « 47 émissions » (41 épisodes et 6 débriefs de Ligue des champions). Fait dans la maquette : ouverture « 47 émissions. », tête de chaque mois « N émissions », écran Merci à deux chiffres (émissions, vues : 121 666) ; l'indication « ↓ N autres affiches en dessous » reste, elle dit où sont les affiches et ne compte rien.
 > 📌 2026-12-13 — DS-015, version PC validée par Guillaume (« ça me va ») : même adresse, écran d'au moins 1024 px avec souris. L'année défile comme une frise horizontale à la molette (pavé tactile de côté, flèches ← →, clic sur un mois aussi) : un bloc de couleur par mois, son nom à la verticale, toutes ses affiches en grand sur deux rangs (coup de cœur du mois en double taille en mode résultat), écrans de fin en deux colonnes. L'accueil PC dit « Fais défiler » avec une souris animée. Le téléphone ne change pas (commit 19f58e7).
 > 📌 2026-12-13 — DS-015, sens confirmé par Guillaume de « garder en mémoire ce qu'on a fait mais qui est en ligne » : la page des duels (racing-club-podcast/) reste en ligne telle quelle, la rétro ne la remplace pas et ne la modifie pas. Duels et rétro coexistent : deux votes, deux classements (les cœurs élisent le n° 1 de l'année, les duels gardent leur classement général). La rétro gagne un écran « Duels » : le haut du classement des duels en direct (3 affiches, égalités au même rang) et un bouton « Jouer aux duels » vers la page actuelle. Placé d'abord après la révélation, il passe tout à la fin, après « La saison continue » (retour de Guillaume : « à retoucher, sa place », place laissée à Claude) : la révélation, Merci et YouTube gardent leur élan, les duels sont l'« encore une partie ? ». En plus, à sa demande, un bouton « ⚔ Duels » toujours visible dans l'en-tête, en contour jaune à côté de « S'abonner » (qui reste le bouton principal), téléphone et PC.
+> 📌 2026-12-13 — DS-015 : écran Duels à la fin validé par Guillaume (« ça me va »). À sa demande (un clic pour revenir au début, un accès au classement), le bouton « ⚔ Duels » devient un menu « Rétro · Duels · Classement » dans l'en-tête, en contour jaune : « Rétro » et le logo ramènent au début de la rétro, Duels et Classement ouvrent la page des duels (Classement à son ancre #classement). Son idée de tout regrouper (rétro, duels, classement en un seul site, avec des duels simplifiés) est retenue mais sort de ce lot : un lot à part, à cadrer avec lui ; d'ici là, la page des duels ne change pas.
 - DS-015 · P2 · **En cours** · _Feature_ — Rétrospective 2026 : affiches en grand par mois et vote des coups de cœur
 
 ## Détail par statut
