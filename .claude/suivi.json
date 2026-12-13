@@ -505,8 +505,8 @@
       ],
       "reprise": {
         "date": "2026-12-13",
-        "arret": "DS-015, maquette retro-2026/index.html et artifact « Le Racing Club · 2026 en affiches » à jour : affiche LDC J5 (RB Leipzig) ajoutée ; vues retirées sauf le total de l'écran Merci ; brouillon du mot des animateurs ; écran « À gagner » retiré ; indication « ↓ N autres affiches en dessous ». Commits a5ec135, 451756a, 9756cc2, rien d'envoyé.",
-        "reste": "1. Compter les émissions : retirer quiz du tableau X (juillet vide), ouverture « 47 émissions » (41 épisodes + 6 LDC, compte à confirmer d'un mot par Guillaume), écran Merci à deux chiffres (émissions, vues), tête de mois « N émissions » ; vérifier, republier index.html dans l'artifact, ranger. 2. Recueillir la relecture du mot par les animateurs. 3. Clore DS-015 (Claude Code, Opus 5.5, Moyen). 4. Ensuite la vraie page."
+        "arret": "DS-015, maquette retro-2026/index.html et artifact « Le Racing Club · 2026 en affiches » à jour, validés par Guillaume : tuto du quiz retiré (juillet vide), ouverture « 47 émissions. », tête de mois « N émissions », écran Merci à deux chiffres (47 émissions, 121 666 vues). Commits a5ec135 à 879a714 rangés, rien d'envoyé.",
+        "reste": "1. Attendre la relecture du mot de l'écran Merci par les animateurs (Guillaume la transmet) ; premier geste : remplacer le brouillon par leur texte et retirer la mention « Brouillon proposé pour la maquette », republier l'artifact, ranger. 2. Clore DS-015 (Claude Code, Opus 5.5, Moyen). 3. Ensuite la vraie page."
       }
     }
   ],
