@@ -583,7 +583,7 @@
         },
         {
           "date": "2026-12-13",
-          "txt": "Ordre, décidé par Claude à la demande de Guillaume (« décide pour moi ») : ce lot passe après la mise en ligne de la rétro (lot L-racing-club-retro-2026, DS-015), liée à la fin de l'année, qui ne doit pas attendre. La branche lot/racing-club-site part de lot/racing-club-retro-2026 (522a444) pour que la numérotation des tickets suive DS-015 ; elle reprendra la rétro mise en ligne avant de coder. D'ici là, la page des duels en ligne ne change pas."
+          "txt": "Ordre, décidé par Claude à la demande de Guillaume (« décide pour moi ») : ce lot passe après la mise en ligne de la rétro (lot L-racing-club-retro-2026, DS-015), liée à la fin de l'année, qui ne doit pas attendre. La branche lot/racing-club-site part de lot/racing-club-retro-2026 (32c5519) pour que la numérotation des tickets suive DS-015 ; elle reprendra la rétro mise en ligne avant de coder. D'ici là, la page des duels en ligne ne change pas."
         }
       ]
     }

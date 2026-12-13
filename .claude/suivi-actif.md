@@ -1,6 +1,6 @@
 # dartois-studio — suivi actif
 
-_Sommaire dérivé de `suivi.json` le 13/12/2026 18:26. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
+_Sommaire dérivé de `suivi.json` le 13/12/2026 18:27. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
 
 **Résumé** — 4 ouverts · 2 lots non clos · en cours : L-racing-club-retro-2026 · branche : lot/racing-club-retro-2026
 **Avancement** — 76 % (25 points faits sur 33, pondéré par la difficulté ; 4 ticket(s) sans difficulté, comptés Moyen)
