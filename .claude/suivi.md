@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 13/12/2026 22:36:01 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 13/12/2026 22:42:35 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -44,7 +44,7 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Pro
 
 ### Racing Club Podcast — vrai code — 8
 _Objectif : Faire de dartois.studio/racing-club-podcast/ une vraie page, à partir de la maquette retenue (lot Miniatures Racing Club) : votes réels des auditeurs — duels de la journée, podium, prix —, classement du championnat et Racing Awards calculés sur les votes de tous, miniatures et liens d'épisodes réels, plus de « résultats factices ». Le site est statique (GitHub Pages) : où garder les votes de tous les auditeurs est la première décision du lot. Le lot se clôt quand la page en ligne enregistre et affiche les vrais votes._
-_statut : Déployé · PR #2 (ouverte) · branche `lot/racing-club-podcast` · déployé le 2026-12-12T20:00:22.521Z_
+_statut : Déployé · PR #2 (mergée le 2026-12-12) · branche `lot/racing-club-podcast` · déployé le 2026-12-12T20:00:22.521Z_
 Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → ~~Intégré (merge)~~ → ~~Déployé (déploiement)~~ → **[ Terminé ]**
 > ↩ **Reprise** 2026-12-12 — arrêt : Lot soldé dans la PR #2, feu vert de Guillaume : DS-005 à DS-012 à Fait, lot à Mergé — à déployer. Les 36 miniatures en ligne ont leur lien YouTube (écrits et relus, 36 sur 36). Back-office en ligne : https://racing-club-admin.plaisantguillaume.workers.dev/. · reste : 1) Guillaume intègre la PR #2 : la page racing-club-podcast/ passe en ligne sur dartois.studio (GitHub Pages). 2) Essai de la page sur téléphone, en ligne : vote, podium, partage, bandeau « Dernier épisode » (doit ouvrir la vidéo de l'épisode 41). 3) Guillaume marque le lot Déployé. · tenté sans succès : Lire la liste de la chaîne par youtubei/v1/browse depuis Claude : refusé par le mode auto, même après l'accord de Guillaume ; il l'a lancée lui-même dans son terminal.
 > 📌 2026-12-11 — Découpage du lot validé par Guillaume : DS-005 à DS-011, une seule PR. Ajouts de Guillaume : un back-office réservé pour voir qui a voté, supprimer spams et doublons (DS-009) et gérer les miniatures du site (DS-010, remplace « mettre les vraies miniatures et liens d'épisodes »).
@@ -67,7 +67,7 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Pro
 
 ### Racing Club Podcast — retouches téléphone — 1
 _Objectif : Corriger ce que Guillaume a relevé le 12/12/2026 en essayant la page en ligne sur son téléphone : les deux miniatures du duel visibles sans faire défiler, et la liste d'un prix montrée entière, ses choix des duels en tête. Le lot se clôt quand la page en ligne le fait sur téléphone._
-_statut : Déployé · PR #3 (mergée) · branche `lot/racing-club-mobile`_
+_statut : Déployé · PR #3 (mergée le 2026-12-12) · branche `lot/racing-club-mobile`_
 Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → ~~Intégré (merge)~~ → ~~Déployé (déploiement)~~ → **[ Terminé ]**
 > ↩ **Reprise** 2026-12-12 — arrêt : Lot déployé : PR #3 intégrée le 12/12/2026, page en ligne ; Guillaume valide sur son téléphone. La partie duel a été refaite ensuite par le lot L-racing-club-duel-epure (DS-014) ; la fenêtre d'un prix reste celle de DS-013. · reste : Rien.
 > 📌 2026-12-12 — Téléphone : la largeur des deux miniatures du duel suit la hauteur d'écran qui reste sous le haut du duel (jamais moins de 62 % de la largeur), et le bandeau « Dernier épisode » est aminci. Rien ne change sur ordinateur.
@@ -76,7 +76,7 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Pro
 
 ### Racing Club Podcast — écran du duel épuré — 1
 _Objectif : Retour de Guillaume du 12/12/2026 après DS-013 : la retouche marche sur téléphone mais rogne les miniatures. Refaire l'écran du duel sur téléphone en design moderne, avec moins de textes et d'éléments, les miniatures en pleine largeur (328 px). Le lot se clôt quand la page en ligne le fait sur son téléphone._
-_statut : Déployé · PR #4 (mergée) · branche `lot/racing-club-duel-epure`_
+_statut : Déployé · PR #4 (mergée le 2026-12-12) · branche `lot/racing-club-duel-epure`_
 Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → ~~Intégré (merge)~~ → ~~Déployé (déploiement)~~ → **[ Terminé ]**
 > ↩ **Reprise** 2026-12-12 — arrêt : Lot déployé : PR #4 intégrée le 12/12/2026 (titre en Bowlby One, « Impossible de choisir » en bouton contour), page validée par Guillaume sur son téléphone. L-racing-club-mobile aussi passé à Déployé. Ces deux passages sont rangés en local sur main (577c32d, b730ecb), pas envoyés. · reste : Rien sur ce lot. Le prochain lot part de la main locale pour emporter les deux commits du suivi dans sa PR.
 > 📌 2026-12-12 — Trois pistes maquettées dans maquettes/racing-club/duel-mobile.html (A Épuré, B Bord à bord, C Au pouce) ; Guillaume retient A · Épuré. En haut seulement le logo et S'abonner (disque Dartois Studio et sous-titre retirés de l'en-tête) ; une question courte « Laquelle est la meilleure ? » avec « 1/18 » à droite ; un fil de progression en 18 segments à la place des points ; les deux miniatures en cartes arrondies de 328 px ; « Impossible de choisir » en simple lien sous le duel ; le bandeau « Dernier épisode » sous le duel ; pseudo et « Arrêter là » hors de l'écran du duel. La retouche de largeur de DS-013 (ajusterDuel, --hors-duel) est à retirer.
@@ -87,9 +87,9 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Pro
 
 ### Racing Club Podcast — rétrospective 2026 en affiches — 1
 _Objectif : Page one shot de fin d'année : la première saison du podcast (janvier à décembre 2026) racontée par ses affiches, à parcourir d'un seul geste (glisser), frise des mois en haut. Met en avant le choix des auditeurs pour la plus belle affiche, remercie, pousse vers les dernières émissions et l'abonnement YouTube, puis X et Instagram, et propose un cadeau à gagner en commentant une vidéo YouTube. Le lot se clôt quand la rétrospective est en ligne._
-_statut : Mergé — à déployer · PR #5 (ouverte) · branche `lot/racing-club-retro-2026`_
-Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → **[ Intégré (merge) ]** → Déployé (déploiement) → Terminé
-> ↩ **Reprise** 2026-12-13 — arrêt : Lot soldé dans la PR #5 (envoyée, pas intégrée) : DS-015 à Fait, lot à Mergé — à déployer. Programme en ligne le 13/12 : migration 0006 appliquée sur la base distante, racing-club-votes et racing-club-admin déployés ; /api/retro (revelation false), /api/videos, /api/etat et le back-office répondent 200. · reste : 1. Intégrer la PR #5 (Guillaume), puis vérifier dartois.studio/racing-club/2026/ et passer le lot à Déployé. 2. LOT À PART, à cadrer avec Guillaume : regrouper rétro, duels et classement en un seul site (duels simplifiés).
+_statut : Déployé · PR #5 (mergée le 2026-12-13) · branche `lot/racing-club-retro-2026`_
+Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → ~~Intégré (merge)~~ → ~~Déployé (déploiement)~~ → **[ Terminé ]**
+> ↩ **Reprise** 2026-12-13 — arrêt : Lot déployé : PR #5 intégrée le 13/12/2026, page dartois.studio/racing-club/2026/ vérifiée en ligne (téléphone et PC, programme des votes joint, 95 images en 200, console sans erreur) ; passage à Déployé rangé en local sur main, pas envoyé. · reste : Rien sur ce lot. LOT À PART, à cadrer avec Guillaume : regrouper rétro, duels et classement en un seul site (duels simplifiés). Le prochain lot part de la main locale pour emporter le commit du suivi dans sa PR.
 > 📌 2026-12-13 — Objectifs fixés par Guillaume : pour le podcast, faire regarder les dernières émissions et s'abonner à la chaîne YouTube, puis suivre X (@racingclub_pod) et Instagram (@leracingclubpodcast) ; pour Dartois Studio, mettre en avant les plus belles affiches ; le cadeau n'est qu'une carotte. Le taux de clic n'intéresse pas le public : il ne figure pas sur la page.
 > 📌 2026-12-13 — Concept validé : rétrospective one shot de l'année, et non refonte de l'après-vote. Parcours en écrans successifs (ouverture, 12 mois, révélation de l'affiche n° 1 élue par le public, merci, la saison continue, à gagner), un seul geste, glisser. Les « vidéos à regarder » sont les deux dernières vidéos longues de la chaîne (flux RSS YouTube, Shorts écartés), pas les miniatures du jeu. Pas de quiz : Guillaume n'en veut pas.
 > 📌 2026-12-13 — Le brouillon maquettes/racing-club/apres-vote/ (8 duels, affiche du jour) est écarté : construit avant validation, il retirait le classement. Il reste comme trace. La maquette retenue est maquettes/racing-club/retro-2026/ (artifact « Le Racing Club · 2026 en affiches »), jugée « la bonne voie » par Guillaume.
