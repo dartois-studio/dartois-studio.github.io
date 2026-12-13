@@ -1,17 +1,21 @@
 # dartois-studio — suivi actif
 
-_Sommaire dérivé de `suivi.json` le 12/12/2026 22:10. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
+_Sommaire dérivé de `suivi.json` le 13/12/2026 15:21. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
 
-**Résumé** — 0 ouverts · 0 lots non clos · en cours : — · branche : —
-**Avancement** — 100 % (25 points faits sur 25, pondéré par la difficulté)
+**Résumé** — 1 ouverts · 1 lots non clos · en cours : L-racing-club-retro-2026 · branche : lot/racing-club-retro-2026
+**Avancement** — 93 % (25 points faits sur 27, pondéré par la difficulté ; 1 ticket(s) sans difficulté, comptés Moyen)
 
-## Lots non clos (0)
+## Reprise
 
-_Aucun._
+- **L-racing-club-retro-2026** (2026-12-13) — Concept de la rétrospective 2026 validé (décisions du lot). → `.claude/lots/L-racing-club-retro-2026.md`
 
-## Tickets ouverts (0)
+## Lots non clos (1)
 
-_Aucun._
+- **L-racing-club-retro-2026** · Racing Club Podcast — rétrospective 2026 en affiches · En cours · au travail · 1 ticket(s) ouvert(s) · reprise du 2026-12-13
+
+## Tickets ouverts (1)
+
+_+ 1 ticket(s) de L-racing-club-retro-2026 — dans sa page._
 
 ## Gains mesurés (0 sur 0)
 

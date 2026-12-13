@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le Racing Club · 2026 en affiches</title>
+<meta name="claude:search" content="Maquette d'une rétrospective animée de la première année d'un podcast de supporters, à parcourir en glissant vers la gauche, mois par mois. Chaque mois montre ses affiches d'épisodes et le coup de cœur du public, puis la révélation de l'affiche préférée, un remerciement, les dernières vidéos et un concours. Grandes typographies, fonds jaune, rouge et noir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#101010;--gold:#F6D40C;--red:#A71B1C;--cream:#f7f1e6;--mute:#a99f96;--yt:#e62117;--top:92px}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{height:100%}
+body{background:var(--ink);color:var(--cream);font:16px/1.45 "Plus Jakarta Sans",system-ui,sans-serif;overflow:hidden}
+a{color:inherit}
+.disp{font-family:"Bowlby One",sans-serif;font-weight:400;text-transform:uppercase;line-height:.95}
+header{position:fixed;inset:0 0 auto;z-index:10;padding:10px 16px 8px;background:linear-gradient(#101010 70%,#10101000)}
+.hd{display:flex;align-items:center;justify-content:space-between}
+.hd img{height:38px}
+.sub{background:var(--yt);color:#fff;text-decoration:none;font-weight:800;font-size:15px;padding:8px 14px;border-radius:999px}
+.frise{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin-top:10px}
+.frise button{all:unset;cursor:pointer;text-align:center;font:800 10px/1 "Plus Jakarta Sans";color:#6d655e;padding-bottom:4px;border-bottom:4px solid #2c2622;transition:color .3s,border-color .3s}
+.frise button.f{color:var(--cream);border-color:var(--gold)}
+.frise button.c{color:var(--gold)}
+#deck{position:fixed;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+#deck::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden;padding:calc(var(--top) + 14px) 20px 76px;display:flex;flex-direction:column;background:var(--bg,var(--ink));color:var(--fg,var(--cream))}
+.in{max-width:520px;width:100%;margin:0 auto;display:flex;flex-direction:column;flex:1;position:relative}
+/* ouverture */
+.o1{font-size:clamp(92px,30vw,170px);color:var(--gold);letter-spacing:-.02em}
+.o2{font-size:clamp(24px,7vw,36px);margin-top:10px}
+.o2 span{display:block;opacity:0;transform:translateY(20px)}
+.on .o2 span{animation:up .6s forwards}.on .o2 span:nth-child(2){animation-delay:.25s}.on .o2 span:nth-child(3){animation-delay:.5s;color:var(--gold)}
+@keyframes up{to{opacity:1;transform:none}}
+.marq{position:absolute;left:-20px;right:-20px;bottom:120px;overflow:hidden;transform:rotate(-4deg);display:grid;gap:10px}
+.marq div{display:flex;gap:10px;width:max-content;animation:mq 40s linear infinite}
+.marq div+div{animation-direction:reverse;animation-duration:48s}
+.marq img{height:84px;aspect-ratio:16/9;border-radius:8px;object-fit:cover}
+@keyframes mq{to{transform:translateX(-50%)}}
+.hint{margin-top:auto;font-weight:800;font-size:18px;display:flex;gap:10px;align-items:center;color:var(--gold)}
+.hint i{font-style:normal;animation:nudge 1.2s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(10px)}}
+/* mois */
+.mn{position:absolute;top:calc(var(--top) - 10px);left:12px;font-size:clamp(84px,26vw,150px);white-space:nowrap;opacity:.16;transform:translateX(calc(var(--p,0) * 55%));pointer-events:none}
+.mh{position:relative;font-size:clamp(34px,10vw,52px)}
+.mh small{display:block;font:600 15px "Plus Jakarta Sans";text-transform:none;opacity:.75;margin-top:6px}
+.hero{position:relative;margin-top:16px;padding:0;border:0;background:none;cursor:pointer;text-align:left;color:inherit;transform:translateX(calc(var(--p,0) * -18%))}
+.hero img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;box-shadow:0 14px 40px #0008}
+.crown{position:absolute;top:-12px;left:12px;background:var(--gold);color:#111;font-weight:800;font-size:13px;padding:5px 12px;border-radius:999px;box-shadow:0 4px 14px #0006}
+.light .crown{background:#111;color:var(--gold)}
+.hero b{display:block;margin-top:8px;font-size:17px}.hero small{opacity:.75;font-size:13px}
+.fan{display:flex;justify-content:center;margin-top:26px;padding:10px 0 4px}
+.fan button{all:unset;cursor:pointer;width:var(--w);margin:0 -4%;transform:rotate(var(--r)) translateY(40px);opacity:0;transition:transform .5s cubic-bezier(.2,.9,.3,1.3),opacity .4s;transition-delay:calc(var(--i) * 90ms)}
+.on .fan button{transform:rotate(var(--r));opacity:1}
+.fan button:focus-visible{outline:3px solid var(--gold)}
+.fan img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;box-shadow:0 6px 18px #0009;border:2px solid #fff3}
+.vide{margin-top:24px;font-size:19px;max-width:30ch}
+.vide b{color:var(--gold)}
+.light .vide b{color:var(--red)}
+/* révélation */
+.rv h2{font-size:clamp(34px,10vw,52px)}.rv h2 em{font-style:normal;color:var(--gold)}
+.top3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.top3 .p{opacity:0;transform:scale(.8);transition:all .5s cubic-bezier(.2,.9,.3,1.3)}
+.on .top3 .p{opacity:1;transform:none}.on .top3 .p.r3{transition-delay:.2s}.on .top3 .p.r2{transition-delay:.6s}
+.top3 img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
+.top3 span{font:400 22px "Bowlby One";color:var(--mute)}
+.one{position:relative;margin-top:16px;clip-path:circle(0% at 50% 50%);transition:clip-path 1s cubic-bezier(.6,0,.2,1) 1.2s}
+.on .one{clip-path:circle(75% at 50% 50%)}
+.one button{all:unset;cursor:pointer;display:block}
+.one img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:4px solid var(--gold)}
+.one .n{position:absolute;top:-18px;right:-6px;font:400 54px/1 "Bowlby One";color:var(--gold);text-shadow:0 4px 0 #000}
+.el{margin-top:12px;font-weight:800;font-size:20px;opacity:0;transition:opacity .5s 2s}.on .el{opacity:1}
+.el small{display:block;font-weight:600;font-size:13px;color:var(--mute)}
+.conf{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.conf i{position:absolute;top:-20px;width:9px;height:14px;opacity:0}
+.on .conf i{animation:fall var(--d) linear var(--w) forwards}
+@keyframes fall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:1;transform:translateY(110vh) rotate(720deg)}}
+/* merci */
+.mc{font-size:clamp(60px,19vw,120px);color:var(--gold)}
+.mt{font-size:19px;margin-top:10px;max-width:32ch}
+.stats{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr) minmax(0,.8fr);gap:14px;margin-top:22px}
+.stats div{border-top:3px solid var(--gold);padding-top:8px}
+.stats b{display:block;font:400 clamp(22px,6.4vw,34px)/1 "Bowlby One";white-space:nowrap}
+.stats span{font-size:13px;opacity:.8}
+.sig{margin-top:28px;font-size:14px;opacity:.75;border-left:3px solid var(--gold);padding-left:10px}
+/* suite */
+.h2{font-size:clamp(30px,9vw,44px)}
+.vids{display:grid;gap:10px;margin-top:14px}
+.vid{display:grid;grid-template-columns:44% 1fr;gap:12px;align-items:center;text-decoration:none;background:#1c1816;border-radius:12px;padding:8px;border:1px solid #38302c}
+.vid .im{position:relative}
+.vid img,.vid .ph{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+.vid .ph{background:linear-gradient(135deg,#2a2420,#5a1414);display:grid;place-items:center;font:400 13px "Bowlby One";color:var(--gold);text-align:center;padding:6px}
+.vid .im::after{content:"";position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;filter:drop-shadow(0 2px 4px #000)}
+.vid b{font-size:14px;line-height:1.3;display:block}.vid small{font-size:12px;color:var(--mute)}
+.vid .nw{display:inline-block;background:var(--yt);color:#fff;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;margin-bottom:4px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;margin-top:14px;border:0;border-radius:999px;font:800 18px "Plus Jakarta Sans";text-decoration:none;cursor:pointer;width:100%}
+.btn.yt{background:var(--yt);color:#fff}
+.soc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.soc a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:58px;border-radius:14px;background:#1c1816;border:1px solid #38302c;text-decoration:none;font-weight:800}
+.soc small{font-weight:600;font-size:12px;color:var(--mute)}
+/* cadeau */
+.poster{position:relative;margin:18px auto 0;width:86%;transform:rotate(-3deg);background:#fff;padding:10px 10px 34px;box-shadow:0 18px 40px #0008}
+.poster img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.poster span{position:absolute;bottom:8px;right:12px;font:400 15px "Bowlby One";color:#111}
+.ct{font-size:18px;margin-top:20px}
+.btn.dk{background:#111;color:#fff}.btn.ln{background:none;border:2px solid #111;color:#111;min-height:48px;font-size:16px}
+.small{font-size:12px;opacity:.7;margin-top:10px}
+/* nav */
+.nav{position:fixed;bottom:16px;z-index:10;width:48px;height:48px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:22px;cursor:pointer}
+#prev{left:14px}#next{right:14px}
+.nav[hidden]{display:none}
+.note{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:9;font-size:12px;color:#fffa;background:#0009;padding:4px 10px;border-radius:999px;white-space:nowrap}
+dialog{border:0;padding:0;background:transparent;max-width:min(560px,94vw);width:100%;color:var(--cream)}
+dialog::backdrop{background:#000d}
+dialog img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px}
+dialog .dt{padding:12px 2px}
+dialog .dt b{display:block;font:400 26px/1 "Bowlby One";text-transform:uppercase}
+dialog .dt small{color:var(--mute)}
+dialog .x{position:absolute;top:-46px;right:0;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111;font-size:20px;cursor:pointer}
+#toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);z-index:20;max-width:90vw;background:#fff;color:#111;padding:12px 16px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s}
+#toast.v{opacity:1}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.o2 span,.fan button,.top3 .p,.el{opacity:1!important;transform:none!important}.one{clip-path:none!important}}
+@media(min-height:820px){.marq img{height:100px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd"><img src="logo.svg" alt="Le Racing Club"><a class="sub" href="https://www.youtube.com/@LeRacingClubPodcast?sub_confirmation=1">S'abonner ▶</a></div>
+  <nav class="frise" id="frise" aria-label="Mois de l'année"></nav>
+</header>
+<main id="deck" tabindex="-1"></main>
+<button class="nav" id="prev" aria-label="Précédent" hidden>←</button>
+<button class="nav" id="next" aria-label="Suivant">→</button>
+<span class="note" id="note">Maquette · votes provisoires au 13/12</span>
+<dialog id="dlg"><button class="x" aria-label="Fermer">✕</button><img id="dImg" alt=""><div class="dt"><b id="dPun"></b><small id="dMeta"></small><a class="btn yt" id="dLink" href="#">▶ Voir l'émission</a></div></dialog>
+<div id="toast" role="status"></div>
+<script>
+{
+// [épisode, date, vues, points du championnat, défaites, match, titre de l'affiche, vidéo]
+const D = [[4,"2026-02-02",684,9,2,"RC Lens vs Le Havre AC","Le caviar Udol !","lD60_dAE1q0"],
+[6,"2026-02-16",929,6,3,"Paris FC vs RC Lens","Paris fessé !","mBWssB3hgaU"],
+[7,"2026-02-23",550,0,5,"RC Lens vs AS Monaco","Un rocher dans la chaussure !","ylqUVng29dI"],
+[8,"2026-03-02",928,12,1,"RC Strasbourg vs RC Lens","Un bon matelas !","JKuB-8gZxkY"],
+[9,"2026-03-09",1384,3,4,"OL vs RC Lens & RC Lens vs FC Metz","Super Racing !","sRwmeJn_SBI"],
+[10,"2026-03-16",646,15,1,"FC Lorient vs RC Lens","À la pêche !","jUpT_iJrAq4"],
+[11,"2026-03-23",883,15,0,"RC Lens vs Angers SCO","SCOré !","seJRsCJQUOI"],
+[13,"2026-04-13",866,9,3,"LOSC vs RC Lens","La clim ?","CLnawZyAArw"],
+[14,"2026-04-20",858,15,0,"RC Lens vs Toulouse FC","Big Flow & All-in !","tTYwTDlCShc"],
+[15,"2026-04-27",830,0,4,"RC Lens vs Toulouse FC & SB29 vs RC Lens","Contre-coup !","59AzMiy0yeA"],
+[16,"2026-05-04",950,6,3,"OGC Nice vs RC Lens","Objectif Ligue des champions !","9GzuWTukyXs"],
+[17,"2026-05-11",787,9,2,"RC Lens vs FC Nantes","The Champiooooons !","ybh6zHhtjC8"],
+[18,"2026-05-18",1444,0,5,"OL vs RC Lens","The Last Dance !","mgFAGKVQip0"],
+[19,"2026-05-20",1547,9,1,"Finale de la Coupe de France, avant-match","Bouquet final !","9JXcBjJsUbI"],
+[20,"2026-05-25",1672,3,3,"RC Lens vs OGC Nice, Coupe de France","Pour l'Histoire !","RQ17lX_ln9Y"],
+[21,"2026-06-01",1544,3,5,"Bilan de la saison","Le bilan, sagement !","UyFm7WpDZyQ"],
+[22,"2026-06-29",2358,6,3,"Nomination de Dino Toppmöller","Topp Coach !","ybovkCQ4w90"],
+[23,"2026-08-10",3096,9,2,"RC Lens vs Sunderland","RC Lens, Til I Die !","BHLJQkANCC8"],
+[24,"2026-08-17",2148,15,1,"RC Lens vs PSG","Culture de la gagne !","4g1_0i9CNuU"],
+[25,"2026-08-24",1950,9,2,"RC Lens vs AJ Auxerre","5-2 Méfie-te !","zq8WNWA5okU"],
+[26,"2026-08-31",2412,9,3,"RC Strasbourg vs RC Lens","Sous l'eau !","Jov8Yc87I6c"],
+[27,"2026-09-07",1588,9,2,"RC Lens vs FC Lorient","Vertige !","_0jgyGVvA7A"],
+[28,"2026-09-14",2023,6,3,"Le Mans FC vs RC Lens","Double face !","h1TfBiNo45E"],
+[29,"2026-09-15",5953,6,3,"Toppmöller licencié","Toppmöller licencié !","NHw1_0G2t6Q"],
+[30,"2026-09-21",2938,6,2,"AS Monaco vs RC Lens","Nouveau départ ?","I3vVXVyrwow"],
+[31,"2026-09-28",2919,3,4,"Analyse du mercato, avec Florent Toniutti","Le mercato","yOo4dVgEhGA"],
+[32,"2026-10-11",3031,6,2,"RC Lens vs OL","Avec la niaque !","QQBIIQRstxw"],
+[33,"2026-10-19",2302,15,0,"ESTAC vs RC Lens","GOAT !","jrSExiN5hjw"],
+[34,"2026-10-26",2083,0,5,"RC Lens vs Paris FC","Lancés !","uZOBuw7H_yA"],
+[35,"2026-11-02",2090,0,4,"LOSC vs RC Lens","Le néant !","Y_fi3D_rRBI"],
+[36,"2026-11-09",3266,6,2,"RC Lens vs OM","Bienvenue chez le psy !","gOo4AQUnRNw"],
+[37,"2026-11-12",3940,12,1,"Cahuzac débarqué, Sage en approche ?","Cahuzac débarqué","C49y47_LcTk"],
+[38,"2026-11-16",19311,9,2,"Didier Digard nommé entraîneur","Digard nommé !","Vn4i_YB2bxo"],
+[39,"2026-11-23",9491,12,1,"RC Lens vs Toulouse FC","Casse les c******s !","w4XjrYwK38s"],
+[40,"2026-11-30",4315,9,2,"Angers SCO - RC Lens (2-5)","High Five !","U6k9oob1JOc"],
+[41,"2026-12-07",8828,12,5,"RC Lens - Le Havre AC (0-1)","Clean Shit !","-D2MEFrk9KM"]];
+// img/epNN.webp et logo.svg sont les noms donnés dans l'artifact (publish_files, « as ») : ils n'existent pas dans ce
+// dossier. Pour essayer en local, recopier ../miniatures/Youtube_Thumbnail_EpNN.webp en img/epNN.webp et
+// ../logos/logo_LRC_yellow.svg en logo.svg dans un dossier à part, et le servir.
+const EP = D.map(([n, date, vues, pts, d, match, pun, v]) => ({ n, date, vues, pts, d, match, pun, url: 'https://www.youtube.com/watch?v=' + v, img: `img/ep${String(n).padStart(2, '0')}.webp`, m: +date.slice(5, 7) }));
+const better = (a, b) => b.pts - a.pts || a.d - b.d || a.n - b.n;
+const RANK = [...EP].sort(better);
+const MOIS = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+const COUL = [['#101010'],['#A71B1C'],['#161311'],['#F6D40C','#111',1],['#A71B1C'],['#f7f1e6','#111',1],['#101010'],['#A71B1C'],['#F6D40C','#111',1],['#161311'],['#A71B1C'],['#101010']];
+const VIDE = { 1: 'Le coup d\'envoi. <b>Les épisodes 1 à 3</b> lancent le podcast. Leurs affiches sont à ajouter.', 7: 'La trêve. <b>Pas de match, pas d\'affiche</b> : on recharge les batteries avant la nouvelle saison.' };
+const fmt = n => n.toLocaleString('fr-FR');
+const dateFr = s => new Date(s + 'T12:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
+const $ = s => document.querySelector(s);
+const thumb = (e, cls = '') => `<img src="${e.img}" alt="Affiche de l'épisode ${e.n}, ${e.pun}" loading="lazy" ${cls}>`;
+
+const slides = [];
+slides.push(`<section class="sl" data-k="o"><div class="in">
+  <div class="o1 disp">2026</div>
+  <div class="o2 disp"><span>41 épisodes.</span><span>36 affiches.</span><span>Une première saison.</span></div>
+  <div class="hint">Glisse pour revivre l'année <i>→</i></div></div>
+  <div class="marq" aria-hidden="true"><div>${[...EP, ...EP].map(e => `<img src="${e.img}" alt="">`).join('')}</div><div>${[...EP].reverse().concat([...EP].reverse()).map(e => `<img src="${e.img}" alt="" loading="lazy">`).join('')}</div></div></section>`);
+MOIS.forEach((nom, i) => {
+  const m = i + 1, list = EP.filter(e => e.m === m), [bg, fg, light] = COUL[i];
+  const st = `style="--bg:${bg};${fg ? '--fg:' + fg : ''}"`;
+  let body;
+  if (!list.length) body = `<p class="vide">${VIDE[m]}</p>`;
+  else {
+    const fav = [...list].sort(better)[0], rest = list.filter(e => e !== fav);
+    body = `<button class="hero" data-n="${fav.n}"><span class="crown">${list.length > 1 ? '♛ Coup de cœur du public' : 'L\'affiche du mois'}</span>${thumb(fav)}<b>Ép. ${fav.n} · ${fav.pun}</b><small>${fav.match}</small></button>
+      <div class="fan" style="--w:${Math.min(46, 130 / rest.length)}%">${rest.map((e, j) => `<button data-n="${e.n}" style="--r:${(j - (rest.length - 1) / 2) * 7}deg;--i:${j}" aria-label="Épisode ${e.n}, ${e.pun}">${thumb(e)}</button>`).join('')}</div>`;
+  }
+  slides.push(`<section class="sl${light ? ' light' : ''}" data-k="m" data-m="${m}" ${st}><span class="mn disp" aria-hidden="true">${nom}</span><div class="in">
+    <h2 class="mh disp">${nom}<small>${list.length ? `${list.length} affiche${list.length > 1 ? 's' : ''} · ${fmt(list.reduce((s, e) => s + e.vues, 0))} vues` : 'Saison 2026'}</small></h2>${body}</div></section>`);
+});
+const [n1, n2, n3] = RANK;
+slides.push(`<section class="sl rv" data-k="r"><div class="conf" id="conf"></div><div class="in">
+  <h2 class="disp">Votre <em>affiche</em> de l'année</h2>
+  <div class="top3"><div class="p r2"><span>2</span>${thumb(n2)}</div><div class="p r3"><span>3</span>${thumb(n3)}</div></div>
+  <div class="one"><button data-n="${n1.n}">${thumb(n1)}</button><span class="n">1</span></div>
+  <p class="el">Ép. ${n1.n} · ${n1.pun}<small>Élue par vous · ${n1.pts} pts en ${n1.pts / 3} matchs · classement provisoire, ex æquo départagés pour la maquette</small></p></div></section>`);
+slides.push(`<section class="sl" data-k="t" style="--bg:#A71B1C"><div class="in">
+  <div class="mc disp">Merci.</div>
+  <p class="mt">Ce podcast, on le fait par passion : des supporters, pour des supporters. Chaque écoute, chaque vote, chaque commentaire compte.</p>
+  <div class="stats"><div><b data-to="41">0</b><span>épisodes</span></div><div><b data-to="${EP.reduce((s, e) => s + e.vues, 0)}">0</b><span>vues</span></div><div><b data-to="36">0</b><span>affiches</span></div></div>
+  <p class="sig">Le mot des animateurs, leurs signatures ou une photo viendront ici.</p></div></section>`);
+slides.push(`<section class="sl" data-k="s"><div class="in">
+  <h2 class="h2 disp">La saison continue</h2>
+  <div class="vids">
+    <a class="vid" href="https://www.youtube.com/watch?v=arB1ACE1IRw"><span class="im"><span class="ph">Lens 4-0 Bodø/Glimt</span></span><span><span class="nw">Nouveau</span><b>Débrief RC Lens - Bodø/Glimt (4-0) : nos réactions !</b><small>10 décembre</small></span></a>
+    <a class="vid" href="https://www.youtube.com/watch?v=-D2MEFrk9KM"><span class="im"><img src="img/ep41.webp" alt=""></span><span><b>Débrief RC Lens - Le Havre AC (0-1) : Clean Shit !</b><small>7 décembre</small></span></a>
+  </div>
+  <a class="btn yt" href="https://www.youtube.com/@LeRacingClubPodcast?sub_confirmation=1">▶ S'abonner à la chaîne</a>
+  <div class="soc"><a href="https://x.com/racingclub_pod">Suivre sur 𝕏<small>@racingclub_pod</small></a><a href="https://www.instagram.com/leracingclubpodcast/">Instagram<small>@leracingclubpodcast</small></a></div>
+</div></section>`);
+slides.push(`<section class="sl light" data-k="c" style="--bg:#F6D40C;--fg:#111"><div class="in">
+  <h2 class="h2 disp">À gagner</h2>
+  <div class="poster">${thumb(n1)}<span>Signée</span></div>
+  <p class="ct"><b>L'affiche n° 1 imprimée en grand format et signée.</b> Pour participer : dis en commentaire sous notre vidéo de fin d'année quelle est ton affiche de 2026.</p>
+  <a class="btn dk" href="https://www.youtube.com/@LeRacingClubPodcast/videos">Commenter sur YouTube</a>
+  <button class="btn ln" id="share">Partager la rétro</button>
+  <p class="small">Exemple pour la maquette : vidéo, date du tirage et règlement à définir.</p></div></section>`);
+$('#deck').innerHTML = slides.join('');
+
+const deck = $('#deck'), S = [...document.querySelectorAll('.sl')], N = S.length;
+$('#frise').innerHTML = MOIS.map((m, i) => `<button data-m="${i + 1}" aria-label="${m}">${m[0]}</button>`).join('');
+let cur = -1, tgt = 0;
+const go = i => { tgt = Math.max(0, Math.min(N - 1, i)); deck.scrollTo({ left: tgt * deck.clientWidth, behavior: 'smooth' }); };
+const step = k => go(tgt + k);
+let settle = 0;   // après un glissé du doigt, la cible des flèches suit l'écran où l'on s'est arrêté
+deck.addEventListener('scroll', () => { clearTimeout(settle); settle = setTimeout(() => { tgt = Math.round(deck.scrollLeft / deck.clientWidth); }, 160); }, { passive: true });
+function frame(){
+  const w = deck.clientWidth, x = deck.scrollLeft;
+  S.forEach((s, i) => s.style.setProperty('--p', ((i * w - x) / w).toFixed(3)));
+  const i = Math.round(x / w);
+  if (i !== cur) {
+    cur = i;
+    S.forEach((s, j) => { if (j === i) s.classList.add('on'); });
+    const m = S[i].dataset.m ? +S[i].dataset.m : (i === 0 ? 0 : 13);
+    document.querySelectorAll('.frise button').forEach(b => { const bm = +b.dataset.m; b.classList.toggle('f', bm <= m); b.classList.toggle('c', bm === m); });
+    $('#prev').hidden = i === 0; $('#next').hidden = i === N - 1;
+    $('#note').style.display = i === 0 ? '' : 'none';
+    if (S[i].dataset.k === 't') countUp(S[i]);
+  }
+}
+let raf = 0;
+deck.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); }, { passive: true });
+addEventListener('resize', frame);
+$('#prev').addEventListener('click', () => step(-1));
+$('#next').addEventListener('click', () => step(1));
+$('#frise').addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(+b.dataset.m); });
+addEventListener('keydown', e => { if ($('#dlg').open) return; if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+
+$('#conf').innerHTML = Array.from({ length: 46 }, (_, i) => `<i style="left:${(i * 37) % 100}%;background:${['#F6D40C', '#A71B1C', '#f7f1e6'][i % 3]};--d:${2.4 + (i % 5) * .4}s;--w:${2 + (i % 7) * .12}s"></i>`).join('');
+
+function countUp(s){
+  if (s.dataset.done) return; s.dataset.done = 1;
+  s.querySelectorAll('[data-to]').forEach(b => { const to = +b.dataset.to, t0 = performance.now();
+    const step = t => { const k = Math.min(1, (t - t0) / 1400); b.textContent = fmt(Math.round(to * (1 - (1 - k) ** 3))); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step); });
+}
+
+const dlg = $('#dlg');
+deck.addEventListener('click', e => {
+  const b = e.target.closest('[data-n]'); if (!b) return;
+  const ep = EP.find(x => x.n === +b.dataset.n);
+  $('#dImg').src = ep.img; $('#dImg').alt = `Affiche de l'épisode ${ep.n}`;
+  $('#dPun').textContent = ep.pun;
+  $('#dMeta').textContent = `Épisode ${ep.n} · ${ep.match} · ${dateFr(ep.date)} · ${fmt(ep.vues)} vues`;
+  $('#dLink').href = ep.url;
+  dlg.showModal();
+});
+dlg.querySelector('.x').addEventListener('click', () => dlg.close());
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('v'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('v'), 2600); };
+$('#share').addEventListener('click', () => toast('Vraie page : le menu de partage du téléphone s\'ouvre, l\'aperçu montre l\'affiche n° 1.'));
+frame();
+}
+</script>
+</body>
+</html>
