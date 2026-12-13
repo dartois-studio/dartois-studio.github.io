@@ -1,5 +1,5 @@
 {
-  "nextId": 16,
+  "nextId": 17,
   "entries": [
     {
       "n": 1,
@@ -252,6 +252,19 @@
       "codedWith": "Claude Code",
       "model": "Opus 5.5",
       "difficulty": "Difficile"
+    },
+    {
+      "n": 16,
+      "created": "2026-12-13T21:44:10.827Z",
+      "title": "Racing Club : regrouper rétro, duels et classement en un seul site",
+      "desc": "Idée de Guillaume du 13/12/2026, retenue mais sortie du lot L-racing-club-retro-2026 (voir ses décisions) : regrouper la rétro 2026 (racing-club/2026/), les duels et le classement (racing-club-podcast/) en un seul site, avec des duels simplifiés. À cadrer avec Guillaume avant tout code : quelle adresse, ce que deviennent les duels, et le sort de la page actuelle. D'ici là, la page des duels ne change pas.\nModèle recommandé : Opus 5.5 (conception à trancher).",
+      "type": "Feature",
+      "dom": "",
+      "lot": "",
+      "prio": "P2",
+      "stat": "À faire",
+      "captures": [],
+      "updated": "2026-12-13T21:44:10.827Z"
     }
   ],
   "categories": [

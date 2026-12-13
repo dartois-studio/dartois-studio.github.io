@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 13/12/2026 22:42:35 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 13/12/2026 22:44:16 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -8,13 +8,13 @@ _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticke
 
 | Statut | P0 | P1 | P2 | P3 | Total |
 |---|---:|---:|---:|---:|---:|
-| À faire | 0 | 0 | 0 | 0 | 0 |
+| À faire | 0 | 0 | 1 | 0 | 1 |
 | En cours | 0 | 0 | 0 | 0 | 0 |
 | En PR | 0 | 0 | 0 | 0 | 0 |
 | Fait | 0 | 0 | 15 | 0 | 15 |
 | Parké | 0 | 0 | 0 | 0 | 0 |
 | Abandonné | 0 | 0 | 0 | 0 | 0 |
-| **Total** | 0 | 0 | 15 | 0 | **15** |
+| **Total** | 0 | 0 | 16 | 0 | **16** |
 
 ## Par lot
 
@@ -112,7 +112,20 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Pro
 > 📌 2026-12-13 — DS-015 : mot des animateurs raccourci par Guillaume (quatre paragraphes, PC et téléphone) : « Sérieusement, sans se prendre au sérieux. », « la Ligue des champions », « Chaque semaine, vous étiez là… Merci de faire vivre ce rendez-vous avec nous. ». Mêmes passages en jaune gras (devise, Coupe de France, « vous étiez là », dernière ligne). Bandeau d'ouverture téléphone : en 375 × 812 il tenait déjà ; sur les téléphones moins hauts (375 × 667), la bande d'affiches cachait « Tes ♥ élisent… » de 33 px. Ses affiches rapetissent désormais pour tenir sous le texte (ouvertureTel, comme ouverturePC), sans dépasser leur taille habituelle : 60 px en 375 × 667, 50 px en 360 × 640, inchangées dès 375 × 812.
 - DS-015 · P2 · **Fait** · _Feature_ — Rétrospective 2026 : affiches en grand par mois et vote des coups de cœur · Codé avec **Claude Code** · Modèle **Opus 5.5** · Difficulté **Difficile** · Conseillé **Opus 5.5**
 
+### Sans lot (backlog non planifié) — 1
+- DS-016 · P2 · **À faire** · _Feature_ — Racing Club : regrouper rétro, duels et classement en un seul site
+
 ## Détail par statut
+
+### À faire (1)
+
+#### DS-016 · Feature · P2 · 
+**Racing Club : regrouper rétro, duels et classement en un seul site**
+
+Idée de Guillaume du 13/12/2026, retenue mais sortie du lot L-racing-club-retro-2026 (voir ses décisions) : regrouper la rétro 2026 (racing-club/2026/), les duels et le classement (racing-club-podcast/) en un seul site, avec des duels simplifiés. À cadrer avec Guillaume avant tout code : quelle adresse, ce que deviennent les duels, et le sort de la page actuelle. D'ici là, la page des duels ne change pas.
+Modèle recommandé : Opus 5.5 (conception à trancher).
+
+<sub>créé le 2026-12-13T21:44:10.827Z</sub>
 
 ### Fait (15)
 
