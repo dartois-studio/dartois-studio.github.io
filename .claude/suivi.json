@@ -533,6 +533,10 @@
         {
           "date": "2026-12-13",
           "txt": "DS-015 : Guillaume retient la variante D de coeurs.html (« D, je valide ») — les ♡ de chaque mois battent en vague, sans bulle, et le compteur « ♥ N tes cœurs » en bas, ouvert un moment au premier mois, où chaque cœur donné s'envole. Sur sa remarque (« il faut rappeler au début aussi pourquoi on met des cœurs »), l'ouverture dit pendant le vote, sous « À toi de voter. » : « Tes ♥ élisent l'affiche de l'année et le coup de cœur de chaque mois. » (téléphone et PC). Reportés dans la vraie page racing-club/2026/index.html avec le plein écran : battement et ouverture du compteur épargnés à qui arrive avec des cœurs, arrêtés au premier cœur donné, absents en mode résultat ; animation et plein écran sur PC seulement, le téléphone ne gagne que la phrase. coeurs.html reste comme trace."
+        },
+        {
+          "date": "2026-12-13",
+          "txt": "DS-015 : vraie page avec la variante D, le plein écran et la phrase « Tes ♥ élisent… » validée par Guillaume (« ça me va », commit 0d1b838)."
         }
       ],
       "reprise": {
