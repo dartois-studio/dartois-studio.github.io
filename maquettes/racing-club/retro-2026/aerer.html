@@ -6,8 +6,8 @@
 <title>Rétro 2026 · aérer les mois (maquette)</title>
 <!-- Lot L-racing-club-retro-2026, DS-015. Retour de Guillaume du 13/12/2026 sur la version PC : « dans les mois,
      propose des idées pour que les visuels et textes soient un peu plus aérés ». Cette maquette charge la vraie page
-     (racing-club/2026/index.html) et lui ajoute la feuille de style d'une variante : rien n'est changé dans la vraie
-     page tant qu'une variante n'est pas choisie. À ouvrir sur PC (écran d'au moins 1024 px, souris), servie par le
+     (racing-club/2026/index.html) et lui ajoute la feuille de style d'une variante. La variante A, choisie le 13/12/2026, est
+     désormais dans la vraie page : cette maquette reste comme trace des variantes B et C. À ouvrir sur PC (écran d'au moins 1024 px, souris), servie par le
      serveur d'essai : http://localhost:8080/maquettes/racing-club/retro-2026/aerer.html -->
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -32,86 +32,10 @@ iframe{flex:1;width:100%;border:0;display:block}
 </div>
 <iframe id="vue" title="La rétro 2026 avec la variante choisie"></iframe>
 <script>
-// L'icône « en grand » : un rond jaune Racing Club, deux flèches qui s'écartent. Ombrée, elle sert de pointeur sur
-// les affiches ; sans ombre, elle illustre l'étiquette qui apparaît au survol.
-const AGRANDIR = ombre => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44">${
-  ombre ? '<circle cx="23" cy="24" r="18" fill="#000" opacity=".35"/>' : ''}<circle cx="21" cy="21" r="18" fill="#F6D40C" stroke="#111" stroke-width="2.5"/>
-  <path d="M23.5 12.5h6v6M29.5 12.5l-6.5 6.5M18.5 29.5h-6v-6M12.5 29.5l6.5-6.5" fill="none" stroke="#111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
 const V = {
-  actuelle: { nom: 'Actuelle', dit: '<b>La page d\'aujourd\'hui</b>, pour comparer : deux rangs serrés, titres coupés, gros bouton « J\'aime ».', css: '' },
-  A: { nom: 'A · Légende dégagée', dit: '<b>Le cœur devient un rond</b> comme ▶ : le titre a toute la ligne et peut passer sur deux lignes. Plus d\'air entre les rangs et les colonnes ; les affiches perdent environ 10 % de taille. <b>Un clic sur une affiche l\'ouvre en grand</b> (‹ › pour passer aux autres).',
-    css: `.pc{--gy:46px;--ph:clamp(160px,calc((100vh - var(--top) - 96px - 252px - var(--gy)) / 2),430px)}
-      .pc .grid{column-gap:60px}
-      .pc .card{gap:12px}
-      .pc .cap{align-items:flex-start;gap:12px}
-      .pc .cap b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25;font-size:18px}
-      .pc .cap small{margin-top:5px}
-      .pc .heart{font-size:0;gap:0;width:44px;height:44px;padding:0;justify-content:center;flex:none}
-      .pc .heart span{font-size:20px}
-      .pc .scs{margin-top:0}
-      .pc [data-k=m] .pic img{cursor:url("${AGRANDIR(true)}") 21 21,zoom-in}
-      .pc .dbl{font-size:0;display:flex;align-items:center;gap:7px;padding:5px 12px 5px 6px}
-      .pc .dbl::before{content:"";width:22px;height:22px;background:url("${AGRANDIR(false)}") center/contain no-repeat}
-      .pc .dbl::after{content:"Clic : en grand  ·  Double-clic : ♥";font-size:12px;white-space:pre}
-      .pc .card:hover .dbl::before{animation:pouls 1.2s ease-in-out infinite}
-      @keyframes pouls{50%{scale:1.18;rotate:-8deg}}
-      .res.pc .dbl::after{content:"Clic : en grand"}
-      dialog.zoom{--xh:60px;margin:auto;max-width:none;width:min(100vw - 190px,(100vh - 260px) * 16 / 9,1500px);padding-top:var(--xh);overflow:visible}
-      dialog.zoom[open]{animation:zin .25s cubic-bezier(.2,.9,.3,1.2)}
-      @keyframes zin{from{opacity:0;scale:.94}}
-      dialog.zoom img{border-radius:16px;box-shadow:0 30px 90px #000}
-      dialog.zoom .x{top:0;right:0;z-index:2;display:grid;place-items:center;transition:transform .15s}
-      dialog.zoom .x:hover{transform:scale(1.1)}
-      dialog.zoom .dt{display:grid;grid-template-columns:1fr auto auto;column-gap:12px;align-items:center;padding:16px 2px 0}
-      dialog.zoom .dt b{grid-column:1;font-size:30px;line-height:1.05}
-      dialog.zoom .dt small{grid-column:1;font-size:15px;margin-top:6px}
-      dialog.zoom .dt .zh{grid-column:2;grid-row:1/3;color:var(--cream);font-size:15px;width:auto;height:48px;padding:0 18px;gap:8px}
-      dialog.zoom .dt .zh[aria-pressed="true"]{background:var(--cream);border-color:var(--cream);color:var(--ink)}
-      dialog.zoom .dt .zh:disabled{opacity:1;cursor:default}
-      dialog.zoom .dt .btn{grid-column:3;grid-row:1/3;margin:0;min-height:48px;padding:0 22px;width:auto;font-size:16px}
-      dialog .zh,dialog .zv{display:none}
-      dialog.zoom .zh{display:inline-flex}
-      dialog.zoom .zv{display:grid;place-items:center;position:absolute;top:calc(var(--xh) + var(--ih,50%) / 2 - 28px);width:56px;height:56px;border-radius:50%;border:0;background:#fff;color:#111;font:800 30px/1 "Plus Jakarta Sans";cursor:pointer;transition:transform .15s,opacity .15s}
-      dialog.zoom .zv:hover{transform:scale(1.1)}
-      dialog.zoom .zv:disabled{opacity:.2;cursor:default;transform:none}
-      dialog.zoom .zp{left:-80px}dialog.zoom .zs{right:-80px}`,
-    // Un clic sur une affiche d'un mois l'ouvre en grand (un double-clic reste le cœur) ; dans la vue en grand,
-    // ‹ › et les flèches du clavier passent d'une affiche à l'autre, dans l'ordre de l'année.
-    js: function zoom(){
-      const d = document.getElementById('dlg'), img = document.getElementById('dImg'), dt = d.querySelector('.dt');
-      const bouton = (cl, txt, lab) => { const b = document.createElement('button'); b.className = cl; b.textContent = txt; if (lab) b.setAttribute('aria-label', lab); return b; };
-      const pr = bouton('zv zp', '', 'Affiche précédente'), sv = bouton('zv zs', '', 'Affiche suivante'), h = bouton('heart zh', '');
-      // Les chevrons sont dessinés : le caractère ‹ › tombait sous le milieu du rond blanc.
-      const chevron = d => `<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-      pr.innerHTML = chevron('M16 5l-8 8 8 8'); sv.innerHTML = chevron('M10 5l8 8-8 8');
-      d.append(pr, sv); dt.insertBefore(h, document.getElementById('dLink'));
-      const ordre = () => [...deck.querySelectorAll('[data-k=m] .card[data-c]')].map(c => c.dataset.c);
-      let n = null, t = null;
-      function voir(id){
-        const e = EP.find(x => x.id === id); n = id;
-        img.src = e.img; img.alt = 'Affiche : ' + e.t;
-        document.getElementById('dPun').textContent = e.t;
-        document.getElementById('dMeta').textContent = e.match + ' · ' + dateFr(e.date);
-        document.getElementById('dLink').href = e.url;
-        h.setAttribute('aria-pressed', mine.has(id)); h.innerHTML = libCoeur(e); h.disabled = MODE === 'r';
-        const l = ordre(), k = l.indexOf(id); pr.disabled = k <= 0; sv.disabled = k >= l.length - 1;
-      }
-      const pas = s => { const l = ordre(), k = l.indexOf(n) + s; if (k >= 0 && k < l.length) voir(l[k]); };
-      // Un double-clic commence par un clic : on attend un instant avant d'ouvrir, et le second clic annule.
-      deck.addEventListener('click', ev => {
-        if (!PC) return;
-        const p = ev.target.closest('[data-k=m] .card .pic'); if (!p) return;
-        clearTimeout(t); if (ev.detail > 1) return;
-        const id = p.closest('.card').dataset.c;
-        t = setTimeout(() => { d.classList.add('zoom'); voir(id); d.showModal(); d.style.setProperty('--ih', img.offsetHeight + 'px'); }, 260);
-      });
-      deck.addEventListener('dblclick', () => clearTimeout(t));
-      pr.addEventListener('click', () => pas(-1)); sv.addEventListener('click', () => pas(1));
-      h.addEventListener('click', () => { coeur(n); voir(n); });
-      d.addEventListener('keydown', ev => { if (!d.classList.contains('zoom')) return;
-        if (ev.key === 'ArrowLeft') { ev.preventDefault(); pas(-1); } if (ev.key === 'ArrowRight') { ev.preventDefault(); pas(1); } });
-      d.addEventListener('close', () => d.classList.remove('zoom'));
-    } },
+  // La variante A a été choisie par Guillaume le 13/12/2026 et reportée dans la vraie page :
+  // « Actuelle » la montre désormais. Son code de maquette reste dans l'historique git de ce fichier.
+  actuelle: { nom: 'Actuelle (A retenue)', dit: '<b>La page d\'aujourd\'hui, avec la variante A retenue</b> : le cœur en rond, le titre sur deux lignes, plus d\'air, et l\'affiche en grand au clic. B et C s\'ajoutent désormais par-dessus A.', css: '' },
   B: { nom: 'B · Cœur sur l\'affiche', dit: '<b>Le cœur et ▶ passent sur l\'affiche</b>, en bas à droite, comme sur Instagram : sous l\'image, il ne reste que du texte, en entier (titre sur deux lignes si besoin, match, scores).',
     css: `.pc{--gy:40px;--ph:clamp(160px,calc((100vh - var(--top) - 96px - 252px - var(--gy)) / 2),430px)}
       .pc .grid{column-gap:56px}
@@ -158,7 +82,7 @@ async function montrer(k){
 }
 document.getElementById('choix').innerHTML = Object.entries(V).map(([k, v]) => `<button data-k="${k}">${v.nom}</button>`).join('');
 document.getElementById('choix').addEventListener('click', e => { const b = e.target.closest('button'); if (b) montrer(b.dataset.k); });
-montrer(V[location.hash.slice(1)] ? location.hash.slice(1) : 'A');
+montrer(V[location.hash.slice(1)] ? location.hash.slice(1) : 'actuelle');
 </script>
 </body>
 </html>

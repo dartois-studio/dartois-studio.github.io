@@ -191,6 +191,28 @@ dialog .dt{padding:12px 2px}
 dialog .dt b{display:block;font:400 26px/1 "Bowlby One";text-transform:uppercase}
 dialog .dt small{color:var(--mute)}
 dialog .x{position:absolute;top:-46px;right:0;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111;font-size:20px;cursor:pointer}
+/* Sur PC, une affiche d'un mois s'ouvre en grand (classe zoom) : titre, match, cœur, « Voir l'émission », ‹ › pour
+   passer aux autres. --xh : la bande du haut où se tient la croix, pour qu'elle reste dans l'écran ; --ih : la
+   hauteur de l'image, relevée à l'ouverture, pour centrer les chevrons sur l'affiche. */
+dialog.zoom{--xh:60px;margin:auto;max-width:none;width:min(100vw - 190px,(100vh - 260px) * 16 / 9,1500px);padding-top:var(--xh);overflow:visible}
+dialog.zoom[open]{animation:zin .25s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes zin{from{opacity:0;scale:.94}}
+dialog.zoom img{border-radius:16px;box-shadow:0 30px 90px #000}
+dialog.zoom .x{top:0;right:0;z-index:2;display:grid;place-items:center;transition:transform .15s}
+dialog.zoom .x:hover{transform:scale(1.1)}
+dialog.zoom .dt{display:grid;grid-template-columns:1fr auto auto;column-gap:12px;align-items:center;padding:16px 2px 0}
+dialog.zoom .dt b{grid-column:1;font-size:30px;line-height:1.05}
+dialog.zoom .dt small{grid-column:1;font-size:15px;margin-top:6px}
+dialog.zoom .dt .zh{grid-column:2;grid-row:1/3;color:var(--cream);font-size:15px;width:auto;height:48px;padding:0 18px;gap:8px}
+dialog.zoom .dt .zh[aria-pressed="true"]{background:var(--cream);border-color:var(--cream);color:var(--ink)}
+dialog.zoom .dt .zh:disabled{opacity:1;cursor:default}
+dialog.zoom .dt .btn{grid-column:3;grid-row:1/3;margin:0;min-height:48px;padding:0 22px;width:auto;font-size:16px}
+dialog .zh,dialog .zv{display:none}
+dialog.zoom .zh{display:inline-flex}
+dialog.zoom .zv{display:grid;place-items:center;position:absolute;top:calc(var(--xh) + var(--ih,50%) / 2 - 28px);width:56px;height:56px;border-radius:50%;border:0;background:#fff;color:#111;cursor:pointer;transition:transform .15s,opacity .15s}
+dialog.zoom .zv:hover{transform:scale(1.1)}
+dialog.zoom .zv:disabled{opacity:.2;cursor:default;transform:none}
+dialog.zoom .zp{left:-80px}dialog.zoom .zs{right:-80px}
 #toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);z-index:20;max-width:90vw;background:#fff;color:#111;padding:12px 16px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s}
 #toast.v{opacity:1}
 button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -201,8 +223,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 #rail,#prog,.souris{display:none}
 
 /* ===== Version PC (13/12/2026) : l'année défile de gauche à droite à la molette, une grande frise ===== */
-/* --ph : 112px pour les deux légendes, + 2 × 28px pour les deux lignes de scores (13/12/2026) */
-.pc{--top:86px;--gy:28px;--ph:clamp(170px,calc((100vh - var(--top) - 96px - 168px - var(--gy)) / 2),430px);--cw:calc(var(--ph) * 16 / 9);height:auto;overflow-x:hidden;overflow-y:auto;scrollbar-width:none}
+/* --ph : 252px pour les deux légendes (titre sur deux lignes, match) et leurs lignes de scores ; --gy : l'air entre
+   les deux rangs — variante A de « aérer les mois », choisie par Guillaume le 13/12/2026 */
+.pc{--top:86px;--gy:46px;--ph:clamp(160px,calc((100vh - var(--top) - 96px - 252px - var(--gy)) / 2),430px);--cw:calc(var(--ph) * 16 / 9);height:auto;overflow-x:hidden;overflow-y:auto;scrollbar-width:none}
 html:has(.pc){height:auto;scrollbar-width:none}
 .pc::-webkit-scrollbar{display:none}
 .pc #rail{display:block;width:1px}
@@ -249,7 +272,8 @@ html:has(.pc){height:auto;scrollbar-width:none}
 .mhd h2{writing-mode:vertical-rl;transform:rotate(180deg);font-size:min(calc((100vh - var(--top) - 110px) / (var(--len) * .86)),30vh);line-height:.8;white-space:nowrap}
 .mhd small{writing-mode:vertical-rl;transform:rotate(180deg);font:800 15px "Plus Jakarta Sans";letter-spacing:.14em;text-transform:uppercase;opacity:.75;white-space:nowrap}
 .grid{display:grid;grid-auto-flow:column dense;grid-template-rows:repeat(2,auto);grid-auto-columns:var(--cw);gap:var(--gy) 40px;align-content:center}
-.pc .card{min-height:0;padding:0;gap:10px;scroll-snap-align:none;opacity:0;translate:0 50px;transition:opacity .6s calc(var(--k,0) * 70ms),translate .7s cubic-bezier(.2,.9,.3,1.2) calc(var(--k,0) * 70ms)}
+.pc .grid{column-gap:60px}
+.pc .card{min-height:0;padding:0;gap:12px;scroll-snap-align:none;opacity:0;translate:0 50px;transition:opacity .6s calc(var(--k,0) * 70ms),translate .7s cubic-bezier(.2,.9,.3,1.2) calc(var(--k,0) * 70ms)}
 .pc .card.vu{opacity:1;translate:0 0}
 .pc .card.fav{grid-row:span 2;grid-column:span 2}
 .pc .pic img{border-radius:16px;transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(var(--r,0deg));transition:transform .35s cubic-bezier(.2,.9,.3,1.2),scale .35s,box-shadow .35s}
@@ -260,15 +284,27 @@ html:has(.pc){height:auto;scrollbar-width:none}
 .pc .crown{top:-14px;left:18px;font-size:14px;padding:6px 14px;z-index:2}
 .stk{position:absolute;top:-11px;right:16px;z-index:2;background:var(--fg,var(--cream));color:var(--bg,var(--ink));font:400 13px/1 "Bowlby One";text-transform:uppercase;padding:6px 10px 5px;border-radius:6px;rotate:5deg;box-shadow:0 4px 12px #0005;transition:rotate .3s}
 .pc .card:hover .stk{rotate:-4deg}
-.dbl{position:absolute;right:14px;bottom:14px;z-index:2;background:#000c;color:#fff;font:800 12px "Plus Jakarta Sans";padding:7px 12px;border-radius:999px;opacity:0;translate:0 6px;transition:opacity .25s,translate .25s;pointer-events:none}
+/* Un clic ouvre l'affiche en grand, un double-clic donne un cœur. --ag et --ag-pointeur : l'icône « en grand »,
+   un rond jaune à deux flèches qui s'écartent, posée par le script (pointeur sur les affiches, étiquette du survol). */
+.pc [data-k=m] .pic img{cursor:var(--ag-pointeur) 21 21,zoom-in}
+.dbl{position:absolute;right:14px;bottom:14px;z-index:2;display:flex;align-items:center;gap:7px;background:#000c;color:#fff;font:800 12px "Plus Jakarta Sans";padding:5px 12px 5px 6px;border-radius:999px;opacity:0;translate:0 6px;transition:opacity .25s,translate .25s;pointer-events:none;white-space:pre}
+.dbl::before{content:"";width:22px;height:22px;background:var(--ag) center/contain no-repeat}
 .pc .card:hover .dbl{opacity:1;translate:0 0}
-.res .dbl{display:none}
+.pc .card:hover .dbl::before{animation:pouls 1.2s ease-in-out infinite}
+@keyframes pouls{50%{scale:1.18;rotate:-8deg}}
+.res .dbl .d2{display:none}
 .cap{display:flex;align-items:center;gap:10px}
 .cap .tx{flex:1;min-width:0}
 .cap b,.cap small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pc .card b{font-size:17px}
-.pc .heart{min-height:44px;transition:transform .15s}
+/* la légende sur PC : le titre peut passer sur deux lignes, le cœur devient un rond comme ▶ */
+.pc .cap{align-items:flex-start;gap:12px}
+.pc .cap b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25;font-size:18px}
+.pc .cap small{margin-top:5px}
+.pc .heart{font-size:0;gap:0;width:44px;height:44px;min-height:44px;padding:0;justify-content:center;flex:none;transition:transform .15s}
+.pc .heart span{font-size:20px}
 .pc .heart:hover{transform:scale(1.06)}
+.pc .scs{margin-top:0}
 .pl{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:var(--yt);color:#fff;text-decoration:none;font-size:15px;transition:transform .15s}
 .pl:hover{transform:scale(1.12)}
 .pc .vide{font:400 clamp(30px,5.4vh,52px)/1.05 "Bowlby One";text-transform:uppercase;max-width:13ch;margin:auto 0}
@@ -533,7 +569,7 @@ function carte(e, fav, seul){
 function cartePC(e, fav, seul, k){
   const crown = fav ? `<span class="crown">${seul ? 'L\'affiche du mois' : '♛ Coup de cœur du public'}</span>` : '';
   const jour = new Date(e.date + 'T12:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
-  return `<article class="card${fav ? ' fav' : ''}" data-c="${e.id}" style="--k:${k}"><div class="pic">${crown}<span class="stk">${jour}</span>${thumb(e, 'draggable="false"')}<span class="dbl">Double-clic = ♥</span><i class="burst" aria-hidden="true">♥</i></div>
+  return `<article class="card${fav ? ' fav' : ''}" data-c="${e.id}" style="--k:${k}"><div class="pic">${crown}<span class="stk">${jour}</span>${thumb(e, 'draggable="false"')}<span class="dbl">Clic : en grand<span class="d2">  ·  Double-clic : ♥</span></span><i class="burst" aria-hidden="true">♥</i></div>
     <div class="cap"><div class="tx"><b title="${e.t}">${e.t}</b><small title="${e.match}">${e.match}</small></div>
     <button class="heart" data-h="${e.id}" aria-pressed="${mine.has(e.id)}">${libCoeur(e)}</button><a class="pl" href="${e.url}" aria-label="Voir l'émission : ${e.t}" title="Voir l'émission">▶</a></div>${scores(e, true)}</article>`;
 }
@@ -821,6 +857,52 @@ deck.addEventListener('dblclick', e => { const p = e.target.closest('.pic'); if 
 const dlg = $('#dlg');
 dlg.querySelector('.x').addEventListener('click', () => dlg.close());
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+// L'icône « en grand » : un rond jaune Racing Club, deux flèches qui s'écartent. Ombrée, elle sert de pointeur sur
+// les affiches des mois ; sans ombre, elle illustre l'étiquette qui apparaît au survol.
+const agrandir = ombre => 'url("data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44">${
+  ombre ? '<circle cx="23" cy="24" r="18" fill="#000" opacity=".35"/>' : ''}<circle cx="21" cy="21" r="18" fill="#F6D40C" stroke="#111" stroke-width="2.5"/>
+  <path d="M23.5 12.5h6v6M29.5 12.5l-6.5 6.5M18.5 29.5h-6v-6M12.5 29.5l6.5-6.5" fill="none" stroke="#111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`) + '")';
+document.documentElement.style.setProperty('--ag-pointeur', agrandir(true));
+document.documentElement.style.setProperty('--ag', agrandir(false));
+
+// Sur PC, un clic sur une affiche d'un mois l'ouvre en grand (un double-clic reste le cœur) ; dans la vue en grand,
+// ‹ › et les flèches du clavier passent d'une affiche à l'autre, dans l'ordre de l'année.
+(() => {
+  const img = $('#dImg'), dt = dlg.querySelector('.dt');
+  const bouton = (cl, lab) => { const b = document.createElement('button'); b.className = cl; if (lab) b.setAttribute('aria-label', lab); return b; };
+  // Les chevrons sont dessinés : le caractère ‹ › tombait sous le milieu du rond blanc.
+  const chevron = d => `<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const pr = bouton('zv zp', 'Affiche précédente'), sv = bouton('zv zs', 'Affiche suivante'), h = bouton('heart zh');
+  pr.innerHTML = chevron('M16 5l-8 8 8 8'); sv.innerHTML = chevron('M10 5l8 8-8 8');
+  dlg.append(pr, sv); dt.insertBefore(h, $('#dLink'));
+  const ordre = () => [...deck.querySelectorAll('[data-k=m] .card[data-c]')].map(c => c.dataset.c);
+  let n = null, t = null;
+  function voir(id){
+    const e = EP.find(x => x.id === id); n = id;
+    img.src = e.img; img.alt = 'Affiche : ' + e.t;
+    $('#dPun').textContent = e.t;
+    $('#dMeta').textContent = e.match + ' · ' + dateFr(e.date);
+    $('#dLink').href = e.url;
+    h.setAttribute('aria-pressed', mine.has(id)); h.innerHTML = libCoeur(e); h.disabled = MODE === 'r';
+    const l = ordre(), k = l.indexOf(id); pr.disabled = k <= 0; sv.disabled = k >= l.length - 1;
+  }
+  const pas = s => { const l = ordre(), k = l.indexOf(n) + s; if (k >= 0 && k < l.length) voir(l[k]); };
+  // Un double-clic commence par un clic : on attend un instant avant d'ouvrir, et le second clic annule.
+  deck.addEventListener('click', ev => {
+    if (!PC) return;
+    const p = ev.target.closest('[data-k=m] .card .pic'); if (!p) return;
+    clearTimeout(t); if (ev.detail > 1) return;
+    const id = p.closest('.card').dataset.c;
+    t = setTimeout(() => { dlg.classList.add('zoom'); voir(id); dlg.showModal(); dlg.style.setProperty('--ih', img.offsetHeight + 'px'); }, 260);
+  });
+  deck.addEventListener('dblclick', () => clearTimeout(t));
+  pr.addEventListener('click', () => pas(-1)); sv.addEventListener('click', () => pas(1));
+  h.addEventListener('click', () => { coeur(n); voir(n); });
+  dlg.addEventListener('keydown', ev => { if (!dlg.classList.contains('zoom')) return;
+    if (ev.key === 'ArrowLeft') { ev.preventDefault(); pas(-1); } if (ev.key === 'ArrowRight') { ev.preventDefault(); pas(1); } });
+  dlg.addEventListener('close', () => dlg.classList.remove('zoom'));
+})();
 
 // Partager : le menu de partage du téléphone ; sur PC (ou sans ce menu), le lien est copié.
 document.addEventListener('click', async e => {

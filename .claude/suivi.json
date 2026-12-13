@@ -521,6 +521,10 @@
         {
           "date": "2026-12-13",
           "txt": "DS-015, maquette « aérer les mois » (variante A), vue en grand retouchée et validée par Guillaume (« ça me va ») : la croix sort de l'affiche, au-dessus à droite, dans une bande réservée en haut de la fenêtre (dans l'écran même en 1024 × 700) ; les chevrons ‹ › sont dessinés en SVG, centrés dans leur rond blanc et sur le milieu de l'affiche (commit 7aa49da)."
+        },
+        {
+          "date": "2026-12-13",
+          "txt": "DS-015, « aérer les mois » : Guillaume choisit la variante A. Elle est reportée dans la vraie page racing-club/2026/index.html (légende dégagée, cœur en rond, plus d'air entre rangs et colonnes, affiche en grand au clic avec croix au-dessus et chevrons ‹ ›, pointeur maison) ; le téléphone ne change pas. La maquette aerer.html ne garde que B et C, posées désormais sur A, comme trace."
         }
       ],
       "reprise": {
