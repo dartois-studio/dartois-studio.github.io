@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 13/12/2026 17:09:39 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 13/12/2026 17:15:24 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -99,6 +99,7 @@ Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé 
 > 📌 2026-12-13 — DS-015, retours de Guillaume : « glisse vers le haut, c'est pas logique » — l'indication de chaque mois dit où sont les affiches (« ↓ N autres affiches en dessous »), jamais un geste. Et « 41 épisodes, 48 affiches, ça n'a pas de sens » : on compte les émissions, un seul chiffre, plus de compte d'affiches ; le tuto du Racing Quiz sort de la rétro (juillet devient un mois vide).
 > 📌 2026-12-13 — DS-015, compte confirmé par Guillaume : « 47 émissions » (41 épisodes et 6 débriefs de Ligue des champions). Fait dans la maquette : ouverture « 47 émissions. », tête de chaque mois « N émissions », écran Merci à deux chiffres (émissions, vues : 121 666) ; l'indication « ↓ N autres affiches en dessous » reste, elle dit où sont les affiches et ne compte rien.
 > 📌 2026-12-13 — DS-015, version PC validée par Guillaume (« ça me va ») : même adresse, écran d'au moins 1024 px avec souris. L'année défile comme une frise horizontale à la molette (pavé tactile de côté, flèches ← →, clic sur un mois aussi) : un bloc de couleur par mois, son nom à la verticale, toutes ses affiches en grand sur deux rangs (coup de cœur du mois en double taille en mode résultat), écrans de fin en deux colonnes. L'accueil PC dit « Fais défiler » avec une souris animée. Le téléphone ne change pas (commit 19f58e7).
+> 📌 2026-12-13 — DS-015, sens confirmé par Guillaume de « garder en mémoire ce qu'on a fait mais qui est en ligne » : la page des duels (racing-club-podcast/) reste en ligne telle quelle, la rétro ne la remplace pas et ne la modifie pas. Duels et rétro coexistent : deux votes, deux classements (les cœurs élisent le n° 1 de l'année, les duels gardent leur classement général). La rétro gagne un écran « Duels » après la révélation : le podium des duels en direct (3 affiches) et un bouton « Jouer aux duels » vers la page actuelle.
 - DS-015 · P2 · **En cours** · _Feature_ — Rétrospective 2026 : affiches en grand par mois et vote des coups de cœur
 
 ## Détail par statut

@@ -1,6 +1,6 @@
 # L-racing-club-retro-2026 · Racing Club Podcast — rétrospective 2026 en affiches
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 13/12/2026 17:09. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 13/12/2026 17:15. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
 _En cours · Moyen · branche `lot/racing-club-retro-2026` · 1 ticket(s) ouvert(s) · 0 % fait (0/2 points)_
 
@@ -26,7 +26,7 @@ Page one shot de fin d'année : la première saison du podcast (janvier à déce
   Modèle recommandé : Opus 5.5 (conception à trancher).
 
 
-## Décisions (9)
+## Décisions (10)
 
 - 📌 2026-12-13 — Objectifs fixés par Guillaume : pour le podcast, faire regarder les dernières émissions et s'abonner à la chaîne YouTube, puis suivre X (@racingclub_pod) et Instagram (@leracingclubpodcast) ; pour Dartois Studio, mettre en avant les plus belles affiches ; le cadeau n'est qu'une carotte. Le taux de clic n'intéresse pas le public : il ne figure pas sur la page.
 - 📌 2026-12-13 — Concept validé : rétrospective one shot de l'année, et non refonte de l'après-vote. Parcours en écrans successifs (ouverture, 12 mois, révélation de l'affiche n° 1 élue par le public, merci, la saison continue, à gagner), un seul geste, glisser. Les « vidéos à regarder » sont les deux dernières vidéos longues de la chaîne (flux RSS YouTube, Shorts écartés), pas les miniatures du jeu. Pas de quiz : Guillaume n'en veut pas.
@@ -37,3 +37,4 @@ Page one shot de fin d'année : la première saison du podcast (janvier à déce
 - 📌 2026-12-13 — DS-015, retours de Guillaume : « glisse vers le haut, c'est pas logique » — l'indication de chaque mois dit où sont les affiches (« ↓ N autres affiches en dessous »), jamais un geste. Et « 41 épisodes, 48 affiches, ça n'a pas de sens » : on compte les émissions, un seul chiffre, plus de compte d'affiches ; le tuto du Racing Quiz sort de la rétro (juillet devient un mois vide).
 - 📌 2026-12-13 — DS-015, compte confirmé par Guillaume : « 47 émissions » (41 épisodes et 6 débriefs de Ligue des champions). Fait dans la maquette : ouverture « 47 émissions. », tête de chaque mois « N émissions », écran Merci à deux chiffres (émissions, vues : 121 666) ; l'indication « ↓ N autres affiches en dessous » reste, elle dit où sont les affiches et ne compte rien.
 - 📌 2026-12-13 — DS-015, version PC validée par Guillaume (« ça me va ») : même adresse, écran d'au moins 1024 px avec souris. L'année défile comme une frise horizontale à la molette (pavé tactile de côté, flèches ← →, clic sur un mois aussi) : un bloc de couleur par mois, son nom à la verticale, toutes ses affiches en grand sur deux rangs (coup de cœur du mois en double taille en mode résultat), écrans de fin en deux colonnes. L'accueil PC dit « Fais défiler » avec une souris animée. Le téléphone ne change pas (commit 19f58e7).
+- 📌 2026-12-13 — DS-015, sens confirmé par Guillaume de « garder en mémoire ce qu'on a fait mais qui est en ligne » : la page des duels (racing-club-podcast/) reste en ligne telle quelle, la rétro ne la remplace pas et ne la modifie pas. Duels et rétro coexistent : deux votes, deux classements (les cœurs élisent le n° 1 de l'année, les duels gardent leur classement général). La rétro gagne un écran « Duels » après la révélation : le podium des duels en direct (3 affiches) et un bouton « Jouer aux duels » vers la page actuelle.

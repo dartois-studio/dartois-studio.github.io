@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Le Racing Club · 2026 en affiches</title>
-<meta name="claude:search" content="Maquette d'une rétrospective animée de la première année d'un podcast de supporters, à parcourir en glissant vers la gauche, mois par mois ; dans chaque mois, les affiches défilent de haut en bas, chacune en grand, et on donne un cœur à celles qu'on aime. Sur ordinateur, l'année défile en frise horizontale à la molette. Deux versions : le vote (le résultat sera révélé dans une prochaine émission) puis la révélation de l'affiche préférée, un merci avec le total de l'année, les dernières vidéos et les réseaux. Grandes typographies, fonds jaune, rouge et noir.">
+<meta name="claude:search" content="Maquette d'une rétrospective animée de la première année d'un podcast de supporters, à parcourir en glissant vers la gauche, mois par mois ; dans chaque mois, les affiches défilent de haut en bas, chacune en grand, et on donne un cœur à celles qu'on aime. Sur ordinateur, l'année défile en frise horizontale à la molette. Deux versions : le vote (le résultat sera révélé dans une prochaine émission) puis la révélation de l'affiche préférée, le classement des duels entre affiches, un merci avec le total de l'année, les dernières vidéos et les réseaux. Grandes typographies, fonds jaune, rouge et noir.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -105,6 +105,21 @@ header{position:fixed;inset:0 0 auto;z-index:10;padding:10px 16px 8px;background
 .mg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
 .mg img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:5px}
 .mg .plus{display:grid;place-items:center;font-weight:800;font-size:13px;background:#2c2622;border-radius:5px;aspect-ratio:16/9}
+/* l'autre vote : le classement des duels, fond jaune */
+.kk{font:800 13px "Plus Jakarta Sans";letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.du h2{font-size:clamp(32px,9.4vw,48px);margin-top:4px}.du h2 em{font-style:normal;color:var(--red)}
+.dq{font-size:17px;margin-top:10px;max-width:34ch}
+.dp{list-style:none;padding:0;display:grid;gap:10px;margin-top:16px}
+.dr{display:grid;grid-template-columns:42% auto minmax(0,1fr);gap:12px;align-items:center;opacity:0;transform:translateX(30px);transition:opacity .5s,transform .5s cubic-bezier(.2,.9,.3,1.2)}
+.on .dr{opacity:1;transform:none}.on .dr:nth-child(2){transition-delay:.15s}.on .dr:nth-child(3){transition-delay:.3s}
+.dr button{all:unset;cursor:pointer;display:block}
+.dr img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;box-shadow:0 8px 20px #0005}
+.dr .rg{font-size:34px;line-height:1}
+.dr b{display:block;font-size:15px;line-height:1.25}
+.dr small{display:block;font-size:13px;opacity:.75}
+.dn{font-size:12px;opacity:.7;margin-top:10px}
+.btn.du{background:#111;color:var(--gold)}
+.dl{display:block;text-align:center;margin-top:12px;font-weight:800;font-size:15px}
 /* merci */
 .mc{font-size:clamp(60px,19vw,120px);color:var(--gold)}
 .mt{font-size:17px;margin-top:10px;max-width:38ch}
@@ -148,7 +163,7 @@ dialog .x{position:absolute;top:-46px;right:0;width:44px;height:44px;border-radi
 #toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);z-index:20;max-width:90vw;background:#fff;color:#111;padding:12px 16px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s}
 #toast.v{opacity:1}
 button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.o2 span,.top3 .p,.el{opacity:1!important;transform:none!important}.one{clip-path:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.o2 span,.top3 .p,.el,.dr{opacity:1!important;transform:none!important}.one{clip-path:none!important}}
 @media(min-height:820px){.marq img{height:100px}}
 /* Mobile : les colonnes des écrans de fin ne sont que des boîtes de rangement, la page reste une colonne */
 .ca,.cb{display:contents}
@@ -223,7 +238,7 @@ html:has(.pc){height:auto;scrollbar-width:none}
 .soleil{font-size:min(22vh,180px);line-height:1;color:var(--gold);display:inline-block;animation:tourne 14s linear infinite;align-self:center}
 @keyframes tourne{to{transform:rotate(360deg)}}
 /* écrans de fin : deux colonnes */
-.pc [data-k=r] .in,.pc [data-k=t] .in,.pc [data-k=s] .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:5vw;align-items:center;align-content:center}
+.pc [data-k=r] .in,.pc [data-k=d] .in,.pc [data-k=t] .in,.pc [data-k=s] .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:5vw;align-items:center;align-content:center}
 .pc .ca,.pc .cb{display:flex;flex-direction:column;min-width:0}
 .pc .rv h2{font-size:clamp(44px,5.4vw,84px)}
 .pc .vq{font-size:21px}
@@ -235,6 +250,14 @@ html:has(.pc){height:auto;scrollbar-width:none}
 .pc .top3{margin-top:0;gap:16px}
 .pc .one{margin-top:22px}
 .pc .el{font-size:26px}
+.pc .du h2{font-size:clamp(44px,5.4vw,84px)}
+.pc .dq{font-size:21px}
+.pc .dp{margin-top:0;gap:18px}
+.pc .dr{grid-template-columns:minmax(0,min(46%,calc((100vh - 290px) * .59))) auto minmax(0,1fr);gap:20px}
+.pc .dr img{border-radius:12px;transition:transform .25s}.pc .dr button:hover img{transform:scale(1.04)}
+.pc .dr .rg{font-size:56px}
+.pc .dr b{font-size:19px}.pc .dr small{font-size:15px}
+.pc .dl{text-align:left;max-width:440px}
 .pc [data-k=t] .in{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
 .pc .mc{font-size:min(8.6vw,124px)}
 .pc .mt{font-size:19px;max-width:44ch}
@@ -442,6 +465,27 @@ function slidesHtml(){
     <div class="top3"><div class="p r2"><span>2</span><button data-n="${n2.id}">${thumb(n2)}</button></div><div class="p r3"><span>3</span><button data-n="${n3.id}">${thumb(n3)}</button></div></div>
     <div class="one"><button data-n="${n1.id}">${thumb(n1)}</button><span class="n">1</span></div>${PC ? '' : elue}</div></div></section>`);
   }
+  // Les duels (décision du 13/12/2026) : la page des duels reste en ligne telle quelle, et la rétro montre son
+  // classement, dans les deux versions. Deux votes, deux classements : les cœurs élisent l'affiche de l'année, les
+  // duels gardent le leur. Même règle de rang que la page des duels (worker/src/index.js) : les points, puis le % de
+  // victoires, puis le moins de matchs ; à égalité parfaite, même rang. Maquette : relevé du 13/12 (aucun nul ni
+  // exploit, donc 3 points par victoire) ; la vraie page le lira en direct sur le programme des votes.
+  const DUELS = 'https://dartois.studio/racing-club-podcast/';
+  const joues = EP.filter(e => e.pts || e.d).map(e => ({ e, v: e.pts / 3, j: e.pts / 3 + e.d }));
+  const devant = (a, b) => b.e.pts - a.e.pts || b.v / b.j - a.v / a.j || a.j - b.j;   // < 0 : a devant b
+  joues.sort((a, b) => devant(a, b) || a.e.date.localeCompare(b.e.date));
+  joues.forEach(x => { x.rg = 1 + joues.filter(o => devant(o, x) < 0).length; });
+  const nbDuels = joues.reduce((s, x) => s + x.e.d, 0);   // chaque duel a un perdant (aucun nul relevé)
+  const enTete = joues.filter(x => x.rg === 1).length;
+  const plur = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
+  const rangs = `<ol class="dp">${joues.slice(0, 3).map(x => `<li class="dr"><button data-n="${x.e.id}">${thumb(x.e)}</button><span class="rg disp">${x.rg}</span>
+    <span><b>${x.e.t}</b><small>${plur(x.v, 'victoire')} · ${plur(x.e.d, 'défaite')}${joues.filter(o => o.rg === x.rg).length > 1 ? ' · ex æquo' : ''}</small></span></li>`).join('')}</ol>
+    <p class="dn">Maquette : relevé du 13 décembre. La vraie page le montrera en direct.</p>`;
+  const jouer = `<a class="btn du" href="${DUELS}">⚔ Jouer aux duels</a><a class="dl" href="${DUELS}#classement">Voir tout le classement →</a>`;
+  out.push(`<section class="sl light du" data-k="d" style="--bg:#F6D40C;--fg:#111"><div class="in"><div class="ca">
+    <span class="kk">L'autre vote</span><h2 class="disp">Le classement <em>des duels</em></h2>
+    <p class="dq">Deux affiches face à face, une seule gagne : <b>${nbDuels} duels</b> joués par les auditeurs${enTete > 1 ? `, et ${['', '', 'deux', 'trois', 'quatre'][enTete] || enTete} affiches à égalité parfaite en tête` : ''}.</p>${PC ? jouer : ''}</div><div class="cb">
+    ${rangs}${PC ? '' : jouer}</div></div></section>`);
   out.push(`<section class="sl" data-k="t" style="--bg:#A71B1C"><div class="in"><div class="ca">
   <div class="mc disp">Merci.</div>
   <p class="mt">En janvier, on a lancé le premier épisode sans savoir si quelqu'un l'écouterait. Un an plus tard, il y a eu une finale de Coupe de France, une campagne de Ligue des champions, des entraîneurs qui arrivent et qui repartent… et vous, chaque semaine, au rendez-vous.</p>
