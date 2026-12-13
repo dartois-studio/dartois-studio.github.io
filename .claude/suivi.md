@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 13/12/2026 20:59:00 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 13/12/2026 21:05:26 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -102,6 +102,7 @@ Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé 
 > 📌 2026-12-13 — DS-015, sens confirmé par Guillaume de « garder en mémoire ce qu'on a fait mais qui est en ligne » : la page des duels (racing-club-podcast/) reste en ligne telle quelle, la rétro ne la remplace pas et ne la modifie pas. Duels et rétro coexistent : deux votes, deux classements (les cœurs élisent le n° 1 de l'année, les duels gardent leur classement général). La rétro gagne un écran « Duels » : le haut du classement des duels en direct (3 affiches, égalités au même rang) et un bouton « Jouer aux duels » vers la page actuelle. Placé d'abord après la révélation, il passe tout à la fin, après « La saison continue » (retour de Guillaume : « à retoucher, sa place », place laissée à Claude) : la révélation, Merci et YouTube gardent leur élan, les duels sont l'« encore une partie ? ». En plus, à sa demande, un bouton « ⚔ Duels » toujours visible dans l'en-tête, en contour jaune à côté de « S'abonner » (qui reste le bouton principal), téléphone et PC.
 > 📌 2026-12-13 — DS-015 : écran Duels à la fin validé par Guillaume (« ça me va »). À sa demande (un clic pour revenir au début, un accès au classement), le bouton « ⚔ Duels » devient un menu « Rétro · Duels · Classement » dans l'en-tête, en contour jaune, validé lui aussi (« ça me va ») : « Rétro » et le logo ramènent au début de la rétro, Duels et Classement ouvrent la page des duels (Classement à son ancre #classement). Son idée de tout regrouper (rétro, duels, classement en un seul site, avec des duels simplifiés) est retenue mais sort de ce lot : un lot à part, à cadrer avec lui ; d'ici là, la page des duels ne change pas.
 > 📌 2026-12-13 — DS-015, maquette « aérer les mois » (variante A) : l'affiche en grand au clic validée par Guillaume (« super, ça me va »). Sur PC, un clic ouvre l'affiche en grand (titre, match, cœur, « Voir l'émission », ‹ › et flèches du clavier pour passer aux autres dans l'ordre de l'année) ; le double-clic reste le cœur, sans ouvrir. Pointeur maison : rond jaune à deux flèches qui s'écartent, repris dans l'étiquette du survol.
+> 📌 2026-12-13 — DS-015, maquette « aérer les mois » (variante A), vue en grand retouchée et validée par Guillaume (« ça me va ») : la croix sort de l'affiche, au-dessus à droite, dans une bande réservée en haut de la fenêtre (dans l'écran même en 1024 × 700) ; les chevrons ‹ › sont dessinés en SVG, centrés dans leur rond blanc et sur le milieu de l'affiche (commit 7aa49da).
 - DS-015 · P2 · **En cours** · _Feature_ — Rétrospective 2026 : affiches en grand par mois et vote des coups de cœur
 
 ## Détail par statut
