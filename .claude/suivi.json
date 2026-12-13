@@ -263,6 +263,9 @@
       "lot": "L-racing-club-site-unique",
       "prio": "P2",
       "stat": "En cours",
+      "codedWith": "Claude Code",
+      "model": "Opus 5.5",
+      "difficulty": "Difficile",
       "captures": [],
       "updated": "2026-12-13T23:30:00.000Z"
     },
@@ -649,8 +652,8 @@
       ],
       "reprise": {
         "date": "2026-12-13",
-        "arret": "Lot cadré avec Guillaume, rien codé. Branche lot/racing-club-site-unique créée depuis la main locale : elle emporte les deux commits du suivi non envoyés (passage de la rétro à Déployé, ticket DS-016) et le commit du cadrage.",
-        "reste": "Commencer par une maquette de l'en-tête commun et de la frise complète (PC et téléphone), à faire valider par Guillaume avant de toucher aux pages en ligne. Puis regrouper, rediriger les anciennes adresses, ajouter la bascule d'écran d'arrivée au back-office (worker/)."
+        "arret": "DS-016 codé et rangé (commits 3e1761c maquette, e018080 site) sur lot/racing-club-site-unique, rien envoyé : racing-club/index.html (rétro + duels en racine fantôme, onglets, frise 16 écrans, adresses par écran), renvois racing-club-podcast/ et racing-club/2026/, bascule d'arrivée (worker : /api/retro, POST /api/site/arrivee, admin.html). Essais locaux verts : retro:essai 27/27, admin:essai 115/115, navigateur téléphone et PC.",
+        "reste": "1. Envoyer (push) la branche et ouvrir la PR du lot, accord de Guillaume donné (« Oui, envoie et propose ») ; dernier commit de la PR : DS-016 à Fait, lot à « Mergé — à déployer ». 2. Avec Guillaume, mettre en ligne programme des votes et back-office (npx wrangler deploy, puis -c wrangler.admin.toml ; pas de migration, voir worker/wrangler.toml)."
       }
     },
     {

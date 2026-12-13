@@ -1,15 +1,15 @@
 # L-racing-club-site-unique · Racing Club — un seul site : rétro, duels et classement
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 13/12/2026 23:30. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 13/12/2026 23:35. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
-_Planifié · Difficile · branche `lot/racing-club-site-unique` · 1 ticket(s) ouvert(s) · 0 % fait (0/2 points)_
+_Planifié · Difficile · branche `lot/racing-club-site-unique` · 1 ticket(s) ouvert(s) · 0 % fait (0/3 points)_
 
 Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé (PR) → Intégré (merge) → Déployé (déploiement) → Terminé
 
 ## Reprise (2026-12-13)
 
-- **Arrêt** — Lot cadré avec Guillaume, rien codé. Branche lot/racing-club-site-unique créée depuis la main locale : elle emporte les deux commits du suivi non envoyés (passage de la rétro à Déployé, ticket DS-016) et le commit du cadrage.
-- **Reste** — Commencer par une maquette de l'en-tête commun et de la frise complète (PC et téléphone), à faire valider par Guillaume avant de toucher aux pages en ligne. Puis regrouper, rediriger les anciennes adresses, ajouter la bascule d'écran d'arrivée au back-office (worker/).
+- **Arrêt** — DS-016 codé et rangé (commits 3e1761c maquette, e018080 site) sur lot/racing-club-site-unique, rien envoyé : racing-club/index.html (rétro + duels en racine fantôme, onglets, frise 16 écrans, adresses par écran), renvois racing-club-podcast/ et racing-club/2026/, bascule d'arrivée (worker : /api/retro, POST /api/site/arrivee, admin.html). Essais locaux verts : retro:essai 27/27, admin:essai 115/115, navigateur téléphone et PC.
+- **Reste** — 1. Envoyer (push) la branche et ouvrir la PR du lot, accord de Guillaume donné (« Oui, envoie et propose ») ; dernier commit de la PR : DS-016 à Fait, lot à « Mergé — à déployer ». 2. Avec Guillaume, mettre en ligne programme des votes et back-office (npx wrangler deploy, puis -c wrangler.admin.toml ; pas de migration, voir worker/wrangler.toml).
 
 ## But
 
@@ -17,7 +17,7 @@ Regrouper la rétro 2026 (racing-club/2026/) et la page des duels et du classeme
 
 ## Tickets ouverts (1)
 
-- DS-016 · P2 · En cours · L-racing-club-site-unique — Racing Club : regrouper rétro, duels et classement en un seul site
+- DS-016 · P2 · En cours · L-racing-club-site-unique · Difficile (conseillé : Opus 5.5) — Racing Club : regrouper rétro, duels et classement en un seul site
 
   Idée de Guillaume du 13/12/2026, retenue mais sortie du lot L-racing-club-retro-2026 (voir ses décisions) : regrouper la rétro 2026 (racing-club/2026/), les duels et le classement (racing-club-podcast/) en un seul site, avec des duels simplifiés. À cadrer avec Guillaume avant tout code : quelle adresse, ce que deviennent les duels, et le sort de la page actuelle. D'ici là, la page des duels ne change pas.
   Cadré avec Guillaume le 13/12/2026 (décisions du lot L-racing-club-site-unique) : un seul site à dartois.studio/racing-club/, un en-tête commun « Rétro · Duels · Classement », la frise de la rétro devient son sommaire complet, l'onglet Classement montre le championnat des duels. La simplification des duels part dans un second lot (DS-017).
