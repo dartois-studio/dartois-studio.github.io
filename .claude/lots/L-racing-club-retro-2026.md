@@ -1,6 +1,6 @@
 # L-racing-club-retro-2026 · Racing Club Podcast — rétrospective 2026 en affiches
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 13/12/2026 15:46. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 13/12/2026 15:59. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
 _En cours · Moyen · branche `lot/racing-club-retro-2026` · 1 ticket(s) ouvert(s) · 0 % fait (0/2 points)_
 
@@ -8,9 +8,8 @@ Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé 
 
 ## Reprise (2026-12-13)
 
-- **Arrêt** — Concept de la rétrospective 2026 validé (décisions du lot). Maquette retro-2026/ publiée en artifact « Le Racing Club · 2026 en affiches » et vérifiée en 375 × 812 : 17 écrans au glisser, 36 affiches avec dates et vues réelles (pages YouTube), coups de cœur et n° 1 tirés du championnat des duels. Guillaume : « la bonne voie ». Rien n'est en ligne.
-- **Reste** — 1. DS-015 : répondre aux deux retours de Guillaume — un mini carrousel vertical par mois pour voir chaque affiche en grand, et comment faire voter le public pour les coups de cœur avant la sortie (91 duels, trois n° 1 à égalité) ; proposer, faire trancher, puis ajuster la maquette. 2. Recueillir ce que Guillaume doit fournir (mot des animateurs, vidéo et date du concours, affiches des épisodes 1 à 3). 3. Ensuite seulement : la vraie page.
-- **Tenté sans succès** — Le brouillon apres-vote/ (8 duels, affiche du jour, partage par l'affiche), construit avant validation : rejeté, il retirait le classement que Guillaume veut garder.
+- **Arrêt** — DS-015 : maquette retro-2026/index.html validée par Guillaume (défilé vertical par mois, vote par cœurs Vote/Résultat, sans date limite). 47 affiches avec liens YouTube vérifiés sur la chaîne le 13/12 (41 épisodes, LDC J1-J4 et J6, Racing Quiz) ; WebP dans miniatures/. Artifact « Le Racing Club · 2026 en affiches » republié. Commits 567ad83 et fcb0565, rien d'envoyé.
+- **Reste** — 1. Intégrer l'affiche LDC J5 (RB Leipzig, 25/11, vidéo y7e1cMM5Tso, 1 728 vues au 13/12), fournie dans miniatures-png/ (Youtube_Thumbnail_UCL_journée5.png et 720x720) : WebP qualité 80 par sharp de worker/node_modules, ligne ldc5 dans le tableau X de retro-2026/index.html, republier img/ldc5.webp et index.html dans l'artifact, ranger. 2. Clore DS-015 (Claude Code, Opus 5.5, Moyen). 3. Recueillir auprès de Guillaume : mot des animateurs, vidéo et date du concours, montrer ou non les vues par affiche. 4. Ensuite seulement la vraie page.
 
 ## But
 
