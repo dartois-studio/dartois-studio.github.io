@@ -34,7 +34,7 @@ iframe{flex:1;width:100%;border:0;display:block}
 <script>
 const V = {
   actuelle: { nom: 'Actuelle', dit: '<b>La page d\'aujourd\'hui</b>, pour comparer : deux rangs serrés, titres coupés, gros bouton « J\'aime ».', css: '' },
-  A: { nom: 'A · Légende dégagée', dit: '<b>Le cœur devient un rond</b> comme ▶ : le titre a toute la ligne et peut passer sur deux lignes. Plus d\'air entre les rangs et les colonnes ; les affiches perdent environ 10 % de taille.',
+  A: { nom: 'A · Légende dégagée', dit: '<b>Le cœur devient un rond</b> comme ▶ : le titre a toute la ligne et peut passer sur deux lignes. Plus d\'air entre les rangs et les colonnes ; les affiches perdent environ 10 % de taille. <b>Un clic sur une affiche l\'ouvre en grand</b> (‹ › pour passer aux autres).',
     css: `.pc{--gy:46px;--ph:clamp(160px,calc((100vh - var(--top) - 96px - 252px - var(--gy)) / 2),430px)}
       .pc .grid{column-gap:60px}
       .pc .card{gap:12px}
@@ -43,7 +43,61 @@ const V = {
       .pc .cap small{margin-top:5px}
       .pc .heart{font-size:0;gap:0;width:44px;height:44px;padding:0;justify-content:center;flex:none}
       .pc .heart span{font-size:20px}
-      .pc .scs{margin-top:0}` },
+      .pc .scs{margin-top:0}
+      .pc [data-k=m] .pic img{cursor:zoom-in}
+      .pc .dbl{font-size:0}.pc .dbl::after{content:"Clic : en grand · Double-clic : ♥";font-size:12px}
+      dialog.zoom{margin:auto;max-width:none;width:min(100vw - 190px,(100vh - 200px) * 16 / 9,1500px);overflow:visible}
+      dialog.zoom[open]{animation:zin .25s cubic-bezier(.2,.9,.3,1.2)}
+      @keyframes zin{from{opacity:0;scale:.94}}
+      dialog.zoom img{border-radius:16px;box-shadow:0 30px 90px #000}
+      dialog.zoom .x{top:14px;right:14px;z-index:2;box-shadow:0 4px 16px #0008}
+      dialog.zoom .dt{display:grid;grid-template-columns:1fr auto auto;column-gap:12px;align-items:center;padding:16px 2px 0}
+      dialog.zoom .dt b{grid-column:1;font-size:30px;line-height:1.05}
+      dialog.zoom .dt small{grid-column:1;font-size:15px;margin-top:6px}
+      dialog.zoom .dt .zh{grid-column:2;grid-row:1/3;color:var(--cream);font-size:15px;width:auto;height:48px;padding:0 18px;gap:8px}
+      dialog.zoom .dt .zh[aria-pressed="true"]{background:var(--cream);border-color:var(--cream);color:var(--ink)}
+      dialog.zoom .dt .zh:disabled{opacity:1;cursor:default}
+      dialog.zoom .dt .btn{grid-column:3;grid-row:1/3;margin:0;min-height:48px;padding:0 22px;width:auto;font-size:16px}
+      dialog .zh,dialog .zv{display:none}
+      dialog.zoom .zh{display:inline-flex}
+      dialog.zoom .zv{display:grid;place-items:center;position:absolute;top:calc(var(--ih,50%) / 2 - 28px);width:56px;height:56px;border-radius:50%;border:0;background:#fff;color:#111;font:800 30px/1 "Plus Jakarta Sans";cursor:pointer;transition:transform .15s,opacity .15s}
+      dialog.zoom .zv:hover{transform:scale(1.1)}
+      dialog.zoom .zv:disabled{opacity:.2;cursor:default;transform:none}
+      dialog.zoom .zp{left:-80px}dialog.zoom .zs{right:-80px}`,
+    // Un clic sur une affiche d'un mois l'ouvre en grand (un double-clic reste le cœur) ; dans la vue en grand,
+    // ‹ › et les flèches du clavier passent d'une affiche à l'autre, dans l'ordre de l'année.
+    js: function zoom(){
+      const d = document.getElementById('dlg'), img = document.getElementById('dImg'), dt = d.querySelector('.dt');
+      const bouton = (cl, txt, lab) => { const b = document.createElement('button'); b.className = cl; b.textContent = txt; if (lab) b.setAttribute('aria-label', lab); return b; };
+      const pr = bouton('zv zp', '‹', 'Affiche précédente'), sv = bouton('zv zs', '›', 'Affiche suivante'), h = bouton('heart zh', '');
+      d.append(pr, sv); dt.insertBefore(h, document.getElementById('dLink'));
+      const ordre = () => [...deck.querySelectorAll('[data-k=m] .card[data-c]')].map(c => c.dataset.c);
+      let n = null, t = null;
+      function voir(id){
+        const e = EP.find(x => x.id === id); n = id;
+        img.src = e.img; img.alt = 'Affiche : ' + e.t;
+        document.getElementById('dPun').textContent = e.t;
+        document.getElementById('dMeta').textContent = e.match + ' · ' + dateFr(e.date);
+        document.getElementById('dLink').href = e.url;
+        h.setAttribute('aria-pressed', mine.has(id)); h.innerHTML = libCoeur(e); h.disabled = MODE === 'r';
+        const l = ordre(), k = l.indexOf(id); pr.disabled = k <= 0; sv.disabled = k >= l.length - 1;
+      }
+      const pas = s => { const l = ordre(), k = l.indexOf(n) + s; if (k >= 0 && k < l.length) voir(l[k]); };
+      // Un double-clic commence par un clic : on attend un instant avant d'ouvrir, et le second clic annule.
+      deck.addEventListener('click', ev => {
+        if (!PC) return;
+        const p = ev.target.closest('[data-k=m] .card .pic'); if (!p) return;
+        clearTimeout(t); if (ev.detail > 1) return;
+        const id = p.closest('.card').dataset.c;
+        t = setTimeout(() => { d.classList.add('zoom'); voir(id); d.showModal(); d.style.setProperty('--ih', img.offsetHeight + 'px'); }, 260);
+      });
+      deck.addEventListener('dblclick', () => clearTimeout(t));
+      pr.addEventListener('click', () => pas(-1)); sv.addEventListener('click', () => pas(1));
+      h.addEventListener('click', () => { coeur(n); voir(n); });
+      d.addEventListener('keydown', ev => { if (!d.classList.contains('zoom')) return;
+        if (ev.key === 'ArrowLeft') { ev.preventDefault(); pas(-1); } if (ev.key === 'ArrowRight') { ev.preventDefault(); pas(1); } });
+      d.addEventListener('close', () => d.classList.remove('zoom'));
+    } },
   B: { nom: 'B · Cœur sur l\'affiche', dit: '<b>Le cœur et ▶ passent sur l\'affiche</b>, en bas à droite, comme sur Instagram : sous l\'image, il ne reste que du texte, en entier (titre sur deux lignes si besoin, match, scores).',
     css: `.pc{--gy:40px;--ph:clamp(160px,calc((100vh - var(--top) - 96px - 252px - var(--gy)) / 2),430px)}
       .pc .grid{column-gap:56px}
@@ -75,7 +129,11 @@ const LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname);
 let html = null;
 async function montrer(k){
   if (!html) html = await (await fetch('../../../racing-club/2026/index.html', { cache: 'no-store' })).text();
-  let h = html.replace('<head>', `<head><base href="${new URL('../../../racing-club/2026/', location.href).href}">`)
+  let h = html;
+  // Le code de la page vit dans un bloc { … } : le script d'une variante y entre, juste avant l'accolade qui le
+  // ferme, pour voir ses outils (deck, EP, coeur…).
+  if (V[k].js) { const fin = h.lastIndexOf('<\/script>'), acc = h.lastIndexOf('}', fin); h = h.slice(0, acc) + `(${V[k].js})();\n` + h.slice(acc); }
+  h = h.replace('<head>', `<head><base href="${new URL('../../../racing-club/2026/', location.href).href}">`)
     .replace('</head>', `<style>${V[k].css}</style></head>`)
     .replace('</body>', `<script>${ALLER}<\/script></body>`);
   if (LOCAL) h = h.replace("'https://racing-club-votes.plaisantguillaume.workers.dev'", "'http://127.0.0.1:8787'");
