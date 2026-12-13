@@ -513,12 +513,16 @@
         {
           "date": "2026-12-13",
           "txt": "DS-015 : écran Duels à la fin validé par Guillaume (« ça me va »). À sa demande (un clic pour revenir au début, un accès au classement), le bouton « ⚔ Duels » devient un menu « Rétro · Duels · Classement » dans l'en-tête, en contour jaune, validé lui aussi (« ça me va ») : « Rétro » et le logo ramènent au début de la rétro, Duels et Classement ouvrent la page des duels (Classement à son ancre #classement). Son idée de tout regrouper (rétro, duels, classement en un seul site, avec des duels simplifiés) est retenue mais sort de ce lot : un lot à part, à cadrer avec lui ; d'ici là, la page des duels ne change pas."
+        },
+        {
+          "date": "2026-12-13",
+          "txt": "DS-015, maquette « aérer les mois » (variante A) : l'affiche en grand au clic validée par Guillaume (« super, ça me va »). Sur PC, un clic ouvre l'affiche en grand (titre, match, cœur, « Voir l'émission », ‹ › et flèches du clavier pour passer aux autres dans l'ordre de l'année) ; le double-clic reste le cœur, sans ouvrir. Pointeur maison : rond jaune à deux flèches qui s'écartent, repris dans l'étiquette du survol."
         }
       ],
       "reprise": {
         "date": "2026-12-13",
-        "arret": "DS-015 : écran Duels (dernier écran de la rétro) et menu « Rétro · Duels · Classement » dans l'en-tête (Rétro et logo ramènent au début) faits dans maquettes/racing-club/retro-2026/index.html, vérifiés téléphone 360/375 et PC 1024, validés par Guillaume. Artifact « Le Racing Club · 2026 en affiches » republié. Commits 79ce72a, 7a1fabd, 522a444 rangés, rien d'envoyé. Le regroupement en un seul site est cadré à part (séance local_45af0a8f-28b2-4063-ba9e-b3ab00a5fc60, son propre lot).",
-        "reste": "1. Premier geste : demander à Guillaume le mot des animateurs ; reçu, remplacer le brouillon de l'écran Merci (téléphone et PC), retirer « Brouillon proposé pour la maquette », republier l'artifact, ranger. 2. Défaut déjà présent sur téléphone 375 × 812 : le bandeau d'affiches de l'ouverture mord de 22 px sur la phrase du bas, à corriger si Guillaume le veut. 3. Clore DS-015 (Claude Code, Opus 5.5, Moyen). 4. La vraie page (le podium des duels lu en direct)."
+        "arret": "DS-015 : maquettes/racing-club/retro-2026/aerer.html, variante A — affiche en grand au clic (commit 0885e14) et pointeur « en grand » maison, validés par Guillaume. Retour au début sur clic corrigé dans racing-club/2026/index.html et la maquette retro-2026/index.html (commit 9af7751). Vérifié PC 1440 et 1024, rien d'envoyé.",
+        "reste": "1. Premier geste : en vue agrandie (aerer.html, variante A), sortir la croix hors de l'affiche, au-dessus à droite, fenêtre dans l'écran même en 1024 × 700 ; puis centrer en hauteur les chevrons ‹ › des ronds blancs (les dessiner en SVG). Vérifier, ranger, faire essayer : serveur d'essai 8080 + npm run dev (8787), http://localhost:8080/maquettes/racing-club/retro-2026/aerer.html#A. 2. Choix de la variante (A pressentie), report dans la vraie page. 3. Points de la reprise précédente : mot des animateurs (écran Merci), bandeau d'ouverture sur téléphone 375 × 812, clôture de DS-015."
       }
     }
   ],

@@ -1,13 +1,13 @@
 # dartois-studio — suivi actif
 
-_Sommaire dérivé de `suivi.json` le 13/12/2026 18:24. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
+_Sommaire dérivé de `suivi.json` le 13/12/2026 20:59. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
 
 **Résumé** — 1 ouverts · 1 lots non clos · en cours : L-racing-club-retro-2026 · branche : lot/racing-club-retro-2026
 **Avancement** — 93 % (25 points faits sur 27, pondéré par la difficulté ; 1 ticket(s) sans difficulté, comptés Moyen)
 
 ## Reprise
 
-- **L-racing-club-retro-2026** (2026-12-13) — DS-015 : écran Duels (dernier écran de la rétro) et menu « Rétro · Duels · Classement » dans l'en-tête (Rétro et logo ramènent au début) […] → `.claude/lots/L-racing-club-retro-2026.md`
+- **L-racing-club-retro-2026** (2026-12-13) — DS-015 : maquettes/racing-club/retro-2026/aerer.html, variante A — affiche en grand au clic (commit 0885e14) et pointeur « en grand » maison, […] → `.claude/lots/L-racing-club-retro-2026.md`
 
 ## Lots non clos (1)
 
