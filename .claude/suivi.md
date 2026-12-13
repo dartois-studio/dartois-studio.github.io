@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 13/12/2026 21:40:09 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 13/12/2026 21:42:28 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -107,6 +107,7 @@ Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé 
 > 📌 2026-12-13 — DS-015 : vraie page avec la variante A validée par Guillaume (« oui ! »). À sa demande, maquette maquettes/racing-club/retro-2026/coeurs.html, à trancher : un bouton plein écran sur PC (rond ⛶ dans l'en-tête, invitation « Plein écran F » sur l'ouverture, touche F), commun à trois idées pour montrer qu'on peut donner des cœurs — A « le cœur qui bat » (les ♡ du mois battent en vague, bulle), B « la démo » (pointeur fantôme qui double-clique la première affiche, pour de faux), C « le compteur » (« ♥ N tes cœurs » en bas, chaque cœur s'y envole).
 > 📌 2026-12-13 — DS-015 : Guillaume retient la variante D de coeurs.html (« D, je valide ») — les ♡ de chaque mois battent en vague, sans bulle, et le compteur « ♥ N tes cœurs » en bas, ouvert un moment au premier mois, où chaque cœur donné s'envole. Sur sa remarque (« il faut rappeler au début aussi pourquoi on met des cœurs »), l'ouverture dit pendant le vote, sous « À toi de voter. » : « Tes ♥ élisent l'affiche de l'année et le coup de cœur de chaque mois. » (téléphone et PC). Reportés dans la vraie page racing-club/2026/index.html avec le plein écran : battement et ouverture du compteur épargnés à qui arrive avec des cœurs, arrêtés au premier cœur donné, absents en mode résultat ; animation et plein écran sur PC seulement, le téléphone ne gagne que la phrase. coeurs.html reste comme trace.
 > 📌 2026-12-13 — DS-015 : vraie page avec la variante D, le plein écran et la phrase « Tes ♥ élisent… » validée par Guillaume (« ça me va », commit 0d1b838).
+> 📌 2026-12-13 — DS-015, tranché par Guillaume : la copie maquettes/racing-club/retro-2026/index.html (celle de l'artifact « Le Racing Club · 2026 en affiches ») est figée comme trace, sans la variante A ni la suite ; une note en tête renvoie à la vraie page racing-club/2026/, seule référence. Plus rien à y reporter.
 - DS-015 · P2 · **En cours** · _Feature_ — Rétrospective 2026 : affiches en grand par mois et vote des coups de cœur
 
 ## Détail par statut

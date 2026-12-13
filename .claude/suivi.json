@@ -537,6 +537,10 @@
         {
           "date": "2026-12-13",
           "txt": "DS-015 : vraie page avec la variante D, le plein écran et la phrase « Tes ♥ élisent… » validée par Guillaume (« ça me va », commit 0d1b838)."
+        },
+        {
+          "date": "2026-12-13",
+          "txt": "DS-015, tranché par Guillaume : la copie maquettes/racing-club/retro-2026/index.html (celle de l'artifact « Le Racing Club · 2026 en affiches ») est figée comme trace, sans la variante A ni la suite ; une note en tête renvoie à la vraie page racing-club/2026/, seule référence. Plus rien à y reporter."
         }
       ],
       "reprise": {
