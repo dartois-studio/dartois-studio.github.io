@@ -8,6 +8,8 @@
      sans carte « Ton vote est compté », toutes les affiches likées visibles.
      Piste 2 : pile de stickers en éventail (recommandée de 1 à ~20 affiches). Piste 1 : bandes qui défilent, comme
      l'ouverture (repli au-delà de 20). « Auto » prend la pile jusqu'à 20, les bandes au-delà.
+     Choix de Guillaume : Auto, pile en vrac, sans bord (par défaut ici). Bouton « Ranger » sur la pile : l'album
+     Panini (les stickers volent dans leurs cases, numérotés sur 47), puis « En vrac ! » les ramasse et les rejette.
      Page autonome : rien n'est branché sur la vraie page ni sur le programme des votes. Les affiches viennent de
      racing-club/2026/img/p/. À servir par le serveur d'essai :
      http://localhost:8080/maquettes/racing-club/elue/ -->
@@ -93,7 +95,16 @@ h2 em{font-style:normal;color:var(--gold)}
 .stk.tient,.pc .stk.tient:hover{transition:box-shadow .2s;cursor:grabbing;transform:translate(calc(var(--x) - 50%),calc(var(--y) - 50%)) rotate(calc(var(--a) * .5)) scale(1.08);box-shadow:0 26px 50px #000d}
 .stk.top{animation:dessus .35s cubic-bezier(.2,.9,.3,1.3)}
 @keyframes dessus{40%{transform:translate(calc(var(--x) - 50%),calc(var(--y) - 50% - 24px)) rotate(0) scale(1.12)}}
-.pile .cpt{position:absolute;right:0;top:-6px;pointer-events:none;font:400 13px/1 "Bowlby One";background:var(--gold);color:#111;padding:6px 10px 5px;border-radius:6px;rotate:6deg;z-index:100;box-shadow:0 4px 12px #0006}
+.pile .outils{position:absolute;right:0;top:-8px;z-index:900;display:flex;align-items:center;gap:8px}
+.pile .cpt{pointer-events:none;font:400 13px/1 "Bowlby One";background:var(--gold);color:#111;padding:6px 10px 5px;border-radius:6px;rotate:6deg;box-shadow:0 4px 12px #0006;white-space:nowrap}
+.pile .ranger{font:800 12px "Plus Jakarta Sans";background:#101010d9;color:var(--cream);border:1.5px solid var(--cream);border-radius:999px;padding:5px 12px;cursor:pointer;box-shadow:0 4px 12px #0006;white-space:nowrap}
+.pc .pile .ranger:hover{background:var(--cream);color:#111}
+/* « Ranger » : l'album Panini. Les stickers volent un par un dans leur case, dans l'ordre de la saison, et prennent
+   leur numéro (sur 47). « En vrac ! » : ramassés en paquet au milieu, puis rejetés au hasard. */
+.pile.vole .stk{transition:transform .6s cubic-bezier(.25,1.35,.4,1) calc(var(--k) * 45ms),width .6s ease calc(var(--k) * 45ms),box-shadow .3s}
+.pile.ramasse .stk{transition:transform .28s cubic-bezier(.5,0,.8,.4),width .28s ease-in}
+.stk::after{content:attr(data-n);position:absolute;left:calc(var(--w) * .035);bottom:calc(var(--w) * .035);font:400 clamp(6px,calc(var(--w) * .085),11px)/1 "Bowlby One";background:var(--gold);color:#111;padding:.35em .5em .25em;border-radius:.35em;transform-origin:0 100%;opacity:0;scale:.4;transition:opacity .2s,scale .2s}
+.pile.album .stk::after{opacity:1;scale:1;transition:opacity .25s calc(var(--k) * 45ms + .45s),scale .35s cubic-bezier(.2,.9,.3,1.6) calc(var(--k) * 45ms + .45s)}
 
 /* ===== Piste 1 : les bandes qui défilent =====
    Ses affiches, en bandes penchées qui défilent en sens contraires, comme l'ouverture ; plein écran en largeur, sous
@@ -129,9 +140,9 @@ dialog img{display:block;width:100%;border-radius:12px}
     <button data-d="rangees" aria-pressed="false">Deux rangées</button>
     <button data-d="eventail" aria-pressed="false">Éventail</button></div>
   <div class="grp"><span>Bords</span>
-    <button data-b="fins" aria-pressed="true">Fins</button>
-    <button data-b="epais" aria-pressed="false">Épais</button>
-    <button data-b="aucun" aria-pressed="false">Aucun</button></div>
+    <button data-b="aucun" aria-pressed="true">Aucun</button>
+    <button data-b="fins" aria-pressed="false">Fins</button>
+    <button data-b="epais" aria-pressed="false">Épais</button></div>
   <div class="grp"><span>Écran</span>
     <button data-v="pc" aria-pressed="true">PC</button>
     <button data-v="tel" aria-pressed="false">Téléphone</button></div>
@@ -163,7 +174,7 @@ const mesCoeurs = n => ordreTirage.slice(0, n).sort((a, b) => IDS.indexOf(a) - I
 // Un petit hasard fixe par affiche, pour que la pile ait l'air jetée à la main.
 const h = (s, k) => { let x = 0; for (const c of s + k) x = (x * 31 + c.charCodeAt(0)) | 0; return ((x >>> 0) % 1000) / 1000 - .5; };
 
-const S = { piste: 'auto', vue: 'pc', n: 8, dispo: 'vrac', bords: 'fins', graine: 1 };
+const S = { piste: 'auto', vue: 'pc', n: 8, dispo: 'vrac', bords: 'aucun', graine: 1, album: false };
 const $ = s => document.querySelector(s);
 // Un hasard rejouable : la même graine donne le même vrac ; « Rejouer » change la graine.
 const tirage = g => () => { g = (g + 0x6D2B79F5) | 0; let t = Math.imul(g ^ (g >>> 15), 1 | g); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -171,14 +182,29 @@ const tirage = g => () => { g = (g + 0x6D2B79F5) | 0; let t = Math.imul(g ^ (g >
 // La pile est d'abord posée vide de positions ; placer() mesure sa place (largeur de la colonne, hauteur restante)
 // et calcule le centre, la taille et l'angle de chaque sticker.
 const pile = (l) => `<div class="pile" id="pile">${l.map((id, k) =>
-  `<span class="stk arr" data-id="${id}" style="--k:${k};background-image:url(${IMG(id)})"></span>`).join('')}<span class="cpt">${l.length} ♥</span></div>`;
+  `<span class="stk arr" data-id="${id}" data-n="${String(IDS.indexOf(id) + 1).padStart(2, '0')}" style="--k:${k};background-image:url(${IMG(id)})"></span>`).join('')}<div class="outils"><button class="ranger" id="ranger"></button><span class="cpt"></span></div></div>`;
+// Le bouton et le compteur suivent l'état : en vrac « 8 ♥ » et « Ranger », dans l'album « Album 8/47 » et « En vrac ! ».
+function outils(){
+  const p = $('#pile'); if (!p) return; const n = p.querySelectorAll('.stk').length;
+  p.classList.toggle('album', S.album);
+  $('#ranger').textContent = S.album ? '✶ En vrac !' : '▦ Ranger';
+  p.querySelector('.cpt').textContent = S.album ? `Album ${n}/47` : `${n} ♥`;
+}
 
 function placer(){
   const p = $('#pile'); if (!p) return;
   const W = p.offsetWidth, H = p.offsetHeight, pc = S.vue === 'pc', els = [...p.querySelectorAll('.stk')], n = els.length;
   const ht = w => w * 9 / 16, R = tirage(S.graine * 1000 + n), j = a => (R() - .5) * a;
   let pos;
-  if (S.dispo === 'eventail') {
+  if (S.album) {
+    // L'album : une grille droite, dans l'ordre de la saison, calée à gauche, sous le bouton et le compteur ; le
+    // nombre de colonnes est celui qui donne les plus grandes vignettes.
+    const g = pc ? 10 : 7, top = 30, Hu = H - top; let best = { w: 0, c: 1 };
+    for (let c = 1; c <= n; c++) { const r = Math.ceil(n / c), w = Math.min((W - (c - 1) * g) / c, (Hu - (r - 1) * g) / r * 16 / 9);
+      if (w > best.w) best = { w, c }; }
+    const { w, c } = best, h = ht(w), r = Math.ceil(n / c), y0 = top + (Hu - (r * h + (r - 1) * g)) / 2;
+    pos = els.map((_, i) => ({ w, x: w / 2 + (i % c) * (w + g), y: y0 + h / 2 + Math.floor(i / c) * (h + g), a: 0 }));
+  } else if (S.dispo === 'eventail') {
     // L'éventail, calé à gauche : une rangée jusqu'à 10, deux au-delà (la première moitié derrière, plus haut) ; le
     // milieu de chaque rangée plus haut que les bords, penché vers les bords.
     const pct = pc ? (n <= 3 ? .46 : n <= 6 ? .4 : n <= 10 ? .34 : .3) : (n <= 3 ? .56 : n <= 6 ? .48 : n <= 10 ? .4 : .32);
@@ -207,7 +233,7 @@ function placer(){
     const cases = [...Array(cols * rows).keys()].sort(() => R() - .5).slice(0, n);
     pos = cases.map(c => ({ w, x: w / 2 + (c % cols) * cw + j(cw * .7 || w * .3), y: (rows > 1 ? h / 2 + Math.floor(c / cols) * ch : H / 2) + j(ch * .6 || h * .3), a: j(28) }));
   }
-  const ordre = S.dispo === 'vrac' ? [...pos.keys()].sort(() => R() - .5) : [...pos.keys()];
+  const ordre = S.dispo === 'vrac' && !S.album ? [...pos.keys()].sort(() => R() - .5) : [...pos.keys()];
   els.forEach((el, i) => { const q = pos[i], h = ht(q.w);
     q.x = Math.max(q.w / 2, Math.min(W - q.w / 2, q.x)); q.y = Math.max(h / 2, Math.min(H - h / 2, q.y));
     el.style.setProperty('--w', q.w.toFixed(0) + 'px'); el.style.setProperty('--x', q.x.toFixed(0) + 'px');
@@ -240,7 +266,26 @@ function rendre(){
   const btns = `<div class="btns"><button class="btn yt">▶ S'abonner pour ne pas la rater</button><button class="btn lc">Faire voter mes potes</button></div>`;
   $('#ecran').innerHTML = `<header><img src="../logos/logo_LRC_colors-2.svg" alt="">${pc ? `<div class="fr">${'<i></i>'.repeat(13)}<i class="c"></i><i></i><i></i></div>` : `<div class="fr">${'<i></i>'.repeat(13)}<i class="c"></i><i></i><i></i></div>`}<span class="sub">S'abonner ▶</span></header>
     <section class="sl">${texte}<div class="cb">${vote}${piste === 'pile' ? pile(l) : ''}${btns}</div></section>${piste === 'bandes' ? bandes(l, pc) : ''}`;
-  echelle(); placer();
+  echelle(); placer(); outils();
+}
+
+// « Ranger » : les stickers volent dans l'album, un par un. « En vrac ! » : ils se ramassent en paquet au milieu
+// de la pile, puis sont rejetés au hasard (un nouveau tirage à chaque fois).
+let minuteur;
+function basculer(){
+  const p = $('#pile'); if (!p) return; clearTimeout(minuteur);
+  const els = [...p.querySelectorAll('.stk')], fin = () => { p.classList.remove('ramasse', 'vole'); };
+  const voler = () => { p.classList.remove('ramasse'); void p.offsetWidth; p.classList.add('vole'); placer(); outils();
+    minuteur = setTimeout(fin, 700 + els.length * 45); };
+  els.forEach(el => el.classList.remove('arr', 'top', 'tient'));
+  if (S.album) {
+    S.album = false; S.graine++; p.classList.remove('album', 'vole'); p.classList.add('ramasse');
+    const W = p.offsetWidth, H = p.offsetHeight, w = Math.min(W * .4, H * 16 / 9 * .7);
+    els.forEach((el, i) => { el.style.setProperty('--w', w.toFixed(0) + 'px');
+      el.style.setProperty('--x', (W / 2 + (i % 3 - 1) * 4).toFixed(0) + 'px'); el.style.setProperty('--y', (H / 2 - i * 1.5).toFixed(0) + 'px');
+      el.style.setProperty('--a', ((i * 37 % 30) - 15) + 'deg'); });
+    $('#ranger').textContent = '…'; minuteur = setTimeout(voler, 320);
+  } else { S.album = true; voler(); }
 }
 
 function echelle(){
@@ -252,7 +297,8 @@ function echelle(){
   document.querySelectorAll(`[data-${a}]`).forEach(b => b.onclick = () => { S[cle] = b.dataset[a];
     document.querySelectorAll(`[data-${a}]`).forEach(x => x.setAttribute('aria-pressed', x === b)); rendre(); }));
 $('#n').oninput = e => { S.n = +e.target.value; $('#nb').textContent = S.n; rendre(); };
-$('#rejouer').onclick = () => { S.graine++; rendre(); };
+$('#rejouer').onclick = () => { S.graine++; S.album = false; rendre(); };
+$('#ecran').addEventListener('click', e => { if (e.target.closest('#ranger')) basculer(); });
 addEventListener('resize', () => { echelle(); placer(); });
 // Glisser un sticker : il suit le doigt ou la souris et passe sur le dessus. Sans glisser, un clic le fait passer
 // sur le dessus. En téléphone, l'écran est mis à l'échelle : on divise le déplacement par --z.
