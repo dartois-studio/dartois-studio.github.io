@@ -1,5 +1,5 @@
 // La rétrospective 2026 du Racing Club Podcast (lot L-racing-club-retro-2026, DS-015), page
-// dartois.studio/racing-club/2026/ : le public donne des cœurs aux affiches de l'année, un par personne et par
+// dartois.studio/racing-club/ : le public donne des cœurs aux affiches de l'année, un par personne et par
 // affiche, autant d'affiches qu'il veut. Partagé par le programme des votes (src/index.js) et le back-office
 // (src/admin.js).
 
@@ -18,12 +18,8 @@ export const nomAffiche = id => id.startsWith('ldc') ? `Ligue des champions · J
 export const lireRevelation = db => db.prepare("SELECT valeur FROM reglages WHERE cle = 'retro_revelation'");
 export const estRevelee = ligne => !!ligne && ligne.valeur === 'oui';
 
-// L'écran d'arrivée du site dartois.studio/racing-club/ (lot L-racing-club-site-unique, DS-016, décision du 13/12/2026) :
-// la rétro tant que dure le vote et quelques semaines après la révélation, puis les duels. Guillaume bascule par un
-// bouton du back-office ; sans réglage, la rétro.
-export const ARRIVEES = ['retro', 'duels'];
-export const lireArrivee = db => db.prepare("SELECT valeur FROM reglages WHERE cle = 'site_arrivee'");
-export const arrivee = ligne => ligne && ARRIVEES.includes(ligne.valeur) ? ligne.valeur : 'retro';
+// Les votants bloqués au back-office (DS-019, migration 0007) : leurs cœurs sont refusés.
+export const estBloque = (db, votant) => db.prepare('SELECT 1 AS x FROM retro_bloques WHERE votant = ?').bind(votant);
 
 // Le total d'une affiche, recompté à partir des cœurs gardés (index retro_coeurs_affiche) : juste même si deux
 // demandes du même votant se croisent.

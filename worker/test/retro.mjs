@@ -36,7 +36,7 @@ async function sql(commandes) {
   return rows.map(row => Object.fromEntries(columns.map((c, i) => [c, row[i]])));
 }
 const reveler = oui => sql(`UPDATE reglages SET valeur = '${oui ? 'oui' : 'non'}' WHERE cle = 'retro_revelation'`);
-const viderRetro = () => sql(`DELETE FROM retro_coeurs; DELETE FROM retro_totaux; DELETE FROM retro_envois;
+const viderRetro = () => sql(`DELETE FROM retro_coeurs; DELETE FROM retro_totaux; DELETE FROM retro_envois; DELETE FROM retro_bloques;
                               UPDATE reglages SET valeur = 'non' WHERE cle = 'retro_revelation'`);
 const coeur = (votant, affiche, oui = true, extra = {}) =>
   api('/api/coeur', { methode: 'POST', corps: { votant, affiche, coeur: oui }, ip: extra.ip || '10.0.0.1', origine: extra.origine });
@@ -48,12 +48,8 @@ await viderRetro();
 const r0 = await api('/api/retro');
 verifier('GET /api/retro répond', r0.status === 200, r0.status);
 verifier('vote ouvert, totaux cachés', r0.data.revelation === false && !('coeurs' in r0.data), r0.data);
-// DS-016 : la même réponse dit l'écran d'arrivée du site, la rétro sans réglage.
-await sql("DELETE FROM reglages WHERE cle = 'site_arrivee'");
-verifier('écran d\'arrivée sans réglage : la rétro', (await api('/api/retro')).data.arrivee === 'retro');
-await sql("INSERT INTO reglages (cle, valeur) VALUES ('site_arrivee', 'duels')");
-verifier('écran d\'arrivée réglé : les duels', (await api('/api/retro')).data.arrivee === 'duels');
-await sql("DELETE FROM reglages WHERE cle = 'site_arrivee'");
+// DS-019 : plus d'écran d'arrivée à choisir (les duels sont fermés), la réponse ne le dit plus.
+verifier('plus d\'écran d\'arrivée dans la réponse', !('arrivee' in r0.data), r0.data);
 
 const a = randomUUID(), b = randomUUID();
 let r = await coeur(a, 'ep33');
@@ -83,11 +79,16 @@ r = await coeur('pas-un-identifiant', 'ep01');
 verifier('identifiant invalide : 400', r.status === 400, r);
 r = await coeur(randomUUID(), 'ep01', true, { origine: 'https://ailleurs.example' });
 verifier('origine refusée : 403', r.status === 403, r);
+// DS-019 : un votant des ♥ se bloque par la table retro_bloques, qu'il ait joué aux duels ou non.
 const bloque = randomUUID();
-await sql(`INSERT INTO votants (id, pseudo, ip, cree, bloque) VALUES ('${bloque}', 'Bloqué', 'x', 0, 1)`);
+await sql(`INSERT INTO retro_bloques (votant, cree) VALUES ('${bloque}', 0)`);
 r = await coeur(bloque, 'ep01');
 verifier('votant bloqué au back-office : 403', r.status === 403, r);
-await sql(`DELETE FROM votants WHERE id = '${bloque}'`);
+r = await coeur(bloque, 'ep01', false);
+verifier('… même pour retirer un cœur', r.status === 403, r);
+await sql(`DELETE FROM retro_bloques WHERE votant = '${bloque}'`);
+verifier('débloqué, il peut voter', (await coeur(bloque, 'ep01')).status === 200);
+await coeur(bloque, 'ep01', false);
 
 console.log('\nLimites');
 const ipFoule = '10.0.0.99';

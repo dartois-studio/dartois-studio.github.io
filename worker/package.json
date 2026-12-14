@@ -1,7 +1,7 @@
 {
   "name": "racing-club-votes",
   "private": true,
-  "description": "Programme des votes de dartois.studio/racing-club-podcast/ (Cloudflare Workers + D1)",
+  "description": "Programme des votes de dartois.studio/racing-club/ (Cloudflare Workers + D1)",
   "type": "module",
   "scripts": {
     "base:locale": "wrangler d1 migrations apply racing-club-votes --local",
@@ -10,7 +10,6 @@
     "admin:dev": "wrangler dev -c wrangler.admin.toml --port 8788 --var MOT_DE_PASSE:essai-local-du-back-office",
     "connexion:essai": "node test/connexion.mjs",
     "admin:essai": "node test/admin.mjs",
-    "images:locales": "node test/images-locales.mjs",
     "retro:essai": "node test/retro.mjs"
   },
   "devDependencies": {

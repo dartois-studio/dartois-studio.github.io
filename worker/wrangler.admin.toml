@@ -11,9 +11,8 @@
 #  3. Guillaume pose le mot de passe, sans le confier à personne : tableau de bord Cloudflare > Workers et
 #     Pages > racing-club-admin > Paramètres > Variables et secrets > Ajouter > type « Secret »,
 #     nom MOT_DE_PASSE. Jamais écrit dans ce fichier ; le changer déconnecte tous les navigateurs.
-#  4. Images (DS-010) : dans le back-office, onglet Miniatures, « Importer des images… » avec les 36
-#     fichiers Youtube_Thumbnail_EpNN.webp de maquettes/racing-club/miniatures/. À faire AVANT que la page
-#     modifiée arrive sur dartois.studio (intégration dans main) : sans cela, elle n'aurait pas d'images.
+# L'onglet Miniatures (DS-010) est retiré depuis DS-019 (décision du 14/12/2026) : les images restent en base,
+# inutilisées ; son code reste dans l'historique du dépôt, pour une saison de duels.
 name = "racing-club-admin"
 main = "src/admin.js"
 compatibility_date = "2026-12-01"
