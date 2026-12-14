@@ -146,11 +146,12 @@ th.n button.tri{flex-direction:row-reverse}
 .v.sans-coeurs .lb{display:none}
 .v .rien{font:800 calc(var(--s) * 30px)/1.3 "Plus Jakarta Sans";color:var(--mu);text-align:center}
 /* vote ouvert : la mosaïque des 47 affiches, inclinée comme le bandeau d'ouverture du site */
-.v .mos{position:absolute;inset:calc(var(--s) * -40px) calc(var(--s) * -120px);display:grid;align-content:center;gap:calc(var(--s) * 14px);transform:rotate(-4deg)}
+.v .mos{position:absolute;inset:calc(var(--s) * -60px) calc(var(--s) * -120px);display:grid;align-content:center;gap:calc(var(--s) * 14px);transform:rotate(-4deg)}
 .v .mos div{display:flex;gap:calc(var(--s) * 14px);justify-content:center}
 .v .mos img{flex:none;aspect-ratio:16/9;object-fit:cover;border-radius:calc(var(--s) * 10px);box-shadow:0 calc(var(--s) * 8px) calc(var(--s) * 20px) #0006}
 .v .vb.mosb{overflow:hidden;margin-left:calc(var(--s) * -64px);margin-right:calc(var(--s) * -64px)}
-.v.large .vb.mosb{margin:0 calc(var(--s) * -64px) 0 0}
+/* formats larges : la mosaïque monte jusqu'au bord haut (elle annule le haut de la marge du visuel, sinon une bande vide la coiffe) */
+.v.large .vb.mosb{margin:calc(var(--s) * -60px) calc(var(--s) * -64px) 0 0}
 </style>
 </head>
 <body>
@@ -517,7 +518,7 @@ function poser(el, f, v){
   const gx = 18 * s, gy = 22 * s, gap = 34 * s;
   if (v === 'ouvert') {
     vb.classList.add('mosb');
-    const h = (f.large ? 120 : 132) * s, rangs = Math.ceil((H + 80 * s) / (h + 14 * s)) + 1, par = Math.ceil((W + 260 * s) / (h * 16 / 9 + 14 * s)) + 1;
+    const h = (f.large ? 120 : 132) * s, rangs = Math.ceil((H + 120 * s) / (h + 14 * s)) + 1, par = Math.ceil((W + 260 * s) / (h * 16 / 9 + 14 * s)) + 1;
     let k = 0, html = '';
     for (let r = 0; r < rangs; r++) { html += '<div>'; for (let i = 0; i < par; i++) html += `<img src="${IMG}p/${ORDRE[(k++ * 7) % 47]}.webp" style="height:${h}px" alt="">`; html += '</div>'; k += 3; }
     vb.innerHTML = `<div class="mos">${html}</div>`;
