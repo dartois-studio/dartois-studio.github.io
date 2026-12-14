@@ -167,8 +167,9 @@ header{position:fixed;inset:0 0 auto;z-index:10;padding:10px 16px 8px;background
   body:not(.pc) .rv .mes{margin-top:10px}body:not(.pc) .rv .etq{margin-top:6px}body:not(.pc) .rv .etq b{font-size:24px}
   body:not(.pc) .rv .btn.yt{min-height:48px;margin-top:8px}body:not(.pc) .rv .btn.lc{min-height:44px;margin-top:8px}}
 /* ===== Ses affiches sous l'étiquette (DS-021, maquette maquettes/racing-club/elue/, choix de Guillaume du 14/12/2026) =====
-   Jusqu'à 20 ♥ : une pile de stickers jetés en vrac, sans bord, déplaçables à la main ; un toucher ouvre l'affiche en
-   grand. Le bouton « Ranger » les fait voler un par un dans un album (l'ordre de la saison, leur numéro sur 47) ;
+   Jusqu'à 20 ♥ : une pile de stickers jetés en vrac, sans bord, déplaçables à la main ; un toucher ramène un sticker
+   devant, et le sticker de devant porte le rond jaune « en grand » (.ag), qui ouvre l'affiche en grand (choix de
+   Guillaume du 14/12/2026 : un seul toucher faisait les deux). Rangés en album, un toucher l'ouvre directement. Le bouton « Ranger » les fait voler un par un dans un album (l'ordre de la saison, leur numéro sur 47) ;
    « En vrac ! » les ramasse en paquet et les rejette. Au-delà de 20 ♥ : deux bandes qui défilent, comme l'ouverture
    (trois au-delà de 30 sur PC). Téléphone : la pile ou les bandes prennent la place qui reste entre l'étiquette et
    les boutons ; PC : la pile a sa hauteur, les bandes passent en bas de l'écran sur toute la largeur.
@@ -194,6 +195,11 @@ body:not(.pc) .ranger{padding:9px 14px;margin:-4px 0}   /* plus haut à toucher 
 .pile.ramasse .pst{transition:transform .28s cubic-bezier(.5,0,.8,.4),width .28s ease-in}
 .pst::after{content:attr(data-num);position:absolute;left:calc(var(--w) * .035);bottom:calc(var(--w) * .035);font:400 clamp(6px,calc(var(--w) * .085),11px)/1 "Bowlby One";background:var(--gold);color:#111;padding:.35em .5em .25em;border-radius:.35em;transform-origin:0 100%;opacity:0;scale:.4;transition:opacity .2s,scale .2s}
 .pile.album .pst::after{opacity:1;scale:1;transition:opacity .25s calc(var(--k) * 45ms + .45s),scale .35s cubic-bezier(.2,.9,.3,1.6) calc(var(--k) * 45ms + .45s)}
+.pst .ag{position:absolute;right:-12px;top:-12px;width:clamp(34px,calc(var(--w) * .18),42px);aspect-ratio:1;border-radius:50%;
+  background:var(--ag) center/contain no-repeat;filter:drop-shadow(0 3px 6px #000a);cursor:zoom-in;opacity:0;scale:.3;pointer-events:none;transition:opacity .2s,scale .25s cubic-bezier(.2,.9,.3,1.6)}
+.pst.devant .ag{opacity:1;scale:1;pointer-events:auto}
+.pc .pst.devant .ag:hover{scale:1.15}
+.pile.album .ag,.pile.vole .ag,.pile.ramasse .ag,.pst.tient .ag{opacity:0;pointer-events:none}
 .zone{position:relative;flex:1 1 0;min-height:0;max-height:220px;margin:12px 0 4px}
 .bdes{display:grid;gap:10px;transform:rotate(-4deg);pointer-events:none}
 .zone .bdes{position:absolute;left:-50vw;right:-50vw;top:50%;translate:0 -50%}
@@ -736,7 +742,7 @@ const tirage = g => () => { g = (g + 0x6D2B79F5) | 0; let t = Math.imul(g ^ (g >
 // La pile est d'abord posée sans positions ; placer() mesure sa place et calcule le centre, la taille et l'angle de
 // chaque sticker.
 const pileHtml = l => `<div class="pile" id="pile">${l.map((e, k) =>
-  `<button class="pst arr" data-s="${e.id}" data-num="${String(EP.indexOf(e) + 1).padStart(2, '0')}" style="--k:${k};background-image:url(${e.mini})" aria-label="Affiche : ${esc(e.t)}"></button>`).join('')}
+  `<button class="pst arr" data-s="${e.id}" data-num="${String(EP.indexOf(e) + 1).padStart(2, '0')}" style="--k:${k};background-image:url(${e.mini})" aria-label="Affiche : ${esc(e.t)}"><span class="ag" aria-hidden="true"></span></button>`).join('')}
   <div class="outils"><button class="ranger" id="ranger"></button><span class="nbc"></span></div></div>`;
 // Les bandes : assez d'affiches pour remplir chaque bande, puis doublées pour la boucle.
 function bandesHtml(l){
@@ -796,6 +802,7 @@ function placer(){
     el.style.setProperty('--w', q.w.toFixed(0) + 'px'); el.style.setProperty('--x', q.x.toFixed(0) + 'px');
     el.style.setProperty('--y', q.y.toFixed(0) + 'px'); el.style.setProperty('--a', q.a.toFixed(1) + 'deg');
     el.style.zIndex = ordre.indexOf(i) + 1; });
+  devant(els[ordre[n - 1]]);
   p.classList.toggle('album', ALBUM);
   $('#ranger').textContent = ALBUM ? '✶ En vrac !' : '▦ Ranger';
   p.querySelector('.nbc').textContent = ALBUM ? `Album ${n}/${EP.length}` : `${n} ♥`;
@@ -819,13 +826,15 @@ function basculer(){
   } else { ALBUM = true; voler(); }
 }
 // Glisser un sticker : il suit le doigt ou la souris, passe sur le dessus et reste dans la pile. Sur téléphone, le
-// glissé ne change pas d'écran (touch-action: none sur les stickers). Sans glisser, un toucher ou un clic ouvre
-// l'affiche en grand.
+// glissé ne change pas d'écran (touch-action: none sur les stickers). Sans glisser, un toucher ramène le sticker devant
+// (il prend le rond « en grand ») ; un toucher sur ce rond, ou sur un sticker de l'album, ouvre l'affiche en grand.
 let zHaut = 200, prise = null;
+function devant(s){ if (!s) return; s.parentNode.querySelectorAll('.pst.devant').forEach(x => x.classList.remove('devant')); s.classList.add('devant'); }
 function pstDown(e){
   const s = e.target.closest('.pst'); if (!s || e.button > 0) return;
   e.preventDefault(); s.setPointerCapture(e.pointerId); s.classList.remove('arr'); s.style.zIndex = ++zHaut;
-  prise = { s, px: e.clientX, py: e.clientY, x0: parseFloat(s.style.getPropertyValue('--x')), y0: parseFloat(s.style.getPropertyValue('--y')), bouge: false };
+  prise = { s, ag: !!e.target.closest('.ag'), px: e.clientX, py: e.clientY, x0: parseFloat(s.style.getPropertyValue('--x')), y0: parseFloat(s.style.getPropertyValue('--y')), bouge: false };
+  devant(s);
 }
 function pstMove(e){
   if (!prise) return;
@@ -837,8 +846,8 @@ function pstMove(e){
   prise.s.style.setProperty('--y', Math.max(h / 2, Math.min(p.offsetHeight - h / 2, prise.y0 + dy)).toFixed(0) + 'px');
 }
 function pstUp(e){
-  if (!prise) return; const { s, bouge } = prise; prise = null; s.classList.remove('tient');
-  if (!bouge && e.type === 'pointerup') ouvrirAffiche(s.dataset.s, suiteDe(s));
+  if (!prise) return; const { s, bouge, ag } = prise; prise = null; s.classList.remove('tient');
+  if (!bouge && e.type === 'pointerup' && (ag || ALBUM)) ouvrirAffiche(s.dataset.s, suiteDe(s));
 }
 
 // ----- Plein écran sur PC (DS-015, maquette coeurs.html, choix de Guillaume du 13/12/2026) -----
