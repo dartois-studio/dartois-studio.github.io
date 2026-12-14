@@ -1,13 +1,17 @@
 # dartois-studio — suivi actif
 
-_Sommaire dérivé de `suivi.json` le 14/12/2026 01:38. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
+_Sommaire dérivé de `suivi.json` le 14/12/2026 01:39. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
 
 **Résumé** — 2 ouverts · 1 lots non clos · en cours : — · branche : —
 **Avancement** — 89 % (31 points faits sur 35, pondéré par la difficulté ; 2 ticket(s) sans difficulté, comptés Moyen)
 
+## Reprise
+
+- **L-racing-club-vote-coeurs** (2026-12-14) — Lot créé le 14/12/2026 : DS-019 (site prêt à ouvrir) et DS-020 (outil de visuels) inscrits, branche lot/racing-club-vote-coeurs (renommée depuis […] → `.claude/lots/L-racing-club-vote-coeurs.md`
+
 ## Lots non clos (1)
 
-- **L-racing-club-vote-coeurs** · Racing Club — ouvrir le vote des cœurs · Planifié · en attente · 2 ticket(s) ouvert(s)
+- **L-racing-club-vote-coeurs** · Racing Club — ouvrir le vote des cœurs · Planifié · au travail · 2 ticket(s) ouvert(s) · reprise du 2026-12-14
 
 ## Tickets ouverts (2)
 

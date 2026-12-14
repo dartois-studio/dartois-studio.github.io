@@ -701,7 +701,12 @@
           "date": "2026-12-14",
           "txt": "Trouvé à l'inventaire du 14/12/2026 : les votants des ♥ ne sont ni visibles ni blocables (l'onglet Votants du back-office ne liste que les joueurs de duels, et worker/src/retro.js ne vérifie aucun blocage). L'anti-triche modeste décidé le 14/12 ne couvre donc pas encore les ♥ : c'est dans ce lot."
         }
-      ]
+      ],
+      "reprise": {
+        "date": "2026-12-14",
+        "arret": "Lot créé le 14/12/2026 : DS-019 (site prêt à ouvrir) et DS-020 (outil de visuels) inscrits, branche lot/racing-club-vote-coeurs (renommée depuis lot/racing-club-tournoi-perso), rangée en local (8b1e6ad), pas envoyée. L-racing-club-tournoi-perso et DS-018 à la corbeille. Rien du site, de worker/ ni du back-office n'est touché.",
+        "reste": "1) Faire trancher les 4 points « À TRANCHER » du lot : onglet Miniatures, ex aequo du coup de cœur du mois, textes des étiquettes (en texte d'abord), cadre des visuels. 2) DS-019 : d'abord worker/ (fermer /api/duel, /api/prix, /api/etat ; blocage des votants des ♥ ; compteur par jour), puis le back-office, puis racing-club/index.html ; essai sur un vrai téléphone. 3) DS-020 une fois le cadre donné par Guillaume."
+      }
     }
   ],
   "defaults": {
