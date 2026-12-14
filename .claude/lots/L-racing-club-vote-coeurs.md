@@ -1,6 +1,6 @@
 # L-racing-club-vote-coeurs · Racing Club — ouvrir le vote des cœurs
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 14/12/2026 01:39. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 14/12/2026 08:43. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
 _Planifié · Difficile · branche `lot/racing-club-vote-coeurs` · 2 ticket(s) ouvert(s) · 0 % fait (0/4 points)_
 
@@ -34,10 +34,12 @@ Préparer dartois.studio/racing-club/ à l'ouverture du vote : les ♥ de la ré
   Modèle recommandé : Opus 5.5.
 
 
-## Décisions (5)
+## Décisions (7)
 
 - 📌 2026-12-14 — Né de l'audit critique et du brainstorm du 14/12/2026, qui remplace L-racing-club-tournoi-perso (abandonné, à la corbeille du suivi ; ses décisions y gardent le détail). Retenu : les ♥ seuls ; pas de cases Top 3 ni de Top extensible sur le site (l'envie d'un top 3 se teste en commentaire YouTube) ; pas de classement en direct ; écran de fin avec confirmation, étiquette selon le nombre de ♥ et appel adapté ; révélation « dans une émission », sans date imposée ; dévoilement du Top 10, pas des 47 ; posts de mi-parcours qui montrent les candidates sans leur ordre.
 - 📌 2026-12-14 — Écartés : prix spéciaux, multiplex, cartes de profil réservées à certains profils, abonnement YouTube en condition d'un jeu (les règles de YouTube interdisent de récompenser un abonnement). La carte de profil pour tous (un cadre, l'affiche préférée du visiteur dedans) reste une idée pour plus tard. Le concours (tirage au sort) : à voir plus tard, hors de ce lot.
 - 📌 2026-12-14 — Découpage : un seul lot, demandé par Guillaume, en deux tickets — le site prêt à ouvrir (page, programme des votes, back-office) et l'outil de visuels du back-office. Si l'outil de visuels retarde l'ouverture du vote, il sort dans un lot à part.
 - 📌 2026-12-14 — À TRANCHER avant de construire — 1) l'onglet Miniatures du back-office, qui ne sert qu'aux duels : gardé (pour une saison 2027) ou retiré ; 2) deux affiches ex aequo pour le coup de cœur d'un mois : deux couronnes ou une seule ; 3) les textes des étiquettes et de leurs appels (paliers proposés : 1 sniper, 2-4 exigeant, 5-10 sélectionneur, 11 ton onze, 12-25 collectif, 26-46 kop, 47 clin d'œil), à écrire avec Guillaume en texte d'abord ; 4) le cadre et la mise en page des visuels à poster.
 - 📌 2026-12-14 — Trouvé à l'inventaire du 14/12/2026 : les votants des ♥ ne sont ni visibles ni blocables (l'onglet Votants du back-office ne liste que les joueurs de duels, et worker/src/retro.js ne vérifie aucun blocage). L'anti-triche modeste décidé le 14/12 ne couvre donc pas encore les ♥ : c'est dans ce lot.
+- 📌 2026-12-14 — Tranché par Guillaume (points « À TRANCHER » 1, 2 et 4) — 1) l'onglet Miniatures du back-office est retiré (son code reste dans l'historique du dépôt, à ressortir pour une saison de duels) ; 2) ex aequo : deux affiches à égalité pour un mois ont chacune la couronne « coup de cœur du mois », et la même règle vaut partout (au Top 10, des ex aequo à la 10e place sont tous montrés) ; 4) visuels à poster : Claude propose une maquette aux couleurs et polices de la rétro, Guillaume la corrige, puis l'outil se construit.
+- 📌 2026-12-14 — Point 3, étiquettes de l'écran de fin : ton chambreur retenu, mais avec des phrases explicites qui disent ce que le nombre de ♥ veut dire — une référence seule (« sniper », « kop ») ne se comprend pas hors contexte. Textes en cours d'écriture en chat avec Guillaume ; rien n'entre dans la page avant qu'ils soient arrêtés.

@@ -700,6 +700,14 @@
         {
           "date": "2026-12-14",
           "txt": "Trouvé à l'inventaire du 14/12/2026 : les votants des ♥ ne sont ni visibles ni blocables (l'onglet Votants du back-office ne liste que les joueurs de duels, et worker/src/retro.js ne vérifie aucun blocage). L'anti-triche modeste décidé le 14/12 ne couvre donc pas encore les ♥ : c'est dans ce lot."
+        },
+        {
+          "date": "2026-12-14",
+          "txt": "Tranché par Guillaume (points « À TRANCHER » 1, 2 et 4) — 1) l'onglet Miniatures du back-office est retiré (son code reste dans l'historique du dépôt, à ressortir pour une saison de duels) ; 2) ex aequo : deux affiches à égalité pour un mois ont chacune la couronne « coup de cœur du mois », et la même règle vaut partout (au Top 10, des ex aequo à la 10e place sont tous montrés) ; 4) visuels à poster : Claude propose une maquette aux couleurs et polices de la rétro, Guillaume la corrige, puis l'outil se construit."
+        },
+        {
+          "date": "2026-12-14",
+          "txt": "Point 3, étiquettes de l'écran de fin : ton chambreur retenu, mais avec des phrases explicites qui disent ce que le nombre de ♥ veut dire — une référence seule (« sniper », « kop ») ne se comprend pas hors contexte. Textes en cours d'écriture en chat avec Guillaume ; rien n'entre dans la page avant qu'ils soient arrêtés."
         }
       ],
       "reprise": {
