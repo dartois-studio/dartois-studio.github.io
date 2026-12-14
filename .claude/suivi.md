@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 15/12/2026 00:42:48 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 15/12/2026 00:47:56 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -184,9 +184,9 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Pro
 
 ### Racing Club — retouches téléphone — 1
 _Objectif : Corriger les flèches, l'écran Merci et l'écran Affiche de l'année sur téléphone._
-_statut : Mergé — à déployer · PR #11 (mergée le 2026-12-15) · branche `lot/racing-club-mobile-retouches`_
-Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → **[ Intégré (merge) ]** → Déployé (déploiement) → Terminé
-> ↩ **Reprise** 2026-12-15 — arrêt : PR n°11 intégrée. Reste à voir sur téléphone si le texte de Merci tient au-dessus des flèches et si les stickers sont assez grands. · reste : Essai sur téléphone (tailles estimées, jamais vues à l'écran), puis passage à Déployé.
+_statut : Déployé · PR #11 (mergée le 2026-12-15) · branche `lot/racing-club-mobile-retouches`_
+Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → ~~Intégré (merge)~~ → ~~Déployé (déploiement)~~ → **[ Terminé ]**
+> ↩ **Reprise** 2026-12-15 — arrêt : Lot déployé : page publiée par GitHub Pages (PR n°11), essayée sur téléphone par Guillaume le 15/12/2026 : flèches, Merci et affiche de l'année corrects. · reste : Rien : lot clos.
 > 📌 2026-12-15 — Sur téléphone, le détail du vote (« 14 affiches dans tes cœurs… ») est masqué sur l'écran Affiche de l'année ; seul « Ton vote est compté » reste.
 - DS-024 · P2 · **Fait** · _Bug_ — Racing Club : retouches téléphone (flèches, Merci, affiche de l'année) · Codé avec **Claude Code** · Modèle **Sonnet 5.5** · Difficulté **Facile** · Conseillé **Haiku 4.5**
 

@@ -918,7 +918,7 @@
       "name": "Racing Club — retouches téléphone",
       "goal": "Corriger les flèches, l'écran Merci et l'écran Affiche de l'année sur téléphone.",
       "order": 12,
-      "status": "Mergé — à déployer",
+      "status": "Déployé",
       "difficulty": "Facile",
       "branch": "lot/racing-club-mobile-retouches",
       "decisions": [
@@ -929,8 +929,8 @@
       ],
       "reprise": {
         "date": "2026-12-15",
-        "arret": "PR n°11 intégrée. Reste à voir sur téléphone si le texte de Merci tient au-dessus des flèches et si les stickers sont assez grands.",
-        "reste": "Essai sur téléphone (tailles estimées, jamais vues à l'écran), puis passage à Déployé."
+        "arret": "Lot déployé : page publiée par GitHub Pages (PR n°11), essayée sur téléphone par Guillaume le 15/12/2026 : flèches, Merci et affiche de l'année corrects.",
+        "reste": "Rien : lot clos."
       },
       "pr": 11,
       "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/11",
