@@ -22,7 +22,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dartois.studio/racing-club/">
 <meta property="og:title" content="Le Racing Club · 2026 en affiches">
-<meta property="og:description" content="Une saison, 47 émissions, leurs affiches. Mets un cœur à tes préférées : vous élisez l'affiche de l'année.">
+<meta property="og:description" content="Une saison, 48 émissions, leurs affiches. Mets un cœur à tes préférées : vous élisez l'affiche de l'année.">
 <meta property="og:image" content="https://dartois.studio/racing-club/2026/img/ep33.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -557,7 +557,8 @@ const D = [[1,"2026-01-12",1370,"FCSM vs RC Lens & Toulouse FC vs RC Lens","Le R
 [38,"2026-11-16",19311,"Didier Digard nommé entraîneur","Digard nommé !","Vn4i_YB2bxo"],
 [39,"2026-11-23",9491,"RC Lens vs Toulouse FC","Casse les c******s !","w4XjrYwK38s"],
 [40,"2026-11-30",4315,"Angers SCO - RC Lens (2-5)","High Five !","U6k9oob1JOc"],
-[41,"2026-12-07",8809,"RC Lens - Le Havre AC (0-1)","Clean Shit !","-D2MEFrk9KM"]];
+[41,"2026-12-07",8809,"RC Lens - Le Havre AC (0-1)","Clean Shit !","-D2MEFrk9KM"],
+[42,"2026-12-14",446,"OGC Nice - RC Lens (1-2)","Sang froid !","20IqoMlHODM"]];
 // Les émissions hors numérotation : débriefs de Ligue des champions (J1 à J6 ; l'affiche de la J5, RB Leipzig, fournie
 // par Guillaume le 13/12/2026). Le tuto du Racing Quiz n'est pas une émission : il sort de la rétro le 13/12/2026, et
 // juillet devient un mois vide. [image, titre, date, vues, match, vidéo]
@@ -586,7 +587,8 @@ const MATCHS = [["2026-01-02","L1","Toulouse","0-3","Lens"],["2026-01-11","CdF",
 ["2026-10-17","L1","Troyes","1-3","Lens"],["2026-10-21","LdC","Bruges","3-0","Lens"],["2026-10-24","L1","Lens","2-1","Paris FC"],
 ["2026-10-30","L1","Lille","1-0","Lens"],["2026-11-04","LdC","Lens","1-9","Como"],["2026-11-08","L1","Lens","1-2","Marseille"],
 ["2026-11-21","L1","Lens","1-1","Toulouse"],["2026-11-24","LdC","Leipzig","3-1","Lens"],["2026-11-28","L1","Angers","2-5","Lens"],
-["2026-12-05","L1","Lens","0-1","Le Havre"],["2026-12-09","LdC","Lens","4-0","Bodø/Glimt"]];
+["2026-12-05","L1","Lens","0-1","Le Havre"],["2026-12-09","LdC","Lens","4-0","Bodø/Glimt"],
+["2026-12-13","L1","Nice","1-2","Lens"]];   // Nice : score pris dans le titre de l'Ép. 42 (15/12/2026), date approchée (entre l'Ép. 41 et l'Ép. 42)
 const COMP = { L1: 'Ligue 1', CdF: 'Coupe de France', LdC: 'Ligue des champions', TdC: 'Trophée des champions' };
 // Sur PC, une seule ligne sous l'affiche : le sigle de la compétition, son nom au survol.
 // Le résultat vu de Lens (aux tirs au but s'il y en a eu) : V, N ou D.
@@ -606,7 +608,8 @@ const EP = [
 ].sort((a, b) => a.date.localeCompare(b.date));
 EP.forEach(e => { e.m = +e.date.slice(5, 7); });
 EP.forEach((e, i) => { const avant = i ? EP[i - 1].date : ''; e.matchs = MATCHS.filter(m => m[0] > avant && m[0] <= e.date); });
-// On compte les émissions, un seul chiffre (décision du 13/12/2026) : 41 épisodes et 6 débriefs de Ligue des champions.
+// On compte les émissions, un seul chiffre (décision du 13/12/2026) : les épisodes (42 le 15/12/2026) et les 6 débriefs de
+// Ligue des champions.
 const NB_EMISSIONS = EP.length;
 const emissions = n => `${n} émission${n > 1 ? 's' : ''}`;
 
@@ -661,7 +664,7 @@ let MODE = 'v';
 // L'étiquette du votant selon son nombre de ♥ (textes arrêtés avec Guillaume le 14/12/2026, DS-019) : elle s'affiche
 // sur l'écran de fin et part dans le message de « Faire voter mes potes ». [de, à, étiquette, phrase ; {n} = ses ♥]
 const ETIQUETTES = [
-  [1, 1, 'Le Sniper', 'Une seule affiche sur 47. Un tir, pas de gaspillage.'],
+  [1, 1, 'Le Sniper', `Une seule affiche sur ${NB_EMISSIONS}. Un tir, pas de gaspillage.`],
   [2, 2, 'Le Binôme', 'Deux cœurs, inséparables comme une charnière centrale.'],
   [3, 3, 'Le Trident', 'Trois affiches, ton trio d\'attaque.'],
   [4, 4, 'Le Carré magique', 'Quatre affiches, comme le milieu des Bleus de 1984.'],
@@ -675,9 +678,9 @@ const ETIQUETTES = [
   [12, 15, 'Le Recruteur', 'Plus de onze : tu remplis déjà le banc des remplaçants.'],
   [16, 20, 'Le Directeur sportif', '{n} cœurs. Tu veux tout le monde dans l\'effectif.'],
   [21, 30, 'Le Président', '{n} cœurs, la moitié de la saison, payée avec l\'argent du club.'],
-  [31, 40, 'Le Kop', '{n} cœurs sur 47. Comme la tribune qui chante 90 minutes, tu encourages presque tout le monde.'],
-  [41, 46, 'Le Sans-filtre', '{n} sur 47. Tu as liké presque toute la saison. Le principe du vote t\'a échappé.'],
-  [47, 47, 'Le Grand chelem', 'Les 47. Tu as tout aimé, on ne va pas te contredire.'],
+  [31, 40, 'Le Kop', `{n} cœurs sur ${NB_EMISSIONS}. Comme la tribune qui chante 90 minutes, tu encourages presque tout le monde.`],
+  [41, NB_EMISSIONS - 1, 'Le Sans-filtre', `{n} sur ${NB_EMISSIONS}. Tu as liké presque toute la saison. Le principe du vote t'a échappé.`],
+  [NB_EMISSIONS, NB_EMISSIONS, 'Le Grand chelem', `Les ${NB_EMISSIONS}. Tu as tout aimé, on ne va pas te contredire.`],
 ];
 const etiquette = n => { const t = ETIQUETTES.find(([a, b]) => n >= a && n <= b) || ETIQUETTES[ETIQUETTES.length - 1];
   return { nom: t[2], phrase: t[3].replace('{n}', n) }; };
