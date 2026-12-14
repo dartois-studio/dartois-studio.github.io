@@ -3,10 +3,10 @@
 // affiche, autant d'affiches qu'il veut. Partagé par le programme des votes (src/index.js) et le back-office
 // (src/admin.js).
 
-// Les 47 affiches de la rétro : les 41 épisodes et les 6 débriefs de Ligue des champions. Mêmes identifiants
+// Les 48 affiches de la rétro : les 42 épisodes (le 42 ajouté le 15/12/2026) et les 6 débriefs de Ligue des champions. Mêmes identifiants
 // que la page (racing-club/index.html, onglet Rétro depuis DS-016) : un cœur ne se pose que sur l'une d'elles.
 export const AFFICHES = [
-  ...Array.from({ length: 41 }, (_, i) => 'ep' + String(i + 1).padStart(2, '0')),
+  ...Array.from({ length: 42 }, (_, i) => 'ep' + String(i + 1).padStart(2, '0')),
   ...Array.from({ length: 6 }, (_, i) => 'ldc' + (i + 1)),
 ];
 

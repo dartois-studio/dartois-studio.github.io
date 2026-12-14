@@ -1,5 +1,5 @@
 {
-  "nextId": 23,
+  "nextId": 24,
   "entries": [
     {
       "n": 1,
@@ -332,6 +332,22 @@
       "difficulty": "Moyen",
       "captures": [],
       "updated": "2026-12-14T23:00:00.000Z"
+    },
+    {
+      "n": 23,
+      "created": "2026-12-15T09:00:00.000Z",
+      "title": "Racing Club : ajouter l'émission 42 (Nice, « Sang froid ! ») à la rétro",
+      "desc": "Nouvelle émission du 14/12/2026 : Ép. 42, « Débrief OGC Nice - RC Lens (1-2) : Sang Froid ! » (vidéo 20IqoMlHODM, 446 vues relevées le 15/12/2026), affiche fournie par Guillaume. Fait : ep42 dans la page (D et MATCHS : score Nice 1-2 Lens pris dans le titre, date du match approchée au 13/12), images ep42.webp (960 px) et p/ep42.webp (320 px) fabriquées depuis l'affiche reçue, 48 émissions (méta, profils de votants dynamiques), ep42 acceptée par le programme des votes (retro.js) et ajoutée à la mosaïque du back-office. À déployer dans cet ordre : programme des votes (racing-club-votes) et back-office (racing-club-admin), puis la page ; sinon un ♥ sur l'Ép. 42 est refusé (« affiche inconnue »).",
+      "type": "Feature",
+      "dom": "",
+      "lot": "L-racing-club-emission-42",
+      "prio": "P2",
+      "stat": "Fait",
+      "codedWith": "Claude Code",
+      "model": "Sonnet 5.5",
+      "difficulty": "Facile",
+      "captures": [],
+      "updated": "2026-12-15T09:00:00.000Z"
     }
   ],
   "categories": [
@@ -852,6 +868,30 @@
         "reste": "Rien : lot clos."
       },
       "merged": "2026-12-14"
+    },
+    {
+      "id": "L-racing-club-emission-42",
+      "name": "Racing Club — émission 42 dans la rétro",
+      "goal": "Ajouter l'Ép. 42 (Nice, « Sang froid ! », 14/12/2026) à la rétro : page, images, programme des votes et back-office. Le lot se clôt quand le programme des votes, le back-office et la page sont en ligne.",
+      "order": 11,
+      "status": "Mergé — à déployer",
+      "difficulty": "Facile",
+      "branch": "lot/racing-club-emission-42",
+      "decisions": [
+        {
+          "date": "2026-12-15",
+          "txt": "Ép. 42 ajoutée avec 48 émissions au total (42 épisodes et 6 débriefs de Ligue des champions). Les profils de votants (Le Sniper, Le Kop, Le Sans-filtre, Le Grand chelem) suivent le total (NB_EMISSIONS) au lieu d'un 47 écrit en dur. Date du match de Nice (13/12) approchée, score pris dans le titre de la vidéo ; vues relevées sur la page YouTube le 15/12 (446, quelques heures après la mise en ligne)."
+        },
+        {
+          "date": "2026-12-15",
+          "txt": "Déploiement : le programme des votes et le back-office avant la page, car la liste des affiches acceptées (AFFICHES, worker/src/retro.js) est vérifiée côté programme. Aucune migration : la liste n'est pas dans la base."
+        }
+      ],
+      "reprise": {
+        "date": "2026-12-15",
+        "arret": "Code prêt sur la branche, essayé à 390 px (décembre : 3 affiches, l'Ép. 42 en dernier, 48 cartes). Programme des votes et back-office non déployés ; npm run essai et retro:essai non lancés.",
+        "reste": "PR à ouvrir et à merger ; déployer racing-club-votes et racing-club-admin, puis la page ; essai d'un ♥ sur l'Ép. 42 ; passage à Déployé. Numéro de PR à renseigner (pr, prUrl)."
+      }
     }
   ],
   "defaults": {
@@ -982,5 +1022,5 @@
     },
     "extensions": []
   },
-  "savedAt": "2026-12-14T23:01:39.973Z"
+  "savedAt": "2026-12-14T23:12:25.255Z"
 }

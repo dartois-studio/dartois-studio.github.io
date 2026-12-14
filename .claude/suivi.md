@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 15/12/2026 00:01:42 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 15/12/2026 00:12:33 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -11,10 +11,10 @@ _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticke
 | À faire | 0 | 0 | 0 | 0 | 0 |
 | En cours | 0 | 0 | 0 | 0 | 0 |
 | En PR | 0 | 0 | 0 | 0 | 0 |
-| Fait | 0 | 1 | 19 | 0 | 20 |
+| Fait | 0 | 1 | 20 | 0 | 21 |
 | Parké | 0 | 0 | 0 | 0 | 0 |
 | Abandonné | 0 | 0 | 0 | 0 | 0 |
-| **Total** | 0 | 1 | 19 | 0 | **20** |
+| **Total** | 0 | 1 | 20 | 0 | **21** |
 
 ## Par lot
 
@@ -173,9 +173,18 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Pro
 > 📌 2026-12-14 — Laissés tels quels, choix de Guillaume : le bandeau d'affiches qui défile et Plus Jakarta Sans (alertes du détecteur), le mélange tu/vous de l'écran final, « Ranger » et « L'élue », le profil « Le Sans-filtre », le toucher en deux temps sur les stickers de #elue. PC inchangé.
 - DS-022 · P2 · **Fait** · _Feature_ — Racing Club : parcours de vote simplifié sur téléphone (un seul geste de côté) · Codé avec **Claude Code** · Modèle **Sonnet 5.5** · Difficulté **Moyen** · Conseillé **Sonnet 5.5**
 
+### Racing Club — émission 42 dans la rétro — 1
+_Objectif : Ajouter l'Ép. 42 (Nice, « Sang froid ! », 14/12/2026) à la rétro : page, images, programme des votes et back-office. Le lot se clôt quand le programme des votes, le back-office et la page sont en ligne._
+_statut : Mergé — à déployer · branche `lot/racing-club-emission-42`_
+Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → **[ Intégré (merge) ]** → Déployé (déploiement) → Terminé
+> ↩ **Reprise** 2026-12-15 — arrêt : Code prêt sur la branche, essayé à 390 px (décembre : 3 affiches, l'Ép. 42 en dernier, 48 cartes). Programme des votes et back-office non déployés ; npm run essai et retro:essai non lancés. · reste : PR à ouvrir et à merger ; déployer racing-club-votes et racing-club-admin, puis la page ; essai d'un ♥ sur l'Ép. 42 ; passage à Déployé. Numéro de PR à renseigner (pr, prUrl).
+> 📌 2026-12-15 — Ép. 42 ajoutée avec 48 émissions au total (42 épisodes et 6 débriefs de Ligue des champions). Les profils de votants (Le Sniper, Le Kop, Le Sans-filtre, Le Grand chelem) suivent le total (NB_EMISSIONS) au lieu d'un 47 écrit en dur. Date du match de Nice (13/12) approchée, score pris dans le titre de la vidéo ; vues relevées sur la page YouTube le 15/12 (446, quelques heures après la mise en ligne).
+> 📌 2026-12-15 — Déploiement : le programme des votes et le back-office avant la page, car la liste des affiches acceptées (AFFICHES, worker/src/retro.js) est vérifiée côté programme. Aucune migration : la liste n'est pas dans la base.
+- DS-023 · P2 · **Fait** · _Feature_ — Racing Club : ajouter l'émission 42 (Nice, « Sang froid ! ») à la rétro · Codé avec **Claude Code** · Modèle **Sonnet 5.5** · Difficulté **Facile** · Conseillé **Haiku 4.5**
+
 ## Détail par statut
 
-### Fait (20)
+### Fait (21)
 
 #### DS-019 · Feature · P1 · 
 **Racing Club : le site prêt à ouvrir le vote des cœurs (duels retirés, écran de fin qui récompense, Top 10, votants des ♥ blocables)**
@@ -332,3 +341,10 @@ Modèle recommandé : Sonnet 5.5 (maquettes), Opus 5.5 pour le site.
 Critique /impeccable de la rétro (14/12/2026, 28/40) : sur téléphone, deux axes de glissé (de côté entre mois, vers le bas entre affiches d'un mois) et des gestes cachés. Remarque de Guillaume : « compliqué de voir qu'il faut scroller vers le bas pour voir les autres affiches ». Fait : une affiche par écran (47 + juillet), ♥ et « Voir l'émission » en bas sous le pouce, points « Affiche n sur m », bouton « Voir les affiches » à l'ouverture, puce « ♥ n » dans l'en-tête, « S'abonner » en contour dans l'en-tête, « Faire voter mes potes » devant « S'abonner » sur l'écran de fin, soleil de juillet repris de la version PC. Accessibilité : frise plus lisible, noms des ♥ « J'aime : titre », bouton « Agrandir » au clavier sur PC, zones de toucher de 44 px, double-toucher sans zoom. Ouverture rendue au bout de 1,5 s au plus, polices inutilisées retirées. PC inchangé.
 
 <sub>créé le 2026-12-14T23:00:00.000Z · Codé avec Claude Code · Modèle Sonnet 5.5 · Difficulté Moyen · Conseillé Sonnet 5.5</sub>
+
+#### DS-023 · Feature · P2 · 
+**Racing Club : ajouter l'émission 42 (Nice, « Sang froid ! ») à la rétro**
+
+Nouvelle émission du 14/12/2026 : Ép. 42, « Débrief OGC Nice - RC Lens (1-2) : Sang Froid ! » (vidéo 20IqoMlHODM, 446 vues relevées le 15/12/2026), affiche fournie par Guillaume. Fait : ep42 dans la page (D et MATCHS : score Nice 1-2 Lens pris dans le titre, date du match approchée au 13/12), images ep42.webp (960 px) et p/ep42.webp (320 px) fabriquées depuis l'affiche reçue, 48 émissions (méta, profils de votants dynamiques), ep42 acceptée par le programme des votes (retro.js) et ajoutée à la mosaïque du back-office. À déployer dans cet ordre : programme des votes (racing-club-votes) et back-office (racing-club-admin), puis la page ; sinon un ♥ sur l'Ép. 42 est refusé (« affiche inconnue »).
+
+<sub>créé le 2026-12-15T09:00:00.000Z · Codé avec Claude Code · Modèle Sonnet 5.5 · Difficulté Facile · Conseillé Haiku 4.5</sub>
