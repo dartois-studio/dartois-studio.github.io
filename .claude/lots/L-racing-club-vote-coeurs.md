@@ -1,38 +1,28 @@
 # L-racing-club-vote-coeurs · Racing Club — ouvrir le vote des cœurs
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 14/12/2026 11:09. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 14/12/2026 11:24. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
-_Planifié · Difficile · branche `lot/racing-club-vote-coeurs` · 2 ticket(s) ouvert(s) · 0 % fait (0/4 points)_
+_Mergé — à déployer · Difficile · branche `lot/racing-club-vote-coeurs` · PR #7 · 0 ticket(s) ouvert(s) · 100 % fait (5/5 points)_
 
-Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé (PR) → Intégré (merge) → Déployé (déploiement) → Terminé
+Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → **[ Intégré (merge) ]** → Déployé (déploiement) → Terminé
 
 ## Reprise (2026-12-14)
 
-- **Arrêt** — DS-020 : titres BANGER arrêtés (décision du lot), maquette maquettes/racing-club/visuels/ réduite à la version A. Onglet Visuels construit dans worker/src/admin.html : 5 visuels × 5 formats sur les vrais ♥, textes retouchables, export PNG. En local : 25 PNG fabriqués sans erreur, admin:essai 61/61. Commit 474214d envoyé sur la PR n°7. Téléchargement pas encore essayé dans Chrome.
-- **Reste** — 1) Faire essayer l'onglet Visuels à Guillaume dans Chrome ou Edge (worker/ : npm run dev, puis npm run admin:dev, cœurs d'essai par POST /api/coeur, http://127.0.0.1:8788/ onglet Visuels, « Télécharger en PNG ») ; trancher la taille du titre du Top 10 (3 lignes en carré, affiches N°2 à 10 à 108 px). 2) DS-019 : Guillaume lance les commandes de mise en ligne (worker/wrangler.toml, back-office compris), essai sur un vrai téléphone. 3) Clore le lot dans le dernier commit de la PR n°7 : DS-019 et DS-020 à Fait (codedWith, model, difficulty).
+- **Arrêt** — DS-020 : onglet Visuels essayé par Guillaume dans Chrome, téléchargement PNG et taille du titre du Top 10 validés. Dernière correction (visuel « Vote ouvert » en paysage et en aperçu du lien : mosaïque jusqu'au bord haut, worker/src/admin.html) rangée c72bab8 et envoyée. Suivi clos dans le dernier commit de la PR n°7 : DS-019 et DS-020 à Fait, lot à « Mergé — à déployer », pr 7. Back-office local arrêté.
+- **Reste** — 1) Guillaume intègre la PR n°7 (pas encore intégrée). 2) DS-019 : Guillaume lance les commandes de mise en ligne (worker/wrangler.toml, back-office compris), puis essai de dartois.studio/racing-club/ sur un vrai téléphone. 3) Après cet essai : passer le lot à Déployé dans suivi.json, sans PR de solde.
 
 ## But
 
 Préparer dartois.studio/racing-club/ à l'ouverture du vote : les ♥ de la rétro deviennent le seul vote (duels et classement des duels supprimés), l'écran de fin récompense le votant (confirmation, étiquette selon le nombre de ♥, appel adapté), le Top 10 se dévoile après la révélation, et le back-office sait voir et bloquer les votants des ♥, compter les votants par jour et fabriquer les visuels à poster. Le lot se clôt quand ce site est en ligne, vérifié sur un vrai téléphone.
 
-## Tickets ouverts (2)
+## Tickets ouverts (0)
 
-- DS-019 · P1 · En cours · L-racing-club-vote-coeurs — Racing Club : le site prêt à ouvrir le vote des cœurs (duels retirés, écran de fin qui récompense, Top 10, votants des ♥ blocables)
+_Aucun._
 
-  Préparer racing-club/ à l'ouverture du vote : les ♥ de la rétro deviennent le seul vote, l'écran de fin récompense, le Top 10 se dévoile après la révélation. Inventaire du 14/12/2026, lu dans le code (décisions du lot L-racing-club-vote-coeurs).
-  PAGE (racing-club/index.html) — 1) supprimer le menu Rétro · Duels · Classement (un seul onglet restant : plus de menu) ; 2) supprimer les onglets Duels et Classement et tout le code des duels dans la racine fantôme (podium, prix, Racing Awards, pseudo, image de partage du podium) ; 3) #duels, #classement, #awards et racing-club-podcast/ mènent à la rétro (#2026) ; 4) titre de la page sans « duels et classement » ; 5) premier écran : ajouter « Résultat révélé dans une émission » (sans date) ; 6) les mois, les ♥ et les résultats des matchs sous les affiches (V/N/D) ne changent pas ; 7) écran « L'élue » pendant le vote : « Ton vote est compté » ; 8) étiquette selon le nombre de ♥ : 17 paliers, textes arrêtés le 14/12/2026 (décisions du lot) ; 9) un seul appel pour tous, « Faire voter mes potes », dont le message partagé reprend l'étiquette (« Je suis Le Trident au vote des affiches du Racing Club. Et toi ? ») ; le bouton « S'abonner » reste ; aucun bouton vers un commentaire YouTube ; 10) « La suite » : retirer « Passer aux duels → » ; 11) après la révélation : Top 10 au lieu du podium ; 12) égalité : ex aequo, au lieu des points des duels (better()), y compris pour la couronne « coup de cœur du mois » ; 13) ne plus lire /api/etat au chargement ; 14) adresse mal formée (#%E0%A4%A) : decodeURIComponent protégé ; 15) zones tactiles de la frise à 44 px ; 16) /api/videos : n'accepter que des liens https et échapper titres et vignettes.
-  PROGRAMME DES VOTES (worker/) — 17) fermer /api/duel, /api/prix et /api/etat (les anciens votes restent en base, non affichés) ; 18) clôture des ♥ à la révélation : déjà en place, à vérifier ; 19) les votants des ♥ ne peuvent être ni vus ni bloqués (l'onglet Votants ne connaît que les joueurs de duels, retro.js ne vérifie aucun blocage) : ajouter le blocage des votants des ♥.
-  BACK-OFFICE — 20) onglet Votants refait pour les votants des ♥ (cœurs par votant, votants par adresse, blocage, suppression) ; 21) compteur de votants par jour (date « cree » de retro_coeurs) ; 22) retirer la bascule « Le site s'ouvre sur les duels » ; 23) onglet Miniatures (ne sert qu'aux duels) : gardé ou retiré, à trancher.
-  Vérifications : npm run essai, admin:essai, retro:essai, connexion:essai mis à jour ; page vue sur PC, à 375 px et sur un vrai téléphone.
-  Modèle recommandé : Opus 5.5 (changement du programme des votes).
+## Livrés (2)
 
-- DS-020 · P2 · En cours · L-racing-club-vote-coeurs — Racing Club : outil de visuels à poster dans le back-office (candidates, Top 3, 5, 10)
-
-  Dans le back-office, un outil qui fabrique les visuels à poster à partir des totaux de ♥ : « les candidates » (sans ordre ni chiffres, pour les posts pendant le vote : mi-parcours, dernière ligne droite), puis Top 3, Top 5, Top 10 (après la révélation). Formats : carré, portrait Instagram 4:5, story 9:16, paysage X/YouTube. Export en image (PNG). Sert aussi à fabriquer l'image d'aperçu du lien (og:image, aujourd'hui une seule affiche, ep33.webp).
-  À vérifier : les affiches de la rétro (racing-club/2026/img, servies par GitHub Pages) doivent être lisibles par le canevas du back-office (en-tête CORS) ; les polices du site chargées avant l'export.
-  Le cadre et la mise en page viennent de Guillaume (maquette ou consignes) ; si cet outil retarde l'ouverture du vote, il sort dans un lot à part (décision du lot).
-  Modèle recommandé : Opus 5.5.
-
+- DS-019 · Fait — Racing Club : le site prêt à ouvrir le vote des cœurs (duels retirés, écran de fin qui récompense, Top 10, votants des ♥ blocables)
+- DS-020 · Fait — Racing Club : outil de visuels à poster dans le back-office (candidates, Top 3, 5, 10)
 
 ## Décisions (11)
 

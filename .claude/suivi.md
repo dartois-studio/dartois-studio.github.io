@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 14/12/2026 11:09:28 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 14/12/2026 11:24:02 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -9,9 +9,9 @@ _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticke
 | Statut | P0 | P1 | P2 | P3 | Total |
 |---|---:|---:|---:|---:|---:|
 | À faire | 0 | 0 | 0 | 0 | 0 |
-| En cours | 0 | 1 | 1 | 0 | 2 |
+| En cours | 0 | 0 | 0 | 0 | 0 |
 | En PR | 0 | 0 | 0 | 0 | 0 |
-| Fait | 0 | 0 | 16 | 0 | 16 |
+| Fait | 0 | 1 | 17 | 0 | 18 |
 | Parké | 0 | 0 | 0 | 0 | 0 |
 | Abandonné | 0 | 0 | 0 | 0 | 0 |
 | **Total** | 0 | 1 | 17 | 0 | **18** |
@@ -132,9 +132,9 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Pro
 
 ### Racing Club — ouvrir le vote des cœurs — 2
 _Objectif : Préparer dartois.studio/racing-club/ à l'ouverture du vote : les ♥ de la rétro deviennent le seul vote (duels et classement des duels supprimés), l'écran de fin récompense le votant (confirmation, étiquette selon le nombre de ♥, appel adapté), le Top 10 se dévoile après la révélation, et le back-office sait voir et bloquer les votants des ♥, compter les votants par jour et fabriquer les visuels à poster. Le lot se clôt quand ce site est en ligne, vérifié sur un vrai téléphone._
-_statut : Planifié · branche `lot/racing-club-vote-coeurs`_
-Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé (PR) → Intégré (merge) → Déployé (déploiement) → Terminé
-> ↩ **Reprise** 2026-12-14 — arrêt : DS-020 : titres BANGER arrêtés (décision du lot), maquette maquettes/racing-club/visuels/ réduite à la version A. Onglet Visuels construit dans worker/src/admin.html : 5 visuels × 5 formats sur les vrais ♥, textes retouchables, export PNG. En local : 25 PNG fabriqués sans erreur, admin:essai 61/61. Commit 474214d envoyé sur la PR n°7. Téléchargement pas encore essayé dans Chrome. · reste : 1) Faire essayer l'onglet Visuels à Guillaume dans Chrome ou Edge (worker/ : npm run dev, puis npm run admin:dev, cœurs d'essai par POST /api/coeur, http://127.0.0.1:8788/ onglet Visuels, « Télécharger en PNG ») ; trancher la taille du titre du Top 10 (3 lignes en carré, affiches N°2 à 10 à 108 px). 2) DS-019 : Guillaume lance les commandes de mise en ligne (worker/wrangler.toml, back-office compris), essai sur un vrai téléphone. 3) Clore le lot dans le dernier commit de la PR n°7 : DS-019 et DS-020 à Fait (codedWith, model, difficulty).
+_statut : Mergé — à déployer · PR #7 · branche `lot/racing-club-vote-coeurs`_
+Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → **[ Intégré (merge) ]** → Déployé (déploiement) → Terminé
+> ↩ **Reprise** 2026-12-14 — arrêt : DS-020 : onglet Visuels essayé par Guillaume dans Chrome, téléchargement PNG et taille du titre du Top 10 validés. Dernière correction (visuel « Vote ouvert » en paysage et en aperçu du lien : mosaïque jusqu'au bord haut, worker/src/admin.html) rangée c72bab8 et envoyée. Suivi clos dans le dernier commit de la PR n°7 : DS-019 et DS-020 à Fait, lot à « Mergé — à déployer », pr 7. Back-office local arrêté. · reste : 1) Guillaume intègre la PR n°7 (pas encore intégrée). 2) DS-019 : Guillaume lance les commandes de mise en ligne (worker/wrangler.toml, back-office compris), puis essai de dartois.studio/racing-club/ sur un vrai téléphone. 3) Après cet essai : passer le lot à Déployé dans suivi.json, sans PR de solde.
 > 📌 2026-12-14 — Né de l'audit critique et du brainstorm du 14/12/2026, qui remplace L-racing-club-tournoi-perso (abandonné, à la corbeille du suivi ; ses décisions y gardent le détail). Retenu : les ♥ seuls ; pas de cases Top 3 ni de Top extensible sur le site (l'envie d'un top 3 se teste en commentaire YouTube) ; pas de classement en direct ; écran de fin avec confirmation, étiquette selon le nombre de ♥ et appel adapté ; révélation « dans une émission », sans date imposée ; dévoilement du Top 10, pas des 47 ; posts de mi-parcours qui montrent les candidates sans leur ordre.
 > 📌 2026-12-14 — Écartés : prix spéciaux, multiplex, cartes de profil réservées à certains profils, abonnement YouTube en condition d'un jeu (les règles de YouTube interdisent de récompenser un abonnement). La carte de profil pour tous (un cadre, l'affiche préférée du visiteur dedans) reste une idée pour plus tard. Le concours (tirage au sort) : à voir plus tard, hors de ce lot.
 > 📌 2026-12-14 — Découpage : un seul lot, demandé par Guillaume, en deux tickets — le site prêt à ouvrir (page, programme des votes, back-office) et l'outil de visuels du back-office. Si l'outil de visuels retarde l'ouverture du vote, il sort dans un lot à part.
@@ -146,12 +146,12 @@ Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé 
 > 📌 2026-12-14 — Appel de l'écran de fin : pas de bouton « Ton top 3 en commentaire » — envoyer le votant écrire sous une vidéo qui ne parle pas du vote fait un grand écart (relevé par Guillaume). L'étiquette devient ce qu'on partage : un seul appel pour tous, « Faire voter mes potes », dont le message reprend l'étiquette (« Je suis Le Trident au vote des affiches du Racing Club. Et toi ? ») ; le bouton « S'abonner pour ne pas la rater » reste. Le top 3 en commentaire se demande dans l'émission (à l'oral ou en commentaire épinglé), à des gens déjà sur YouTube : la décision de tester l'envie d'un top 3 tient, seul l'endroit change.
 > 📌 2026-12-14 — Point 4 (visuels à poster, DS-020) — maquette maquettes/racing-club/visuels/ : la première version (surtitre, nom du podcast, sous-titre, filigrane, titres sous les affiches) jugée trop chargée, hiérarchie pas claire. Retenu par Guillaume : version A « titre fort » allégée — logo seul, un grand titre en Bowlby, les affiches, le bandeau jaune de l'adresse ; sous les affiches, le ♥ seul. Visuel « Vote ouvert » : fond rouge, titre seul « C'est quoi votre BANGER de 2026 ? », au « vous » du post. Écarté : « 47 émissions. Une année de folie ! » sur le visuel, déjà dans le texte du post (le visuel ne répète pas le post).
 > 📌 2026-12-14 — DS-020 — titres arrêtés par Guillaume (« le fil conseillé ») : les candidates relancent la question du visuel « Vote ouvert », les Tops y répondent — mi-parcours « Vos BANGERS à la mi-temps » / « Dans le désordre. Le classement, c'est dans l'émission. » · dernière ligne droite « Votre BANGER est dedans ? » / « Plus que quelques jours pour le faire monter. » · Top 3 « Votre BANGER de 2026 » / « Et ses deux dauphins. Élus par vos ♥ » · Top 5 « Le Top 5 des BANGERS » · Top 10 « Les 10 BANGERS de 2026 » (Tops : « Élus par vos ♥ »). Versions B, C et Avant de la maquette retirées. L'outil est l'onglet Visuels du back-office (worker/src/admin.html) : textes pré-remplis mais retouchables dans l'onglet (« Et ses dauphins » en cas d'ex aequo se règle là, sans code) ; export PNG en recopiant le visuel dans une image SVG avec affiches et polices intégrées — possible car GitHub Pages et Google Fonts répondent Access-Control-Allow-Origin: * (relevé le 14/12/2026), donc pas de relais d'images par le programme du back-office.
-- DS-019 · P1 · **En cours** · _Feature_ — Racing Club : le site prêt à ouvrir le vote des cœurs (duels retirés, écran de fin qui récompense, Top 10, votants des ♥ blocables)
-- DS-020 · P2 · **En cours** · _Feature_ — Racing Club : outil de visuels à poster dans le back-office (candidates, Top 3, 5, 10)
+- DS-019 · P1 · **Fait** · _Feature_ — Racing Club : le site prêt à ouvrir le vote des cœurs (duels retirés, écran de fin qui récompense, Top 10, votants des ♥ blocables) · Codé avec **Claude Code** · Modèle **Opus 5.5** · Difficulté **Difficile** · Conseillé **Opus 5.5**
+- DS-020 · P2 · **Fait** · _Feature_ — Racing Club : outil de visuels à poster dans le back-office (candidates, Top 3, 5, 10) · Codé avec **Claude Code** · Modèle **Mixte** · Difficulté **Moyen** · Conseillé **Sonnet 5.5**
 
 ## Détail par statut
 
-### En cours (2)
+### Fait (18)
 
 #### DS-019 · Feature · P1 · 
 **Racing Club : le site prêt à ouvrir le vote des cœurs (duels retirés, écran de fin qui récompense, Top 10, votants des ♥ blocables)**
@@ -163,19 +163,7 @@ BACK-OFFICE — 20) onglet Votants refait pour les votants des ♥ (cœurs par v
 Vérifications : npm run essai, admin:essai, retro:essai, connexion:essai mis à jour ; page vue sur PC, à 375 px et sur un vrai téléphone.
 Modèle recommandé : Opus 5.5 (changement du programme des votes).
 
-<sub>créé le 2026-12-14T00:38:32.962Z · maj 2026-12-14T08:10:03.323Z</sub>
-
-#### DS-020 · Feature · P2 · 
-**Racing Club : outil de visuels à poster dans le back-office (candidates, Top 3, 5, 10)**
-
-Dans le back-office, un outil qui fabrique les visuels à poster à partir des totaux de ♥ : « les candidates » (sans ordre ni chiffres, pour les posts pendant le vote : mi-parcours, dernière ligne droite), puis Top 3, Top 5, Top 10 (après la révélation). Formats : carré, portrait Instagram 4:5, story 9:16, paysage X/YouTube. Export en image (PNG). Sert aussi à fabriquer l'image d'aperçu du lien (og:image, aujourd'hui une seule affiche, ep33.webp).
-À vérifier : les affiches de la rétro (racing-club/2026/img, servies par GitHub Pages) doivent être lisibles par le canevas du back-office (en-tête CORS) ; les polices du site chargées avant l'export.
-Le cadre et la mise en page viennent de Guillaume (maquette ou consignes) ; si cet outil retarde l'ouverture du vote, il sort dans un lot à part (décision du lot).
-Modèle recommandé : Opus 5.5.
-
-<sub>créé le 2026-12-14T00:38:33.062Z · maj 2026-12-14T11:30:00.000Z</sub>
-
-### Fait (16)
+<sub>créé le 2026-12-14T00:38:32.962Z · maj 2026-12-14T12:00:00.000Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Difficile · Conseillé Opus 5.5</sub>
 
 #### DS-001 · Idée · P2 · Maquettes
 **Repenser les catégories de trophées**
@@ -295,3 +283,13 @@ Cadré avec Guillaume le 13/12/2026 (décisions du lot L-racing-club-site-unique
 Modèle recommandé : Opus 5.5 (conception à trancher).
 
 <sub>créé le 2026-12-13T21:44:10.827Z · maj 2026-12-13T23:50:00.000Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Difficile · Conseillé Opus 5.5</sub>
+
+#### DS-020 · Feature · P2 · 
+**Racing Club : outil de visuels à poster dans le back-office (candidates, Top 3, 5, 10)**
+
+Dans le back-office, un outil qui fabrique les visuels à poster à partir des totaux de ♥ : « les candidates » (sans ordre ni chiffres, pour les posts pendant le vote : mi-parcours, dernière ligne droite), puis Top 3, Top 5, Top 10 (après la révélation). Formats : carré, portrait Instagram 4:5, story 9:16, paysage X/YouTube. Export en image (PNG). Sert aussi à fabriquer l'image d'aperçu du lien (og:image, aujourd'hui une seule affiche, ep33.webp).
+À vérifier : les affiches de la rétro (racing-club/2026/img, servies par GitHub Pages) doivent être lisibles par le canevas du back-office (en-tête CORS) ; les polices du site chargées avant l'export.
+Le cadre et la mise en page viennent de Guillaume (maquette ou consignes) ; si cet outil retarde l'ouverture du vote, il sort dans un lot à part (décision du lot).
+Modèle recommandé : Opus 5.5.
+
+<sub>créé le 2026-12-14T00:38:33.062Z · maj 2026-12-14T12:00:00.000Z · Codé avec Claude Code · Modèle Mixte · Difficulté Moyen · Conseillé Sonnet 5.5</sub>

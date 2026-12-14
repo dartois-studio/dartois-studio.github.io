@@ -278,9 +278,12 @@
       "dom": "",
       "lot": "L-racing-club-vote-coeurs",
       "prio": "P1",
-      "stat": "En cours",
+      "stat": "Fait",
+      "codedWith": "Claude Code",
+      "model": "Opus 5.5",
+      "difficulty": "Difficile",
       "captures": [],
-      "updated": "2026-12-14T08:10:03.323Z"
+      "updated": "2026-12-14T12:00:00.000Z"
     },
     {
       "n": 20,
@@ -291,9 +294,12 @@
       "dom": "",
       "lot": "L-racing-club-vote-coeurs",
       "prio": "P2",
-      "stat": "En cours",
+      "stat": "Fait",
+      "codedWith": "Claude Code",
+      "model": "Mixte",
+      "difficulty": "Moyen",
       "captures": [],
-      "updated": "2026-12-14T11:30:00.000Z"
+      "updated": "2026-12-14T12:00:00.000Z"
     }
   ],
   "categories": [
@@ -677,9 +683,11 @@
       "name": "Racing Club — ouvrir le vote des cœurs",
       "goal": "Préparer dartois.studio/racing-club/ à l'ouverture du vote : les ♥ de la rétro deviennent le seul vote (duels et classement des duels supprimés), l'écran de fin récompense le votant (confirmation, étiquette selon le nombre de ♥, appel adapté), le Top 10 se dévoile après la révélation, et le back-office sait voir et bloquer les votants des ♥, compter les votants par jour et fabriquer les visuels à poster. Le lot se clôt quand ce site est en ligne, vérifié sur un vrai téléphone.",
       "order": 8,
-      "status": "Planifié",
+      "status": "Mergé — à déployer",
       "difficulty": "Difficile",
       "branch": "lot/racing-club-vote-coeurs",
+      "pr": 7,
+      "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/7",
       "decisions": [
         {
           "date": "2026-12-14",
@@ -728,8 +736,8 @@
       ],
       "reprise": {
         "date": "2026-12-14",
-        "arret": "DS-020 : titres BANGER arrêtés (décision du lot), maquette maquettes/racing-club/visuels/ réduite à la version A. Onglet Visuels construit dans worker/src/admin.html : 5 visuels × 5 formats sur les vrais ♥, textes retouchables, export PNG. En local : 25 PNG fabriqués sans erreur, admin:essai 61/61. Commit 474214d envoyé sur la PR n°7. Téléchargement pas encore essayé dans Chrome.",
-        "reste": "1) Faire essayer l'onglet Visuels à Guillaume dans Chrome ou Edge (worker/ : npm run dev, puis npm run admin:dev, cœurs d'essai par POST /api/coeur, http://127.0.0.1:8788/ onglet Visuels, « Télécharger en PNG ») ; trancher la taille du titre du Top 10 (3 lignes en carré, affiches N°2 à 10 à 108 px). 2) DS-019 : Guillaume lance les commandes de mise en ligne (worker/wrangler.toml, back-office compris), essai sur un vrai téléphone. 3) Clore le lot dans le dernier commit de la PR n°7 : DS-019 et DS-020 à Fait (codedWith, model, difficulty)."
+        "arret": "DS-020 : onglet Visuels essayé par Guillaume dans Chrome, téléchargement PNG et taille du titre du Top 10 validés. Dernière correction (visuel « Vote ouvert » en paysage et en aperçu du lien : mosaïque jusqu'au bord haut, worker/src/admin.html) rangée c72bab8 et envoyée. Suivi clos dans le dernier commit de la PR n°7 : DS-019 et DS-020 à Fait, lot à « Mergé — à déployer », pr 7. Back-office local arrêté.",
+        "reste": "1) Guillaume intègre la PR n°7 (pas encore intégrée). 2) DS-019 : Guillaume lance les commandes de mise en ligne (worker/wrangler.toml, back-office compris), puis essai de dartois.studio/racing-club/ sur un vrai téléphone. 3) Après cet essai : passer le lot à Déployé dans suivi.json, sans PR de solde."
       }
     }
   ],
