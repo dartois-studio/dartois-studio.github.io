@@ -830,7 +830,7 @@
       "name": "Racing Club — parcours de vote simplifié sur téléphone",
       "goal": "Un seul geste sur téléphone (glisser de côté) pour parcourir la rétro et voter : une affiche par écran, le ♥ sous le pouce. Le lot se clôt quand la page est en ligne et essayée sur un vrai téléphone.",
       "order": 10,
-      "status": "Mergé — à déployer",
+      "status": "Déployé",
       "difficulty": "Moyen",
       "branch": "lot/racing-club-parcours-mobile",
       "pr": 9,
@@ -847,9 +847,9 @@
         }
       ],
       "reprise": {
-        "date": "2026-12-14",
-        "arret": "PR n°9 intégrée (fusion 5d1dba3) le 14/12/2026 ; le lot a été noté dans le suivi après le merge, sans PR de solde. Vérifié à 390 px dans le navigateur intégré (écrans, frise, adresse, flèches, bouton d'ouverture) ; glissé du doigt, double-toucher et mode « résultat révélé » non essayés.",
-        "reste": "Publication par GitHub Pages, puis essai de Guillaume sur son téléphone (glissé, ♥, #elue) ; ensuite passage à Déployé. Ticket DS-022 créé à la main : l'outil ticket.js de l'Atelier n'est pas sur cet ordinateur."
+        "date": "2026-12-15",
+        "arret": "Lot déployé le 15/12/2026 : PR n°9 intégrée (fusion 5d1dba3), dartois.studio/racing-club/ sert le parcours à un seul geste. Essai sur téléphone par Guillaume : « c'est bon ». Passage à Déployé écrit dans suivi.json, sans PR de solde.",
+        "reste": "Rien : lot clos."
       },
       "merged": "2026-12-14"
     }
@@ -982,5 +982,5 @@
     },
     "extensions": []
   },
-  "savedAt": "2026-12-14T22:59:43.537Z"
+  "savedAt": "2026-12-14T23:01:39.973Z"
 }

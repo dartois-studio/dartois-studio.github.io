@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 14/12/2026 23:59:49 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 15/12/2026 00:01:42 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -166,9 +166,9 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Pro
 
 ### Racing Club — parcours de vote simplifié sur téléphone — 1
 _Objectif : Un seul geste sur téléphone (glisser de côté) pour parcourir la rétro et voter : une affiche par écran, le ♥ sous le pouce. Le lot se clôt quand la page est en ligne et essayée sur un vrai téléphone._
-_statut : Mergé — à déployer · PR #9 (mergée le 2026-12-14) · branche `lot/racing-club-parcours-mobile`_
-Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → **[ Intégré (merge) ]** → Déployé (déploiement) → Terminé
-> ↩ **Reprise** 2026-12-14 — arrêt : PR n°9 intégrée (fusion 5d1dba3) le 14/12/2026 ; le lot a été noté dans le suivi après le merge, sans PR de solde. Vérifié à 390 px dans le navigateur intégré (écrans, frise, adresse, flèches, bouton d'ouverture) ; glissé du doigt, double-toucher et mode « résultat révélé » non essayés. · reste : Publication par GitHub Pages, puis essai de Guillaume sur son téléphone (glissé, ♥, #elue) ; ensuite passage à Déployé. Ticket DS-022 créé à la main : l'outil ticket.js de l'Atelier n'est pas sur cet ordinateur.
+_statut : Déployé · PR #9 (mergée le 2026-12-14) · branche `lot/racing-club-parcours-mobile`_
+Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → ~~Intégré (merge)~~ → ~~Déployé (déploiement)~~ → **[ Terminé ]**
+> ↩ **Reprise** 2026-12-15 — arrêt : Lot déployé le 15/12/2026 : PR n°9 intégrée (fusion 5d1dba3), dartois.studio/racing-club/ sert le parcours à un seul geste. Essai sur téléphone par Guillaume : « c'est bon ». Passage à Déployé écrit dans suivi.json, sans PR de solde. · reste : Rien : lot clos.
 > 📌 2026-12-14 — Demande de Guillaume : éviter les glissés dans les deux sens sur téléphone. Retenu : une affiche par écran (le défilé vertical d'un mois disparaît), 47 glissés au lieu de 12 pour tout parcourir, la frise saute au mois. Écarté : un bouton « Affiche suivante » sous le défilé vertical (essayé, remplacé), et grouper les mois à une ou deux affiches sur le même écran (piste ouverte si le parcours paraît trop long).
 > 📌 2026-12-14 — Laissés tels quels, choix de Guillaume : le bandeau d'affiches qui défile et Plus Jakarta Sans (alertes du détecteur), le mélange tu/vous de l'écran final, « Ranger » et « L'élue », le profil « Le Sans-filtre », le toucher en deux temps sur les stickers de #elue. PC inchangé.
 - DS-022 · P2 · **Fait** · _Feature_ — Racing Club : parcours de vote simplifié sur téléphone (un seul geste de côté) · Codé avec **Claude Code** · Modèle **Sonnet 5.5** · Difficulté **Moyen** · Conseillé **Sonnet 5.5**
