@@ -1,5 +1,5 @@
 {
-  "nextId": 24,
+  "nextId": 25,
   "entries": [
     {
       "n": 1,
@@ -348,6 +348,22 @@
       "difficulty": "Facile",
       "captures": [],
       "updated": "2026-12-15T09:00:00.000Z"
+    },
+    {
+      "n": 24,
+      "created": "2026-12-15T10:00:00.000Z",
+      "title": "Racing Club : retouches téléphone (flèches, Merci, affiche de l'année)",
+      "desc": "Remarques de Guillaume du 15/12/2026 sur capture téléphone. Flèches précédent/suivant : dessin SVG identique des deux côtés (le caractère ← s'affichait de travers). Écran Merci : texte resserré sur téléphone peu haut, la signature ne passe plus derrière les flèches. Écran « Affiche de l'année » : détail du vote masqué sur téléphone, stickers plus grands (zone sans plafond de hauteur, jusqu'à 70 % de la largeur). Non vu à l'écran en séance (aperçu local refusé) : tailles estimées, à essayer sur téléphone.",
+      "type": "Bug",
+      "dom": "",
+      "lot": "L-racing-club-mobile-retouches",
+      "prio": "P2",
+      "stat": "Fait",
+      "codedWith": "Claude Code",
+      "model": "Sonnet 5.5",
+      "difficulty": "Facile",
+      "captures": [],
+      "updated": "2026-12-15T10:00:00.000Z"
     }
   ],
   "categories": [
@@ -894,6 +910,30 @@
       },
       "pr": 10,
       "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/10",
+      "prState": "merged",
+      "merged": "2026-12-15"
+    },
+    {
+      "id": "L-racing-club-mobile-retouches",
+      "name": "Racing Club — retouches téléphone",
+      "goal": "Corriger les flèches, l'écran Merci et l'écran Affiche de l'année sur téléphone.",
+      "order": 12,
+      "status": "Mergé — à déployer",
+      "difficulty": "Facile",
+      "branch": "lot/racing-club-mobile-retouches",
+      "decisions": [
+        {
+          "date": "2026-12-15",
+          "txt": "Sur téléphone, le détail du vote (« 14 affiches dans tes cœurs… ») est masqué sur l'écran Affiche de l'année ; seul « Ton vote est compté » reste."
+        }
+      ],
+      "reprise": {
+        "date": "2026-12-15",
+        "arret": "PR n°11 intégrée. Reste à voir sur téléphone si le texte de Merci tient au-dessus des flèches et si les stickers sont assez grands.",
+        "reste": "Essai sur téléphone (tailles estimées, jamais vues à l'écran), puis passage à Déployé."
+      },
+      "pr": 11,
+      "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/11",
       "prState": "merged",
       "merged": "2026-12-15"
     }

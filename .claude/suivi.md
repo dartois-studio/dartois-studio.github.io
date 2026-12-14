@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 15/12/2026 00:33:11 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 15/12/2026 00:42:48 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -11,10 +11,10 @@ _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticke
 | À faire | 0 | 0 | 0 | 0 | 0 |
 | En cours | 0 | 0 | 0 | 0 | 0 |
 | En PR | 0 | 0 | 0 | 0 | 0 |
-| Fait | 0 | 1 | 20 | 0 | 21 |
+| Fait | 0 | 1 | 21 | 0 | 22 |
 | Parké | 0 | 0 | 0 | 0 | 0 |
 | Abandonné | 0 | 0 | 0 | 0 | 0 |
-| **Total** | 0 | 1 | 20 | 0 | **21** |
+| **Total** | 0 | 1 | 21 | 0 | **22** |
 
 ## Par lot
 
@@ -182,9 +182,17 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Pro
 > 📌 2026-12-15 — Déploiement : le programme des votes et le back-office avant la page, car la liste des affiches acceptées (AFFICHES, worker/src/retro.js) est vérifiée côté programme. Aucune migration : la liste n'est pas dans la base.
 - DS-023 · P2 · **Fait** · _Feature_ — Racing Club : ajouter l'émission 42 (Nice, « Sang froid ! ») à la rétro · Codé avec **Claude Code** · Modèle **Sonnet 5.5** · Difficulté **Facile** · Conseillé **Haiku 4.5**
 
+### Racing Club — retouches téléphone — 1
+_Objectif : Corriger les flèches, l'écran Merci et l'écran Affiche de l'année sur téléphone._
+_statut : Mergé — à déployer · PR #11 (mergée le 2026-12-15) · branche `lot/racing-club-mobile-retouches`_
+Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → **[ Intégré (merge) ]** → Déployé (déploiement) → Terminé
+> ↩ **Reprise** 2026-12-15 — arrêt : PR n°11 intégrée. Reste à voir sur téléphone si le texte de Merci tient au-dessus des flèches et si les stickers sont assez grands. · reste : Essai sur téléphone (tailles estimées, jamais vues à l'écran), puis passage à Déployé.
+> 📌 2026-12-15 — Sur téléphone, le détail du vote (« 14 affiches dans tes cœurs… ») est masqué sur l'écran Affiche de l'année ; seul « Ton vote est compté » reste.
+- DS-024 · P2 · **Fait** · _Bug_ — Racing Club : retouches téléphone (flèches, Merci, affiche de l'année) · Codé avec **Claude Code** · Modèle **Sonnet 5.5** · Difficulté **Facile** · Conseillé **Haiku 4.5**
+
 ## Détail par statut
 
-### Fait (21)
+### Fait (22)
 
 #### DS-019 · Feature · P1 · 
 **Racing Club : le site prêt à ouvrir le vote des cœurs (duels retirés, écran de fin qui récompense, Top 10, votants des ♥ blocables)**
@@ -348,3 +356,10 @@ Critique /impeccable de la rétro (14/12/2026, 28/40) : sur téléphone, deux ax
 Nouvelle émission du 14/12/2026 : Ép. 42, « Débrief OGC Nice - RC Lens (1-2) : Sang Froid ! » (vidéo 20IqoMlHODM, 446 vues relevées le 15/12/2026), affiche fournie par Guillaume. Fait : ep42 dans la page (D et MATCHS : score Nice 1-2 Lens pris dans le titre, date du match approchée au 13/12), images ep42.webp (960 px) et p/ep42.webp (320 px) fabriquées depuis l'affiche reçue, 48 émissions (méta, profils de votants dynamiques), ep42 acceptée par le programme des votes (retro.js) et ajoutée à la mosaïque du back-office. À déployer dans cet ordre : programme des votes (racing-club-votes) et back-office (racing-club-admin), puis la page ; sinon un ♥ sur l'Ép. 42 est refusé (« affiche inconnue »).
 
 <sub>créé le 2026-12-15T09:00:00.000Z · Codé avec Claude Code · Modèle Sonnet 5.5 · Difficulté Facile · Conseillé Haiku 4.5</sub>
+
+#### DS-024 · Bug · P2 · 
+**Racing Club : retouches téléphone (flèches, Merci, affiche de l'année)**
+
+Remarques de Guillaume du 15/12/2026 sur capture téléphone. Flèches précédent/suivant : dessin SVG identique des deux côtés (le caractère ← s'affichait de travers). Écran Merci : texte resserré sur téléphone peu haut, la signature ne passe plus derrière les flèches. Écran « Affiche de l'année » : détail du vote masqué sur téléphone, stickers plus grands (zone sans plafond de hauteur, jusqu'à 70 % de la largeur). Non vu à l'écran en séance (aperçu local refusé) : tailles estimées, à essayer sur téléphone.
+
+<sub>créé le 2026-12-15T10:00:00.000Z · Codé avec Claude Code · Modèle Sonnet 5.5 · Difficulté Facile · Conseillé Haiku 4.5</sub>
