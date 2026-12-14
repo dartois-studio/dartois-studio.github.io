@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 15/12/2026 00:12:33 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 15/12/2026 00:14:15 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -175,9 +175,9 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Pro
 
 ### Racing Club — émission 42 dans la rétro — 1
 _Objectif : Ajouter l'Ép. 42 (Nice, « Sang froid ! », 14/12/2026) à la rétro : page, images, programme des votes et back-office. Le lot se clôt quand le programme des votes, le back-office et la page sont en ligne._
-_statut : Mergé — à déployer · branche `lot/racing-club-emission-42`_
+_statut : Mergé — à déployer · PR #10 (mergée le 2026-12-15) · branche `lot/racing-club-emission-42`_
 Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → **[ Intégré (merge) ]** → Déployé (déploiement) → Terminé
-> ↩ **Reprise** 2026-12-15 — arrêt : Code prêt sur la branche, essayé à 390 px (décembre : 3 affiches, l'Ép. 42 en dernier, 48 cartes). Programme des votes et back-office non déployés ; npm run essai et retro:essai non lancés. · reste : PR à ouvrir et à merger ; déployer racing-club-votes et racing-club-admin, puis la page ; essai d'un ♥ sur l'Ép. 42 ; passage à Déployé. Numéro de PR à renseigner (pr, prUrl).
+> ↩ **Reprise** 2026-12-15 — arrêt : PR n°10 intégrée le 15/12/2026 (fusion 90f4b6b). Numéro de PR noté après le merge, sans PR de solde. Programme des votes, back-office et page : pas encore déployés. · reste : Déployer racing-club-votes et racing-club-admin, puis attendre la page (GitHub Pages) ; essayer un ♥ sur l'Ép. 42 ; passage à Déployé.
 > 📌 2026-12-15 — Ép. 42 ajoutée avec 48 émissions au total (42 épisodes et 6 débriefs de Ligue des champions). Les profils de votants (Le Sniper, Le Kop, Le Sans-filtre, Le Grand chelem) suivent le total (NB_EMISSIONS) au lieu d'un 47 écrit en dur. Date du match de Nice (13/12) approchée, score pris dans le titre de la vidéo ; vues relevées sur la page YouTube le 15/12 (446, quelques heures après la mise en ligne).
 > 📌 2026-12-15 — Déploiement : le programme des votes et le back-office avant la page, car la liste des affiches acceptées (AFFICHES, worker/src/retro.js) est vérifiée côté programme. Aucune migration : la liste n'est pas dans la base.
 - DS-023 · P2 · **Fait** · _Feature_ — Racing Club : ajouter l'émission 42 (Nice, « Sang froid ! ») à la rétro · Codé avec **Claude Code** · Modèle **Sonnet 5.5** · Difficulté **Facile** · Conseillé **Haiku 4.5**

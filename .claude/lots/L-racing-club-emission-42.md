@@ -1,15 +1,15 @@
 # L-racing-club-emission-42 · Racing Club — émission 42 dans la rétro
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 15/12/2026 00:12. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 15/12/2026 00:14. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
-_Mergé — à déployer · Facile · branche `lot/racing-club-emission-42` · 0 ticket(s) ouvert(s) · 100 % fait (1/1 points)_
+_Mergé — à déployer · Facile · branche `lot/racing-club-emission-42` · PR #10 (mergée le 2026-12-15) · 0 ticket(s) ouvert(s) · 100 % fait (1/1 points)_
 
 Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → **[ Intégré (merge) ]** → Déployé (déploiement) → Terminé
 
 ## Reprise (2026-12-15)
 
-- **Arrêt** — Code prêt sur la branche, essayé à 390 px (décembre : 3 affiches, l'Ép. 42 en dernier, 48 cartes). Programme des votes et back-office non déployés ; npm run essai et retro:essai non lancés.
-- **Reste** — PR à ouvrir et à merger ; déployer racing-club-votes et racing-club-admin, puis la page ; essai d'un ♥ sur l'Ép. 42 ; passage à Déployé. Numéro de PR à renseigner (pr, prUrl).
+- **Arrêt** — PR n°10 intégrée le 15/12/2026 (fusion 90f4b6b). Numéro de PR noté après le merge, sans PR de solde. Programme des votes, back-office et page : pas encore déployés.
+- **Reste** — Déployer racing-club-votes et racing-club-admin, puis attendre la page (GitHub Pages) ; essayer un ♥ sur l'Ép. 42 ; passage à Déployé.
 
 ## But
 

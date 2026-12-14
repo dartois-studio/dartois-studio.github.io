@@ -889,9 +889,13 @@
       ],
       "reprise": {
         "date": "2026-12-15",
-        "arret": "Code prêt sur la branche, essayé à 390 px (décembre : 3 affiches, l'Ép. 42 en dernier, 48 cartes). Programme des votes et back-office non déployés ; npm run essai et retro:essai non lancés.",
-        "reste": "PR à ouvrir et à merger ; déployer racing-club-votes et racing-club-admin, puis la page ; essai d'un ♥ sur l'Ép. 42 ; passage à Déployé. Numéro de PR à renseigner (pr, prUrl)."
-      }
+        "arret": "PR n°10 intégrée le 15/12/2026 (fusion 90f4b6b). Numéro de PR noté après le merge, sans PR de solde. Programme des votes, back-office et page : pas encore déployés.",
+        "reste": "Déployer racing-club-votes et racing-club-admin, puis attendre la page (GitHub Pages) ; essayer un ♥ sur l'Ép. 42 ; passage à Déployé."
+      },
+      "pr": 10,
+      "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/10",
+      "prState": "merged",
+      "merged": "2026-12-15"
     }
   ],
   "defaults": {
@@ -1022,5 +1026,5 @@
     },
     "extensions": []
   },
-  "savedAt": "2026-12-14T23:12:25.255Z"
+  "savedAt": "2026-12-14T23:14:12.758Z"
 }

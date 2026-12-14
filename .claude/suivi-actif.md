@@ -1,13 +1,13 @@
 # dartois-studio — suivi actif
 
-_Sommaire dérivé de `suivi.json` le 15/12/2026 00:12. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
+_Sommaire dérivé de `suivi.json` le 15/12/2026 00:14. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
 
 **Résumé** — 0 ouverts · 1 lots non clos · en cours : L-racing-club-emission-42 · branche : lot/racing-club-emission-42
 **Avancement** — 100 % (41 points faits sur 41, pondéré par la difficulté)
 
 ## Reprise
 
-- **L-racing-club-emission-42** (2026-12-15) — Code prêt sur la branche, essayé à 390 px (décembre : 3 affiches, l'Ép. → `.claude/lots/L-racing-club-emission-42.md`
+- **L-racing-club-emission-42** (2026-12-15) — PR n°10 intégrée le 15/12/2026 (fusion 90f4b6b). → `.claude/lots/L-racing-club-emission-42.md`
 
 ## Lots non clos (1)
 
