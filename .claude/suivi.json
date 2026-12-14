@@ -764,7 +764,7 @@
       "name": "Racing Club — toutes ses affiches sur « Ton vote est compté »",
       "goal": "Rendre plus fun l'écran de fin de la rétro pendant le vote (#elue) : toutes les affiches likées visibles (au moins 10-15), sans carte dans l'écran, dans le style du site. Le lot se clôt quand ce site est en ligne.",
       "order": 9,
-      "status": "Mergé — à déployer",
+      "status": "Déployé",
       "difficulty": "Moyen",
       "branch": "lot/racing-club-manege",
       "pr": 8,
@@ -805,8 +805,8 @@
       ],
       "reprise": {
         "date": "2026-12-14",
-        "arret": "DS-021 à Fait, lot Mergé — à déployer : PR n°8 intégrée (9a4229f), GitHub Pages reconstruit, dartois.studio/racing-club/ sert le nouveau « Ranger » (vérifié par HTTP, pas encore sur un vrai téléphone). Branche sauvegarde/miniatures-png envoyée sur GitHub.",
-        "reste": "1. Guillaume essaie sur son téléphone https://dartois.studio/racing-club/#elue : glisser un sticker, « Ranger », rond ⤢. 2. Si c'est bon : lot à Déployé dans suivi.json, commit sur main, push. Sinon : correction dans un nouveau lot."
+        "arret": "Lot déployé le 14/12/2026 : PR n°8 intégrée (9a4229f), dartois.studio/racing-club/ sert le nouveau « Ranger ». Essai sur téléphone de #elue par Guillaume : « ça me va ». Passage à Déployé écrit dans suivi.json, sans PR de solde.",
+        "reste": "Rien : lot clos."
       }
     }
   ],
