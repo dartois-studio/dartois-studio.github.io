@@ -1,13 +1,13 @@
 # dartois-studio — suivi actif
 
-_Sommaire dérivé de `suivi.json` le 14/12/2026 10:17. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
+_Sommaire dérivé de `suivi.json` le 14/12/2026 11:09. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
 
 **Résumé** — 2 ouverts · 1 lots non clos · en cours : — · branche : —
 **Avancement** — 89 % (31 points faits sur 35, pondéré par la difficulté ; 2 ticket(s) sans difficulté, comptés Moyen)
 
 ## Reprise
 
-- **L-racing-club-vote-coeurs** (2026-12-14) — DS-020 : maquette maquettes/racing-club/visuels/index.html rangée (5 visuels × 5 formats, versions A/B/C + Avant, chiffres inventés, mise en page […] → `.claude/lots/L-racing-club-vote-coeurs.md`
+- **L-racing-club-vote-coeurs** (2026-12-14) — DS-020 : titres BANGER arrêtés (décision du lot), maquette maquettes/racing-club/visuels/ réduite à la version A. → `.claude/lots/L-racing-club-vote-coeurs.md`
 
 ## Lots non clos (1)
 

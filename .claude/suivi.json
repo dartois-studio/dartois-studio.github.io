@@ -291,9 +291,9 @@
       "dom": "",
       "lot": "L-racing-club-vote-coeurs",
       "prio": "P2",
-      "stat": "À faire",
+      "stat": "En cours",
       "captures": [],
-      "updated": "2026-12-14T00:38:33.062Z"
+      "updated": "2026-12-14T11:30:00.000Z"
     }
   ],
   "categories": [
@@ -720,12 +720,16 @@
         {
           "date": "2026-12-14",
           "txt": "Point 4 (visuels à poster, DS-020) — maquette maquettes/racing-club/visuels/ : la première version (surtitre, nom du podcast, sous-titre, filigrane, titres sous les affiches) jugée trop chargée, hiérarchie pas claire. Retenu par Guillaume : version A « titre fort » allégée — logo seul, un grand titre en Bowlby, les affiches, le bandeau jaune de l'adresse ; sous les affiches, le ♥ seul. Visuel « Vote ouvert » : fond rouge, titre seul « C'est quoi votre BANGER de 2026 ? », au « vous » du post. Écarté : « 47 émissions. Une année de folie ! » sur le visuel, déjà dans le texte du post (le visuel ne répète pas le post)."
+        },
+        {
+          "date": "2026-12-14",
+          "txt": "DS-020 — titres arrêtés par Guillaume (« le fil conseillé ») : les candidates relancent la question du visuel « Vote ouvert », les Tops y répondent — mi-parcours « Vos BANGERS à la mi-temps » / « Dans le désordre. Le classement, c'est dans l'émission. » · dernière ligne droite « Votre BANGER est dedans ? » / « Plus que quelques jours pour le faire monter. » · Top 3 « Votre BANGER de 2026 » / « Et ses deux dauphins. Élus par vos ♥ » · Top 5 « Le Top 5 des BANGERS » · Top 10 « Les 10 BANGERS de 2026 » (Tops : « Élus par vos ♥ »). Versions B, C et Avant de la maquette retirées. L'outil est l'onglet Visuels du back-office (worker/src/admin.html) : textes pré-remplis mais retouchables dans l'onglet (« Et ses dauphins » en cas d'ex aequo se règle là, sans code) ; export PNG en recopiant le visuel dans une image SVG avec affiches et polices intégrées — possible car GitHub Pages et Google Fonts répondent Access-Control-Allow-Origin: * (relevé le 14/12/2026), donc pas de relais d'images par le programme du back-office."
         }
       ],
       "reprise": {
         "date": "2026-12-14",
-        "arret": "DS-020 : maquette maquettes/racing-club/visuels/index.html rangée (5 visuels × 5 formats, versions A/B/C + Avant, chiffres inventés, mise en page calculée par poser()). Version A sur fond rouge retenue pour « Vote ouvert », titre « C'est quoi votre BANGER de 2026 ? » (décision du lot). Vue dans le navigateur, sans erreur. DS-019 inchangé : PR n°7 en attente des 3 commandes de mise en ligne.",
-        "reste": "1) Proposer en chat (texte d'abord) les titres des visuels Les candidates (mi-parcours, dernière ligne droite) et Top 3/5/10, dans le ton BANGER ; reporter les retenus dans textesLegers() de la maquette, puis retirer les versions B, C et Avant. 2) Construire l'outil dans le back-office (export PNG, polices chargées, CORS des affiches à vérifier) sur la PR n°7. 3) DS-019 : Guillaume lance les 3 commandes de mise en ligne (worker/wrangler.toml), essai sur vrai téléphone, puis Fait."
+        "arret": "DS-020 : titres BANGER arrêtés (décision du lot), maquette maquettes/racing-club/visuels/ réduite à la version A. Onglet Visuels construit dans worker/src/admin.html : 5 visuels × 5 formats sur les vrais ♥, textes retouchables, export PNG. En local : 25 PNG fabriqués sans erreur, admin:essai 61/61. Commit 474214d envoyé sur la PR n°7. Téléchargement pas encore essayé dans Chrome.",
+        "reste": "1) Faire essayer l'onglet Visuels à Guillaume dans Chrome ou Edge (worker/ : npm run dev, puis npm run admin:dev, cœurs d'essai par POST /api/coeur, http://127.0.0.1:8788/ onglet Visuels, « Télécharger en PNG ») ; trancher la taille du titre du Top 10 (3 lignes en carré, affiches N°2 à 10 à 108 px). 2) DS-019 : Guillaume lance les commandes de mise en ligne (worker/wrangler.toml, back-office compris), essai sur un vrai téléphone. 3) Clore le lot dans le dernier commit de la PR n°7 : DS-019 et DS-020 à Fait (codedWith, model, difficulty)."
       }
     }
   ],
