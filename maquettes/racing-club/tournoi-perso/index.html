@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maquette · Mon tournoi — Racing Club</title>
+<!-- MAQUETTE v2 (14/12/2026) — « le tournoi perso », proposé après l'audit du vote du site racing-club/ :
+     1. je mets des ♥ sur la rétro ; 2. mes ♥ se rencontrent en duels : CHAQUE affiche joue deux duels, personne n'est
+     éliminé (v1 : tableau à élimination avec plafond de 8, refusé par Guillaume le 14/12/2026 — le tri était
+     contraignant, et une affiche adorée pouvait sortir dès le premier duel) ; 3. les meilleures (3 à 5) se retrouvent
+     en finale et c'est l'auditeur qui les classe : 1er, 2e, 3e ; 4. un ticket le fait participer au tirage au sort.
+     Rien n'est envoyé nulle part : tout vit dans cette page. Les affiches et les titres sont les vrais (racing-club/2026/img). -->
+<link rel="icon" href="../logos/fav_blason_colors_round.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#101010;--ink2:#1b1917;--gold:#F6D40C;--red:#A71B1C;--cream:#f7f1e6;--mute:#a99f96;--line:#ffffff22}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--ink);color:var(--cream);font:16px/1.45 "Plus Jakarta Sans",system-ui,sans-serif;min-height:100vh;padding-bottom:96px}
+button{font:inherit;color:inherit;cursor:pointer}
+img{height:auto}
+.disp{font-family:"Bowlby One",sans-serif;font-weight:400;text-transform:uppercase;line-height:.95}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+
+/* en-tête : le même menu que le site, avec « Mon tournoi » à la place de « Duels » */
+header{position:sticky;top:0;z-index:20;background:linear-gradient(#101010 75%,#10101000);padding:10px 0 12px}
+.hd{display:flex;align-items:center;gap:10px}
+.hd img{height:36px;flex:none}
+.men{display:flex;margin-left:auto;border:2px solid var(--gold);border-radius:999px;overflow:hidden;flex:none}
+.men button{all:unset;cursor:pointer;color:var(--gold);font:800 13px/1 "Plus Jakarta Sans";padding:13px 11px;white-space:nowrap}
+.men [aria-current]{background:var(--gold);color:#111}
+.men button:focus-visible{outline:3px solid var(--cream);outline-offset:-3px}
+.note-btn{all:unset;cursor:pointer;flex:none;width:44px;height:44px;display:grid;place-items:center;border:2px dashed var(--mute);border-radius:50%;color:var(--mute);font:800 16px "Plus Jakarta Sans"}
+.note-btn:focus-visible{outline:3px solid var(--cream)}
+
+/* le fil : ♥ → tournoi → podium → ticket */
+.fil{display:flex;gap:6px;margin-top:10px;list-style:none;padding:0}
+.fil li{flex:1;text-align:center;font:800 11px/1 "Plus Jakarta Sans";color:#7d746c;padding:8px 2px 7px;border-bottom:4px solid #ffffff1a;white-space:nowrap}
+.fil li.fait{color:var(--cream);border-color:#F6D40C66}
+.fil li.ici{color:var(--gold);border-color:var(--gold)}
+
+.maq{margin:6px 0 14px;border:2px dashed var(--mute);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--cream);background:#ffffff08}
+.maq[hidden]{display:none}
+.maq b{color:var(--gold)}
+.maq ol{padding-left:18px;margin-top:6px}
+.maq li{margin:4px 0}
+
+h1{font-size:clamp(30px,8vw,54px);margin:14px 0 6px}
+h1 em{font-style:normal;color:var(--gold)}
+.lead{color:var(--mute);max-width:56ch}
+.lead b{color:var(--cream)}
+.screen[hidden]{display:none}
+
+/* écran 1 : la grille de la rétro, avec les cœurs */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:18px 0}
+.af{position:relative;background:var(--ink2);border:2px solid transparent;border-radius:12px;overflow:hidden;text-align:left;padding:0;display:block;width:100%}
+.af img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#2a2622}
+.af .t{display:block;padding:8px 10px 10px;font:800 13px/1.2 "Plus Jakarta Sans"}
+.af .t small{display:block;font:600 11px/1.3 "Plus Jakarta Sans";color:var(--mute);margin-top:3px}
+.af .hrt{position:absolute;top:6px;right:6px;width:44px;height:44px;border-radius:50%;background:#000a;display:grid;place-items:center;font-size:24px;color:#fff;transition:transform .15s}
+.af[aria-pressed=true]{border-color:var(--red);box-shadow:0 0 0 2px #A71B1C55}
+.af[aria-pressed=true] .hrt{background:var(--red);color:#fff;transform:scale(1.08)}
+.af:focus-visible{outline:3px solid var(--cream)}
+
+/* barre du bas */
+.bar{position:fixed;inset:auto 0 0;z-index:15;background:linear-gradient(#10101000,#101010 35%);padding:26px 0 14px}
+.bar .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar .cpt{font:800 15px/1.2 "Plus Jakarta Sans";flex:1 1 140px}
+.bar .cpt b{color:var(--red);font-size:20px}
+.bar .cpt small{display:block;font:600 12px/1.3 "Plus Jakarta Sans";color:var(--mute)}
+.go{background:var(--gold);color:#111;border:0;border-radius:999px;padding:14px 22px;font:800 16px/1 "Plus Jakarta Sans";min-height:48px}
+.go[disabled]{background:#3a3733;color:#8b837b;cursor:not-allowed}
+.go:focus-visible,.ghost:focus-visible{outline:3px solid var(--cream);outline-offset:2px}
+.ghost{background:transparent;border:2px solid var(--line);border-radius:999px;padding:11px 16px;font:800 14px/1 "Plus Jakarta Sans";min-height:44px}
+.ghost.or{border-color:var(--gold);color:var(--gold)}
+.demo{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px;padding:10px 12px;border:1px dashed var(--mute);border-radius:12px;color:var(--mute);font-size:13px}
+
+/* écran duel */
+.duel-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 8px}
+.manche{font:800 13px/1 "Plus Jakarta Sans";letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.sur{font:700 13px "Plus Jakarta Sans";color:var(--mute)}
+.pts{display:flex;gap:4px;margin-bottom:12px}
+.pts i{flex:1;height:6px;border-radius:3px;background:#ffffff1c}
+.pts i.f{background:var(--gold)}
+.pts i.c{background:var(--cream)}
+.q{font-size:clamp(24px,6vw,38px);margin:4px 0 14px}
+.vs{display:grid;grid-template-columns:1fr;gap:12px;position:relative}
+@media(min-width:720px){.vs{grid-template-columns:1fr 1fr;gap:18px}}
+.card{position:relative;background:var(--ink2);border:3px solid transparent;border-radius:16px;overflow:hidden;padding:0;text-align:left;display:block;width:100%;transition:transform .15s,opacity .25s,border-color .15s}
+.card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#2a2622}
+.card .cap{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:10px 14px 13px}
+.card .cap b{font:400 20px/1 "Bowlby One";text-transform:uppercase}
+.card .cap small{color:var(--mute);font-weight:600;font-size:12px;text-align:right}
+.card:hover{transform:translateY(-2px)}
+.card:focus-visible{outline:3px solid var(--cream)}
+.card .tick{position:absolute;top:10px;left:10px;background:var(--gold);color:#111;font:800 14px/1 "Plus Jakarta Sans";padding:8px 12px;border-radius:999px;opacity:0;transform:scale(.8);transition:.15s}
+.card.win{border-color:var(--gold);transform:scale(1.015)}
+.card.win .tick{opacity:1;transform:none}
+.card.lose{opacity:.3}
+.vsb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;background:var(--red);color:#fff;border:3px solid var(--ink);width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:400 20px "Bowlby One";pointer-events:none}
+.encore{margin-top:20px}
+.encore h2{font:800 12px/1 "Plus Jakarta Sans";letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.ch{display:block;text-align:center}
+.ch img{width:64px;aspect-ratio:16/9;object-fit:cover;border-radius:6px;border:2px solid #ffffff22;display:block}
+.ch.now img{border-color:var(--gold)}
+.ch i{display:block;font:800 10px/1 "Plus Jakarta Sans";font-style:normal;color:var(--gold);min-height:14px;padding-top:4px;letter-spacing:1px}
+.sousbar{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.hint{color:var(--mute);font-size:13px}
+
+/* finale : on classe soi-même les meilleures */
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+@media(min-width:760px){.fgrid{grid-template-columns:repeat(3,1fr);gap:12px}}
+.fgrid .cap{display:block;padding:8px 10px 11px}
+.fgrid .cap b{font-size:13px;display:block}
+.fgrid .cap small{display:block;text-align:left;margin-top:3px}
+.fgrid .rg{font-size:13px;padding:7px 11px}
+@media(min-width:760px){.fgrid .cap b{font-size:16px}.fgrid .rg{font-size:16px;padding:9px 14px}}
+.fgrid .card:hover{transform:none}
+.card .rg{position:absolute;top:10px;left:10px;font:400 16px/1 "Bowlby One";text-transform:uppercase;padding:9px 14px;border-radius:999px;opacity:0;transform:scale(.8);transition:.15s;background:var(--gold);color:#111}
+.card.p1,.card.p2,.card.p3{transform:none}
+.card.p1{border-color:var(--gold)}
+.card.p2{border-color:#cfd2d6}
+.card.p3{border-color:#c98b4e}
+.card.p1 .rg,.card.p2 .rg,.card.p3 .rg{opacity:1;transform:none}
+.card.p2 .rg{background:#cfd2d6}
+.card.p3 .rg{background:#c98b4e}
+.card.off{opacity:.35}
+.card .vic{position:absolute;top:10px;right:10px;background:#000a;color:var(--gold);font:800 11px/1 "Plus Jakarta Sans";padding:7px 10px;border-radius:999px}
+
+/* podium */
+.pod-win{position:relative;border:3px solid var(--gold);border-radius:18px;overflow:hidden;background:var(--ink2)}
+.pod-win img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.pod-win .lab{position:absolute;top:12px;left:12px;background:var(--gold);color:#111;font:400 15px/1 "Bowlby One";text-transform:uppercase;padding:9px 13px;border-radius:999px}
+.pod-win .nom{padding:12px 16px 16px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.pod-win .nom b{font:400 clamp(26px,7vw,40px)/1 "Bowlby One";text-transform:uppercase}
+.pod-win .nom small{color:var(--mute);font-weight:600}
+.pod2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#podWin,#pod2,#s-podium .sousbar{max-width:640px;margin-inline:auto}
+#podWin{margin-top:16px;margin-bottom:16px}
+.pm{background:var(--ink2);border-radius:14px;overflow:hidden;border:2px solid var(--line)}
+.pm img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.pm .nom{padding:8px 12px 12px}
+.pm .rang{display:inline-block;font:800 11px/1 "Plus Jakarta Sans";background:#cfd2d6;color:#111;padding:5px 9px;border-radius:999px;margin-bottom:6px;letter-spacing:.04em}
+.pm.br .rang{background:#c98b4e}
+.pm b{display:block;font:400 17px/1 "Bowlby One";text-transform:uppercase}
+.pm small{color:var(--mute);font-size:12px}
+
+/* ticket */
+.ticket{position:relative;margin:18px 0;background:var(--gold);color:#111;border-radius:16px;padding:20px 22px;display:grid;grid-template-columns:1fr auto;gap:6px 18px;align-items:center}
+.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:26px;height:26px;border-radius:50%;background:var(--ink);transform:translateY(-50%)}
+.ticket::before{left:-13px}.ticket::after{right:-13px}
+.ticket small{font:800 11px/1 "Plus Jakarta Sans";letter-spacing:.08em;text-transform:uppercase}
+.ticket .code{font:400 clamp(34px,10vw,56px)/1 "Bowlby One";letter-spacing:.02em;white-space:nowrap}
+.ticket .stub{border-left:3px dashed #11111155;padding-left:18px;font:800 13px/1.3 "Plus Jakarta Sans";max-width:150px}
+@media(max-width:520px){.ticket{grid-template-columns:1fr}.ticket .stub{border-left:0;border-top:3px dashed #11111155;padding:10px 0 0;max-width:none}}
+.etapes{list-style:none;padding:0;display:grid;gap:10px;margin:10px 0 18px}
+.etapes li{display:flex;gap:12px;align-items:flex-start;background:var(--ink2);border-radius:12px;padding:12px 14px}
+.etapes .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#111;display:grid;place-items:center;font:800 14px "Plus Jakarta Sans"}
+.carotte{border:2px solid var(--red);border-radius:14px;padding:12px 14px;background:#A71B1C22;font-size:14px}
+.carotte b{color:var(--gold)}
+.partage{margin:16px 0;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.pcard{width:170px;aspect-ratio:9/14;border-radius:14px;background:linear-gradient(160deg,#A71B1C,#101010 70%);border:2px solid var(--gold);padding:10px;display:flex;flex-direction:column;gap:8px;flex:none}
+.pcard img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+.pcard .tt{font:400 15px/1 "Bowlby One";text-transform:uppercase}
+.pcard .tt em{font-style:normal;color:var(--gold)}
+.pcard .mini{font:800 9px/1.3 "Plus Jakarta Sans";color:var(--cream)}
+.pcard .tk{margin-top:auto;background:var(--gold);color:#111;border-radius:6px;padding:5px 7px;font:400 12px/1 "Bowlby One"}
+
+/* classement */
+.lock{border:2px dashed var(--mute);border-radius:16px;padding:18px;margin:16px 0;text-align:center}
+.lock .big{font:400 clamp(26px,7vw,40px)/1 "Bowlby One";text-transform:uppercase;margin-bottom:6px}
+.mesure{height:10px;border-radius:5px;background:#ffffff1c;margin:12px 0 4px;overflow:hidden}
+.mesure i{display:block;height:100%;background:var(--gold)}
+.rk{list-style:none;padding:0;display:grid;gap:8px;margin:14px 0}
+.rk li{display:grid;grid-template-columns:30px 76px 1fr auto;gap:10px;align-items:center;background:var(--ink2);border-radius:10px;padding:8px 12px 8px 10px}
+.rk li.moi{outline:2px solid var(--gold)}
+.rk .p{font:400 18px "Bowlby One";color:var(--gold);text-align:center}
+.rk img{width:76px;aspect-ratio:16/9;object-fit:cover;border-radius:6px;display:block}
+.rk .nom b{display:block;font:800 14px/1.2 "Plus Jakarta Sans"}
+.rk .nom i{display:block;height:6px;margin-top:6px;border-radius:3px;background:var(--red)}
+.rk .pt{font:800 13px "Plus Jakarta Sans";color:var(--mute);white-space:nowrap}
+
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--cream);color:#111;font:800 14px "Plus Jakarta Sans";padding:12px 18px;border-radius:999px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap">
+  <div class="hd">
+   <img src="../logos/blason_color.svg" alt="Racing Club Podcast">
+   <nav class="men" aria-label="Sections du site">
+    <button type="button" data-go="coeurs">Rétro</button>
+    <button type="button" data-go="tournoi">Mon tournoi</button>
+    <button type="button" data-go="classement">Classement</button>
+   </nav>
+   <button type="button" class="note-btn" id="noteBtn" aria-expanded="false" aria-controls="maq" title="Notes de maquette">?</button>
+  </div>
+  <ol class="fil" id="fil" aria-label="Étapes">
+   <li data-e="1">1 · Mes ♥</li><li data-e="2">2 · Mon tournoi</li><li data-e="3">3 · Mon podium</li><li data-e="4">4 · Mon ticket</li>
+  </ol>
+ </div>
+</header>
+
+<main class="wrap">
+
+ <aside class="maq" id="maq" hidden>
+  <b>Notes de maquette (v2)</b> — rien n'est envoyé, tout vit dans cette page. Les choix à trancher en l'essayant :
+  <ol>
+   <li><b>Une seule élection.</b> Plus de duels A-contre-B ni de classement « futur GOAT » en direct : le tournoi remplace l'onglet Duels.</li>
+   <li><b>Aucun tri, aucun plafond.</b> Tous tes ♥ jouent. Chaque affiche fait <b>2 duels</b>, donc 8 ♥ = 8 duels, 12 ♥ = 12 duels. Avec beaucoup de ♥, « Ça suffit » apparaît à mi-parcours.</li>
+   <li><b>Personne n'est éliminé.</b> On compte les victoires : une affiche qui perd un duel a une seconde chance.</li>
+   <li><b>La finale se classe à la main.</b> Les 3 à 6 affiches les plus victorieuses sont montrées ensemble ; tu touches ton 1er, ton 2e, ton 3e. Le dernier mot est le tien.</li>
+   <li><b>Le ticket</b> remplace les 5 prix : un code à poster en commentaire sous la vidéo de la révélation, pour le tirage au sort.</li>
+   <li><b>Le classement</b> reste secret jusqu'à la révélation : 1er = 3 pts, 2e = 2, 3e = 1, et les ♥ pour départager.</li>
+  </ol>
+ </aside>
+
+ <!-- 1 · MES ♥ -->
+ <section class="screen" id="s-coeurs" aria-labelledby="h-coeurs">
+  <h1 class="disp" id="h-coeurs">Tes <em>♥</em> d'abord</h1>
+  <p class="lead">Parcours la saison et mets un cœur aux affiches que tu aimes, <b>autant que tu veux</b>. Ensuite, tes cœurs se rencontrent en duels — <b>personne n'est éliminé</b> — puis tu classes toi-même les meilleures : c'est <b>ton affiche de l'année</b>.</p>
+  <div class="demo" role="group" aria-label="Aides pour la démonstration">
+   <span>Pour la démo :</span>
+   <button type="button" class="ghost" data-fill="8">Remplir 8 ♥</button>
+   <button type="button" class="ghost" data-fill="14">Remplir 14 ♥</button>
+   <button type="button" class="ghost" data-fill="20">Remplir 20 ♥</button>
+   <button type="button" class="ghost" data-fill="0">Tout vider</button>
+  </div>
+  <div class="grid" id="grid"></div>
+ </section>
+
+ <!-- 2 · DUEL -->
+ <section class="screen" id="s-duel" hidden aria-labelledby="h-duel">
+  <div class="duel-top"><span class="manche" id="manche"></span><span class="sur" id="sur"></span></div>
+  <div class="pts" id="pts" aria-hidden="true"></div>
+  <h1 class="disp q" id="h-duel">Laquelle est la meilleure&nbsp;?</h1>
+  <div class="vs" id="vs"></div>
+  <div class="sousbar">
+   <button type="button" class="ghost" id="annuler">↶ Annuler mon dernier choix</button>
+   <button type="button" class="ghost or" id="passer" hidden>Ça suffit : passer à la finale →</button>
+   <span class="hint">Au clavier : ← ou → pour choisir.</span>
+  </div>
+  <div class="encore"><h2>Tes affiches et leurs victoires</h2><div class="chips" id="chips"></div></div>
+ </section>
+
+ <!-- 2bis · FINALE -->
+ <section class="screen" id="s-finale" hidden aria-labelledby="h-finale">
+  <h1 class="disp" id="h-finale">La <em>finale</em></h1>
+  <p class="lead">Voici tes affiches les plus victorieuses. <b>Touche-les dans l'ordre</b> : d'abord ton 1<sup>er</sup>, puis ton 2<sup>e</sup>, puis ton 3<sup>e</sup>. Retouche une affiche pour la retirer.</p>
+  <div class="fgrid" id="fgrid"></div>
+ </section>
+
+ <!-- 3 · PODIUM -->
+ <section class="screen" id="s-podium" hidden aria-labelledby="h-podium">
+  <h1 class="disp" id="h-podium">Ton <em>podium</em></h1>
+  <p class="lead">Voilà ton podium. Tu peux refaire ton tournoi avant de valider.</p>
+  <div class="pod-win" id="podWin"></div>
+  <div class="pod2" id="pod2"></div>
+  <div class="sousbar">
+   <button type="button" class="ghost" id="refaire">↻ Refaire mon tournoi</button>
+  </div>
+ </section>
+
+ <!-- 4 · TICKET -->
+ <section class="screen" id="s-ticket" hidden aria-labelledby="h-ticket">
+  <h1 class="disp" id="h-ticket">Vote <em>enregistré</em> ✔</h1>
+  <p class="lead">Ton affiche de l'année et ton podium comptent dans l'élection. Voici ton ticket pour le tirage au sort.</p>
+  <div class="ticket" role="img" aria-label="Ton ticket pour le tirage au sort">
+   <div><small>Ton ticket · tirage au sort</small><div class="code" id="code">RC-0000</div></div>
+   <div class="stub">Garde-le jusqu'à la révélation</div>
+  </div>
+  <ol class="etapes">
+   <li><span class="n">1</span><span><b>Copie ton code</b> (bouton ci-dessous).</span></li>
+   <li><span class="n">2</span><span>Le jour de la révélation, <b>poste-le en commentaire</b> sous la vidéo de l'émission.</span></li>
+   <li><span class="n">3</span><span>On <b>tire au sort</b> parmi les commentaires, en direct dans l'émission.</span></li>
+  </ol>
+  <p class="carotte"><b>À gagner (à définir)</b> : choisir le sujet d'un prochain débrief, être cité à l'antenne, ou l'affiche gagnante dédicacée. Aucun e-mail demandé.</p>
+  <div class="partage">
+   <div class="pcard" id="pcard" aria-label="Aperçu de l'image à partager"></div>
+   <div style="display:grid;gap:10px;flex:1 1 200px">
+    <button type="button" class="go" id="copier">Copier mon code</button>
+    <button type="button" class="ghost" id="partager">Partager mon podium</button>
+    <button type="button" class="ghost" data-go="classement">Voir le classement</button>
+   </div>
+  </div>
+ </section>
+
+ <!-- CLASSEMENT -->
+ <section class="screen" id="s-classement" hidden aria-labelledby="h-classement">
+  <h1 class="disp" id="h-classement">Le <em>classement</em></h1>
+  <div class="lock" id="lock">
+   <div class="big">Résultat secret</div>
+   <p class="lead" style="margin:0 auto">Révélé dans l'émission du <b>(date à fixer)</b>. D'ici là, tout le monde peut encore faire son tournoi.</p>
+   <div class="mesure" aria-hidden="true"><i style="width:34%"></i></div>
+   <small class="hint">128 tournois terminés · objectif de la révélation : 375</small>
+   <div style="margin-top:14px"><button type="button" class="ghost" id="reveler">Aperçu après la révélation (données fictives)</button></div>
+  </div>
+  <div id="rkBox" hidden>
+   <p class="lead">Les 1<sup>ers</sup> valent 3 points, les 2<sup>es</sup> 2 points, les 3<sup>es</sup> 1 point. Les ♥ départagent. <b>Données fictives.</b></p>
+   <ol class="rk" id="rk"></ol>
+   <button type="button" class="ghost" id="recacher">Masquer l'aperçu</button>
+  </div>
+ </section>
+
+</main>
+
+<div class="bar" id="bar"><div class="wrap">
+ <div class="cpt" id="cpt"></div>
+ <button type="button" class="go" id="main"></button>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* Les vraies affiches et leurs vrais titres (racing-club/index.html, tableaux D et X). [id, titre, date] */
+const IMG = '../../../racing-club/2026/img/';
+const AFF = [
+["ep01","Le Racing Clutch !","12/01"],["ep02","Dreamin' !","19/01"],["ep03","Gagner le rebond !","26/01"],["ep04","Le caviar Udol !","02/02"],
+["ep05","Vu du banc !","09/02"],["ep06","Paris fessé !","16/02"],["ep07","Un rocher dans la chaussure !","23/02"],["ep08","Un bon matelas !","02/03"],
+["ep09","Super Racing !","09/03"],["ep10","À la pêche !","16/03"],["ep11","SCOré !","23/03"],["ep12","Soft Power !","30/03"],
+["ep13","La clim ?","13/04"],["ep14","Big Flow & All-in !","20/04"],["ep15","Contre-coup !","27/04"],["ep16","Objectif Ligue des champions !","04/05"],
+["ep17","The Champiooooons !","11/05"],["ep18","The Last Dance !","18/05"],["ep19","Bouquet final !","20/05"],["ep20","Pour l'Histoire !","25/05"],
+["ep21","Le bilan, sagement !","01/06"],["ep22","Topp Coach !","29/06"],["ep23","RC Lens, Til I Die !","10/08"],["ep24","Culture de la gagne !","17/08"],
+["ep25","5-2 Méfie-te !","24/08"],["ep26","Sous l'eau !","31/08"],["ep27","Vertige !","07/09"],["ep28","Double face !","14/09"],
+["ep29","Toppmöller licencié !","15/09"],["ep30","Nouveau départ ?","21/09"],["ep31","Le mercato","28/09"],["ep32","Avec la niaque !","11/10"],
+["ep33","GOAT !","19/10"],["ep34","Lancés !","26/10"],["ep35","Le néant !","02/11"],["ep36","Bienvenue chez le psy !","09/11"],
+["ep37","Cahuzac débarqué","12/11"],["ep38","Digard nommé !","16/11"],["ep39","Casse les c******s !","23/11"],["ep40","High Five !","30/11"],
+["ep41","Clean Shit !","07/12"],
+["ldc1","Ligue des champions · J1","11/09"],["ldc2","Ligue des champions · J2","14/10"],["ldc3","Ligue des champions · J3","22/10"],
+["ldc4","Ligue des champions · J4","05/11"],["ldc5","Ligue des champions · J5","25/11"],["ldc6","Ligue des champions · J6","10/12"]
+];
+const A = Object.fromEntries(AFF.map(([id,t,d]) => [id,{id,t,d, n: id.startsWith('ldc') ? 'Débrief LdC' : 'Épisode '+(+id.slice(2))}]));
+const MIN = 3;
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mel = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+let coeurs = new Set();      // les ♥ posés, sans limite
+let champ = [];              // les affiches du tournoi (= tous les ♥)
+let T = null;                // l'état de la ronde de duels
+let hist = [];               // pour « Annuler mon dernier choix »
+let finalistes = [];         // les 3 à 5 affiches les plus victorieuses
+let ordre = [];              // le classement que l'auditeur est en train de poser en finale
+let podium = null;           // {or, argent, bronze}
+let ecran = 'coeurs';
+let code = '';
+
+/* ---------- la ronde : chaque affiche joue deux duels, personne n'est éliminé ---------- */
+// Les affiches sont mélangées puis disposées en anneau : le duel i oppose L[i] à L[i+1]. Chaque affiche est donc dans
+// exactement deux duels, contre deux adversaires différents (n duels pour n ♥). Les duels « pairs » passent d'abord :
+// à mi-parcours, toutes les affiches ont déjà joué au moins une fois, et l'auditeur peut passer à la finale.
+function demarrer(){
+  const L = mel(champ), n = L.length;
+  const paires = L.map((id, i) => [id, L[(i + 1) % n]]);
+  const duels = paires.filter((_, i) => i % 2 === 0).concat(paires.filter((_, i) => i % 2 === 1))
+    .map(p => Math.random() < .5 ? p : [p[1], p[0]]);
+  T = { duels, i: 0, tour1: Math.ceil(n / 2), total: n,
+        vic: Object.fromEntries(L.map(id => [id, 0])), adv: Object.fromEntries(L.map(id => [id, []])) };
+  hist = []; finalistes = []; ordre = []; podium = null;
+  dessinerDuel();
+}
+function choisir(cote){
+  const [a, b] = T.duels[T.i];
+  const g = cote === 0 ? a : b, p = cote === 0 ? b : a;
+  hist.push(JSON.stringify(T));
+  T.vic[g]++; T.adv[g].push(p); T.adv[p].push(g);
+  $$('#vs .card')[cote].classList.add('win'); $$('#vs .card')[1 - cote].classList.add('lose');
+  T.i++;
+  setTimeout(() => { if (T.i >= T.total) finale(); else dessinerDuel(); }, 650);
+}
+function annuler(){
+  if (!hist.length) { toast('Rien à annuler : c’est le premier duel.'); return; }
+  T = JSON.parse(hist.pop());
+  dessinerDuel();
+}
+// Les finalistes : les plus victorieuses (à égalité, celles qui ont battu ou affronté les plus fortes), de 3 à 5.
+function finale(){
+  const force = id => T.vic[id] + 0.01 * T.adv[id].reduce((s, o) => s + T.vic[o], 0);
+  const sc = Object.fromEntries(champ.map(id => [id, force(id) + Math.random() * 0.0001]));
+  const tri = champ.slice().sort((x, y) => sc[y] - sc[x]);
+  const v3 = T.vic[tri[Math.min(2, tri.length - 1)]];
+  let k = tri.filter(id => T.vic[id] >= v3).length;
+  k = Math.max(3, Math.min(6, k, tri.length));
+  finalistes = mel(tri.slice(0, k));     // mélangées : l'ordre d'affichage ne souffle pas la réponse
+  ordre = [];
+  aller('finale');
+}
+
+/* ---------- dessins ---------- */
+function carteAff(id){
+  const a = A[id];
+  return `<button type="button" class="af" data-id="${id}" aria-pressed="${coeurs.has(id)}">
+    <img src="${IMG}p/${id}.webp" alt="Affiche de l'émission « ${esc(a.t)} »" loading="lazy" width="320" height="181">
+    <span class="hrt" aria-hidden="true">${coeurs.has(id) ? '♥' : '♡'}</span>
+    <span class="t">${esc(a.t)}<small>${esc(a.n)} · ${a.d}</small></span></button>`;
+}
+function dessinerGrille(){ $('#grid').innerHTML = AFF.map(([id]) => carteAff(id)).join(''); }
+function carteDuel(id, cote){
+  return `<button type="button" class="card" data-cote="${cote}" aria-label="Choisir « ${esc(A[id].t)} »">
+      <span class="tick">✔ Ton choix</span>
+      <img src="${IMG}${id}.webp" alt="Affiche de l'émission « ${esc(A[id].t)} »" width="640" height="360">
+      <span class="cap"><b>${esc(A[id].t)}</b><small>${esc(A[id].n)} · ${A[id].d}</small></span></button>`;
+}
+function dessinerDuel(){
+  const [a, b] = T.duels[T.i];
+  $('#manche').textContent = T.i < T.tour1 ? 'Tour 1 · tout le monde joue' : 'Tour 2 · seconde chance pour tous';
+  $('#sur').textContent = `Duel ${T.i + 1} sur ${T.total}`;
+  $('#pts').innerHTML = Array.from({ length: T.total }, (_, k) => `<i class="${k < T.i ? 'f' : (k === T.i ? 'c' : '')}"></i>`).join('');
+  $('#vs').innerHTML = carteDuel(a, 0) + '<span class="vsb" aria-hidden="true">VS</span>' + carteDuel(b, 1);
+  $('#chips').innerHTML = champ.map(id => `<span class="ch ${id === a || id === b ? 'now' : ''}" title="${esc(A[id].t)} · ${T.vic[id]} victoire(s)">
+      <img src="${IMG}p/${id}.webp" alt="${esc(A[id].t)}"><i>${'●'.repeat(T.vic[id])}</i></span>`).join('');
+  $('#passer').hidden = !(T.i >= T.tour1 && T.i < T.total);
+  majBarre();
+}
+function dessinerFinale(){
+  $('#fgrid').innerHTML = finalistes.map(id => {
+    const r = ordre.indexOf(id), cl = r >= 0 ? 'p' + (r + 1) : (ordre.length >= 3 ? 'off' : '');
+    const nom = ['1er', '2e', '3e'][r] || '';
+    return `<button type="button" class="card ${cl}" data-id="${id}" aria-pressed="${r >= 0}" aria-label="${esc(A[id].t)}${r >= 0 ? ', ' + nom : ''}">
+      <span class="rg">${nom}</span><span class="vic">${T.vic[id]} victoire${T.vic[id] > 1 ? 's' : ''}</span>
+      <img src="${IMG}p/${id}.webp" alt="Affiche de l'émission « ${esc(A[id].t)} »" width="320" height="181">
+      <span class="cap"><b>${esc(A[id].t)}</b><small>${esc(A[id].n)}</small></span></button>`;
+  }).join('');
+  majBarre();
+}
+function dessinerPodium(){
+  const { or, argent, bronze } = podium;
+  $('#podWin').innerHTML = `<img src="${IMG}${or}.webp" alt="Affiche de l'émission « ${esc(A[or].t)} »"><span class="lab">Ton affiche de l'année</span>
+    <div class="nom"><b>${esc(A[or].t)}</b><small>${esc(A[or].n)} · ${A[or].d}</small></div>`;
+  const pm = (id, r, cl) => `<div class="pm ${cl}"><img src="${IMG}p/${id}.webp" alt="Affiche de l'émission « ${esc(A[id].t)} »"><div class="nom"><span class="rang">${r}</span><b>${esc(A[id].t)}</b><small>${esc(A[id].n)}</small></div></div>`;
+  $('#pod2').innerHTML = pm(argent, '2e', 'ar') + pm(bronze, '3e', 'br');
+}
+function dessinerTicket(){
+  code = code || 'RC-' + String(Math.floor(1000 + Math.random() * 9000));
+  $('#code').textContent = code;
+  $('#pcard').innerHTML = `<div class="mini">LE RACING CLUB · 2026</div><img src="${IMG}p/${podium.or}.webp" alt="">
+    <div class="tt">Mon affiche<br>de <em>l'année</em></div><div class="mini">${esc(A[podium.or].t)}<br>2e · ${esc(A[podium.argent].t)}<br>3e · ${esc(A[podium.bronze].t)}</div>
+    <div class="tk">${code}</div>`;
+}
+function dessinerRang(){
+  // données fictives, déterministes : les affiches les plus aimées en tête, la mienne y trouve sa place
+  const base = ['ep33','ep41','ep38','ep39','ep23','ep24','ep18','ep10','ep29','ep40'];
+  const moi = podium ? [podium.or, podium.argent, podium.bronze] : [];
+  let ids = base.slice();
+  if (podium && !ids.includes(podium.or)) ids.splice(4, 0, podium.or);
+  ids = ids.slice(0, 10);
+  const pts = ids.map((id, i) => Math.round(420 - i * 33 - (i % 3) * 6));
+  const max = pts[0];
+  $('#rk').innerHTML = ids.map((id, i) => `<li class="${moi.includes(id) ? 'moi' : ''}"><span class="p">${i + 1}</span><img src="${IMG}p/${id}.webp" alt=""><span class="nom"><b>${esc(A[id].t)}</b><i style="width:${Math.round(pts[i] / max * 100)}%"></i></span><span class="pt">${pts[i]} pts${moi.includes(id) ? ' · le tien' : ''}</span></li>`).join('');
+}
+
+/* ---------- navigation entre écrans, fil d'Ariane, barre du bas ---------- */
+const ETAPE = { coeurs: 1, duel: 2, finale: 2, podium: 3, ticket: 4, classement: 0 };
+function refaire(){ T = null; podium = null; code = ''; finalistes = []; ordre = []; aller('duel'); }
+function aller(nom){
+  if (nom === 'tournoi') nom = podium ? 'podium' : (finalistes.length ? 'finale' : (T && T.i < T.total ? 'duel' : (coeurs.size >= MIN ? 'lancer' : 'coeurs')));
+  if (nom === 'lancer') { champ = [...coeurs]; refaire(); return; }
+  ecran = nom;
+  $$('.screen').forEach(s => s.hidden = true);
+  $('#s-' + nom).hidden = false;
+  if (nom === 'duel') { if (!T) demarrer(); else dessinerDuel(); }
+  if (nom === 'finale') dessinerFinale();
+  if (nom === 'podium') dessinerPodium();
+  if (nom === 'ticket') dessinerTicket();
+  if (nom === 'classement') dessinerRang();
+  const e = ETAPE[nom];
+  $$('#fil li').forEach(li => { const n = +li.dataset.e; li.className = e && n < e ? 'fait' : (n === e ? 'ici' : ''); });
+  $$('.men button').forEach(b => b.removeAttribute('aria-current'));
+  const m = nom === 'classement' ? 'classement' : (nom === 'coeurs' ? 'coeurs' : 'tournoi');
+  $(`.men [data-go="${m}"]`).setAttribute('aria-current', 'page');
+  majBarre();
+  window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  const h = $('#s-' + nom + ' h1'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+}
+function majBarre(){
+  const n = coeurs.size, cpt = $('#cpt'), main = $('#main');
+  main.hidden = ecran === 'duel';
+  if (ecran === 'coeurs') {
+    cpt.innerHTML = `<b>♥ ${n}</b><small>${n < MIN ? `Encore ${MIN - n} pour lancer ton tournoi` : `${n} duels pour tes ${n} affiches`}</small>`;
+    main.textContent = 'Lancer mon tournoi →'; main.disabled = n < MIN; main.onclick = () => aller('lancer');
+  } else if (ecran === 'duel') {
+    cpt.innerHTML = `<b>${T ? T.i : 0} / ${T ? T.total : 0}</b><small>duels joués</small>`;
+    main.onclick = null;
+  } else if (ecran === 'finale') {
+    cpt.innerHTML = `<b>${ordre.length} / 3</b><small>${ordre.length < 3 ? `Touche ton ${['1er', '2e', '3e'][ordre.length]}` : 'Podium complet'}</small>`;
+    main.textContent = 'Voir mon podium →'; main.disabled = ordre.length < 3;
+    main.onclick = () => { podium = { or: ordre[0], argent: ordre[1], bronze: ordre[2] }; aller('podium'); };
+  } else if (ecran === 'podium') {
+    cpt.innerHTML = `<b>Prêt ?</b><small>Valider envoie ton vote et ton podium</small>`;
+    main.textContent = 'Valider mon vote ✔'; main.disabled = false; main.onclick = () => aller('ticket');
+  } else if (ecran === 'ticket') {
+    cpt.innerHTML = `<b>${code || ''}</b><small>Ton ticket pour le tirage</small>`;
+    main.textContent = 'Voir le classement →'; main.disabled = false; main.onclick = () => aller('classement');
+  } else {
+    cpt.innerHTML = `<b>Classement</b><small>Révélé en émission</small>`;
+    main.textContent = podium ? '↻ Refaire un tournoi' : 'Faire mon tournoi →'; main.disabled = false;
+    main.onclick = () => { if (podium) { T = null; podium = null; code = ''; finalistes = []; ordre = []; } aller('tournoi'); };
+  }
+}
+function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2400); }
+
+/* ---------- gestes ---------- */
+document.addEventListener('click', e => {
+  const af = e.target.closest('.af');
+  if (af && ecran === 'coeurs') {
+    const id = af.dataset.id; coeurs.has(id) ? coeurs.delete(id) : coeurs.add(id);
+    af.setAttribute('aria-pressed', coeurs.has(id)); af.querySelector('.hrt').textContent = coeurs.has(id) ? '♥' : '♡';
+    majBarre(); return;
+  }
+  const card = e.target.closest('#vs .card');
+  if (card && ecran === 'duel' && !$('#vs .win')) { choisir(+card.dataset.cote); return; }
+  const fc = e.target.closest('#fgrid .card');
+  if (fc && ecran === 'finale') {
+    const id = fc.dataset.id, r = ordre.indexOf(id);
+    if (r >= 0) ordre.splice(r, 1); else if (ordre.length < 3) ordre.push(id); else toast('Ton podium est complet : retouche une affiche pour la retirer.');
+    dessinerFinale(); return;
+  }
+  const g = e.target.closest('[data-go]');
+  if (g) { aller(g.dataset.go); return; }
+  const f = e.target.closest('[data-fill]');
+  if (f) {
+    const n = +f.dataset.fill; coeurs = new Set();
+    if (n) mel(AFF.map(x => x[0])).slice(0, n).forEach(id => coeurs.add(id));
+    T = null; podium = null; code = ''; finalistes = []; ordre = []; dessinerGrille(); majBarre();
+    toast(n ? `${n} ♥ posés pour la démo.` : 'Cœurs vidés.');
+  }
+});
+document.addEventListener('keydown', e => {
+  if (ecran !== 'duel' || $('#vs .win')) return;
+  if (e.key === 'ArrowLeft') { e.preventDefault(); choisir(0); }
+  if (e.key === 'ArrowRight') { e.preventDefault(); choisir(1); }
+});
+$('#annuler').onclick = annuler;
+$('#passer').onclick = () => finale();
+$('#refaire').onclick = refaire;
+$('#noteBtn').onclick = () => { const m = $('#maq'); m.hidden = !m.hidden; $('#noteBtn').setAttribute('aria-expanded', !m.hidden); };
+$('#copier').onclick = () => { (navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject()).then(() => toast('Code copié : ' + code), () => toast('Code : ' + code + ' (copie impossible ici)')); };
+$('#partager').onclick = () => toast('Maquette : la vraie page ouvrirait le partage avec cette image.');
+$('#reveler').onclick = () => { dessinerRang(); $('#lock').hidden = true; $('#rkBox').hidden = false; };
+$('#recacher').onclick = () => { $('#lock').hidden = false; $('#rkBox').hidden = true; };
+
+dessinerGrille();
+aller('coeurs');
+</script>
+</body>
+</html>

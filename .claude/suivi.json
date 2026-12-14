@@ -1,5 +1,5 @@
 {
-  "nextId": 18,
+  "nextId": 21,
   "entries": [
     {
       "n": 1,
@@ -270,17 +270,36 @@
       "updated": "2026-12-13T23:50:00.000Z"
     },
     {
-      "n": 17,
-      "created": "2026-12-13T21:56:51.965Z",
-      "title": "Racing Club : duels simplifiés (partie de 10 duels, pseudo à la fin, Racing Awards en bonus facultatif)",
-      "desc": "Né du cadrage de DS-016 le 13/12/2026 (décisions du lot L-racing-club-duels-simples). Une partie de duels est longue : pseudo demandé au premier clic, une partie = la moitié des émissions (23 duels le 13/12), puis bilan, podium, prix et partage, soit quatre étapes. Recommandations acceptées par Guillaume : une partie de 10 duels (« Arrêter là » reste) ; le pseudo demandé à la fin pour signer, et non au premier clic (touche le programme des votes, worker/) ; les Racing Awards (podium et prix) deviennent un bonus facultatif après le bilan, car c'est la seule image à partager depuis les duels.\nÀ faire après le lot L-racing-club-site-unique, sur le site regroupé.\nModèle recommandé : Opus 5.5 (changement du programme des votes).",
+      "n": 19,
+      "created": "2026-12-14T00:38:32.962Z",
+      "title": "Racing Club : le site prêt à ouvrir le vote des cœurs (duels retirés, écran de fin qui récompense, Top 10, votants des ♥ blocables)",
+      "desc": "Préparer racing-club/ à l'ouverture du vote : les ♥ de la rétro deviennent le seul vote, l'écran de fin récompense, le Top 10 se dévoile après la révélation. Inventaire du 14/12/2026, lu dans le code (décisions du lot L-racing-club-vote-coeurs).\nPAGE (racing-club/index.html) — 1) supprimer le menu Rétro · Duels · Classement (un seul onglet restant : plus de menu) ; 2) supprimer les onglets Duels et Classement et tout le code des duels dans la racine fantôme (podium, prix, Racing Awards, pseudo, image de partage du podium) ; 3) #duels, #classement, #awards et racing-club-podcast/ mènent à la rétro (#2026) ; 4) titre de la page sans « duels et classement » ; 5) premier écran : ajouter « Résultat révélé dans une émission » (sans date) ; 6) les mois, les ♥ et les résultats des matchs sous les affiches (V/N/D) ne changent pas ; 7) écran « L'élue » pendant le vote : « Ton vote est compté » ; 8) étiquette selon le nombre de ♥ : 17 paliers, textes arrêtés le 14/12/2026 (décisions du lot) ; 9) un seul appel pour tous, « Faire voter mes potes », dont le message partagé reprend l'étiquette (« Je suis Le Trident au vote des affiches du Racing Club. Et toi ? ») ; le bouton « S'abonner » reste ; aucun bouton vers un commentaire YouTube ; 10) « La suite » : retirer « Passer aux duels → » ; 11) après la révélation : Top 10 au lieu du podium ; 12) égalité : ex aequo, au lieu des points des duels (better()), y compris pour la couronne « coup de cœur du mois » ; 13) ne plus lire /api/etat au chargement ; 14) adresse mal formée (#%E0%A4%A) : decodeURIComponent protégé ; 15) zones tactiles de la frise à 44 px ; 16) /api/videos : n'accepter que des liens https et échapper titres et vignettes.\nPROGRAMME DES VOTES (worker/) — 17) fermer /api/duel, /api/prix et /api/etat (les anciens votes restent en base, non affichés) ; 18) clôture des ♥ à la révélation : déjà en place, à vérifier ; 19) les votants des ♥ ne peuvent être ni vus ni bloqués (l'onglet Votants ne connaît que les joueurs de duels, retro.js ne vérifie aucun blocage) : ajouter le blocage des votants des ♥.\nBACK-OFFICE — 20) onglet Votants refait pour les votants des ♥ (cœurs par votant, votants par adresse, blocage, suppression) ; 21) compteur de votants par jour (date « cree » de retro_coeurs) ; 22) retirer la bascule « Le site s'ouvre sur les duels » ; 23) onglet Miniatures (ne sert qu'aux duels) : gardé ou retiré, à trancher.\nVérifications : npm run essai, admin:essai, retro:essai, connexion:essai mis à jour ; page vue sur PC, à 375 px et sur un vrai téléphone.\nModèle recommandé : Opus 5.5 (changement du programme des votes).",
       "type": "Feature",
       "dom": "",
-      "lot": "L-racing-club-duels-simples",
-      "prio": "P2",
-      "stat": "À faire",
+      "lot": "L-racing-club-vote-coeurs",
+      "prio": "P1",
+      "stat": "Fait",
+      "codedWith": "Claude Code",
+      "model": "Opus 5.5",
+      "difficulty": "Difficile",
       "captures": [],
-      "updated": "2026-12-13T22:05:00.000Z"
+      "updated": "2026-12-14T12:00:00.000Z"
+    },
+    {
+      "n": 20,
+      "created": "2026-12-14T00:38:33.062Z",
+      "title": "Racing Club : outil de visuels à poster dans le back-office (candidates, Top 3, 5, 10)",
+      "desc": "Dans le back-office, un outil qui fabrique les visuels à poster à partir des totaux de ♥ : « les candidates » (sans ordre ni chiffres, pour les posts pendant le vote : mi-parcours, dernière ligne droite), puis Top 3, Top 5, Top 10 (après la révélation). Formats : carré, portrait Instagram 4:5, story 9:16, paysage X/YouTube. Export en image (PNG). Sert aussi à fabriquer l'image d'aperçu du lien (og:image, aujourd'hui une seule affiche, ep33.webp).\nÀ vérifier : les affiches de la rétro (racing-club/2026/img, servies par GitHub Pages) doivent être lisibles par le canevas du back-office (en-tête CORS) ; les polices du site chargées avant l'export.\nLe cadre et la mise en page viennent de Guillaume (maquette ou consignes) ; si cet outil retarde l'ouverture du vote, il sort dans un lot à part (décision du lot).\nModèle recommandé : Opus 5.5.",
+      "type": "Feature",
+      "dom": "",
+      "lot": "L-racing-club-vote-coeurs",
+      "prio": "P2",
+      "stat": "Fait",
+      "codedWith": "Claude Code",
+      "model": "Mixte",
+      "difficulty": "Moyen",
+      "captures": [],
+      "updated": "2026-12-14T12:00:00.000Z"
     }
   ],
   "categories": [
@@ -655,23 +674,71 @@
       ],
       "reprise": {
         "date": "2026-12-13",
-        "arret": "PR #6 intégrée le 13/12/2026 à 22:56 UTC (fusion 43e7c21) ; GitHub Pages publiait encore, rien vérifié en ligne. Site regroupé vérifié sur serveur d'essai (PC 1440 px, 360 px, onglets, retour navigateur, trois renvois) ; deux défauts trouvés puis corrigés dans racing-club/index.html (3d0e20e) : survol de l'onglet actif illisible sur PC, aria-current vide. Suivi : prState passé à merged ; cette modification et ce point d'arrêt sont sur main, non rangés.",
-        "reste": "1. Vérifier dartois.studio/racing-club en ligne une fois la publication finie (gh api repos/dartois-studio/dartois-studio.github.io/pages/builds/latest : status built ; le cache du site dure 10 min, recharger avec ?v=1 si l'ancien renvoi s'affiche) : onglets, renvois racing-club-podcast/ et racing-club/2026/, PC et 360 px. 2. Guillaume marque le lot Déployé, puis Terminé. 3. Bloc « Le site s'ouvre sur la rétro » du back-office en ligne : pas confirmé par Guillaume. 4. Lot suivant : L-racing-club-duels-simples (DS-017)."
+        "arret": "Lot déployé : PR #6 intégrée le 13/12/2026 (fusion 43e7c21), GitHub Pages publié (built). dartois.studio/racing-club/ vérifié en ligne le 14/12/2026 : pages identiques au dépôt, onglets Rétro/Duels/Classement, retour navigateur, survol de l'onglet actif lisible, renvois racing-club-podcast/ (→ #duels, #classement, #awards) et racing-club/2026/ (→ #2026), en 360 px, 1024 px et 1440 px. Passage à Déployé écrit dans suivi.json, rangé (8673735) et envoyé sur GitHub.",
+        "reste": "Rien d'obligatoire sur ce lot. Seul le bloc « Le site s'ouvre sur la rétro » du back-office en ligne (bouton de bascule de l'écran d'arrivée) reste à confirmer par Guillaume, seul à avoir le mot de passe. Non vérifiés en ligne : un vote réel, le défilement de #awards, le plein écran. LOT SUIVANT, à part : L-racing-club-duels-simples (DS-017), à lancer depuis la main locale."
       }
     },
     {
-      "id": "L-racing-club-duels-simples",
-      "name": "Racing Club — duels simplifiés",
-      "goal": "Raccourcir le parcours des duels sur le site regroupé : une partie de 10 duels, le pseudo demandé à la fin, les Racing Awards en bonus facultatif. Commence après L-racing-club-site-unique. Le lot se clôt quand les duels simplifiés sont en ligne.",
-      "order": 7,
-      "status": "Planifié",
-      "difficulty": "Moyen",
+      "id": "L-racing-club-vote-coeurs",
+      "name": "Racing Club — ouvrir le vote des cœurs",
+      "goal": "Préparer dartois.studio/racing-club/ à l'ouverture du vote : les ♥ de la rétro deviennent le seul vote (duels et classement des duels supprimés), l'écran de fin récompense le votant (confirmation, étiquette selon le nombre de ♥, appel adapté), le Top 10 se dévoile après la révélation, et le back-office sait voir et bloquer les votants des ♥, compter les votants par jour et fabriquer les visuels à poster. Le lot se clôt quand ce site est en ligne, vérifié sur un vrai téléphone.",
+      "order": 8,
+      "status": "Mergé — à déployer",
+      "difficulty": "Difficile",
+      "branch": "lot/racing-club-vote-coeurs",
+      "pr": 7,
+      "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/7",
       "decisions": [
         {
-          "date": "2026-12-13",
-          "txt": "Recommandations acceptées par Guillaume au cadrage de DS-016 : une partie de 10 duels au lieu de la moitié des émissions (« Arrêter là » reste) ; le pseudo demandé à la fin pour signer, pas au premier clic, où l'on perd le plus de monde (changement du programme des votes) ; les Racing Awards (podium et prix) restent, en bonus facultatif après le bilan, car c'est la seule image à partager depuis les duels."
+          "date": "2026-12-14",
+          "txt": "Né de l'audit critique et du brainstorm du 14/12/2026, qui remplace L-racing-club-tournoi-perso (abandonné, à la corbeille du suivi ; ses décisions y gardent le détail). Retenu : les ♥ seuls ; pas de cases Top 3 ni de Top extensible sur le site (l'envie d'un top 3 se teste en commentaire YouTube) ; pas de classement en direct ; écran de fin avec confirmation, étiquette selon le nombre de ♥ et appel adapté ; révélation « dans une émission », sans date imposée ; dévoilement du Top 10, pas des 47 ; posts de mi-parcours qui montrent les candidates sans leur ordre."
+        },
+        {
+          "date": "2026-12-14",
+          "txt": "Écartés : prix spéciaux, multiplex, cartes de profil réservées à certains profils, abonnement YouTube en condition d'un jeu (les règles de YouTube interdisent de récompenser un abonnement). La carte de profil pour tous (un cadre, l'affiche préférée du visiteur dedans) reste une idée pour plus tard. Le concours (tirage au sort) : à voir plus tard, hors de ce lot."
+        },
+        {
+          "date": "2026-12-14",
+          "txt": "Découpage : un seul lot, demandé par Guillaume, en deux tickets — le site prêt à ouvrir (page, programme des votes, back-office) et l'outil de visuels du back-office. Si l'outil de visuels retarde l'ouverture du vote, il sort dans un lot à part."
+        },
+        {
+          "date": "2026-12-14",
+          "txt": "À TRANCHER avant de construire — 1) l'onglet Miniatures du back-office, qui ne sert qu'aux duels : gardé (pour une saison 2027) ou retiré ; 2) deux affiches ex aequo pour le coup de cœur d'un mois : deux couronnes ou une seule ; 3) les textes des étiquettes et de leurs appels (paliers proposés : 1 sniper, 2-4 exigeant, 5-10 sélectionneur, 11 ton onze, 12-25 collectif, 26-46 kop, 47 clin d'œil), à écrire avec Guillaume en texte d'abord ; 4) le cadre et la mise en page des visuels à poster."
+        },
+        {
+          "date": "2026-12-14",
+          "txt": "Trouvé à l'inventaire du 14/12/2026 : les votants des ♥ ne sont ni visibles ni blocables (l'onglet Votants du back-office ne liste que les joueurs de duels, et worker/src/retro.js ne vérifie aucun blocage). L'anti-triche modeste décidé le 14/12 ne couvre donc pas encore les ♥ : c'est dans ce lot."
+        },
+        {
+          "date": "2026-12-14",
+          "txt": "Tranché par Guillaume (points « À TRANCHER » 1, 2 et 4) — 1) l'onglet Miniatures du back-office est retiré (son code reste dans l'historique du dépôt, à ressortir pour une saison de duels) ; 2) ex aequo : deux affiches à égalité pour un mois ont chacune la couronne « coup de cœur du mois », et la même règle vaut partout (au Top 10, des ex aequo à la 10e place sont tous montrés) ; 4) visuels à poster : Claude propose une maquette aux couleurs et polices de la rétro, Guillaume la corrige, puis l'outil se construit."
+        },
+        {
+          "date": "2026-12-14",
+          "txt": "Point 3, étiquettes de l'écran de fin : ton chambreur retenu, mais avec des phrases explicites qui disent ce que le nombre de ♥ veut dire — une référence seule (« sniper », « kop ») ne se comprend pas hors contexte. Textes en cours d'écriture en chat avec Guillaume ; rien n'entre dans la page avant qu'ils soient arrêtés."
+        },
+        {
+          "date": "2026-12-14",
+          "txt": "Point 3 tranché — étiquettes arrêtées avec Guillaume (en « tu », {n} = nombre de ♥ du votant) : 1 Le Sniper « Une seule affiche sur 47. Un tir, pas de gaspillage. » · 2 Le Binôme « Deux cœurs, inséparables comme une charnière centrale. » · 3 Le Trident « Trois affiches, ton trio d'attaque. » · 4 Le Carré magique « Quatre affiches, comme le milieu des Bleus de 1984. » · 5 Le Cinq majeur « Cinq choix, une équipe de basket. Mauvais sport, mais on valide. » · 6 Le Mercato « Six recrues d'un coup. Tu n'as pas peur de dépenser. » · 7 Le Numéro 7 « Sept cœurs, le numéro des ailiers qui font le spectacle. » · 8 Les Quarts « Huit affiches, de quoi jouer des quarts de finale. » · 9 Le Renard des surfaces « Neuf cœurs, le numéro de l'avant-centre. Tu sens les bons coups. » · 10 Le Meneur « Dix cœurs, le numéro du meneur de jeu. Tu distribues. » · 11 Le Onze de départ « Onze cœurs, une équipe entière. Personne sur le banc. » · 12-15 Le Recruteur « Plus de onze : tu remplis déjà le banc des remplaçants. » · 16-20 Le Directeur sportif « {n} cœurs. Tu veux tout le monde dans l'effectif. » · 21-30 Le Président « {n} cœurs, la moitié de la saison, payée avec l'argent du club. » · 31-40 Le Kop « {n} cœurs sur 47. Comme la tribune qui chante 90 minutes, tu encourages presque tout le monde. » · 41-46 Le Sans-filtre « {n} sur 47. Tu as liké presque toute la saison. Le principe du vote t'a échappé. » · 47 Le Grand chelem « Les 47. Tu as tout aimé, on ne va pas te contredire. »"
+        },
+        {
+          "date": "2026-12-14",
+          "txt": "Appel de l'écran de fin : pas de bouton « Ton top 3 en commentaire » — envoyer le votant écrire sous une vidéo qui ne parle pas du vote fait un grand écart (relevé par Guillaume). L'étiquette devient ce qu'on partage : un seul appel pour tous, « Faire voter mes potes », dont le message reprend l'étiquette (« Je suis Le Trident au vote des affiches du Racing Club. Et toi ? ») ; le bouton « S'abonner pour ne pas la rater » reste. Le top 3 en commentaire se demande dans l'émission (à l'oral ou en commentaire épinglé), à des gens déjà sur YouTube : la décision de tester l'envie d'un top 3 tient, seul l'endroit change."
+        },
+        {
+          "date": "2026-12-14",
+          "txt": "Point 4 (visuels à poster, DS-020) — maquette maquettes/racing-club/visuels/ : la première version (surtitre, nom du podcast, sous-titre, filigrane, titres sous les affiches) jugée trop chargée, hiérarchie pas claire. Retenu par Guillaume : version A « titre fort » allégée — logo seul, un grand titre en Bowlby, les affiches, le bandeau jaune de l'adresse ; sous les affiches, le ♥ seul. Visuel « Vote ouvert » : fond rouge, titre seul « C'est quoi votre BANGER de 2026 ? », au « vous » du post. Écarté : « 47 émissions. Une année de folie ! » sur le visuel, déjà dans le texte du post (le visuel ne répète pas le post)."
+        },
+        {
+          "date": "2026-12-14",
+          "txt": "DS-020 — titres arrêtés par Guillaume (« le fil conseillé ») : les candidates relancent la question du visuel « Vote ouvert », les Tops y répondent — mi-parcours « Vos BANGERS à la mi-temps » / « Dans le désordre. Le classement, c'est dans l'émission. » · dernière ligne droite « Votre BANGER est dedans ? » / « Plus que quelques jours pour le faire monter. » · Top 3 « Votre BANGER de 2026 » / « Et ses deux dauphins. Élus par vos ♥ » · Top 5 « Le Top 5 des BANGERS » · Top 10 « Les 10 BANGERS de 2026 » (Tops : « Élus par vos ♥ »). Versions B, C et Avant de la maquette retirées. L'outil est l'onglet Visuels du back-office (worker/src/admin.html) : textes pré-remplis mais retouchables dans l'onglet (« Et ses dauphins » en cas d'ex aequo se règle là, sans code) ; export PNG en recopiant le visuel dans une image SVG avec affiches et polices intégrées — possible car GitHub Pages et Google Fonts répondent Access-Control-Allow-Origin: * (relevé le 14/12/2026), donc pas de relais d'images par le programme du back-office."
         }
-      ]
+      ],
+      "reprise": {
+        "date": "2026-12-14",
+        "arret": "DS-020 : onglet Visuels essayé par Guillaume dans Chrome, téléchargement PNG et taille du titre du Top 10 validés. Dernière correction (visuel « Vote ouvert » en paysage et en aperçu du lien : mosaïque jusqu'au bord haut, worker/src/admin.html) rangée c72bab8 et envoyée. Suivi clos dans le dernier commit de la PR n°7 : DS-019 et DS-020 à Fait, lot à « Mergé — à déployer », pr 7. Back-office local arrêté.",
+        "reste": "1) Guillaume intègre la PR n°7 (pas encore intégrée). 2) DS-019 : Guillaume lance les commandes de mise en ligne (worker/wrangler.toml, back-office compris), puis essai de dartois.studio/racing-club/ sur un vrai téléphone. 3) Après cet essai : passer le lot à Déployé dans suivi.json, sans PR de solde."
+      }
     }
   ],
   "defaults": {
@@ -679,8 +746,106 @@
     "types": "Feature"
   },
   "trash": {
-    "entries": [],
-    "lots": []
+    "entries": [
+      {
+        "n": 17,
+        "created": "2026-12-13T21:56:51.965Z",
+        "title": "Racing Club : duels simplifiés (partie de 10 duels, pseudo à la fin, Racing Awards en bonus facultatif)",
+        "desc": "Né du cadrage de DS-016 le 13/12/2026 (décisions du lot L-racing-club-duels-simples). Une partie de duels est longue : pseudo demandé au premier clic, une partie = la moitié des émissions (23 duels le 13/12), puis bilan, podium, prix et partage, soit quatre étapes. Recommandations acceptées par Guillaume : une partie de 10 duels (« Arrêter là » reste) ; le pseudo demandé à la fin pour signer, et non au premier clic (touche le programme des votes, worker/) ; les Racing Awards (podium et prix) deviennent un bonus facultatif après le bilan, car c'est la seule image à partager depuis les duels.\nÀ faire après le lot L-racing-club-site-unique, sur le site regroupé.\nModèle recommandé : Opus 5.5 (changement du programme des votes).",
+        "type": "Feature",
+        "dom": "",
+        "lot": "",
+        "prio": "P2",
+        "stat": "À faire",
+        "captures": [],
+        "updated": "2026-12-13T22:05:00.000Z",
+        "deleted": "2026-12-13T23:17:19.970Z"
+      },
+      {
+        "n": 18,
+        "created": "2026-12-13T23:43:52.524Z",
+        "title": "Racing Club : le tournoi perso (♥ → duels sur ses ♥ → finale classée → ticket de tirage au sort)",
+        "desc": "Construire, sur le site regroupé racing-club/, le parcours validé en maquette (maquettes/racing-club/tournoi-perso/, v2 du 14/12/2026) : ♥ sur la rétro, puis « Mon tournoi » (ronde de duels sur ses propres ♥, chaque affiche joue 2 duels, aucune élimination, « Ça suffit » à mi-parcours), finale de 3 à 6 affiches classées à la main (1er, 2e, 3e), podium, ticket de tirage au sort à poster en commentaire, classement secret jusqu'à la révélation.\nRemplace le ticket DS-017 (duels simplifiés), abandonné. Les décisions et les points à trancher sont dans le lot L-racing-club-tournoi-perso.\nTouche la page (racing-club/index.html, onglet Duels remplacé par « Mon tournoi ») ET le programme des votes (worker/ : un seul votant, listes d'affiches alignées, enregistrement du podium, calcul du classement 3-2-1 + ♥).\nModèle recommandé : Opus 5.5 (changement du programme des votes).",
+        "type": "Feature",
+        "dom": "",
+        "lot": "",
+        "prio": "P2",
+        "stat": "À faire",
+        "captures": [],
+        "updated": "2026-12-14T00:34:02.787Z",
+        "deleted": "2026-12-14T00:34:02.787Z"
+      }
+    ],
+    "lots": [
+      {
+        "id": "L-racing-club-duels-simples",
+        "name": "Racing Club — duels simplifiés",
+        "goal": "Raccourcir le parcours des duels sur le site regroupé : une partie de 10 duels, le pseudo demandé à la fin, les Racing Awards en bonus facultatif. Commence après L-racing-club-site-unique. Le lot se clôt quand les duels simplifiés sont en ligne.",
+        "order": 7,
+        "status": "Planifié",
+        "difficulty": "Moyen",
+        "decisions": [
+          {
+            "date": "2026-12-13",
+            "txt": "Recommandations acceptées par Guillaume au cadrage de DS-016 : une partie de 10 duels au lieu de la moitié des émissions (« Arrêter là » reste) ; le pseudo demandé à la fin pour signer, pas au premier clic, où l'on perd le plus de monde (changement du programme des votes) ; les Racing Awards (podium et prix) restent, en bonus facultatif après le bilan, car c'est la seule image à partager depuis les duels."
+          },
+          {
+            "date": "2026-12-14",
+            "txt": "Lot abandonné par Guillaume : les votes de la rétro et ceux des duels se marchent dessus, ce qui n'est pas clair pour l'auditeur. Plutôt que de simplifier les duels seuls, on repense l'ensemble de l'expérience de vote (audit complet puis brainstorm)."
+          }
+        ],
+        "deletedTickets": [
+          17
+        ],
+        "deleted": "2026-12-13T23:17:19.970Z"
+      },
+      {
+        "id": "L-racing-club-tournoi-perso",
+        "name": "Racing Club — le tournoi perso",
+        "goal": "Remplacer les duels A-contre-B et le podium/prix par UNE élection claire de l'affiche de l'année : l'auditeur met des ♥ sur la rétro, ses ♥ se rencontrent en duels (chaque affiche joue 2 duels, personne n'est éliminé), il classe lui-même ses 3 à 6 meilleures en finale (1er, 2e, 3e), puis reçoit un ticket pour un tirage au sort. Le lot se clôt quand ce parcours est en ligne sur dartois.studio/racing-club/ et que le classement public se calcule à partir des podiums.",
+        "order": 7,
+        "status": "Planifié",
+        "difficulty": "Difficile",
+        "decisions": [
+          {
+            "date": "2026-12-14",
+            "txt": "Remplace L-racing-club-duels-simples (abandonné, rangé à la corbeille du suivi). Cause : les votes de la rétro (♥) et ceux des duels se marchent dessus, l'auditeur ne sait pas lequel compte (audit du 14/12/2026 : deux « meilleures affiches » concurrentes, aucun lien entre les deux, podium jamais agrégé, parcours de duels d'une quarantaine de clics, deux votants distincts pour une même personne)."
+          },
+          {
+            "date": "2026-12-14",
+            "txt": "Direction retenue : la maquette maquettes/racing-club/tournoi-perso/ (v2). Étapes : 1 Mes ♥ · 2 Mon tournoi (ronde de duels puis finale) · 3 Mon podium · 4 Mon ticket. Menu du site : Rétro · Mon tournoi · Classement (l'onglet Duels disparaît)."
+          },
+          {
+            "date": "2026-12-14",
+            "txt": "Refusé par Guillaume sur la v1 de la maquette : un tableau à élimination avec plafond de 8 ♥. Le tri pour réduire les participants est contraignant, et une affiche adorée pouvait sortir dès le premier duel. Remplacé par la ronde : tous les ♥ jouent, aucun plafond, chaque affiche fait exactement 2 duels (n duels pour n ♥, 3 ♥ au minimum), on compte les victoires, « Ça suffit : passer à la finale » apparaît à mi-parcours ; les 3 à 6 plus victorieuses se retrouvent en finale et l'auditeur les classe en touchant 1er, 2e, 3e. Mesuré sur 200 parcours simulés par taille : le premier choix de l'auditeur arrive en finale dans 100 % des cas jusqu'à 14 ♥, 94 à 99 % jusqu'à 20 ♥ ; ses deux premiers ensemble, 80 à 100 %."
+          },
+          {
+            "date": "2026-12-14",
+            "txt": "Le ticket remplace les 5 prix : un code (RC-0000) que l'auditeur poste en commentaire sous la vidéo de la révélation ; tirage au sort parmi les commentaires. Aucun e-mail ni contact collecté (le programme des votes n'en stocke aucun). Le lot du tirage (sujet de débrief, citation à l'antenne, affiche dédicacée…) reste à définir."
+          },
+          {
+            "date": "2026-12-14",
+            "txt": "À TRANCHER avant de construire — 1) le prix réel et la date de révélation ; 2) que devient le classement des duels A-contre-B en direct (supprimé, ou gardé en bonus sans effet sur l'élection) ; 3) les listes d'affiches : les ♥ portent sur 47 affiches (ep01-41 + ldc1-6, codées en dur dans worker/src/retro.js), les duels sur 36 (table miniatures) ; 4) un seul identifiant de votant pour les ♥ et le tournoi (aujourd'hui deux UUID) ; 5) la formule publique : 1er = 3 pts, 2e = 2, 3e = 1, ♥ pour départager (proposée dans la maquette) ; 6) l'anti-triche : un votant est un UUID gratuit, l'en-tête Origin est falsifiable, les duels et podiums n'ont pas de clôture — acceptable pour un lot modeste, à décider ; 7) le nom de l'onglet (« Mon tournoi »)."
+          },
+          {
+            "date": "2026-12-14",
+            "txt": "TRANCHÉ par Guillaume sur les points « À TRANCHER » ci-dessus — (2) le classement des duels A-contre-B en direct est SUPPRIMÉ ; (3) une seule liste, les 47 affiches de la rétro (41 épisodes + 6 débriefs Ligue des champions), les anciens votes restent en base sans être affichés ; (6) anti-triche MODESTE + CLÔTURE : on garde l'existant (votant anonyme, blocage et suppression par le back-office) et, une fois la révélation déclenchée, plus aucun ♥, duel ni podium n'est accepté ; (1) prix du tirage et date de révélation PAS ENCORE DÉCIDÉS : ils ne bloquent pas la construction (le ticket est un simple code, la révélation reste le bouton du back-office), mais doivent être connus avant la mise en ligne ; (4) un seul votant pour les ♥ et le tournoi et (7) l'onglet « Mon tournoi » : défauts retenus, non contestés. (5) la formule du classement (3-2-1 + ♥ proposée) est EN PAUSE : Guillaume veut d'abord explorer une autre idée de vote ; ne pas construire le calcul du classement avant d'avoir comparé les deux maquettes."
+          },
+          {
+            "date": "2026-12-14",
+            "txt": "À reprendre de l'audit technique, indépendamment de la direction : adresse mal formée (#%E0%A4%A) qui laisse la page noire (decodeURIComponent sans try/catch) ; duels et classement chargés dès l'arrivée sur la rétro (36 images, /api/etat appelé deux fois) ; zones tactiles du menu et de la frise sous 44 px ; titre de page identique à tous les onglets ; « Chargement du championnat… » sans délai maximum ; lien et vignette de /api/videos injectés sans contrôle (https, échappement) ; code dupliqué entre la rétro et la racine fantôme des duels."
+          },
+          {
+            "date": "2026-12-14",
+            "txt": "Lot abandonné par Guillaume après un audit critique et un brainstorm (14/12/2026). Le tournoi perso et toute autre mécanique de vote ajoutée sont écartés : les ♥ de la rétro restent le seul vote. Retenu : onglets Duels et Classement (des duels) supprimés ; aucune case Top 3 ni Top extensible sur le site (elles arrêtent l'exploration de la frise ; l'envie d'un top 3 se teste en commentaire YouTube) ; pas de classement en direct (il gâcherait la révélation et créerait un effet boule de neige) ; écran de fin qui récompense : confirmation du vote, phrase et étiquette selon le nombre de ♥ (sniper, exigeant, sélectionneur, ton onze, collectif, kop), appel adapté (faire voter ses potes, top 3 en commentaire) ; révélation « dans une émission », sans date imposée ; dévoilement du Top 10 (compte à rebours dans la vidéo, Top 10 sur le site), pas des 47 ; posts de mi-parcours qui montrent les candidates sans leur ordre ; outil du back-office pour fabriquer les visuels (candidates, Top 3, 5, 10, formats des réseaux). Écartés : prix spéciaux, multiplex, cartes de profil réservées à certains profils (la carte pour tous, un cadre avec l'affiche du visiteur, reste une idée pour plus tard), abonnement YouTube en condition d'un jeu (interdit par les règles de YouTube). Concours : à voir plus tard. La maquette maquettes/racing-club/tournoi-perso/ reste dans l'historique (commit a9e9112). Un nouveau lot reprend les améliorations retenues."
+          }
+        ],
+        "deletedTickets": [
+          18
+        ],
+        "deleted": "2026-12-14T00:34:02.787Z"
+      }
+    ]
   },
   "socle": {
     "version": 2,
@@ -704,5 +869,5 @@
     },
     "extensions": []
   },
-  "savedAt": "2026-12-12T20:00:22.929Z"
+  "savedAt": "2026-12-14T00:38:32.860Z"
 }

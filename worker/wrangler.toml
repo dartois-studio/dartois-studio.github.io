@@ -10,6 +10,14 @@
 # Site regroupé (lot L-racing-club-site-unique, DS-016 : /api/retro dit l'écran d'arrivée, le back-office le bascule).
 # Pas de migration (réglage site_arrivee dans la table reglages). Mise en ligne : étapes 2 et 3 ci-dessus. L'ordre
 # avec l'intégration de la page importe peu : sans le champ arrivee, la page s'ouvre sur la rétro.
+#
+# Vote des cœurs (lot L-racing-club-vote-coeurs, DS-019 : duels, podium, Racing Awards et miniatures fermés ; votants
+# des ♥ blocables). Mise en ligne, dans cet ordre, AVANT d'intégrer la page racing-club/ dans main :
+#  1. npx wrangler d1 migrations apply racing-club-votes --remote   (migration 0007 : table retro_bloques)
+#  2. npx wrangler deploy                                           (ce programme)
+#  3. npx wrangler deploy -c wrangler.admin.toml                     (le back-office : onglet Votants des ♥)
+# La page en ligne d'avant DS-019 lit encore /api/etat pour ses duels : entre l'étape 2 et l'intégration, ses onglets
+# Duels et Classement restent vides ; la rétro et ses cœurs marchent.
 name = "racing-club-votes"
 main = "src/index.js"
 compatibility_date = "2026-12-01"

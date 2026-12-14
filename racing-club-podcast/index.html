@@ -3,19 +3,15 @@
 <head>
 <meta charset="utf-8">
 <!-- L'ancienne adresse des duels et du classement (lots L-racing-club-podcast et suivants), déjà partagée. Depuis le
-     lot L-racing-club-site-unique (DS-016), la page des duels vit dans le site dartois.studio/racing-club/ (onglets
-     Duels et Classement) : cette page y renvoie vers le bon onglet (#jouer et l'adresse nue → #duels, #classement,
-     #awards), en gardant le paramètre ?api= des essais locaux. -->
-<title>Le championnat des miniatures · Le Racing Club</title>
+     lot L-racing-club-vote-coeurs (DS-019, 14/12/2026), les duels sont supprimés : cette page renvoie à la rétro de
+     dartois.studio/racing-club/ (#2026), en gardant le paramètre ?api= des essais locaux. -->
+<title>Le Racing Club · 2026 en affiches</title>
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://dartois.studio/racing-club/">
-<meta http-equiv="refresh" content="0; url=../racing-club/#duels">
-<script>
-{ const h = location.hash.toLowerCase();
-  location.replace('../racing-club/' + location.search + (h === '#classement' || h === '#awards' ? h : '#duels')); }
-</script>
+<meta http-equiv="refresh" content="0; url=../racing-club/#2026">
+<script>location.replace('../racing-club/' + location.search + '#2026');</script>
 </head>
 <body>
-<p><a href="../racing-club/#duels">Les duels du Racing Club</a></p>
+<p><a href="../racing-club/#2026">La rétro 2026 du Racing Club</a></p>
 </body>
 </html>

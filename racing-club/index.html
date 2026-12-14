@@ -3,23 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Le Racing Club · rétro 2026, duels et classement</title>
-<!-- Le site du Racing Club (lot L-racing-club-site-unique, DS-016) : la rétro 2026, les duels et le classement sous un
-     même en-tête « Rétro · Duels · Classement », d'après la maquette maquettes/racing-club/site-unique/ validée par
-     Guillaume le 13/12/2026 (en-tête PC sur une ligne dès 1280 px). Une seule page : les onglets sont des calques,
-     changer d'onglet ne recharge rien, et chaque écran a son adresse (#2026, #janvier… #decembre, #elue, #merci,
-     #la-suite, #duels, #classement, #awards). L'adresse nue ouvre l'écran d'arrivée réglé au back-office (/api/retro,
-     champ arrivee). Les anciennes adresses racing-club/2026/ et racing-club-podcast/ renvoient ici.
-     La page des duels (née dans racing-club-podcast/, lots L-racing-club-podcast et suivants) vit plus bas dans une
-     racine fantôme (<template shadowrootmode>) : ses styles et les identifiants de ses éléments restent à part de
-     ceux de la rétro.
+<title>Le Racing Club · rétro 2026</title>
+<!-- Le site du Racing Club (lot L-racing-club-site-unique, DS-016) : la rétro 2026, d'après la maquette
+     maquettes/racing-club/site-unique/ validée par Guillaume le 13/12/2026 (en-tête PC sur une ligne dès 1280 px).
+     Chaque écran a son adresse (#2026, #janvier… #decembre, #elue, #merci, #la-suite). Depuis le lot
+     L-racing-club-vote-coeurs (DS-019, 14/12/2026), les ♥ sont le seul vote : les duels, le classement et les Racing
+     Awards sont supprimés, leurs anciennes adresses (#duels, #classement, #awards, racing-club-podcast/) mènent à
+     l'ouverture de la rétro. L'ancienne adresse racing-club/2026/ renvoie ici aussi.
      La rétrospective 2026 du Racing Club Podcast (lot L-racing-club-retro-2026, DS-015), née de la maquette
-     maquettes/racing-club/retro-2026/ validée par Guillaume le 13/12/2026. Les cœurs, la révélation, le classement
-     des duels et les dernières vidéos viennent du programme des votes (worker/src/index.js, /api/retro, /api/coeur,
-     /api/etat, /api/videos) ; Guillaume révèle le résultat depuis le back-office (onglet Rétro 2026). Le plein écran,
+     maquettes/racing-club/retro-2026/ validée par Guillaume le 13/12/2026. Les cœurs, la révélation et les dernières
+     vidéos viennent du programme des votes (worker/src/index.js, /api/retro, /api/coeur, /api/videos) ; Guillaume
+     révèle le résultat depuis le back-office (onglet Rétro 2026). Le plein écran,
      la ligne « Tes ♥ élisent… » et les cœurs qui battent avec leur compteur viennent de la maquette
      maquettes/racing-club/retro-2026/coeurs.html (variante D, choisie le 13/12/2026). -->
-<meta name="description" content="Le Racing Club Podcast : la saison 2026 racontée par ses affiches, les duels d'affiches et leur classement en direct.">
+<meta name="description" content="Le Racing Club Podcast : la saison 2026 racontée par ses affiches. Mets un cœur à tes préférées : vous élisez l'affiche de l'année.">
 <link rel="canonical" href="https://dartois.studio/racing-club/">
 <link rel="icon" href="../maquettes/racing-club/logos/fav_blason_colors_round.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
@@ -41,28 +38,24 @@ header{position:fixed;inset:0 0 auto;z-index:10;padding:10px 16px 8px;background
 .hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .hd img{height:38px}
 .lg{all:unset;cursor:pointer;display:block;flex:none}
-/* le menu Rétro · Duels · Classement (13/12/2026) : en contour, pour que « S'abonner » reste le bouton principal.
-   L'onglet où l'on est est plein (aria-current). « Rétro », depuis la rétro, ramène au début. */
-.men{display:flex;margin-left:auto;border:2px solid var(--gold);border-radius:999px;overflow:hidden;flex:none}
-.men button,.men a{all:unset;cursor:pointer;color:var(--gold);font:800 12px/1 "Plus Jakarta Sans";padding:9px 8px;white-space:nowrap}
-.men [aria-current]{background:var(--gold);color:#111}
-/* téléphone étroit : logo, menu et « S'abonner » tiennent sur une ligne */
-@media(max-width:400px){.hd img{height:32px}.men button,.men a{padding:9px 6px}.sub{font-size:14px;padding:8px 11px;white-space:nowrap}}
-.men button:focus-visible,.men a:focus-visible{outline:3px solid var(--cream);outline-offset:-3px}
+/* Le menu Rétro · Duels · Classement est retiré avec les duels (DS-019, 14/12/2026) : un seul onglet, plus de menu. */
+@media(max-width:400px){.hd img{height:32px}.sub{font-size:14px;padding:8px 11px;white-space:nowrap}}
 .sub{background:var(--yt);color:#fff;text-decoration:none;font-weight:800;font-size:15px;padding:8px 14px;border-radius:999px}
 /* 360 px (les Android les plus courants) : un peu moins de marge, pour que « S'abonner » reste sur la ligne */
 @media(max-width:374px){header{padding-inline:12px}.hd{gap:6px}}
 /* La frise : le sommaire complet de la rétro, un onglet par écran (DS-016) — 2026 | les douze mois | l'élue, merci,
    la suite, trois groupes séparés d'un peu d'air. Sur téléphone, des pictos dessinés en SVG (les caractères ▶ et ✉
-   sortent en émoji en couleur sur iPhone et Android). Hors de l'onglet Rétro, elle disparaît. */
+   sortent en émoji en couleur sur iPhone et Android). Sur téléphone, chaque onglet se touche sur 44 px de haut
+   (DS-019) : la zone qui reçoit le doigt déborde du trait visible, au-dessus et en dessous (::before). */
 .frise{display:flex;gap:2px;margin-top:10px}
-.frise a{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;height:10px;box-sizing:content-box;text-decoration:none;font:800 10px/1 "Plus Jakarta Sans";color:#6d655e;padding-bottom:4px;border-bottom:4px solid #2c2622;transition:color .3s,border-color .3s;white-space:nowrap}
+.frise a{position:relative;flex:1;display:flex;align-items:center;justify-content:center;gap:5px;height:10px;box-sizing:content-box;text-decoration:none;font:800 10px/1 "Plus Jakarta Sans";color:#6d655e;padding-bottom:4px;border-bottom:4px solid #2c2622;transition:color .3s,border-color .3s;white-space:nowrap}
 .frise a.f{color:var(--cream);border-color:var(--gold)}
 .frise a.c{color:var(--gold)}
 .frise i{flex:0 0 5px}
 .frise svg{width:10px;height:10px;flex:none;fill:currentColor}
 .frise a:focus-visible{outline:2px solid var(--cream);outline-offset:1px}
-body:not([data-tab=retro]) :is(.frise,#prog,.pe){display:none!important}
+.frise a::before{content:"";position:absolute;inset:-10px 0 -16px}
+.pc .frise a::before{content:none}
 #deck{position:fixed;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 #deck::-webkit-scrollbar{display:none}
 .sl{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden;padding:calc(var(--top) + 14px) 20px 76px;display:flex;flex-direction:column;background:var(--bg,var(--ink));color:var(--fg,var(--cream))}
@@ -133,12 +126,14 @@ body:not([data-tab=retro]) :is(.frise,#prog,.pe){display:none!important}
 .light .vide b{color:var(--red)}
 /* révélation */
 .rv h2{font-size:clamp(34px,10vw,52px)}.rv h2 em{font-style:normal;color:var(--gold)}
-.top3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
-.top3 .p{opacity:0;transform:scale(.8);transition:all .5s cubic-bezier(.2,.9,.3,1.3)}
-.on .top3 .p{opacity:1;transform:none}.on .top3 .p.r3{transition-delay:.2s}.on .top3 .p.r2{transition-delay:.6s}
-.top3 button{all:unset;cursor:pointer;display:block}
-.top3 img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
-.top3 span{font:400 22px "Bowlby One";color:var(--mute)}
+/* le Top 10 (DS-019) : du 10e au 2e, l'un après l'autre, puis le n° 1 en grand. À égalité de cœurs, même rang. */
+.kt{margin-top:14px;font:800 13px "Plus Jakarta Sans";letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.t10{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 7px;margin-top:10px}
+.t10 .p{position:relative;opacity:0;transform:scale(.8);transition:all .45s cubic-bezier(.2,.9,.3,1.3) calc(var(--k) * .12s)}
+.on .t10 .p{opacity:1;transform:none}
+.t10 button{all:unset;cursor:pointer;display:block}
+.t10 img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+.t10 span{position:absolute;top:-9px;left:-5px;font:400 19px/1 "Bowlby One";color:var(--gold);text-shadow:0 2px 0 #000,0 0 8px #000}
 .one{position:relative;margin-top:16px;clip-path:circle(0% at 50% 50%);transition:clip-path 1s cubic-bezier(.6,0,.2,1) 1.2s}
 .on .one{clip-path:circle(75% at 50% 50%)}
 .one button{all:unset;cursor:pointer;display:block}
@@ -156,24 +151,20 @@ body:not([data-tab=retro]) :is(.frise,#prog,.pe){display:none!important}
 .mes{margin-top:16px;background:#1c1816;border:1px solid #38302c;border-radius:14px;padding:12px}
 .mes p{font-weight:800;font-size:15px}
 .mes p small{display:block;font-weight:600;font-size:13px;color:var(--mute)}
+/* l'écran de fin pendant le vote (DS-019) : la confirmation, puis l'étiquette du votant selon son nombre de ♥ */
+.mes .ok{color:var(--gold)}
+.etq{margin-top:10px;padding-top:10px;border-top:1px solid #38302c}
+.etq span{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.etq b{display:block;font-size:clamp(22px,6.6vw,30px);color:var(--cream);margin-top:4px}
+.etq small{display:block;font-size:14px;margin-top:4px;line-height:1.35}
+.pc .etq b{font-size:34px}
+.pc .etq small{font-size:16px}
+/* téléphone peu haut (375 × 667) : sans la rangée de vignettes, la confirmation, l'étiquette et les deux boutons tiennent
+   au-dessus des flèches */
+@media(max-height:740px){body:not(.pc) .rv .mg{display:none}body:not(.pc) .t10{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 6px}body:not(.pc) .rv .one{width:82%}}
 .mg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
 .mg img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:5px}
 .mg .plus{display:grid;place-items:center;font-weight:800;font-size:13px;background:#2c2622;border-radius:5px;aspect-ratio:16/9}
-/* l'autre vote : le classement des duels, fond jaune */
-.kk{font:800 13px "Plus Jakarta Sans";letter-spacing:.14em;text-transform:uppercase;opacity:.7}
-.du h2{font-size:clamp(32px,9.4vw,48px);margin-top:4px}.du h2 em{font-style:normal;color:var(--red)}
-.dq{font-size:17px;margin-top:10px;max-width:34ch}
-.dp{list-style:none;padding:0;display:grid;gap:10px;margin-top:16px}
-.dr{display:grid;grid-template-columns:42% auto minmax(0,1fr);gap:12px;align-items:center;opacity:0;transform:translateX(30px);transition:opacity .5s,transform .5s cubic-bezier(.2,.9,.3,1.2)}
-.on .dr{opacity:1;transform:none}.on .dr:nth-child(2){transition-delay:.15s}.on .dr:nth-child(3){transition-delay:.3s}
-.dr button{all:unset;cursor:pointer;display:block}
-.dr img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;box-shadow:0 8px 20px #0005}
-.dr .rg{font-size:34px;line-height:1}
-.dr b{display:block;font-size:15px;line-height:1.25}
-.dr small{display:block;font-size:13px;opacity:.75}
-.dn{font-size:12px;opacity:.7;margin-top:10px}
-.btn.du{background:#111;color:var(--gold)}
-.dl{display:block;text-align:center;margin-top:12px;font-weight:800;font-size:15px}
 /* merci */
 .mc{font-size:clamp(60px,19vw,120px);color:var(--gold)}
 .mt{font-size:17px;margin-top:10px;max-width:38ch}
@@ -242,7 +233,7 @@ dialog.zoom .zp{left:-80px}dialog.zoom .zs{right:-80px}
 #toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);z-index:20;max-width:90vw;background:#fff;color:#111;padding:12px 16px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s}
 #toast.v{opacity:1}
 button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.o2 span,.top3 .p,.el,.dr{opacity:1!important;transform:none!important}.one{clip-path:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.o2 span,.t10 .p,.el{opacity:1!important;transform:none!important}.one{clip-path:none!important}}
 @media(min-height:820px){.marq img{height:var(--mh,100px)}}
 /* Mobile : les colonnes des écrans de fin ne sont que des boîtes de rangement, la page reste une colonne */
 .ca,.cb{display:contents}
@@ -264,9 +255,6 @@ html:has(.pc){height:auto;scrollbar-width:none}
 .pc .frise i{flex-basis:8px}
 .pc .frise svg{width:11px;height:11px}
 .pc .frise a:hover{color:var(--cream)}
-.pc .men{order:2;margin-left:0}
-.pc .men button,.pc .men a{font-size:13px;padding:10px 12px;transition:background .2s,color .2s}
-.pc .men a:hover:not([aria-current]){background:#F6D40C33}
 .pc .sub{order:3;padding:10px 18px;transition:transform .2s}
 .pc .sub:hover{transform:scale(1.05)}
 .pc #prog{display:block;position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(0)}
@@ -349,7 +337,7 @@ html:has(.pc){height:auto;scrollbar-width:none}
 .pc .mg{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
 .pc .mg img,.pc .mg .plus{border-radius:8px}
 .pc .btn{max-width:440px}
-.pc .top3{margin-top:0;gap:16px}
+.pc .t10{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 12px}
 .pc .one{margin-top:22px}
 .pc .el{font-size:26px}
 .pc .du h2{font-size:clamp(44px,5.4vw,84px)}
@@ -384,6 +372,7 @@ html:has(.pc){height:auto;scrollbar-width:none}
 .pq{max-width:34ch;margin-top:16px;font-weight:600;font-size:17px;line-height:1.4;color:var(--cream);opacity:0;transform:translateY(20px)}
 .on .pq{animation:up .6s .5s forwards}
 .pq b{color:var(--gold);font-weight:800}
+.pq .pr{display:block;margin-top:6px;font-size:.85em;color:var(--mute)}
 .pc .pq{max-width:none;font-size:min(2.6vh,21px)}
 @media(prefers-reduced-motion:reduce){.pq{opacity:1!important;transform:none!important}}
 /* Le plein écran sur PC : un rond ⛶ dans l'en-tête, avant « S'abonner », et « Plein écran F » au bout de la phrase
@@ -398,9 +387,9 @@ html:has(.pc){height:auto;scrollbar-width:none}
 .pe2 kbd{font:800 11px "Plus Jakarta Sans";border:1.5px solid currentColor;border-radius:5px;padding:1px 6px;opacity:.65}
 .plein .pe2{display:none}
 /* En-tête PC sur une ligne (variante B, choisie par Guillaume le 13/12/2026). Sous 1280 px de large, la frise ne
-   tient plus à côté du menu : elle passe sur une seconde ligne, et --top suit la hauteur de l'en-tête (hauteur(), plus bas). */
-.pc:not([data-tab=retro]) .men{margin-left:auto}
-@media(max-width:1279px){.pc header{flex-wrap:wrap;height:auto;padding:9px 10px 9px 22px;row-gap:4px;column-gap:18px;border-radius:24px}.pc .frise{order:5;flex:1 0 100%;margin:2px 4px 2px 0}.pc .men{margin-left:auto}}
+   tient plus à côté du logo et de « S'abonner » : elle passe sur une seconde ligne, et --top suit la hauteur de l'en-tête
+   (hauteur(), plus bas). */
+@media(max-width:1279px){.pc header{flex-wrap:wrap;height:auto;padding:9px 10px 9px 22px;row-gap:4px;column-gap:18px;border-radius:24px}.pc .frise{order:5;flex:1 0 100%;margin:2px 4px 2px 0}.pc .lg{margin-right:auto}}
 /* Montrer qu'on peut donner des cœurs, sur PC (variante D) : les ♡ du mois qui battent en vague, le compteur en bas
    et le cœur qui s'y envole. */
 .heart.bat{animation:bat 1.15s ease-in-out var(--d,0s) 2}
@@ -418,20 +407,12 @@ html:has(.pc){height:auto;scrollbar-width:none}
 .cpt.bump{animation:bump .45s cubic-bezier(.2,.9,.3,1.4)}
 @keyframes bump{40%{scale:1.18}}
 .vol{position:fixed;z-index:10;left:0;top:0;margin:-20px 0 0 -20px;width:40px;height:40px;display:grid;place-items:center;font:normal 34px/1 sans-serif;color:var(--red);text-shadow:0 4px 14px #000a;pointer-events:none}
-/* ===== Les onglets Duels et Classement (DS-016) : un calque sous l'en-tête, qui défile pour lui-même ; la rétro reste
-   dessous, à l'écran où on l'a laissée. La page des duels vit dans une racine fantôme (#duels), avec ses propres styles. */
-.vue{position:fixed;inset:0;z-index:9;overflow-y:auto;overscroll-behavior:contain;scroll-padding-top:var(--hd,64px);background:var(--ink);padding-top:var(--hd,64px);visibility:hidden;opacity:0;transition:opacity .2s,visibility 0s .2s}
-.pc .vue{padding-top:calc(var(--hd,72px) + 8px)}
-body:is([data-tab=duels],[data-tab=classement]) .vue{visibility:visible;opacity:1;transition:opacity .2s}
-html:has(body:is([data-tab=duels],[data-tab=classement])){overflow:hidden}
-body:is([data-tab=duels],[data-tab=classement]) :is(.nav,.cpt){visibility:hidden}
-@media(prefers-reduced-motion:reduce){.vue{transition:none}}
 </style>
 </head>
 <body>
 <header>
   <div class="hd"><a class="lg" id="lg" href="./" title="Le Racing Club : l'écran d'accueil"><img src="2026/logo.svg" alt="Le Racing Club : l'écran d'accueil"></a>
-    <nav class="men" aria-label="Le Racing Club"><a href="#2026" data-tab="retro" aria-current="page">Rétro</a><a href="#duels" data-tab="duels">Duels</a><a href="#classement" data-tab="classement">Classement</a></nav><a class="sub" href="https://www.youtube.com/@LeRacingClubPodcast?sub_confirmation=1">S'abonner ▶</a></div>
+    <a class="sub" href="https://www.youtube.com/@LeRacingClubPodcast?sub_confirmation=1">S'abonner ▶</a></div>
   <nav class="frise" id="frise" aria-label="Les écrans de la rétro 2026"></nav>
   <i id="prog" aria-hidden="true"></i>
 </header>
@@ -442,1472 +423,52 @@ body:is([data-tab=duels],[data-tab=classement]) :is(.nav,.cpt){visibility:hidden
 <dialog id="dlg"><button class="x" aria-label="Fermer">✕</button><img id="dImg" alt=""><div class="dt"><b id="dPun"></b><small id="dMeta"></small><a class="btn yt" id="dLink" href="#">▶ Voir l'émission</a></div></dialog>
 <div id="toast" role="status"></div>
 
-<!-- ===== Les onglets Duels et Classement (DS-016) : la page des duels, née dans racing-club-podcast/, dans une racine
-     fantôme. Ses styles et ses identifiants restent les siens ; le script de la rétro la pilote par RC_DUELS. ===== -->
-<section class="vue" id="vue" aria-label="Duels et classement" inert>
-<div id="duels" data-vue="duels"><template shadowrootmode="open">
-<style>
-/* Palette : « RC LENS - Colors.html » — Domicile (la même que v2.html) */
-:host{
-  --ink:#101010; --ink2:#1b1817; --ink3:#26211f; --line:#38302c;
-  --cream:#f7f1e6; --mute:#a99f96;
-  --gold:#F6D40C; --gold-d:#b59b00;
-  --red:#A71B1C; --red-hi:#d9262a;
-  --silver:#B1C1C1; --green:#007448; --up:#36d27a;
-  --display:'Bowlby One',Impact,sans-serif;
-  --text:'Plus Jakarta Sans',system-ui,sans-serif;
-  --mono:'JetBrains Mono',ui-monospace,monospace;
-  --marker:'Permanent Marker',cursive;
-  --pad:clamp(16px,4vw,48px);
-}
-*{box-sizing:border-box}
-:host{display:block;margin:0;background:var(--ink);color:var(--cream);font-family:var(--text);overflow-x:hidden;
-  background-image:radial-gradient(60vw 45vw at 95% -10%,rgba(167,27,28,.45),transparent 70%),
-                   radial-gradient(45vw 40vw at -10% 30%,rgba(246,212,12,.08),transparent 70%)}
-:host::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.09;mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-img{display:block}
-a{color:inherit}
-[hidden]{display:none!important}
-kbd{font:700 11px var(--mono);border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 6px;color:var(--cream);background:var(--ink2)}
-
-/* ---------- En-tête ---------- */
-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:10px var(--pad);
-  background:rgba(16,16,16,.8);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-/* en-tête épuré (DS-014) : le logo, les liens, S'abonner ; Dartois Studio est crédité en pied de page */
-.brand{display:flex;text-decoration:none}
-.brand img{width:42px;height:42px;transition:transform .6s}
-.brand:hover img{transform:rotate(-360deg)}
-nav.links{margin-left:auto;display:flex;gap:4px}
-nav.links a{text-decoration:none;font-weight:800;font-size:14px;padding:9px 14px;border-radius:999px;color:var(--mute);transition:color .2s,background .2s}
-nav.links a:hover{color:var(--cream);background:var(--ink3)}
-.sub{padding:10px 18px;border-radius:999px;background:var(--red-hi);font-weight:800;font-size:14px;white-space:nowrap;text-decoration:none}
-@media (max-width:820px){nav.links{display:none}.sub{margin-left:auto}}
-@media (max-width:600px){header{gap:10px;padding-block:9px}.brand img{width:34px;height:34px}.sub{padding:7px 12px;font-size:13px}}
-
-/* ---------- Le dernier épisode : un bandeau sous le duel (DS-014), tout entier cliquable ---------- */
-.dernier{display:flex;align-items:center;gap:16px;width:calc(100% - 2 * var(--pad));max-width:1400px;margin:0 auto 32px;padding:10px 12px 10px 10px;border-radius:16px;
-  background:var(--ink2);border:1px solid var(--line);text-decoration:none;transition:border-color .2s,transform .15s}
-.dernier:hover,.dernier:focus-visible{border-color:var(--gold);transform:translateY(-2px)}
-.dernier img{flex:none;width:128px;aspect-ratio:16/9;object-fit:cover;border-radius:9px}
-.dr-txt{flex:1;min-width:0}
-.dr-txt small{display:block;margin-bottom:4px;font:700 12px var(--mono);color:var(--gold);text-transform:uppercase;letter-spacing:.08em}
-.dr-txt small b{color:var(--cream)}
-.dr-txt strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:800 clamp(15px,1.6vw,19px)/1.2 var(--text)}
-.dr-go{flex:none;padding:12px 20px;border-radius:999px;background:var(--gold);color:var(--ink);font-weight:800;font-size:15px;
-  box-shadow:0 4px 0 var(--gold-d);white-space:nowrap}
-/* téléphone : le bouton devient un ▶ rond, pour laisser la place au titre */
-@media (max-width:600px){.dernier{gap:10px;padding:6px;border-radius:12px}.dernier img{width:72px;border-radius:7px}
-  .dr-go{display:grid;place-items:center;width:36px;height:36px;padding:0;font-size:14px;box-shadow:0 3px 0 var(--gold-d)}.dr-go span{display:none}
-  .dr-txt small{font-size:11px;letter-spacing:0}.dr-txt strong{font-size:14px}}
-/* ---------- Boutons ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;border-radius:999px;font-weight:800;font-size:16px;transition:transform .15s,opacity .2s;text-decoration:none}
-.btn:hover{transform:translateY(-2px)}
-.btn.gold{background:var(--gold);color:var(--ink);box-shadow:0 5px 0 var(--gold-d)}
-.btn.line{border:1px solid var(--line);background:var(--ink3)}
-.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
-
-/* ---------- 1. Le duel, épuré (DS-014, piste A de maquettes/racing-club/duel-mobile.html) ----------
-   Une question courte et « Duel 1 / 18 », un fil de progression, les deux miniatures côte à côte (l'une sous
-   l'autre sur téléphone), « Impossible de choisir » en bouton contour (un choix à part entière). Dessous, une ligne de texte chacun, sans
-   cadre : ce que le vote a fait bouger, puis le pseudo et « Arrêter là ». Les touches ← → ↓ se lisent au survol. */
-#jouer{padding:24px var(--pad) 28px;scroll-margin-top:70px}
-.kicker{margin:0 0 8px;font:700 13px var(--mono);color:var(--gold);text-transform:uppercase;letter-spacing:.08em}
-#stDuel{max-width:1400px;margin:0 auto}
-.intro{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
-.intro h1{margin:0;min-width:0;font:clamp(20px,2.6vw,38px)/1 var(--display);text-transform:uppercase}
-.intro h1 em{font-style:normal;color:var(--gold)}
-.count{flex:none;font:700 clamp(12px,1.1vw,14px) var(--mono);color:var(--mute);white-space:nowrap}
-.count strong{color:var(--gold)}
-.dots{display:flex;gap:4px;margin-top:12px}
-.dots i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.14);transition:background .3s}
-.dots i.done{background:var(--gold)}
-.dots i.cur{background:rgba(246,212,12,.45)}
-
-.arena{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:22px}
-.side{display:block;padding:0;text-align:left}
-.pic{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:var(--ink3);
-  box-shadow:0 30px 60px -30px rgba(0,0,0,.9);transition:transform .2s,opacity .35s,filter .35s,box-shadow .25s}
-.pic img{width:100%;height:100%;object-fit:cover}
-@media (hover:hover){
-  .side:hover .pic{transform:translateY(-4px);box-shadow:0 0 0 3px var(--gold),0 30px 60px -30px rgba(0,0,0,.9)}
-  .arena.locked .side:hover .pic{transform:none}
-}
-.arena.in .pic img{animation:inPic .4s cubic-bezier(.2,.8,.2,1)}
-@keyframes inPic{from{opacity:0;transform:scale(.96)}}
-.badge-new{position:absolute;left:12px;top:12px;font:800 11px var(--text);text-transform:uppercase;letter-spacing:.05em;padding:5px 9px;border-radius:6px;background:var(--green);color:#fff}
-.rk{position:absolute;right:12px;top:12px;font:700 14px var(--mono);background:rgba(16,16,16,.85);padding:6px 10px;border-radius:8px;animation:pop .4s cubic-bezier(.2,.8,.2,1.6)}
-.rk .up{color:var(--up)} .rk .dn{color:var(--red-hi)} .rk .eq{color:var(--mute)}
-.stamp{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
-.stamp b{font:clamp(18px,2.2vw,28px) var(--display);text-transform:uppercase;background:var(--gold);color:var(--ink);padding:8px 18px;border-radius:12px;box-shadow:0 5px 0 var(--gold-d);animation:pop .45s cubic-bezier(.2,.8,.2,1.6)}
-.stamp.nul b{background:var(--silver);box-shadow:0 5px 0 #7d8c8c}
-.side.win .pic{box-shadow:0 0 0 4px var(--gold),0 30px 60px -30px rgba(0,0,0,.9)}
-.side.lose .pic{opacity:.35;filter:grayscale(.85);box-shadow:none}
-.side.draw .pic{box-shadow:0 0 0 4px var(--silver)}
-.arena.locked .side{cursor:default}
-#nul{grid-column:1/-1;justify-self:center;padding:10px 22px;border:1px solid var(--line);border-radius:999px;background:var(--ink3);color:var(--cream);font-weight:800;font-size:15px;transition:border-color .2s,background .2s,transform .15s}
-#nul:hover,#nul:focus-visible{border-color:var(--gold);background:var(--ink2);transform:translateY(-2px)}
-
-/* ce que le vote a fait bouger : une ligne de texte, sans pastilles ; celle du vote d'avant reste, estompée,
-   pendant tout le duel suivant */
-.ticker{min-height:22px;margin-top:6px;display:flex;justify-content:center;align-items:center;gap:6px 22px;flex-wrap:wrap;
-  font:600 14px var(--text);color:var(--mute);transition:opacity .3s}
-.ticker span{animation:monte .35s ease-out}
-.ticker b{font-weight:800;color:var(--up)} .ticker b.dn{color:var(--red-hi)}
-.ticker.old{opacity:.45}
-.ticker.old span{animation:none}
-/* le pseudo et « Arrêter là » : une seule ligne discrète, en bas */
-.pied-duel{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-top:18px;font:600 13px var(--text);color:var(--mute)}
-.moi{display:inline-flex;align-items:center;gap:8px}
-.pied-duel > :not([hidden]) ~ :not([hidden])::before,.moi button::before{content:"·";display:inline-block;margin-right:8px;color:var(--mute)}
-.moi b{color:var(--cream);font-weight:800}
-.moi button,.stop{font-weight:600;color:var(--mute);text-underline-offset:3px;transition:color .2s}
-.moi button:hover,.stop:hover{color:var(--cream);text-decoration:underline}
-@keyframes pop{50%{transform:scale(1.2)}}
-@keyframes monte{from{opacity:0;transform:translateY(4px)}}
-
-/* téléphone : les miniatures l'une sous l'autre, en pleine largeur (328 px sur un écran de 360) ;
-   le duel entier, lien compris, tient en 360 × 603 sans défiler */
-@media (max-width:760px){
-  #jouer{padding-top:8px;padding-bottom:20px}
-  .dots{gap:3px;margin-top:10px}
-  .dots i{height:3px}
-  .arena{grid-template-columns:1fr;gap:12px;margin-top:14px}
-  .side.win .pic{box-shadow:0 0 0 3px var(--gold)}
-  .side.draw .pic{box-shadow:0 0 0 3px var(--silver)}
-  #nul{font-size:14px}
-  .ticker{font-size:13px;gap:4px 16px}
-}
-
-/* l'exploit */
-.exploit{position:fixed;left:50%;top:42%;z-index:70;pointer-events:none;text-align:center;transform:translate(-50%,-50%);animation:boom 1.7s cubic-bezier(.2,.8,.2,1) forwards}
-.exploit b{display:block;font:clamp(44px,7vw,96px)/1 var(--marker);color:var(--gold);-webkit-text-stroke:3px var(--ink);paint-order:stroke;transform:rotate(-6deg);text-shadow:0 10px 30px rgba(0,0,0,.6)}
-.exploit small{display:inline-block;margin-top:10px;font:800 16px var(--text);background:var(--red);color:var(--gold);padding:6px 14px;border-radius:999px}
-@keyframes boom{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}30%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-60%) scale(1)}}
-
-/* ---------- Bilan des 10 duels ---------- */
-.done h2,.prix h2{margin:0;font:clamp(30px,4.4vw,60px)/.92 var(--display);text-transform:uppercase}
-.done h2 em,.prix h2 em{font-style:normal;color:var(--gold)}
-.done > p,.prix > p{margin:10px 0 0;color:var(--mute);font-size:clamp(15px,1.4vw,18px);max-width:640px}
-.done > p b,.prix > p b{color:var(--cream)}
-.done-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;margin-top:26px;align-items:start}
-@media (max-width:900px){.done-grid{grid-template-columns:1fr}}
-.sub-h{margin:0 0 12px;font:700 13px var(--mono);color:var(--gold);text-transform:uppercase;letter-spacing:.08em}
-.recap{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.rc{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--ink2);border:1px solid var(--line);border-radius:12px;padding:5px}
-.rc img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
-.rc img.l{opacity:.28;filter:grayscale(1)}
-.rc em{position:absolute;right:-6px;top:-8px;font-style:normal;font-size:12px;font-weight:800;background:var(--gold);color:var(--ink);padding:2px 7px;border-radius:999px}
-.rc em.n{background:var(--silver)}
-.moves{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-.moves li{display:grid;grid-template-columns:70px 1fr auto;gap:12px;align-items:center;padding:6px 12px 6px 6px;border-radius:12px;background:var(--ink2);border:1px solid var(--line)}
-.moves img{width:70px;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
-.moves b{font-weight:800}
-.moves span{font:700 14px var(--mono);color:var(--up)} .moves span.dn{color:var(--red-hi)}
-.moves .none{grid-template-columns:1fr;color:var(--mute);font-size:14px;padding:12px}
-.goatline{margin-top:14px;display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;background:var(--gold);color:var(--ink)}
-.goatline img{width:84px;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
-.goatline b{display:block;font:16px/1 var(--display);text-transform:uppercase;color:var(--red)}
-.goatline small{font-weight:700;font-size:13px}
-.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
-/* après la journée, trois rangs : le podium d'abord, une autre journée ensuite, le classement en simple lien */
-.cta-done{align-items:center;gap:14px}
-.btn.big{padding:19px 32px;font-size:19px}
-.cta-link{margin-left:8px;color:var(--mute);font-weight:700;font-size:15px;text-underline-offset:4px;transition:color .2s}
-.cta-link:hover{color:var(--cream)}
-@media (max-width:600px){.cta-done .btn{flex:1 1 100%}.cta-link{margin:4px auto 0}}
-
-/* ---------- Tes prix ---------- */
-.prizes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
-@media (max-width:900px){.prizes{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:520px){.prizes{grid-template-columns:1fr}}
-.prize{position:relative;text-align:left;border-radius:18px;padding:12px;background:var(--ink2);border:2px dashed var(--line);transition:transform .15s,border-color .2s}
-.prize:hover{transform:translateY(-3px);border-color:var(--gold)}
-.prize.on{border-style:solid;border-color:var(--gold)}
-.prize.goat{background:linear-gradient(var(--ink2),var(--ink2)) padding-box,linear-gradient(135deg,var(--gold),var(--red-hi)) border-box;border:2px solid transparent}
-.prize .pc{display:flex;align-items:center;gap:8px;font:15px/1.05 var(--display);text-transform:uppercase}
-.prize .pc i{font-style:normal;font-size:24px}
-.prize .ps{display:block;font:600 13px/1.3 var(--text);color:var(--mute);margin-top:6px;min-height:34px}
-.prize .pimg{margin-top:10px;aspect-ratio:16/9;border-radius:10px;background:var(--ink3);display:grid;place-items:center;overflow:hidden;color:var(--mute);font-weight:800;font-size:14px}
-.prize .pimg img{width:100%;height:100%;object-fit:cover}
-.prize .pt{display:block;margin-top:8px;font-weight:800;font-size:14px;min-height:18px}
-.prize.flash{animation:flash 1s}
-.sub-h.grp{margin:28px 0 0;font-size:15px}
-.sub-h.grp small{color:var(--mute);text-transform:none;letter-spacing:0;font-weight:500}
-.medals .prize{border-style:solid}
-.medals .prize[data-p="or"]{background:linear-gradient(var(--ink2),var(--ink2)) padding-box,linear-gradient(135deg,var(--gold),#fff6b0,var(--gold-d)) border-box;border:2px solid transparent}
-.medals .prize[data-p="argent"]{border-color:var(--silver)}
-.medals .prize[data-p="bronze"]{border-color:#b9733f}
-.medals .prize .pc i{font-size:30px}
-@keyframes flash{0%{box-shadow:0 0 0 8px rgba(246,212,12,.35)}}
-
-/* ---------- 2. Classement général ---------- */
-section.block{padding:56px var(--pad);scroll-margin-top:70px;border-top:1px solid var(--line)}
-.h2{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:0 0 26px}
-.h2 h2{margin:0;font:clamp(30px,4.2vw,54px)/.95 var(--display);text-transform:uppercase}
-.h2 .note{color:var(--mute);font-size:14px}
-.live{display:inline-flex;align-items:center;gap:6px;font:700 12px var(--mono);color:var(--red-hi);text-transform:uppercase}
-.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red-hi);animation:blink 1.2s infinite}
-@keyframes blink{50%{opacity:.2}}
-.ranking{display:grid;grid-template-columns:1fr 1.5fr;gap:32px;align-items:start}
-.ranking > *,.done-grid > *{min-width:0}   /* sinon le tableau élargit la page sur téléphone */
-@media (max-width:1050px){.ranking{grid-template-columns:1fr}}
-.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:12px;position:sticky;top:90px}
-@media (max-width:1050px){.podium{position:static}}
-.pod{text-align:center}
-.pod .tile{border-radius:14px;padding:6px;background:var(--ink2);border:2px solid var(--line);margin-bottom:-4px}
-.pod.p1 .tile{border-color:var(--gold)}
-.pod .tile img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:9px}
-.pod .tile span{display:block;font:13px/1.1 var(--display);text-transform:uppercase;margin:8px 2px 4px}
-.pod .tile em{font:700 12px var(--mono);font-style:normal;color:var(--mute)}
-.pod .step{border-radius:12px 12px 0 0;display:grid;place-items:center;font:clamp(30px,4vw,56px)/1 var(--display)}
-.p1 .step{height:120px;background:var(--gold);color:var(--red)}
-.p2 .step{height:84px;background:var(--silver);color:var(--ink)}
-.p3 .step{height:58px;background:var(--red);color:var(--gold)}
-/* une marche encore à prendre (peu de votes) : cadre en pointillé, marche estompée */
-.pod .tile .ph,.award .aw-img .ph{aspect-ratio:16/9;border-radius:9px;border:2px dashed var(--line);display:grid;place-items:center;color:var(--mute);font:700 12px var(--mono)}
-.pod.vide .tile span,.pod.vide .tile em{color:var(--mute)}
-.pod.vide .step{opacity:.35}
-.champ tr.pas-joue td{color:var(--mute)}
-.champ tr.pas-joue td.m img{opacity:.6}
-.p1 .goat{display:inline-block;margin-bottom:8px;font:800 12px var(--text);text-transform:uppercase;letter-spacing:.06em;background:var(--red);color:var(--gold);padding:4px 10px;border-radius:999px}
-.tbl-wrap{overflow-x:auto}
-table.champ{width:100%;border-collapse:separate;border-spacing:0 5px;font-size:14px}
-.champ th{font:700 11px var(--mono);color:var(--mute);text-transform:uppercase;text-align:right;padding:0 8px 2px;white-space:nowrap}
-.champ th.l{text-align:left}
-.champ td{background:var(--ink2);border-block:1px solid var(--line);padding:5px 8px;text-align:right;font:700 14px var(--mono);white-space:nowrap}
-.champ td:first-child{border-left:1px solid var(--line);border-radius:10px 0 0 10px;text-align:center;font:18px var(--display);color:var(--mute);width:44px}
-.champ td:last-child{border-right:1px solid var(--line);border-radius:0 10px 10px 0}
-.champ td.m{text-align:left;font:800 14px var(--text);width:100%}
-.champ td.m div{display:flex;align-items:center;gap:10px}
-.champ td.m img{width:64px;aspect-ratio:16/9;object-fit:cover;border-radius:5px}
-.champ td.m small{font:800 10px var(--text);text-transform:uppercase;padding:2px 6px;border-radius:5px;background:var(--green);color:#fff}
-/* Le titre en lien vers l'épisode (DS-010) : discret, le ▶ doré dit qu'on peut l'écouter */
-a.ep-lien{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
-a.ep-lien i{font-style:normal;font-size:.75em;color:var(--gold)}
-a.ep-lien:hover,a.ep-lien:focus-visible{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
-.champ td.pts{color:var(--gold)}
-.champ td.mv{width:52px;font-size:12px}
-.champ td.mv .up{color:var(--up)} .champ td.mv .dn{color:var(--red-hi)}
-.champ tr.top td:first-child{color:var(--gold)}
-.champ tr.me td{background:#2b2512}
-.champ tr.flash td{animation:rowflash 1.2s}
-@keyframes rowflash{0%{background:rgba(246,212,12,.35)}}
-.legend{margin-top:10px;color:var(--mute);font-size:13px}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;background:#2b2512;border:1px solid var(--line);vertical-align:-1px;margin-right:4px}
-.more{margin-top:10px;font-weight:800;color:var(--gold);padding:6px 0}
-
-/* ---------- 3. Racing Awards du public ---------- */
-.awards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-@media (max-width:900px){.awards{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:560px){.awards{grid-template-columns:1fr}}
-.award{position:relative;border-radius:18px;padding:14px;background:var(--ink2);border:2px solid var(--line)}
-.award.goat{background:linear-gradient(var(--ink2),var(--ink2)) padding-box,linear-gradient(135deg,var(--gold),var(--red-hi)) border-box;border:2px solid transparent}
-.award .aw-cat{display:flex;align-items:center;gap:8px;font:16px var(--display);text-transform:uppercase}
-.award .aw-cat i{font-style:normal;font-size:22px}
-.award .aw-img{position:relative;margin:12px 0 10px}
-.award .aw-img img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
-.award .aw-img::after{content:"🏆";position:absolute;right:-8px;top:-10px;width:40px;height:40px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-size:20px;box-shadow:0 0 0 3px var(--ink)}
-.award.goat .aw-img::after{content:"👑"}
-.award.vide .aw-img::after{display:none}
-.award.vide .aw-t{color:var(--mute)}
-.award .aw-t{font-weight:800}
-.award .aw-v{font:700 12px var(--mono);color:var(--mute)}
-.award .aw-me{display:inline-block;margin-top:6px;font:800 11px var(--text);text-transform:uppercase;background:var(--gold);color:var(--ink);padding:3px 8px;border-radius:6px}
-
-/* ---------- Pied ---------- */
-.next-ep{display:flex;align-items:center;gap:28px;flex-wrap:wrap;padding:36px var(--pad);background:var(--red);border-block:4px solid var(--gold)}
-.next-ep img{width:110px;animation:spin 30s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.next-ep h2{margin:0;font:clamp(24px,3vw,40px)/1 var(--display);text-transform:uppercase;color:var(--gold);flex:1;min-width:260px}
-.next-ep h2 small{display:block;font:600 16px var(--text);color:var(--cream);text-transform:none;margin-top:8px}
-footer{padding:36px var(--pad);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--mute);font-size:14px}
-footer img{height:44px}
-footer a{color:var(--gold);font-weight:800}
-/* le crédit Dartois Studio : logo noir posé sur un disque crème, lisible sur fond sombre comme sur le rouge */
-.studio{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--cream);font-weight:600;font-size:15px;line-height:1.35;max-width:520px}
-.studio img{flex:none;width:64px;height:64px;border-radius:50%;background:var(--cream);padding:3px;transition:transform .6s}
-.studio:hover img{transform:rotate(-360deg)}
-.studio b{color:var(--gold)}
-.studio small{display:block;color:var(--mute);font-size:12px;font-weight:500;margin-top:3px}
-
-/* ---------- Fenêtres ---------- */
-dialog{border:0;padding:0;background:transparent;color:var(--cream);max-width:min(1000px,94vw);width:100%}
-dialog::backdrop{background:rgba(8,6,6,.85);backdrop-filter:blur(6px)}
-.close{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;background:var(--ink3);font-size:20px;z-index:2}
-.picker{background:var(--ink2);border:1px solid var(--line);border-radius:24px;padding:24px;position:relative;max-height:calc(100dvh - 40px);overflow:auto}
-.picker h3{margin:0 0 4px;font:clamp(24px,3vw,38px)/1 var(--display);text-transform:uppercase;padding-right:50px}
-.picker > p{margin:0 0 18px;color:var(--mute)}
-.pk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:18px}
-.pk{position:relative;border-radius:10px;overflow:hidden;border:3px solid transparent;transition:transform .15s,border-color .15s}
-.pk:hover{transform:translateY(-3px);border-color:var(--gold)}
-.pk.sel{border-color:var(--gold);box-shadow:0 0 0 4px rgba(246,212,12,.3)}
-.pk img{width:100%;aspect-ratio:16/9;object-fit:cover}
-.pk span{position:absolute;left:4px;bottom:4px;font:700 11px var(--mono);background:rgba(16,16,16,.8);padding:2px 6px;border-radius:5px}
-.pk-acts{display:flex;gap:10px;flex-wrap:wrap}
-/* téléphone : toujours deux colonnes, la liste entière étant montrée d'office (retour du 12/12) */
-@media (max-width:600px){.picker{padding:18px}.pk-grid{grid-template-columns:repeat(2,1fr);gap:8px}.pk{border-width:2px}}
-
-/* Le pseudo, demandé au premier vote (DS-006) */
-#nomDlg{max-width:min(520px,94vw)}
-.nom label{display:block;font:700 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-bottom:6px}
-.nom input{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--ink);color:var(--cream);font:600 18px var(--text)}
-.nom input:focus{outline:2px solid var(--gold);outline-offset:1px}
-.nom .err{min-height:20px;margin:8px 0 14px;color:var(--red-hi);font-size:14px;font-weight:600}
-.nom small{display:block;margin-top:14px;color:var(--mute);font-size:13px}
-
-.share{background:var(--ink2);border:1px solid var(--line);border-radius:24px;padding:26px;display:grid;grid-template-columns:1fr 380px;gap:30px;align-items:center;position:relative;max-width:900px;margin:auto}
-@media (max-width:760px){.share{grid-template-columns:1fr}}
-.share h3{margin:0 0 8px;font:clamp(28px,3.4vw,44px)/.95 var(--display);text-transform:uppercase}
-.share p{color:var(--mute);margin:0 0 16px}
-.share .acts{display:flex;flex-direction:column;gap:10px}
-.share .acts .btn{padding:13px 18px;font-size:15px}
-/* les trois formats : un onglet chacun, sa résolution dessous ; l'aperçu à droite change avec */
-.fmts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
-.fmts button{display:flex;flex-direction:column;gap:3px;text-align:left;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--ink3);color:var(--cream)}
-.fmts button b{font-size:14px;line-height:1.15}
-.fmts button small{font:12px var(--mono);color:var(--mute)}
-.fmts button[aria-selected="true"]{border-color:var(--gold);background:rgba(246,212,12,.1)}
-.fmts button[aria-selected="true"] small{color:var(--gold)}
-.share .ftxt{min-height:3em;font-size:14px}
-.pv{display:grid;place-items:center}
-/* Aperçu de l'image : tout est en cqw (1 % de sa largeur), elle se réduit d'un bloc
-   et ne dépasse jamais la hauteur de la fenêtre (leçon de DS-003). Story 9:16, post Instagram 4:5, X 16:9. */
-.story{container-type:inline-size;width:min(100%,280px,calc((100dvh - 110px) * 9 / 16));aspect-ratio:9/16;margin:0 auto;border-radius:20px;
-  background:var(--red);box-shadow:0 30px 60px -20px rgba(0,0,0,.8);overflow:hidden}
-.story.f-ig{width:min(100%,360px,calc((100dvh - 110px) * 4 / 5));aspect-ratio:4/5;border-radius:14px}
-.story.f-x{width:min(100%,380px);aspect-ratio:16/9;border-radius:12px}
-/* Trois étages : en-tête compact, puis le podium et les prix, qui se partagent la hauteur libre
-   sans laisser de vide, puis le crédit et l'adresse collés en bas.
-   Place comptée en cqw (story = 100 × 178) : à trois par ligne, une image ne dépasse pas 29 de large ;
-   les prix vont donc deux par ligne (44 de large), comme la 2e et la 3e, et la 1re prend ce qui reste. */
-.story .si{height:100%;padding:4cqw 4cqw 4.4cqw;display:flex;flex-direction:column;gap:2.6cqw}
-.story .mid{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;gap:2.4cqw}
-.story .sh{display:flex;align-items:center;justify-content:center;gap:3cqw}
-.story .sl{width:11cqw}
-.story .st{font:5.4cqw/.95 var(--display);color:var(--gold);text-transform:uppercase}
-.story .st em{display:inline-block;font:3.8cqw var(--marker);color:var(--ink);background:var(--gold);padding:0 2cqw;transform:rotate(-2deg);margin-top:1cqw;text-transform:none}
-/* une vignette : l'image, son nom posé dessus en bas ; le cadre prend la couleur de la médaille */
-.story .tl{position:relative;margin:0;grid-column:span 2;--c:rgba(0,0,0,.35)}
-.story .tl img,.story .tl .empty{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:2cqw;box-shadow:0 0 0 .7cqw var(--c)}
-.story .tl .empty{box-shadow:none;border:.5cqw dashed rgba(255,255,255,.35)}
-.story .tl span{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:1.4cqw;padding:3.4cqw 2cqw 1.4cqw;border-radius:0 0 2cqw 2cqw;
-  background:linear-gradient(transparent,rgba(16,16,16,.92) 55%);font:2.9cqw/1.05 var(--display);text-transform:uppercase;color:var(--gold)}
-.story .tl span i{font-style:normal;font-size:4.4cqw;flex:none}
-/* le podium : la 1re au-dessus, la 2e et la 3e côte à côte ; médaille en gros dans le coin */
-.story .sp,.story .sg{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4cqw 3cqw;width:var(--gw,100%);margin-inline:auto}
-.story .sp .m1{grid-column:1/-1;justify-self:center;width:var(--w1,56%)}
-/* une médaille (.md), dans les trois formats : cadre à sa couleur, médaille en gros dans le coin */
-.story .md.m1{--c:var(--gold)}
-.story .md.m2{--c:var(--silver)}
-.story .md.m3{--c:#cd8a52}
-.story .md img{box-shadow:0 0 0 .9cqw var(--c)}
-.story .md b{position:absolute;top:-2.6cqw;left:-2.2cqw;font:400 8cqw/1 var(--text);filter:drop-shadow(0 .6cqw .8cqw rgba(0,0,0,.5))}
-.story .md.m1 b{font-size:11cqw;top:-3.6cqw;left:-3.6cqw}
-.story .md.m1 span{font-size:3.8cqw;padding-left:3cqw}
-.story .md span{padding-left:2.4cqw}
-/* une vignette seule sur sa ligne est centrée */
-.story .tl.solo{grid-column:2/4}
-.story .ft{display:flex;flex-direction:column;gap:1.8cqw}
-.story .cr{display:flex;align-items:center;justify-content:center;gap:1.8cqw;font:600 2.6cqw/1.2 var(--text);color:var(--cream)}
-.story .cr img{flex:none;width:6.6cqw;height:6.6cqw;border-radius:50%;background:var(--cream);padding:.3cqw}
-.story .cr b{color:var(--gold)}
-.story .url{font:700 3.9cqw var(--mono);background:var(--gold);color:var(--ink);padding:2.2cqw 3.6cqw;border-radius:2.9cqw;text-align:center}
-
-/* Post Instagram 4:5 (100 × 125 cqw) et post X 16:9 (100 × 56 cqw) : une mosaïque. La 1re occupe
-   un bloc de 2 × 2 cases, la 2e et la 3e à sa droite, les prix dessous. Moins haut que la story :
-   les vignettes sont limitées par la largeur, trois par ligne (Instagram) ou quatre (X). */
-.story .bento{display:grid;gap:2.4cqw}
-.story .bento .tl{grid-column:auto}
-.story .bento .md.m1{align-self:center}
-/* Instagram : 6 colonnes, une vignette = 2 colonnes ; la 1re = 4 colonnes × 2 lignes */
-.f-ig .si{padding:4.4cqw 4cqw 4cqw;gap:3cqw}
-.f-ig .bento{grid-template-columns:repeat(6,minmax(0,1fr))}
-.f-ig .bento .tl{grid-column:span 2}
-.f-ig .bento .md.m1{grid-column:1/5;grid-row:1/3}
-.f-ig .bento .tl.c2{grid-column:2/4}.f-ig .bento .tl.c3{grid-column:3/5}.f-ig .bento .tl.c4{grid-column:4/6}
-.f-ig .tl span{font-size:2.3cqw;padding:2.6cqw 1.4cqw 1.1cqw}
-.f-ig .tl span i{font-size:3.4cqw}
-.f-ig .md b{font-size:6cqw;top:-2cqw;left:-1.8cqw}
-.f-ig .md.m1 b{font-size:9cqw;top:-3cqw;left:-3cqw}
-.f-ig .md.m1 span{font-size:3.4cqw;padding-left:2.6cqw}
-.f-ig .md span{padding-left:1.8cqw}
-.f-ig .ft{gap:2cqw}
-.f-ig .url{font-size:3.6cqw;padding:2cqw 3cqw}
-/* X : 4 colonnes × 3 lignes ; la 1re = 2 × 2 ; la dernière case porte le crédit et l'adresse */
-.f-x .si{padding:2.8cqw 3.4cqw;gap:2cqw}
-.f-x .sh{justify-content:flex-start;gap:2cqw}
-.f-x .sl{width:5.6cqw}
-.f-x .st{font-size:3.6cqw}
-.f-x .st br{display:none}
-.f-x .st em{font-size:2.4cqw;margin:0 0 0 2cqw;vertical-align:.3cqw}
-.f-x .bento{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,auto);gap:1.6cqw}
-.f-x .bento .md.m1{grid-column:1/3;grid-row:1/3}
-.f-x .tl img,.f-x .tl .empty{border-radius:1.2cqw}
-.f-x .md img{box-shadow:0 0 0 .6cqw var(--c)}
-.f-x .tl span{font-size:1.5cqw;gap:.8cqw;padding:1.8cqw 1cqw .8cqw;border-radius:0 0 1.2cqw 1.2cqw}
-.f-x .tl span i{font-size:2.2cqw}
-.f-x .md b{font-size:3.8cqw;top:-1.2cqw;left:-1.2cqw}
-.f-x .md.m1 b{font-size:5.6cqw;top:-1.8cqw;left:-1.8cqw}
-.f-x .md.m1 span{font-size:2.4cqw;padding-left:1.8cqw}
-.f-x .md span{padding-left:1.4cqw}
-.f-x .xu{grid-column:4/5;grid-row:3/4;display:flex;flex-direction:column;justify-content:center;gap:1.2cqw}
-.f-x .xu .cr{font-size:1.3cqw;gap:1cqw;justify-content:flex-start}
-.f-x .xu .cr img{width:3.4cqw;height:3.4cqw}
-.f-x .xu .url{font-size:1.9cqw;line-height:1.15;padding:1cqw .8cqw;border-radius:1.2cqw}
-
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,140px);background:var(--gold);color:var(--ink);font-weight:800;padding:14px 22px;border-radius:999px;
-  transition:transform .35s cubic-bezier(.2,.8,.2,1.3);z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:90vw;text-align:center}
-.toast.show{transform:translate(-50%,0)}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-/* ===== DS-016 : la page des duels dans le site regroupé (racing-club/) ===== */
-/* Les onglets Duels et Classement montrent chacun sa part de la page (RC_DUELS.vue, data-vue sur l'hôte). */
-:host([data-vue=duels]) :is(#classement,#elue,[data-pour=classement]),
-:host([data-vue=classement]) :is(#jouer,#awards,.dernier,[data-pour=duels]){display:none}
-.suite{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:8px var(--pad) 40px}
-/* En tête du Classement : l'affiche de l'année, élue par les cœurs de la rétro (un autre vote que les duels) ;
-   secrète jusqu'à la révélation. */
-#elue{max-width:1400px;margin:8px auto 0;padding:0 var(--pad)}
-#elue:empty{display:none}
-.elue{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:16px;align-items:center;background:linear-gradient(135deg,#2a2410,var(--ink2));border:2px solid var(--gold);border-radius:18px;padding:14px}
-@media (min-width:900px){.elue{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;padding:22px}}
-.elue img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px}
-.elue .secret{aspect-ratio:16/9;border:3px dashed #F6D40C88;border-radius:12px;display:grid;place-items:center;font:64px var(--display);color:var(--gold)}
-@media (max-width:600px){.elue.cache{grid-template-columns:64px minmax(0,1fr)}.elue.cache .secret{aspect-ratio:1;font-size:34px;border-width:2px}}
-.elue .kk{font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
-.elue h2{font:clamp(24px,4vw,46px)/1 var(--display);text-transform:uppercase;margin:6px 0 4px}
-.elue b{font-size:clamp(16px,2vw,20px)}
-.elue p{color:var(--mute);margin:6px 0 0;font-size:15px}
-.elue a{display:inline-block;margin-top:10px;color:var(--gold);font-weight:800;text-decoration:none}
-</style>
-<!-- ================= 1. JOUER : duel → bilan → tes prix ================= -->
-<section id="jouer">
-
-  <!-- 1a. Le duel court, épuré (DS-014) -->
-  <div id="stDuel">
-    <div class="intro">
-      <h1>Laquelle est <em>la meilleure</em> ?</h1>
-      <span class="count">Duel <strong id="duelN">1</strong> / <span id="duelOf">18</span></span>
-    </div>
-    <div class="dots" id="dots" aria-hidden="true"></div>
-
-    <div class="arena" id="arena">
-      <button class="side" id="sideL" data-w="0" title="Touche ←" aria-keyshortcuts="ArrowLeft"><div class="pic"><img alt=""></div></button>
-      <button class="side" id="sideR" data-w="1" title="Touche →" aria-keyshortcuts="ArrowRight"><div class="pic"><img alt=""></div></button>
-      <button id="nul" title="Touche ↓" aria-keyshortcuts="ArrowDown">Impossible de choisir</button>
-    </div>
-    <div class="ticker" id="ticker" aria-live="polite"></div>
-    <div class="pied-duel">
-      <span class="moi" id="moi" hidden><b></b><button type="button" id="moiChanger">changer de pseudo</button></span>
-      <button class="stop" id="stop" title="Tes votes comptent déjà" hidden>Arrêter là</button>
-    </div>
-  </div>
-
-  <!-- 1b. Le bilan de la journée -->
-  <div class="done" id="stDone" hidden>
-    <p class="kicker">Duels joués : <span id="doneTotal">18</span></p>
-    <h2 id="doneTitle">Ta journée <em>est jouée</em></h2>
-    <p>Tes <span id="doneN">18</span> choix sont comptés dans le classement général. <b>Et maintenant, à toi de faire ton podium.</b></p>
-    <div class="done-grid">
-      <div>
-        <h3 class="sub-h">Tes <span id="doneN2">18</span> duels</h3>
-        <div class="recap" id="recap"></div>
-      </div>
-      <div>
-        <h3 class="sub-h">Ce que tes votes ont fait bouger</h3>
-        <ul class="moves" id="moves"></ul>
-        <div class="goatline" id="goatline"></div>
-      </div>
-    </div>
-    <div class="cta cta-done">
-      <button class="btn gold big" id="toPrix">🥇 Faire mon podium →</button>
-      <button class="btn line" data-again>↻ Une autre journée</button>
-      <a class="cta-link" href="#classement">Voir tout le classement</a>
-    </div>
-  </div>
-
-  <!-- 1c. Tes prix (idée de Guillaume, 11/12) -->
-  <div class="prix" id="stPrix" hidden>
-    <p class="kicker">Tes Racing Awards · pour le plaisir</p>
-    <h2>Ton podium, <em>et tes prix</em></h2>
-    <p>Tes trois préférées de toutes, puis <b>autant de prix que tu veux</b> — une miniature du podium peut aussi gagner un prix. Rien de tout ça ne change le classement : c'est <b>ton image à partager</b>.</p>
-    <h3 class="sub-h grp">🏆 Mon podium</h3>
-    <div class="prizes medals" id="medals"></div>
-    <h3 class="sub-h grp">🎖️ Mes prix <small>facultatifs</small></h3>
-    <div class="prizes" id="prizes"></div>
-    <div class="cta">
-      <button class="btn gold" id="shareBtn" disabled>Partager mon podium</button>
-      <button class="btn line" data-again>Une autre journée</button>
-    </div>
-  </div>
-</section>
-
-<!-- Le dernier épisode (DS-011), sous le duel depuis DS-014 : tout le bandeau est un lien, rempli par demarrer() depuis le back-office -->
-<a class="dernier" id="dernier" target="_blank" rel="noopener" hidden>
-  <img alt="">
-  <span class="dr-txt"><small>Dernier épisode · <b></b></small><strong></strong></span>
-  <span class="dr-go" aria-hidden="true">▶<span> Regarder</span></span>
-</a>
-
-<!-- ================= 2. CLASSEMENT GÉNÉRAL ================= -->
-<div id="elue"></div>
-<section class="block" id="classement">
-  <div class="h2"><h2>Le classement général</h2><span class="live">En direct</span>
-    <span class="note">Les duels de tous les auditeurs additionnés · victoire 3 pts, nul 1, ⚡ exploit +1 · <b id="nbDuels"></b></span></div>
-  <div class="ranking">
-    <div class="podium" id="podium"></div>
-    <div>
-      <div class="tbl-wrap"><table class="champ">
-        <thead><tr><th>Rg</th><th></th><th class="l">Miniature</th><th title="Joués">J</th><th title="Victoires">V</th><th title="Nuls">N</th><th title="Défaites">D</th><th title="Victoires / joués">%</th><th>Pts</th></tr></thead>
-        <tbody id="tbody"></tbody>
-      </table></div>
-      <div class="legend"><i></i>les miniatures de tes duels · ▲▼ = places gagnées ou perdues depuis ton arrivée · — = pas encore de match, pas encore de rang</div>
-      <button class="more" id="more"></button>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 3. RACING AWARDS DU PUBLIC ================= -->
-<section class="block" id="awards">
-  <div class="h2"><h2>Les Racing Awards du public</h2>
-    <span class="note">Les prix de tous les auditeurs additionnés · à part du championnat</span></div>
-  <div class="awards" id="awardCards"></div>
-</section>
-
-<!-- DS-016 : jamais d'impasse ; chaque onglet mène aux autres. -->
-<div class="suite" data-pour="classement"><a class="btn gold" href="#duels">⚔ Jouer un duel</a><a class="btn line" href="#2026">Revoir la rétro 2026</a></div>
-<div class="suite" data-pour="duels"><a class="btn gold" href="#classement">Voir le classement →</a><a class="btn line" href="#2026">Revoir la rétro 2026</a></div>
-
-<div class="next-ep">
-  <img src="../maquettes/racing-club/logos/logo_LRC_yellow.svg" alt="">
-  <h2>Un nouvel épisode chaque semaine.<small>Et une nouvelle miniature qui entre dans le championnat : elle joue ses premiers matchs tout de suite. Abonne-toi pour ne pas la rater.</small></h2>
-  <a class="btn gold" href="https://www.youtube.com/@LeRacingClubPodcast?sub_confirmation=1" target="_blank" rel="noopener">S'abonner à la chaîne ▶</a>
-</div>
-
-<footer>
-  <img src="../maquettes/racing-club/logos/logo_blason_LRC_white.svg" alt="Le Racing Club">
-  <a class="studio" href="../">
-    <img src="../images/dar-studio_transparent.png" alt="Dartois Studio">
-    <span>Les miniatures du Racing Club sont réalisées <b>chaque semaine</b> par <b>Dartois Studio</b></span>
-  </a>
-</footer>
-
-<dialog id="pickDlg"><div class="picker">
-  <button class="close" onclick="this.closest('dialog').close()" aria-label="Fermer">×</button>
-  <h3 id="pkTitle"></h3>
-  <p id="pkSub"></p>
-  <!-- Retour de Guillaume du 12/12 : tout est montré d'office, ses choix des duels en premier -->
-  <h4 class="sub-h" id="pkMineH">Tes choix dans les duels</h4>
-  <div class="pk-grid" id="pkMine"></div>
-  <h4 class="sub-h" id="pkOthersH">Les autres miniatures</h4>
-  <div class="pk-grid" id="pkOthers"></div>
-  <div class="pk-acts"><button class="btn line" id="pkClear">Ne pas donner ce prix</button></div>
-</div></dialog>
-
-<dialog id="nomDlg"><form class="picker nom" id="nomForm" method="dialog" novalidate>
-  <button type="button" class="close" onclick="this.closest('dialog').close()" aria-label="Fermer">×</button>
-  <h3>Ton pseudo</h3>
-  <p>Pas d'inscription, pas de mot de passe : juste un nom pour signer tes votes. Ton navigateur s'en souviendra.</p>
-  <label for="nomInput">Pseudo · 2 à 24 caractères</label>
-  <input id="nomInput" name="pseudo" autocomplete="nickname" maxlength="40" spellcheck="false">
-  <div class="err" id="nomErr" role="alert"></div>
-  <button class="btn gold" id="nomOk">Voter</button>
-  <small>Un autre navigateur ou une fenêtre privée te redemandera ton pseudo.</small>
-</form></dialog>
-
-<dialog id="shareDlg"><div class="share">
-  <button class="close" onclick="this.closest('dialog').close()" aria-label="Fermer">×</button>
-  <div>
-    <h3>Mes Racing Awards</h3>
-    <p class="lead">Ton podium et tes prix en image, avec l'adresse du site. Choisis où tu la publies : chaque partage ramène des joueurs.</p>
-    <div class="fmts" role="tablist" aria-label="Format de l'image">
-      <button role="tab" data-f="story"><b>Story</b><small>1080 × 1920</small></button>
-      <button role="tab" data-f="ig"><b>Post Instagram</b><small>1080 × 1350</small></button>
-      <button role="tab" data-f="x"><b>𝕏 Post X</b><small>1600 × 900</small></button>
-    </div>
-    <p class="ftxt" id="fmtTxt"></p>
-    <div class="acts" id="shareActs"></div>
-  </div>
-  <div class="pv"><div class="story" id="story"></div></div>
-</div></dialog>
-
-<div class="toast" id="toast"></div>
-</template></div>
-</section>
-<script>
-(() => {
-const RACINE = document.getElementById('duels').shadowRoot;
-/* =====================================================================
-   Règles du jeu — duel court (décisions du lot L-miniatures-racing-club, 11/12/2026)
-   - 10 duels par visite, « encore 10 » au choix ; sans catégories dans le duel.
-   - Chaque miniature joue à peu près le même nombre de matchs ; ensuite des duels entre niveaux proches.
-   - « Impossible de choisir » = match nul. Gauche/droite tirées au sort, même format des deux côtés,
-     jamais deux fois le même duel pour une personne. Une nouvelle miniature joue d'abord en priorité.
-   - L'exploit : une miniature mal classée bat une favorite → animation, +1 pt.
-   - Le classement qui bouge : « Ép. 33 : +2 places » juste après le vote.
-   - Puis (idée de Guillaume du 11/12) : bilan, puis « tes prix » à partager — sans effet sur le classement.
-   Revu le 11/12 avec Guillaume :
-   - une visite = une journée de championnat : 18 duels, chaque miniature joue une fois (nombre impair :
-     une miniature est exemptée) ; « Arrêter là » à tout moment, chaque vote compte tout de suite ;
-   - « Mon GOAT » devient « Mon podium » 🥇🥈🥉 (une médaille par miniature), puis 5 prix facultatifs,
-     chacun avec une phrase qui dit quoi choisir ;
-   - la 1re du championnat est le leader pendant la saison, sacrée GOAT à la clôture ; pas de couperet.
-   ===================================================================== */
-
-/* ---------- Le programme des votes (lot L-racing-club-podcast, DS-005) ----------
-   Cloudflare Workers + D1, code dans worker/. GET /api/etat donne les miniatures du site et le championnat
-   de tous les auditeurs ; POST /api/duel et POST /api/prix enregistrent les votes (DS-006, DS-007). */
-// Sur un serveur d'essai (localhost), ?api=http://127.0.0.1:8787 fait parler la page au programme lancé
-// sur l'ordinateur (npm run dev dans worker/) : les essais n'écrivent jamais dans la vraie base.
-const API = (['localhost', '127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).get('api'))
-  || 'https://racing-club-votes.plaisantguillaume.workers.dev';
-async function api(chemin, corps){
-  const r = await fetch(API + chemin, corps === undefined ? { cache:'no-store' }
-    : { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(corps) });
-  const data = await r.json().catch(() => ({}));
-  if (!r.ok) throw Object.assign(new Error(data.erreur || `erreur ${r.status}`), { status: r.status });
-  return data;
-}
-
-/* ---------- Les miniatures : celles que le programme déclare actives ---------- */
-const NEW_MIN = 12;           // la dernière sortie joue en priorité jusqu'à ce nombre de matchs
-const EXPLOIT_GAP = 5;       // places d'écart pour parler d'exploit
-let EP = [];                  // rempli par demarrer(), depuis /api/etat
-
-// La dernière ajoutée est la « Nouvelle » : elle joue d'abord, jusqu'à NEW_MIN matchs.
-function miniatures(liste){
-  const derniere = Math.max(...liste.map(m => m.ajoutee));
-  // title : pour textContent et alt ; t : le même, échappé, pour le HTML (le titre s'écrit au back-office).
-  return liste.map(m => ({ n: m.ep, id: m.id, title: m.titre, t: esc(m.titre), short: `Ép. ${m.ep}`, yt: m.image,
-    lien: typeof m.lien === 'string' && /^https:\/\//.test(m.lien) ? m.lien : null,
-    J: m.J, V: m.V, N: m.N, D: m.D, X: m.X, isNew: m.ajoutee === derniere }));
-}
-
-/* Racing Awards du public (DS-008) : les voix de tous les auditeurs, par prix, lues dans /api/etat
-   ({ image: [{ id, voix }, …], … }) puis tenues à jour sur cette page quand l'auditeur change ses choix. */
-let AWARDS = {};
-
-/* Une journée : chaque miniature joue une fois (36 → 18 duels ; nombre impair → une exemptée) */
-let BATCH = 0;
-
-/* Mon podium : une médaille par miniature. Puis les prix, facultatifs, chacun expliqué en une phrase. */
-const MEDALS = [
-  { id:'or',     emo:'🥇', name:"Médaille d'or",    short:'Or',     sub:'Ta préférée de toutes, toutes catégories confondues.' },
-  { id:'argent', emo:'🥈', name:"Médaille d'argent", short:'Argent', sub:'Celle qui vient juste derrière.' },
-  { id:'bronze', emo:'🥉', name:'Médaille de bronze', short:'Bronze', sub:'Celle qui complète ton podium.' },
-];
-const PRIZES = [
-  { id:'image', emo:'🎨', name:'La plus belle image', sub:"Oublie le titre : l'image seule, celle que tu accrocherais au mur." },
-  { id:'drole', emo:'😂', name:'La plus drôle',       sub:"Celle qui t'a fait rire la première fois que tu l'as vue passer." },
-  { id:'seum',  emo:'💔', name:'Le plus grand seum',  sub:'Celle qui rappelle le match, le but ou la décision qui fait encore mal.' },
-  { id:'titre', emo:'🎣', name:'Le meilleur titre',   sub:'Le jeu de mots ou la formule la mieux trouvée.' },
-  { id:'ref',   emo:'🎬', name:'La meilleure réf',    sub:'Le clin d\'œil le mieux vu à un film, une série, une chanson ou un mème.' },
-];
-const ALL_PICKS = [...MEDALS, ...PRIZES];
-const myPrizes = {};   // id de la médaille ou du prix → id de la miniature
-
-/* ---------- Outils ---------- */
-const $ = s => RACINE.querySelector(s);
-const $$ = s => [...RACINE.querySelectorAll(s)];
-// Les fenêtres étaient lues par leur identifiant, comme des variables : hors de la racine fantôme, il faut les nommer.
-const pickDlg = $('#pickDlg'), nomDlg = $('#nomDlg'), shareDlg = $('#shareDlg');
-// Les images sont rangées dans la base des votes (DS-010) et servies par le programme : /img/<nom>.
-const img = f => API + '/img/' + encodeURIComponent(f);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
-// Le titre d'une miniature, en lien vers son épisode quand le back-office en a donné un (DS-010).
-const titreLien = e => e.lien
-  ? `<a class="ep-lien" href="${esc(e.lien)}" target="_blank" rel="noopener" title="Écouter l'épisode ${e.n}">${e.t}<i aria-hidden="true">▶</i></a>`
-  : e.t;
-const byId = id => EP.find(e => e.id === id);
-const pts = e => 3 * e.V + e.N + e.X;
-const pct = e => e.J ? Math.round(100 * e.V / e.J) : 0;
-/* Le rang (DS-008), même règle que le programme (worker/src/index.js, devant et rangs) : celles qui ont
-   joué d'abord, puis les points, le % de victoires, le moins de matchs. À égalité parfaite, même rang :
-   le numéro d'épisode ne départage que l'ordre d'affichage. Une miniature sans match n'a pas de rang. */
-const joue = e => e.J > 0;
-const devant = (a,b) => (joue(b) - joue(a)) || pts(b) - pts(a) || pct(b) - pct(a) || a.J - b.J;   // < 0 : a devant b
-const standings = () => [...EP].sort((a,b) => devant(a,b) || a.n - b.n);
-const rankMap = () => new Map(EP.filter(joue).map(e => [e.id, 1 + EP.filter(o => devant(o, e) < 0).length]));
-const leaders = () => { const R = rankMap(); return standings().filter(e => R.get(e.id) === 1); };
-const matchs = n => `${n} match${n > 1 ? 's' : ''}`;
-const voix = n => `${n.toLocaleString('fr-FR')} vote${n > 1 ? 's' : ''}`;
-const noms = l => l.length > 3 ? `${l.slice(0,2).map(e => e.short).join(', ')} et ${l.length - 2} autres` : l.map(e => e.short).join(', ').replace(/, ([^,]*)$/, ' et $1');
-const places = d => `${d > 0 ? '+' : '−'}${Math.abs(d)} place${Math.abs(d) > 1 ? 's' : ''}`;
-// d non défini (NaN) : la miniature n'avait pas encore de rang, pas de flèche
-const arrow = d => Number.isNaN(d) ? '' : d > 0 ? `<span class="up">▲${d}</span>` : d < 0 ? `<span class="dn">▼${-d}</span>` : '<span class="eq">=</span>';
-const ord = n => n + (n === 1 ? '<sup>re</sup>' : '<sup>e</sup>');
-const pick = a => a[Math.floor(Math.random() * a.length)];
-
-/* ---------- État de l'auditeur ---------- */
-// Gardés par le navigateur d'une visite à l'autre (DS-007) : le programme refuse un duel déjà joué par ce
-// votant, et chaque envoi du podium porte TOUS ses choix (un prix absent serait retiré).
-const CLE_DUELS = 'racing-club-duels', CLE_PRIX = 'racing-club-prix';
-function lireGarde(cle, vide){ try { return JSON.parse(localStorage.getItem(cle)) || vide; } catch { return vide; } }
-function garder(cle, valeur){ try { localStorage.setItem(cle, JSON.stringify(valeur)); } catch { /* cette visite seulement */ } }
-const met = new Set(lireGarde(CLE_DUELS, []));   // duels déjà joués (jamais deux fois le même)
-const garderDuels = () => garder(CLE_DUELS, [...met]);
-Object.assign(myPrizes, lireGarde(CLE_PRIX, {}));
-const mine = new Set();           // miniatures vues dans ses duels
-// miniatures qu'il a choisies dans un duel, gardées d'une visite à l'autre : en tête de la liste d'un prix
-const CLE_CHOISIES = 'racing-club-choisies';
-const choisies = new Set(lireGarde(CLE_CHOISIES, []));
-let arrival = new Map();          // classement à son arrivée, pour ▲▼ (posé par demarrer)
-let batch = [], batchSeen = new Set(), batchStart = arrival, total = 0;
-let pair = null, locked = false, nextTimer = 0;
-const key = (a,b) => [a.id, b.id].sort().join('|');
-
-/* Le tirage d'une journée : seules jouent les miniatures pas encore vues dans la journée.
-   D'abord une nouvelle en qualification, sinon une parmi les moins jouées ; en face, une adversaire
-   de niveau proche, jamais déjà rencontrée par cet auditeur (en tout dernier recours, une revanche). */
-function drawPair(){
-  const R = rankMap();
-  const pool = EP.filter(e => !batchSeen.has(e.id));
-  if (pool.length < 2) return null;                     // journée finie (une exemptée si nombre impair)
-  let A = pool.find(e => e.isNew && e.J < NEW_MIN);
-  if (!A){
-    const minJ = Math.min(...pool.map(e => e.J));
-    A = pick(pool.filter(e => e.J <= minJ + 1));
-  }
-  let cands = pool.filter(e => e !== A && !met.has(key(A,e)));
-  if (!cands.length) cands = pool.filter(e => e !== A);
-  let B;
-  if (A.isNew) B = pick(cands);                         // niveau encore inconnu : adversaire au hasard
-  else {
-    cands.sort((x,y) => Math.abs(R.get(x.id) - R.get(A.id)) - Math.abs(R.get(y.id) - R.get(A.id)));
-    B = pick(cands.slice(0, 8));
-  }
-  return Math.random() < .5 ? [A,B] : [B,A];            // gauche / droite au sort
-}
-
-/* ---------- 1a. Le duel ---------- */
-const sides = [$('#sideL'), $('#sideR')];
-function showDuel(){
-  clearTimeout(nextTimer);
-  pair = drawPair();
-  if (!pair){ endBatch(); return; }
-  locked = false;
-  $('#arena').classList.remove('locked','in'); void $('#arena').offsetWidth; $('#arena').classList.add('in');
-  pair.forEach((e,i) => {
-    const s = sides[i];
-    s.className = 'side';
-    const im = s.querySelector('img'); im.src = img(e.yt); im.alt = 'Miniature ' + e.title;
-    s.querySelectorAll('.rk,.stamp,.badge-new').forEach(x => x.remove());
-    if (e.isNew && e.J < NEW_MIN) s.querySelector('.pic').insertAdjacentHTML('beforeend', '<span class="badge-new">Nouvelle</span>');
-  });
-  if (batch.length) $('#ticker').classList.add('old');      // on garde l'indication du vote d'avant
-  else { $('#ticker').innerHTML = ''; $('#ticker').classList.remove('old'); }
-  $('#duelN').textContent = batch.length + 1;
-  $('#duelOf').textContent = BATCH;
-  $('#stop').hidden = !batch.length;
-  $('#dots').innerHTML = Array.from({length:BATCH}, (_,i) => `<i class="${i < batch.length ? 'done' : i === batch.length ? 'cur' : ''}"></i>`).join('');
-}
-
-function vote(w){                    // 0 = gauche, 1 = droite, -1 = impossible de choisir
-  if (!pair) return;                 // championnat pas encore chargé
-  if (locked){ advance(); return; }
-  if (!votant){ demanderNom(() => vote(w)); return; }   // premier vote : d'abord le pseudo
-  locked = true;
-  const before = rankMap();
-  const [L,R] = pair;
-  // L'exploit, règle du programme : les deux miniatures ont déjà NEW_MIN matchs, 5 places d'écart avant le vote.
-  let exploit = false, W = null;
-  if (w >= 0){
-    W = pair[w]; const Lo = pair[1 - w];
-    exploit = W.J >= NEW_MIN && Lo.J >= NEW_MIN && before.get(W.id) - before.get(Lo.id) >= EXPLOIT_GAP;
-  }
-  L.J++; R.J++;
-  if (w < 0){ L.N++; R.N++; }
-  else { W.V++; pair[1 - w].D++; if (exploit) W.X++; choisies.add(W.id); garder(CLE_CHOISIES, [...choisies]); }
-  met.add(key(L,R)); garderDuels(); batchSeen.add(L.id); batchSeen.add(R.id); mine.add(L.id); mine.add(R.id);
-  const b = { L, R, w, exploit };
-  batch.push(b); total++;
-  envoyerDuel(b);                    // compté tout de suite à l'écran, retiré si le programme le refuse
-  const after = rankMap();
-
-  $('#arena').classList.add('locked');
-  pair.forEach((e,i) => {
-    const s = sides[i], d = before.get(e.id) - after.get(e.id);
-    s.classList.add(w < 0 ? 'draw' : i === w ? 'win' : 'lose');
-    const pic = s.querySelector('.pic');
-    pic.insertAdjacentHTML('beforeend', `<span class="rk">${ord(after.get(e.id))} ${arrow(d)}</span>`);
-    if (w < 0) pic.insertAdjacentHTML('beforeend', '<div class="stamp nul"><b>Match nul · +1</b></div>');
-    else if (i === w) pic.insertAdjacentHTML('beforeend', `<div class="stamp"><b>${exploit ? '⚡ +4 pts' : '+3 pts'}</b></div>`);
-  });
-  // le classement qui bouge
-  const inDuel = e => pair.includes(e) ? 1 : 0;   // les deux du duel d'abord, puis les voisines bousculées
-  // une miniature qui jouait son premier match entre au classement ; les autres gagnent ou perdent des places
-  // (DS-014) une ligne courte par miniature : « Ép. 41 ▲ 2 », « Ép. 4 entre 7e »
-  const entered = pair.filter(e => !before.has(e.id)).map(e => `<span>${e.short} <b>entre ${ord(after.get(e.id))}</b></span>`);
-  const moved = EP.map(e => ({ e, d: before.get(e.id) - after.get(e.id) })).filter(x => x.d)
-    .sort((a,b) => inDuel(b.e) - inDuel(a.e) || Math.abs(b.d) - Math.abs(a.d))
-    .map(x => `<span>${x.e.short} <b class="${x.d < 0 ? 'dn' : ''}" title="${places(x.d)}">${x.d > 0 ? '▲' : '▼'} ${Math.abs(x.d)}</b></span>`);
-  const news = [...entered, ...moved].slice(0,3);
-  $('#ticker').classList.remove('old');
-  $('#ticker').innerHTML = news.length ? news.join('')
-    : `<span>${(W || L).short} reste ${ord(after.get((W || L).id))}</span>`;
-  if (exploit) boom(W, before.get(W.id), before.get(pair[1 - w].id));
-  renderTable(new Set([L.id, R.id]));
-  nextTimer = setTimeout(advance, exploit ? 2100 : 1400);
-}
-/* ---------- L'envoi des votes (DS-007) ---------- */
-const raison = e => e.status ? e.message : 'le championnat ne répond pas, vérifie ta connexion';
-const resultat = w => w < 0 ? 'nul' : w === 0 ? 'gauche' : 'droite';
-
-async function envoyerDuel(b){
-  try {
-    const r = await api('/api/duel', { votant: votant.id, pseudo: votant.pseudo,
-      gauche: b.L.id, droite: b.R.id, resultat: resultat(b.w) });
-    // un autre auditeur a pu voter entre-temps : le programme a le dernier mot sur l'exploit
-    if (b.w >= 0 && !!r.exploit !== b.exploit){
-      (b.w === 0 ? b.L : b.R).X += r.exploit ? 1 : -1;
-      b.exploit = !!r.exploit;
-      renderTable();
-    }
-  } catch (e) {
-    console.error(e);
-    annulerDuel(b, e.status === 409);
-    toast('Vote non compté : ' + raison(e));
-  }
-}
-// Un duel refusé sort du classement affiché. Déjà joué (409) : il reste parmi ceux à ne plus proposer.
-function annulerDuel(b, dejaJoue){
-  const { L, R, w } = b;
-  L.J--; R.J--;
-  if (w < 0){ L.N--; R.N--; }
-  else { const W = w === 0 ? L : R, Lo = w === 0 ? R : L; W.V--; Lo.D--; if (b.exploit) W.X--; }
-  b.refuse = true; total--;
-  if (!dejaJoue){ met.delete(key(L, R)); garderDuels(); }
-  renderTable();
-}
-
-// Le podium et les prix : chaque changement envoie TOUS les choix, l'un après l'autre (jamais deux
-// envois croisés, le dernier état fait foi).
-let prixEnCours = false, prixAEnvoyer = false;
-async function envoyerPrix(){
-  garder(CLE_PRIX, myPrizes);
-  if (!votant){ demanderNom(envoyerPrix); return; }
-  if (prixEnCours){ prixAEnvoyer = true; return; }
-  prixEnCours = true;
-  try {
-    do {
-      prixAEnvoyer = false;
-      const choix = Object.fromEntries(ALL_PICKS.map(p => [p.id, myPrizes[p.id] || null]));
-      await api('/api/prix', { votant: votant.id, pseudo: votant.pseudo, choix });
-    } while (prixAEnvoyer);
-  } catch (e) {
-    console.error(e);
-    toast('Podium non enregistré : ' + raison(e));
-  } finally { prixEnCours = false; }
-}
-
-function advance(){
-  clearTimeout(nextTimer);
-  if (batch.length >= BATCH) endBatch(); else showDuel();
-}
-function boom(W, rw, rl){
-  const b = document.createElement('div');
-  b.className = 'exploit';
-  b.innerHTML = `<b>Exploit !</b><small>${W.short}, ${ord(rw)}, bat la ${ord(rl)} · +1 pt bonus</small>`;
-  RACINE.append(b); setTimeout(() => b.remove(), 1800);
-}
-sides.forEach(s => s.addEventListener('click', () => vote(+s.dataset.w)));
-$('#nul').addEventListener('click', () => vote(-1));
-$('#stop').addEventListener('click', () => { if (batch.length) endBatch(); });
-document.addEventListener('keydown', ev => {
-  if (document.body.dataset.tab !== 'duels') return;   // les flèches ne votent que sur l'onglet Duels
-  if ($('#stDuel').hidden || RACINE.querySelector('dialog[open]')) return;
-  if (ev.key === 'ArrowLeft'){ ev.preventDefault(); vote(0); }
-  else if (ev.key === 'ArrowRight'){ ev.preventDefault(); vote(1); }
-  else if (ev.key === 'ArrowDown'){ ev.preventDefault(); vote(-1); }
-});
-
-/* ---------- 1b. Le bilan ---------- */
-function stage(id){
-  ['#stDuel','#stDone','#stPrix'].forEach(s => $(s).hidden = s !== id);
-  $('#jouer').scrollIntoView({ block:'start' });
-}
-function endBatch(){
-  clearTimeout(nextTimer);
-  const now = rankMap(), full = batch.length >= BATCH;
-  $('#doneTotal').textContent = total;
-  $('#doneTitle').innerHTML = full ? 'Ta journée <em>est jouée</em>' : 'Tu t\'arrêtes là, <em>c\'est compté</em>';
-  $('#doneN').textContent = batch.filter(b => !b.refuse).length;   // les refusés ne comptent pas
-  $('#doneN2').textContent = batch.length;
-  $('#recap').innerHTML = batch.map(b => {
-    const cl = i => b.w >= 0 && b.w !== i ? 'l' : '';
-    const tag = b.refuse ? '<em class="n">non compté</em>' : b.w < 0 ? '<em class="n">nul</em>' : b.exploit ? '<em>⚡</em>' : '';
-    return `<div class="rc" title="${b.L.t} contre ${b.R.t}${b.refuse ? ' · vote non compté' : ''}"><img class="${cl(0)}" src="${img(b.L.yt)}" alt="${b.L.t}"><img class="${cl(1)}" src="${img(b.R.yt)}" alt="${b.R.t}">${tag}</div>`;
-  }).join('');
-  const moved = EP.map(e => ({ e, d: batchStart.get(e.id) - now.get(e.id) })).filter(x => x.d).sort((a,b) => b.d - a.d);
-  const shown = [...moved.filter(x => x.d > 0).slice(0,3), ...moved.filter(x => x.d < 0).slice(-2)];
-  const entered = EP.filter(e => !batchStart.has(e.id) && now.has(e.id)).length;
-  $('#moves').innerHTML = shown.length
-    ? shown.map(x => `<li><img src="${img(x.e.yt)}" alt=""><b>${x.e.short} · ${ord(now.get(x.e.id))}</b><span class="${x.d < 0 ? 'dn' : ''}">${places(x.d)}</span></li>`).join('')
-    : entered
-      ? `<li class="none">${entered > 1 ? `${entered} miniatures entrent` : 'Une miniature entre'} au classement grâce à toi : elle${entered > 1 ? 's' : ''} n'avai${entered > 1 ? 'en' : ''}t encore jamais joué.</li>`
-      : '<li class="none">Aucune place n\'a changé cette fois : le haut du classement est serré.</li>';
-  $('#goatline').innerHTML = leaderLine();
-  stage('#stDone');
-}
-// Le leader, en une ligne : personne tant qu'aucun duel n'est compté ; plusieurs si elles sont à égalité.
-function leaderLine(){
-  const l = leaders(), g = l[0];
-  if (!g) return '<div><b>👑 Pas encore de leader</b><small>Le premier duel compté la désignera.</small></div>';
-  const titre = l.length > 1 ? `👑 ${l.length} leaders à égalité : ${noms(l)}` : `👑 Le leader : ${g.short}`;
-  return `<img src="${img(g.yt)}" alt=""><div><b>${titre}</b><small>${leaderBilan(l)}</small></div>`;
-}
-const leaderBilan = l => l.length > 1
-  ? `${pts(l[0])} pts en ${matchs(l[0].J)} chacune · les prochains duels les départageront`
-  : `${pts(l[0])} pts en ${matchs(l[0].J)} · sacrée GOAT si elle tient jusqu'à la fin de la saison`;
-function again(){
-  batch = []; batchSeen = new Set(); batchStart = rankMap();
-  stage('#stDuel'); showDuel();
-}
-RACINE.querySelectorAll('[data-again]').forEach(b => b.addEventListener('click', again));
-$('#toPrix').addEventListener('click', () => { renderPrizes(); stage('#stPrix'); });
-
-/* ---------- 1c. Tes prix ---------- */
-function renderPrizes(flashId){
-  const card = p => {
-    const e = myPrizes[p.id] && byId(myPrizes[p.id]);
-    return `<button class="prize ${e ? 'on' : ''} ${p.id === flashId ? 'flash' : ''}" data-p="${p.id}">
-      <span class="pc"><i>${p.emo}</i>${p.name}</span><span class="ps">${p.sub}</span>
-      <span class="pimg">${e ? `<img src="${img(e.yt)}" alt="">` : '+ Choisir'}</span>
-      <span class="pt">${e ? e.t : ''}</span></button>`;
-  };
-  $('#medals').innerHTML = MEDALS.map(card).join('');
-  $('#prizes').innerHTML = PRIZES.map(card).join('');
-  $('#shareBtn').disabled = !Object.keys(myPrizes).length;
-}
-let picking = null;
-const isMedal = p => MEDALS.includes(p);
-$('#stPrix').addEventListener('click', ev => {
-  const b = ev.target.closest('[data-p]'); if (!b) return;
-  picking = ALL_PICKS.find(p => p.id === b.dataset.p);
-  $('#pkTitle').textContent = `${picking.emo} ${picking.name}`;
-  $('#pkSub').textContent = picking.sub + (isMedal(picking)
-    ? ' Une médaille par miniature : si elle en a déjà une, elle change de marche.'
-    : ' Une miniature de ton podium peut aussi gagner ce prix.');
-  const tile = e => `<button class="pk ${myPrizes[picking.id] === e.id ? 'sel' : ''}" data-e="${e.id}"><img src="${img(e.yt)}" alt="${e.t}"><span>${e.short}</span></button>`;
-  const order = [...EP].sort((a,b) => b.n - a.n);
-  const miennes = order.filter(e => choisies.has(e.id)), others = order.filter(e => !choisies.has(e.id));
-  $('#pkMine').innerHTML = miennes.map(tile).join('');
-  $('#pkOthers').innerHTML = others.map(tile).join('');
-  $('#pkMineH').hidden = $('#pkMine').hidden = !miennes.length;
-  // sans choix de duel, une seule liste : pas besoin de la dire « autre »
-  $('#pkOthersH').textContent = miennes.length ? 'Les autres miniatures' : 'Toutes les miniatures';
-  $('#pkClear').hidden = !myPrizes[picking.id];
-  pickDlg.showModal();
-});
-pickDlg.addEventListener('click', ev => {
-  if (ev.target === pickDlg){ pickDlg.close(); return; }
-  const t = ev.target.closest('[data-e]'); if (!t) return;
-  const avant = { ...myPrizes };
-  if (isMedal(picking)) MEDALS.forEach(m => { if (myPrizes[m.id] === t.dataset.e) delete myPrizes[m.id]; });
-  myPrizes[picking.id] = t.dataset.e;
-  ajusterAwards(avant);
-  pickDlg.close(); renderPrizes(picking.id); renderAwards(); envoyerPrix();
-});
-$('#pkClear').addEventListener('click', () => {
-  const avant = { ...myPrizes };
-  delete myPrizes[picking.id]; ajusterAwards(avant);
-  pickDlg.close(); renderPrizes(); renderAwards(); envoyerPrix();
-});
-// Le choix de l'auditeur compte tout de suite dans les Racing Awards affichés : une voix de moins pour
-// l'ancien choix, une de plus pour le nouveau (le programme fait le même calcul à l'envoi).
-function ajusterAwards(avant){
-  for (const p of ALL_PICKS){
-    const a = avant[p.id], n = myPrizes[p.id];
-    if (a === n) continue;
-    const l = AWARDS[p.id] ||= [];
-    const x = a && l.find(x => x.id === a);
-    if (x) x.voix = Math.max(0, x.voix - 1);
-    if (n){ const y = l.find(y => y.id === n); if (y) y.voix++; else l.push({ id: n, voix: 1 }); }
-  }
-}
-
-/* Partage en trois formats (retour de Guillaume du 11/12 : proposer X, Instagram et story, en montrant
-   les formats ; résolutions à décider). Proposées : story 1080×1920 (9:16), post Instagram 1080×1350
-   (4:5, le portrait qui prend le plus de place dans le fil), post X 1600×900 (16:9, affiché en entier). */
-const FORMATS = {
-  story: { name:'image story', res:'1080×1920', w:1080, h:1920,
-    txt:"Pour ta story Instagram, Facebook ou WhatsApp. Identifie le podcast : ses auditeurs verront ton podium." },
-  ig:    { name:'image du post Instagram', res:'1080×1350', w:1080, h:1350,
-    txt:"Pour un post Instagram ou Facebook : le format portrait est celui qui prend le plus de place dans le fil." },
-  x:     { name:'image du post X', res:'1600×900', w:1600, h:900,
-    txt:"Pour un post X (ou Bluesky, LinkedIn) : le format paysage s'affiche en entier dans le fil. Le texte du post est prêt, avec le lien du jeu." },
-};
-let shareFmt = 'story';
-const LOGO = `<img class="sl" src="../maquettes/racing-club/logos/logo_LRC_yellow.svg" alt="">`;
-const CREDIT = `<div class="cr"><img src="../images/dar-studio_transparent.png" alt=""><span>Miniatures réalisées <b>chaque semaine</b> par <b>Dartois Studio</b></span></div>`;
-// l'adresse courte, imprimée sur l'image et copiée : la page racing-club/ renvoie ici (DS-011)
-const LIEN = 'https://dartois.studio/racing-club';
-const URL_BAR = `<div class="url">dartois.studio/<wbr>racing-club</div>`;
-
-function renderShare(fmt){
-  shareFmt = fmt;
-  const given = PRIZES.filter(p => myPrizes[p.id]), n = given.length;
-  const hasPodium = MEDALS.some(m => myPrizes[m.id]);
-  // une médaille : cadre à sa couleur ; une marche vide du podium reste en pointillé
-  const step = (m, k) => { const e = myPrizes[m.id] && byId(myPrizes[m.id]);
-    return `<figure class="tl md m${k}">${e ? `<img src="${img(e.yt)}" alt=""><span>${e.short}</span>` : '<div class="empty"></div>'}<b>${m.emo}</b></figure>`; };
-  const medals = hasPodium ? step(MEDALS[0], 1) + step(MEDALS[1], 2) + step(MEDALS[2], 3) : '';
-  const prize = (p, cls) => `<div class="tl${cls ? ' ' + cls : ''}"><img src="${img(byId(myPrizes[p.id]).yt)}" alt=""><span><i>${p.emo}</i>${p.name}</span></div>`;
-  const head = `<div class="sh">${LOGO}<div class="st">Mes Racing Awards<br><em>${total} duels joués</em></div></div>`;
-  const s = $('#story');
-  s.className = 'story f-' + fmt;
-  s.style.removeProperty('--gw');
-  if (fmt === 'story'){
-    // toutes les vignettes vont deux par ligne, même taille pour la 2e, la 3e et les prix ;
-    // la 1re prend la hauteur que les prix laissent libre ; avec le podium et 5 prix (5 lignes), toute la
-    // grille passe à 92 % de la largeur pour tenir (mesuré au navigateur, 11/12/2026)
-    const w1 = ['92%', '88%', '72%', '58%'][Math.ceil(n / 2)];
-    if (hasPodium && n === 5) s.style.setProperty('--gw', '92%');
-    s.innerHTML = `<div class="si">${head}
-      <div class="mid">${medals ? `<div class="sp" style="--w1:${w1}">${medals}</div>` : ''}
-      ${n ? `<div class="sg">${given.map((p, i) => prize(p, n % 2 && i === n - 1 ? 'solo' : '')).join('')}</div>` : ''}</div>
-      <div class="ft">${CREDIT}${URL_BAR}</div></div>`;
-  } else if (fmt === 'ig'){
-    // trois prix par ligne, la dernière ligne centrée
-    const place = i => n === 1 ? 'c3' : n === 2 ? (i ? 'c4' : 'c2') : n === 4 && i === 3 ? 'c3' : n === 5 && i >= 3 ? (i === 3 ? 'c2' : 'c4') : '';
-    s.innerHTML = `<div class="si">${head}
-      <div class="mid"><div class="bento">${medals}${given.map((p, i) => prize(p, place(i))).join('')}</div></div>
-      <div class="ft">${CREDIT}${URL_BAR}</div></div>`;
-  } else {
-    s.innerHTML = `<div class="si">${head}
-      <div class="mid"><div class="bento">${medals}${given.map(p => prize(p)).join('')}<div class="xu">${CREDIT}${URL_BAR}</div></div></div></div>`;
-  }
-  $$('.fmts button').forEach(b => b.setAttribute('aria-selected', b.dataset.f === fmt));
-  const F = FORMATS[fmt];
-  $('#fmtTxt').textContent = F.txt;
-  $('#shareActs').innerHTML = `
-    <button class="btn gold" data-act="telecharger">⬇ Télécharger l'image</button>
-    ${fmt === 'x'
-      ? `<button class="btn line" data-act="x">𝕏 Publier sur X</button>`
-      : `<button class="btn line" data-act="partager">↗ Partager depuis mon téléphone</button>`}
-    <button class="btn line" data-act="copier">↗ Copier le lien du jeu</button>
-    <button class="btn line" onclick="this.closest('dialog').close()">Fermer</button>`;
-  imagePrete = preparer(fmt);          // prête avant le clic : partage et presse-papiers exigent un geste récent
-  if (fmt === 'x' && !mobile()) imagePrete.png();   // sur ordinateur, X reçoit l'image par le presse-papiers
-}
-$$('.fmts button').forEach(b => b.addEventListener('click', () => renderShare(b.dataset.f)));
-$('#shareBtn').addEventListener('click', () => { renderShare(shareFmt); shareDlg.showModal(); });
-
-/* ---------- L'image à partager (DS-011) ----------
-   L'aperçu est tout en cqw : on le recopie hors écran à la vraie taille (1080 de large…), où chaque morceau
-   prend sa vraie place, puis on le redessine dans un canvas en lisant cette place — fonds, cadres, dégradé,
-   images, textes, médaille penchée ou ombrée. Pas de bibliothèque : l'aperçu n'utilise que ces effets-là ;
-   un effet ajouté à son CSS (bordure pleine, ombre floue…) est à ajouter ici aussi. */
-let imagePrete = null;
-const TEXTE_PARTAGE = 'Mes Racing Awards du championnat des miniatures du Racing Club 🏁';
-const mobile = () => matchMedia('(pointer:coarse)').matches;
-
-// une image par format, en JPEG (fichier léger à télécharger ou partager) et, à la demande, en PNG
-// (seul format d'image que le presse-papiers accepte partout) ; les erreurs sont dites au clic
-function preparer(fmt){
-  const cv = fabriquerImage(fmt);
-  const enBlob = (type, q) => cv.then(c => new Promise((ok, ko) => c.toBlob(b => b ? ok(b) : ko(new Error('image vide')), type, q)));
-  let png = null;
-  const p = { fmt, jpeg: enBlob('image/jpeg', .92), png: () => png ||= enBlob('image/png') };
-  p.jpeg.catch(() => {});
-  return p;
-}
-
-async function fabriquerImage(fmt){
-  const F = FORMATS[fmt];
-  const hors = document.createElement('div');
-  hors.style.cssText = 'position:fixed;left:-30000px;top:0;pointer-events:none';
-  const s = $('#story').cloneNode(true);
-  s.removeAttribute('id');
-  s.style.width = F.w + 'px'; s.style.height = F.h + 'px';
-  s.style.borderRadius = '0'; s.style.boxShadow = 'none';
-  hors.append(s); RACINE.append(hors);
-  try {
-    // la rotation est rendue par le canvas : sans elle, chaque morceau se mesure droit
-    const angles = new Map();
-    for (const el of s.querySelectorAll('*')){
-      const t = getComputedStyle(el).transform;
-      if (t && t !== 'none'){ const [a, b] = t.slice(7, -1).split(',').map(Number); angles.set(el, Math.atan2(b, a)); el.style.transform = 'none'; }
-    }
-    const familles = ['Bowlby One', 'Permanent Marker', 'Plus Jakarta Sans', 'JetBrains Mono'];
-    await Promise.all(familles.map(f => document.fonts.load(`700 20px "${f}"`).catch(() => {})));
-    await Promise.all(familles.map(f => document.fonts.load(`400 20px "${f}"`).catch(() => {})));
-    const images = new Map();
-    await Promise.all([...s.querySelectorAll('img')].map(async el => {
-      // une image d'un autre site se recopie seulement si sa réponse l'autorise ; un navigateur qui l'a gardée
-      // d'avant l'autorisation (gardée un an) ressert l'ancienne : « ?partage » en demande une neuve
-      const u = new URL(el.currentSrc || el.src, location.href);
-      if (u.origin !== location.origin) u.searchParams.set('partage', '1');
-      const im = new Image(); im.crossOrigin = 'anonymous'; im.src = u.href;
-      try { await im.decode(); } catch { throw new Error('image illisible : ' + u.pathname); }
-      images.set(el, im);
-    }));
-    const cv = document.createElement('canvas'); cv.width = F.w; cv.height = F.h;
-    const ctx = cv.getContext('2d');
-    const o = s.getBoundingClientRect();
-    dessiner(ctx, s, o, angles, images);
-    return cv;
-  } finally { hors.remove(); }
-}
-
-function dessiner(ctx, el, o, angles, images){
-  const cs = getComputedStyle(el);
-  if (cs.display === 'none' || cs.visibility === 'hidden') return;
-  const r = el.getBoundingClientRect(), x = r.left - o.left, y = r.top - o.top, w = r.width, h = r.height;
-  const px = v => parseFloat(v) || 0;
-  const rayon = v => /%$/.test(v) ? px(v) / 100 * Math.min(w, h) : px(v);
-  const rayons = [cs.borderTopLeftRadius, cs.borderTopRightRadius, cs.borderBottomRightRadius, cs.borderBottomLeftRadius].map(rayon);
-  const forme = (dx = 0, rr = rayons) => { ctx.beginPath(); ctx.roundRect(x - dx, y - dx, w + 2 * dx, h + 2 * dx, rr.map(v => v ? v + dx : 0)); };
-  ctx.save();
-  const angle = angles.get(el);
-  if (angle){ ctx.translate(x + w / 2, y + h / 2); ctx.rotate(angle); ctx.translate(-x - w / 2, -y - h / 2); }
-  const ombre = /drop-shadow\((rgba?\([^)]*\))\s+(\S+)\s+(\S+)\s+(\S+)\)/.exec(cs.filter);
-  if (ombre){ ctx.shadowColor = ombre[1]; ctx.shadowOffsetX = px(ombre[2]); ctx.shadowOffsetY = px(ombre[3]); ctx.shadowBlur = px(ombre[4]); }
-  // le cadre de couleur : une ombre « 0 0 0 épaisseur couleur », sans flou
-  const cadre = /^(rgba?\([^)]*\))\s+0px\s+0px\s+0px\s+(\S+)$/.exec(cs.boxShadow);
-  if (cadre){ forme(px(cadre[2])); ctx.fillStyle = cadre[1]; ctx.fill(); }
-  if (!/rgba\(0, 0, 0, 0\)|transparent/.test(cs.backgroundColor)){ forme(); ctx.fillStyle = cs.backgroundColor; ctx.fill(); }
-  const deg = /^linear-gradient\((.*)\)$/.exec(cs.backgroundImage);
-  if (deg){                                   // dégradé de haut en bas, le seul que l'aperçu emploie
-    const g = ctx.createLinearGradient(0, y, 0, y + h);
-    const arrets = deg[1].split(/,(?![^(]*\))/).map(t => t.trim());
-    arrets.forEach((t, i) => { const m = /^(.*?\))\s*([\d.]+%)?$/.exec(t) || [, t];
-      g.addColorStop(m[2] ? px(m[2]) / 100 : i / (arrets.length - 1), m[1]); });
-    forme(); ctx.fillStyle = g; ctx.fill();
-  }
-  if (cs.borderTopStyle === 'dashed'){
-    const b = px(cs.borderTopWidth);
-    ctx.setLineDash([b * 3, b * 2]); ctx.lineWidth = b; ctx.strokeStyle = cs.borderTopColor;
-    ctx.beginPath(); ctx.roundRect(x + b / 2, y + b / 2, w - b, h - b, rayons.map(v => Math.max(0, v - b / 2))); ctx.stroke();
-    ctx.setLineDash([]);
-  }
-  const im = images.get(el);
-  if (im){
-    const p = [cs.paddingTop, cs.paddingRight, cs.paddingBottom, cs.paddingLeft].map(px);
-    const cx = x + p[3], cy = y + p[0], cw = w - p[1] - p[3], ch = h - p[0] - p[2];
-    ctx.save(); forme(); ctx.clip();
-    let sx = 0, sy = 0, sw = im.naturalWidth, sh = im.naturalHeight;
-    if (cs.objectFit === 'cover' && sw && sh){        // recadrer au centre, comme object-fit:cover
-      const k = Math.max(cw / sw, ch / sh); sw = cw / k; sh = ch / k;
-      sx = (im.naturalWidth - sw) / 2; sy = (im.naturalHeight - sh) / 2;
-      ctx.drawImage(im, sx, sy, sw, sh, cx, cy, cw, ch);
-    } else ctx.drawImage(im, cx, cy, cw, ch);
-    ctx.restore();
-  }
-  for (const n of el.childNodes){
-    if (n.nodeType === 1) dessiner(ctx, n, o, angles, images);
-    else if (n.nodeType === 3 && n.textContent.trim()) ecrire(ctx, n, cs, o);
-  }
-  ctx.restore();
-}
-
-// un texte, mot par mot, à la place que la page lui donne (retours à la ligne compris)
-function ecrire(ctx, n, cs, o){
-  ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-  ctx.fillStyle = cs.color; ctx.textBaseline = 'alphabetic';
-  const range = document.createRange(), txt = n.textContent;
-  for (const m of txt.matchAll(/\S+/g)){
-    range.setStart(n, m.index); range.setEnd(n, m.index + m[0].length);
-    const r = range.getClientRects()[0];
-    if (!r) continue;
-    const mot = cs.textTransform === 'uppercase' ? m[0].toLocaleUpperCase('fr') : m[0];
-    const t = ctx.measureText(mot), haut = t.fontBoundingBoxAscent, bas = t.fontBoundingBoxDescent;
-    ctx.fillText(mot, r.left - o.left, r.top - o.top + (r.height - haut - bas) / 2 + haut);
-  }
-}
-
-// les boutons de la fenêtre de partage
-const nomImage = () => `mes-racing-awards-${shareFmt}.jpg`;
-function telecharger(blob){
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob); a.download = nomImage();
-  RACINE.append(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-}
-function echec(e){
-  console.error(e);
-  toast('Image impossible à créer (' + (e.message || e.name) + ') : réessaie dans un instant', 6000);
-  imagePrete = preparer(shareFmt);
-  return null;
-}
-async function image(){
-  try { return await imagePrete.jpeg; } catch (e){ return echec(e); }
-}
-// le menu de partage du téléphone, image jointe : Instagram, WhatsApp, X… la reçoivent telle quelle
-async function partager(){
-  const b = await image(); if (!b) return;
-  const f = new File([b], nomImage(), { type: 'image/jpeg' });
-  if (navigator.canShare?.({ files: [f] })){
-    try { await navigator.share({ files: [f], text: TEXTE_PARTAGE + ' ' + LIEN }); }
-    catch (e){ if (e.name === 'NotAllowedError') toast('Image prête : touche encore « Partager »'); }   // AbortError : partage annulé
-  } else { telecharger(b); toast('Partage direct impossible ici : image téléchargée'); }
-}
-$('#shareActs').addEventListener('click', async ev => {
-  const act = ev.target.closest('[data-act]')?.dataset.act;
-  if (act === 'telecharger'){ const b = await image(); if (b){ telecharger(b); toast('Image téléchargée'); } }
-  else if (act === 'x'){
-    // X ne prend pas d'image par son adresse de partage. Sur téléphone, le menu de partage la joint à l'appli X ;
-    // sur ordinateur, on la met dans le presse-papiers avant d'ouvrir X (après, la page n'a plus la main) : à coller
-    if (mobile()) return partager();
-    const coller = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘V' : 'Ctrl+V';
-    const ouvrirX = () => { const w = open('https://x.com/intent/post?' + new URLSearchParams({ text: TEXTE_PARTAGE, url: LIEN }), '_blank'); if (w) w.opener = null; };
-    try {
-      await navigator.clipboard.write([new ClipboardItem({ 'image/png': imagePrete.png() })]);
-      ouvrirX(); toast(`Image copiée : colle-la dans ton post X (${coller})`, 8000);
-    } catch (e){
-      console.error(e);
-      const b = await image(); if (!b) return;          // l'image elle-même n'a pas pu se faire : déjà dit
-      telecharger(b); ouvrirX(); toast('Image téléchargée : ajoute-la à ton post X', 8000);
-    }
-  }
-  else if (act === 'partager') partager();
-  else if (act === 'copier'){
-    navigator.clipboard.writeText(LIEN).then(() => toast('Lien copié : dartois.studio/racing-club'),
-      () => toast('Copie impossible : dartois.studio/racing-club'));
-  }
-});
-
-/* ---------- 2. Classement général ---------- */
-let showAll = false;
-function renderTable(flash = new Set()){
-  const st = standings();
-  const R = rankMap(), nl = leaders().length;
-  // une marche sans miniature classée reste à prendre ; à égalité, la marche porte le rang partagé
-  $('#podium').innerHTML = [1,0,2].map(i => { const e = st[i], r = e && R.get(e.id);
-    const badge = i === 0 && r ? `<span class="goat" title="Sacrée GOAT si elle tient jusqu'à la fin de la saison">${nl > 1 ? `👑 ${nl} leaders à égalité` : '👑 Leader · futur GOAT ?'}</span>` : '';
-    return r
-      ? `<div class="pod p${i + 1}">${badge}<div class="tile"><img src="${img(e.yt)}" alt=""><span>${e.short}</span><em>${pts(e)} pts · ${matchs(e.J)}</em></div>
-        <div class="step">${r}</div></div>`
-      : `<div class="pod p${i + 1} vide"><div class="tile"><div class="ph"></div><span>À prendre</span><em>aucun match</em></div>
-        <div class="step">${i + 1}</div></div>`; }).join('');
-  const duels = EP.reduce((s, e) => s + e.J, 0) / 2;
-  $('#nbDuels').textContent = duels > 1 ? `${duels.toLocaleString('fr-FR')} duels comptés` : duels ? '1 duel compté' : 'aucun duel compté pour l\'instant';
-  const rows = showAll ? st : st.slice(0, 12);
-  $('#tbody').innerHTML = rows.map(e => {
-    const r = R.get(e.id), d = arrival.get(e.id) - r;
-    const cls = [r <= 3 ? 'top' : '', r ? '' : 'pas-joue', mine.has(e.id) ? 'me' : '', flash.has(e.id) ? 'flash' : ''].join(' ');
-    return `<tr class="${cls}"><td>${r || '—'}</td><td class="mv">${d ? arrow(d) : ''}</td>
-      <td class="m"><div><img src="${img(e.yt)}" alt="">${titreLien(e)}${e.isNew ? ' <small>Nouvelle</small>' : ''}${e.X ? ` <span title="Exploits">${'⚡'.repeat(Math.min(e.X,3))}</span>` : ''}</div></td>
-      <td>${e.J}</td><td>${e.V}</td><td>${e.N}</td><td>${e.D}</td><td>${pct(e)}</td><td class="pts">${pts(e)}</td></tr>`;
-  }).join('');
-  $('#more').textContent = showAll ? 'Réduire ↑' : `Voir les ${st.length - 12} autres ↓`;
-  renderAwards();                    // le leader des Racing Awards suit le classement
-}
-$('#more').addEventListener('click', () => { showAll = !showAll; renderTable(); });
-
-/* ---------- 3. Racing Awards du public ---------- */
-// Les prix de tous les auditeurs additionnés (/api/etat, awards). Pas de prix GOAT ni de podium ici :
-// le GOAT, c'est la 1re du championnat à la fin de la saison (leader d'ici là).
-// Un prix sans vote reste « à prendre » ; à égalité de voix, la première par numéro d'épisode est montrée
-// et les autres sont nommées.
-function renderAwards(){
-  const card = (p, e, line, extra = '', moi = false) => `<div class="award ${extra}"><div class="aw-cat"><i>${p.emo}</i>${p.name}</div>
-    <div class="aw-img"><img src="${img(e.yt)}" alt=""></div><div class="aw-t">${titreLien(e)}</div><div class="aw-v">${line}</div>
-    ${moi ? '<span class="aw-me">Ton choix aussi</span>' : ''}</div>`;
-  const vide = (p, titre, line, extra = '', ph = 'Pas encore de vote') => `<div class="award vide ${extra}"><div class="aw-cat"><i>${p.emo}</i>${p.name}</div>
-    <div class="aw-img"><div class="ph">${ph}</div></div><div class="aw-t">${titre}</div><div class="aw-v">${line}</div></div>`;
-  const egalite = l => l.length > 1 ? ` · à égalité avec ${noms(l.slice(1))}` : '';
-
-  const LEAD = { id:'leader', emo:'👑', name:'Le leader du championnat' }, l = leaders();
-  let html = l.length
-    ? card(LEAD, l[0], l.length > 1 ? `${pts(l[0])} pts${egalite(l)}` : leaderBilan(l), 'goat')
-    : vide(LEAD, 'Pas encore de leader', 'Le premier duel compté la désignera', 'goat', 'Pas encore de match');
-  html += PRIZES.map(p => {
-    const votes = (AWARDS[p.id] || []).filter(x => x.voix > 0 && byId(x.id));
-    const top = Math.max(0, ...votes.map(x => x.voix));
-    const ex = votes.filter(x => x.voix === top).map(x => byId(x.id)).sort((a,b) => a.n - b.n);
-    if (!ex.length) return vide(p, 'À prendre', 'Donne ce prix après ta journée de duels');
-    return card(p, ex[0], voix(top) + egalite(ex), '', ex.some(e => e.id === myPrizes[p.id]));
-  }).join('');
-  $('#awardCards').innerHTML = html;
-}
-
-/* ---------- Divers ---------- */
-let tt;
-// une fenêtre ouverte (partage, pseudo…) passe au-dessus de tout le reste de la page, flou compris :
-// le bandeau va dans la fenêtre ouverte pour rester visible, puis revient dans la page
-function toast(msg, duree = 2600){
-  const t = $('#toast'), ici = RACINE.querySelector('dialog[open]') || RACINE;
-  if (t.parentNode !== ici){ t.classList.remove('show'); ici.append(t); void t.offsetWidth; }   // repart d'en bas
-  t.textContent = msg; t.classList.add('show');
-  clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), duree);
-}
-shareDlg.addEventListener('click', ev => { if (ev.target === shareDlg) shareDlg.close(); });
-
-/* ---------- Le votant, sans inscription (DS-006) ----------
-   Au premier vote, la page demande un pseudo ; le navigateur le garde avec un identifiant tiré au sort,
-   et chaque vote partira avec les deux. Rien ne prouve qui vote : un autre navigateur ou une fenêtre
-   privée repart de zéro, le back-office (DS-009) nettoie les doublons. Mêmes règles que le programme
-   (worker/src/index.js, verifierPseudo et verifierVotant). */
-const CLE_VOTANT = 'racing-club-votant';
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
-let votant = lireVotant();         // { id, pseudo } ou null
-
-function lireVotant(){
-  try {
-    const v = JSON.parse(localStorage.getItem(CLE_VOTANT));
-    if (v && UUID.test(v.id) && nettoyerPseudo(v.pseudo)) return { id: v.id, pseudo: nettoyerPseudo(v.pseudo) };
-  } catch { /* stockage absent ou illisible : on redemandera */ }
-  return null;
-}
-function nouvelId(){
-  if (crypto.randomUUID) return crypto.randomUUID();
-  const b = crypto.getRandomValues(new Uint8Array(16));
-  b[6] = b[6] & 0x0f | 0x40; b[8] = b[8] & 0x3f | 0x80;
-  const h = [...b].map(x => x.toString(16).padStart(2, '0')).join('');
-  return `${h.slice(0,8)}-${h.slice(8,12)}-${h.slice(12,16)}-${h.slice(16,20)}-${h.slice(20)}`;
-}
-// Un pseudo : 2 à 24 caractères visibles, espaces resserrés ; null s'il ne convient pas.
-function nettoyerPseudo(p){
-  if (typeof p !== 'string') return null;
-  const s = p.replace(/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/gu, '').replace(/\s+/g, ' ').trim();
-  const n = [...s].length;
-  return n >= 2 && n <= 24 ? s : null;
-}
-function afficherMoi(){
-  $('#moi').hidden = !votant;
-  if (votant) $('#moi b').textContent = votant.pseudo;
-}
-
-let apresNom = null;               // le vote qui attendait le pseudo
-function demanderNom(suite){
-  apresNom = suite || null;
-  $('#nomInput').value = votant ? votant.pseudo : '';
-  $('#nomErr').textContent = '';
-  $('#nomOk').textContent = suite ? 'Voter' : 'Enregistrer';
-  nomDlg.showModal();
-  $('#nomInput').focus();
-}
-$('#nomForm').addEventListener('submit', ev => {
-  ev.preventDefault();
-  const pseudo = nettoyerPseudo($('#nomInput').value);
-  if (!pseudo){ $('#nomErr').textContent = 'Entre 2 et 24 caractères, s\'il te plaît.'; $('#nomInput').focus(); return; }
-  votant = { id: votant ? votant.id : nouvelId(), pseudo };
-  try { localStorage.setItem(CLE_VOTANT, JSON.stringify(votant)); } catch { /* gardé pour cette visite seulement */ }
-  afficherMoi();
-  const suite = apresNom; apresNom = null;
-  nomDlg.close();
-  if (suite) suite();
-});
-$('#nomInput').addEventListener('input', () => { $('#nomErr').textContent = ''; });
-nomDlg.addEventListener('close', () => { apresNom = null; });
-nomDlg.addEventListener('click', ev => { if (ev.target === nomDlg) nomDlg.close(); });
-$('#moiChanger').addEventListener('click', () => demanderNom());
-afficherMoi();
-
-/* ---------- Le dernier épisode (DS-011) : la miniature au plus grand numéro, vers son lien du back-office,
-   ou vers les vidéos de la chaîne tant que ce lien n'est pas donné ---------- */
-const VIDEOS = 'https://www.youtube.com/@LeRacingClubPodcast/videos';
-function montrerDernier(){
-  const e = EP.reduce((a, m) => m.n > a.n ? m : a);
-  const b = $('#dernier');
-  b.href = e.lien || VIDEOS;
-  b.querySelector('img').src = img(e.yt);
-  b.querySelector('small b').textContent = e.short;
-  b.querySelector('strong').textContent = e.title;
-  b.setAttribute('aria-label', `Regarder le dernier épisode, ${e.short} : ${e.title}`);
-  b.hidden = false;
-}
-
-/* ---------- Démarrage : lire le championnat de tous les auditeurs ---------- */
-async function demarrer(){
-  $('#arena').style.visibility = 'hidden';
-  $('#ticker').innerHTML = '<span>Chargement du championnat…</span>';
-  try {
-    const etat = await api('/api/etat');
-    if (!etat.miniatures || etat.miniatures.length < 2) throw new Error('aucune miniature');
-    EP = miniatures(etat.miniatures);
-    AWARDS = etat.awards || {};
-  } catch (e) {
-    console.error(e);
-    $('#ticker').innerHTML = '<span>Le championnat ne répond pas pour l\'instant.</span><button class="btn line" id="reessayer">Réessayer</button>';
-    $('#reessayer').addEventListener('click', demarrer);
-    return;
-  }
-  BATCH = Math.floor(EP.length / 2);
-  // un choix gardé pour une miniature retirée du site depuis ne s'affiche plus (le programme l'ignore aussi)
-  for (const [k, id] of Object.entries(myPrizes)) if (!byId(id)) delete myPrizes[k];
-  arrival = batchStart = rankMap();
-  montrerDernier();
-  $('#arena').style.visibility = '';
-  renderTable(); showDuel();
-}
-demarrer();
-
-// ===== DS-016 : ce que le site regroupé (script de la rétro, plus bas) demande à la page des duels =====
-window.RC_DUELS = {
-  // l'onglet montré : 'duels', 'classement', ou null (la rétro) ; ancre : une section où descendre (#awards)
-  vue(tab, ancre, doux){
-    const hote = document.getElementById('duels'), calque = document.getElementById('vue');
-    if (tab) hote.dataset.vue = tab;
-    if (ancre && $('#' + ancre)) requestAnimationFrame(() => $('#' + ancre).scrollIntoView({ behavior: doux ? 'smooth' : 'instant', block: 'start' }));
-    else if (tab && !doux) calque.scrollTop = 0;
-  },
-  // l'affiche de l'année, une fois révélée : { img, titre, lab, coeurs } ; null avant la révélation
-  elue(e){
-    $('#elue').innerHTML = e
-      ? `<div class="elue"><img src="${e.img}" alt="Affiche : ${e.titre}"><div><span class="kk">Rétro 2026 · élue par vos cœurs</span>
-          <h2>L'affiche de l'année</h2><b>${e.titre}</b>
-          <p>${e.lab} · ${e.coeurs}. Un vote à part : elle a été élue avec les ♥ de la rétro ; le championnat ci-dessous se joue aux duels.</p>
-          <a href="#elue">Revoir la révélation →</a></div></div>`
-      : `<div class="elue cache"><div class="secret" aria-hidden="true">?</div><div><span class="kk">Rétro 2026 · élue par vos cœurs</span>
-          <h2>L'affiche de l'année</h2>
-          <p>Secrète jusqu'à sa révélation, dans une prochaine émission. Elle s'élit avec vos ♥, dans la rétro.</p>
-          <a href="#2026">Mettre mes cœurs →</a></div></div>`;
-  }
-};
-
-})();
-</script>
 <script>
 {
 // Toutes les vidéos longues de la chaîne qui ont une affiche (relevé du 13/12/2026 : liste des mises en ligne, puis
-// date et vues sur chaque page vidéo ; seul le total des vues s'affiche, sur l'écran Merci). Les points et défaites viennent du championnat des duels, qui ne compte que
-// 36 affiches : les autres sont à 0.
-// [épisode, date, vues, points du championnat, défaites, match, titre de l'affiche, vidéo]
-const D = [[1,"2026-01-12",1370,0,0,"FCSM vs RC Lens & Toulouse FC vs RC Lens","Le Racing Clutch !","4HP9s1aHc08"],
-[2,"2026-01-19",1104,0,0,"RC Lens vs AJ Auxerre","Dreamin' !","epTnIv-vygg"],
-[3,"2026-01-26",845,0,0,"OM vs RC Lens","Gagner le rebond !","r9hy8sPIWpk"],
-[4,"2026-02-02",684,9,2,"RC Lens vs Le Havre AC","Le caviar Udol !","lD60_dAE1q0"],
-[5,"2026-02-09",1765,0,0,"ESTAC vs RC Lens & RC Lens vs Stade Rennais, avec Florent Toniutti","Vu du banc !","h1m7bJ4_zbU"],
-[6,"2026-02-16",929,6,3,"Paris FC vs RC Lens","Paris fessé !","mBWssB3hgaU"],
-[7,"2026-02-23",550,0,5,"RC Lens vs AS Monaco","Un rocher dans la chaussure !","ylqUVng29dI"],
-[8,"2026-03-02",928,12,1,"RC Strasbourg vs RC Lens","Un bon matelas !","JKuB-8gZxkY"],
-[9,"2026-03-09",1384,3,4,"OL vs RC Lens & RC Lens vs FC Metz","Super Racing !","sRwmeJn_SBI"],
-[10,"2026-03-16",646,15,1,"FC Lorient vs RC Lens","À la pêche !","jUpT_iJrAq4"],
-[11,"2026-03-23",883,15,0,"RC Lens vs Angers SCO","SCOré !","seJRsCJQUOI"],
-[12,"2026-03-30",964,0,0,"Report de RC Lens vs PSG, avec David Gluzman","Soft Power !","ET_mCIe4nYU"],
-[13,"2026-04-13",866,9,3,"LOSC vs RC Lens","La clim ?","CLnawZyAArw"],
-[14,"2026-04-20",858,15,0,"RC Lens vs Toulouse FC","Big Flow & All-in !","tTYwTDlCShc"],
-[15,"2026-04-27",830,0,4,"RC Lens vs Toulouse FC & SB29 vs RC Lens","Contre-coup !","59AzMiy0yeA"],
-[16,"2026-05-04",950,6,3,"OGC Nice vs RC Lens","Objectif Ligue des champions !","9GzuWTukyXs"],
-[17,"2026-05-11",787,9,2,"RC Lens vs FC Nantes","The Champiooooons !","ybh6zHhtjC8"],
-[18,"2026-05-18",1444,0,5,"OL vs RC Lens","The Last Dance !","mgFAGKVQip0"],
-[19,"2026-05-20",1547,9,1,"Finale de la Coupe de France, avant-match","Bouquet final !","9JXcBjJsUbI"],
-[20,"2026-05-25",1672,3,3,"RC Lens vs OGC Nice, Coupe de France","Pour l'Histoire !","RQ17lX_ln9Y"],
-[21,"2026-06-01",1544,3,5,"Bilan de la saison","Le bilan, sagement !","UyFm7WpDZyQ"],
-[22,"2026-06-29",2358,6,3,"Nomination de Dino Toppmöller","Topp Coach !","ybovkCQ4w90"],
-[23,"2026-08-10",3096,9,2,"RC Lens vs Sunderland","RC Lens, Til I Die !","BHLJQkANCC8"],
-[24,"2026-08-17",2148,15,1,"RC Lens vs PSG","Culture de la gagne !","4g1_0i9CNuU"],
-[25,"2026-08-24",1950,9,2,"RC Lens vs AJ Auxerre","5-2 Méfie-te !","zq8WNWA5okU"],
-[26,"2026-08-31",2412,9,3,"RC Strasbourg vs RC Lens","Sous l'eau !","Jov8Yc87I6c"],
-[27,"2026-09-07",1588,9,2,"RC Lens vs FC Lorient","Vertige !","_0jgyGVvA7A"],
-[28,"2026-09-14",2023,6,3,"Le Mans FC vs RC Lens","Double face !","h1TfBiNo45E"],
-[29,"2026-09-15",5953,6,3,"Toppmöller licencié","Toppmöller licencié !","NHw1_0G2t6Q"],
-[30,"2026-09-21",2938,6,2,"AS Monaco vs RC Lens","Nouveau départ ?","I3vVXVyrwow"],
-[31,"2026-09-28",2919,3,4,"Analyse du mercato, avec Florent Toniutti","Le mercato","yOo4dVgEhGA"],
-[32,"2026-10-11",3031,6,2,"RC Lens vs OL","Avec la niaque !","QQBIIQRstxw"],
-[33,"2026-10-19",2302,15,0,"ESTAC vs RC Lens","GOAT !","jrSExiN5hjw"],
-[34,"2026-10-26",2083,0,5,"RC Lens vs Paris FC","Lancés !","uZOBuw7H_yA"],
-[35,"2026-11-02",2090,0,4,"LOSC vs RC Lens","Le néant !","Y_fi3D_rRBI"],
-[36,"2026-11-09",3266,6,2,"RC Lens vs OM","Bienvenue chez le psy !","gOo4AQUnRNw"],
-[37,"2026-11-12",3940,12,1,"Cahuzac débarqué, Sage en approche ?","Cahuzac débarqué","C49y47_LcTk"],
-[38,"2026-11-16",19311,9,2,"Didier Digard nommé entraîneur","Digard nommé !","Vn4i_YB2bxo"],
-[39,"2026-11-23",9491,12,1,"RC Lens vs Toulouse FC","Casse les c******s !","w4XjrYwK38s"],
-[40,"2026-11-30",4315,9,2,"Angers SCO - RC Lens (2-5)","High Five !","U6k9oob1JOc"],
-[41,"2026-12-07",8809,12,5,"RC Lens - Le Havre AC (0-1)","Clean Shit !","-D2MEFrk9KM"]];
+// date et vues sur chaque page vidéo ; seul le total des vues s'affiche, sur l'écran Merci).
+// [épisode, date, vues, match, titre de l'affiche, vidéo]
+const D = [[1,"2026-01-12",1370,"FCSM vs RC Lens & Toulouse FC vs RC Lens","Le Racing Clutch !","4HP9s1aHc08"],
+[2,"2026-01-19",1104,"RC Lens vs AJ Auxerre","Dreamin' !","epTnIv-vygg"],
+[3,"2026-01-26",845,"OM vs RC Lens","Gagner le rebond !","r9hy8sPIWpk"],
+[4,"2026-02-02",684,"RC Lens vs Le Havre AC","Le caviar Udol !","lD60_dAE1q0"],
+[5,"2026-02-09",1765,"ESTAC vs RC Lens & RC Lens vs Stade Rennais, avec Florent Toniutti","Vu du banc !","h1m7bJ4_zbU"],
+[6,"2026-02-16",929,"Paris FC vs RC Lens","Paris fessé !","mBWssB3hgaU"],
+[7,"2026-02-23",550,"RC Lens vs AS Monaco","Un rocher dans la chaussure !","ylqUVng29dI"],
+[8,"2026-03-02",928,"RC Strasbourg vs RC Lens","Un bon matelas !","JKuB-8gZxkY"],
+[9,"2026-03-09",1384,"OL vs RC Lens & RC Lens vs FC Metz","Super Racing !","sRwmeJn_SBI"],
+[10,"2026-03-16",646,"FC Lorient vs RC Lens","À la pêche !","jUpT_iJrAq4"],
+[11,"2026-03-23",883,"RC Lens vs Angers SCO","SCOré !","seJRsCJQUOI"],
+[12,"2026-03-30",964,"Report de RC Lens vs PSG, avec David Gluzman","Soft Power !","ET_mCIe4nYU"],
+[13,"2026-04-13",866,"LOSC vs RC Lens","La clim ?","CLnawZyAArw"],
+[14,"2026-04-20",858,"RC Lens vs Toulouse FC","Big Flow & All-in !","tTYwTDlCShc"],
+[15,"2026-04-27",830,"RC Lens vs Toulouse FC & SB29 vs RC Lens","Contre-coup !","59AzMiy0yeA"],
+[16,"2026-05-04",950,"OGC Nice vs RC Lens","Objectif Ligue des champions !","9GzuWTukyXs"],
+[17,"2026-05-11",787,"RC Lens vs FC Nantes","The Champiooooons !","ybh6zHhtjC8"],
+[18,"2026-05-18",1444,"OL vs RC Lens","The Last Dance !","mgFAGKVQip0"],
+[19,"2026-05-20",1547,"Finale de la Coupe de France, avant-match","Bouquet final !","9JXcBjJsUbI"],
+[20,"2026-05-25",1672,"RC Lens vs OGC Nice, Coupe de France","Pour l'Histoire !","RQ17lX_ln9Y"],
+[21,"2026-06-01",1544,"Bilan de la saison","Le bilan, sagement !","UyFm7WpDZyQ"],
+[22,"2026-06-29",2358,"Nomination de Dino Toppmöller","Topp Coach !","ybovkCQ4w90"],
+[23,"2026-08-10",3096,"RC Lens vs Sunderland","RC Lens, Til I Die !","BHLJQkANCC8"],
+[24,"2026-08-17",2148,"RC Lens vs PSG","Culture de la gagne !","4g1_0i9CNuU"],
+[25,"2026-08-24",1950,"RC Lens vs AJ Auxerre","5-2 Méfie-te !","zq8WNWA5okU"],
+[26,"2026-08-31",2412,"RC Strasbourg vs RC Lens","Sous l'eau !","Jov8Yc87I6c"],
+[27,"2026-09-07",1588,"RC Lens vs FC Lorient","Vertige !","_0jgyGVvA7A"],
+[28,"2026-09-14",2023,"Le Mans FC vs RC Lens","Double face !","h1TfBiNo45E"],
+[29,"2026-09-15",5953,"Toppmöller licencié","Toppmöller licencié !","NHw1_0G2t6Q"],
+[30,"2026-09-21",2938,"AS Monaco vs RC Lens","Nouveau départ ?","I3vVXVyrwow"],
+[31,"2026-09-28",2919,"Analyse du mercato, avec Florent Toniutti","Le mercato","yOo4dVgEhGA"],
+[32,"2026-10-11",3031,"RC Lens vs OL","Avec la niaque !","QQBIIQRstxw"],
+[33,"2026-10-19",2302,"ESTAC vs RC Lens","GOAT !","jrSExiN5hjw"],
+[34,"2026-10-26",2083,"RC Lens vs Paris FC","Lancés !","uZOBuw7H_yA"],
+[35,"2026-11-02",2090,"LOSC vs RC Lens","Le néant !","Y_fi3D_rRBI"],
+[36,"2026-11-09",3266,"RC Lens vs OM","Bienvenue chez le psy !","gOo4AQUnRNw"],
+[37,"2026-11-12",3940,"Cahuzac débarqué, Sage en approche ?","Cahuzac débarqué","C49y47_LcTk"],
+[38,"2026-11-16",19311,"Didier Digard nommé entraîneur","Digard nommé !","Vn4i_YB2bxo"],
+[39,"2026-11-23",9491,"RC Lens vs Toulouse FC","Casse les c******s !","w4XjrYwK38s"],
+[40,"2026-11-30",4315,"Angers SCO - RC Lens (2-5)","High Five !","U6k9oob1JOc"],
+[41,"2026-12-07",8809,"RC Lens - Le Havre AC (0-1)","Clean Shit !","-D2MEFrk9KM"]];
 // Les émissions hors numérotation : débriefs de Ligue des champions (J1 à J6 ; l'affiche de la J5, RB Leipzig, fournie
 // par Guillaume le 13/12/2026). Le tuto du Racing Quiz n'est pas une émission : il sort de la rétro le 13/12/2026, et
 // juillet devient un mois vide. [image, titre, date, vues, match, vidéo]
@@ -1950,9 +511,9 @@ const scores = (e, court) => e.matchs.length ? `<span class="scs">${e.matchs.map
 // vignettes), tirées de maquettes/racing-club/miniatures/ (Youtube_Thumbnail_EpNN, Youtube_Thumbnail_UCL_journéeN).
 const YT = 'https://www.youtube.com/watch?v=';
 const EP = [
-  ...D.map(([n, date, vues, pts, d, match, pun, v]) => { const id = 'ep' + String(n).padStart(2, '0');
-    return { id, t: `Ép. ${n} · ${pun}`, lab: `Épisode ${n}`, date, vues, pts, d, match, pun, v, url: YT + v, img: `2026/img/${id}.webp`, mini: `2026/img/p/${id}.webp` }; }),
-  ...X.map(([id, t, date, vues, match, v]) => ({ id, t, lab: t, date, vues, pts: 0, d: 0, match, pun: t.split(' · ').pop(), v, url: YT + v, img: `2026/img/${id}.webp`, mini: `2026/img/p/${id}.webp` })),
+  ...D.map(([n, date, vues, match, pun, v]) => { const id = 'ep' + String(n).padStart(2, '0');
+    return { id, t: `Ép. ${n} · ${pun}`, lab: `Épisode ${n}`, date, vues, match, pun, v, url: YT + v, img: `2026/img/${id}.webp`, mini: `2026/img/p/${id}.webp` }; }),
+  ...X.map(([id, t, date, vues, match, v]) => ({ id, t, lab: t, date, vues, match, pun: t.split(' · ').pop(), v, url: YT + v, img: `2026/img/${id}.webp`, mini: `2026/img/p/${id}.webp` })),
 ].sort((a, b) => a.date.localeCompare(b.date));
 EP.forEach(e => { e.m = +e.date.slice(5, 7); });
 EP.forEach((e, i) => { const avant = i ? EP[i - 1].date : ''; e.matchs = MATCHS.filter(m => m[0] > avant && m[0] <= e.date); });
@@ -1961,11 +522,11 @@ const NB_EMISSIONS = EP.length;
 const emissions = n => `${n} émission${n > 1 ? 's' : ''}`;
 
 // DS-015 (décision du 13/12/2026) : le public vote par cœurs — un par personne et par affiche, autant d'affiches
-// qu'on veut. Le n° 1 et le coup de cœur de chaque mois ont le plus de cœurs ; les points des duels départagent.
+// qu'on veut. Le n° 1 et le coup de cœur de chaque mois ont le plus de cœurs ; à égalité, ex aequo (DS-019).
 // Chaque cœur part au programme des votes (POST /api/coeur) ; ce navigateur garde la liste des siens pour les
 // montrer. Les totaux restent cachés jusqu'à la révélation (GET /api/retro).
 // Le programme des votes : en ligne, ou sur l'ordinateur pour un essai (?api=http://127.0.0.1:8787, lu seulement sur
-// localhost, comme la page des duels).
+// localhost).
 const API = (['localhost', '127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).get('api'))
   || 'https://racing-club-votes.plaisantguillaume.workers.dev';
 const ADRESSE = 'https://dartois.studio/racing-club/#2026';   // partager la rétro : son ouverture, quel que soit l'écran d'arrivée
@@ -1982,8 +543,7 @@ const CLE = 'racing-club-retro-coeurs';
 const mine = new Set((() => { try { return JSON.parse(localStorage.getItem(CLE)) || []; } catch { return []; } })()
   .filter(x => EP.some(e => e.id === x)));
 const garder = () => { try { localStorage.setItem(CLE, JSON.stringify([...mine])); } catch {} };
-// Le votant : celui de la rétro s'il existe ; sinon celui des duels (même site, le back-office peut le bloquer),
-// sinon un tiré au sort. Une fois choisi, il ne change plus : les cœurs déjà posés restent les siens.
+// Le votant : celui de la rétro s'il existe ; sinon celui des anciens duels (même navigateur), sinon un tiré au sort. Une fois choisi, il ne change plus : les cœurs déjà posés restent les siens.
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const VOTANT = (() => {
   try { const r = localStorage.getItem('racing-club-retro-votant'); if (UUID.test(r)) return r; } catch {}
@@ -1999,17 +559,39 @@ const VOTANT = (() => {
 // Une fois révélé : les cœurs de tout le monde, les tiens compris.
 let TOTAUX = {};
 const coeurs = e => TOTAUX[e.id] || 0;
-// À égalité de cœurs, les points des duels départagent (lus en direct, sinon le relevé du 13/12 plus haut).
-const better = (a, b) => coeurs(b) - coeurs(a) || b.pts - a.pts || a.d - b.d || a.date.localeCompare(b.date);
+// À égalité de cœurs, ex aequo (décision du 14/12/2026, DS-019) : l'ordre de la saison ne fait que ranger.
+const better = (a, b) => coeurs(b) - coeurs(a) || a.date.localeCompare(b.date);
+// Le rang : 1 + le nombre d'affiches qui ont plus de cœurs. Deux affiches à égalité ont le même rang.
+const rang = e => 1 + EP.filter(x => coeurs(x) > coeurs(e)).length;
+// Le coup de cœur d'un mois : toutes ses affiches qui ont le plus de cœurs (au moins un) — deux couronnes s'il y a
+// égalité. Un mois d'une seule affiche la couronne « affiche du mois », même sans cœur.
+const favoris = list => { if (list.length === 1) return list; const max = Math.max(0, ...list.map(coeurs)); return max ? list.filter(e => coeurs(e) === max) : []; };
 // Deux versions à la même adresse : « v » pendant le vote, « r » une fois le résultat révélé (back-office).
 let MODE = 'v';
 
-// Les points des duels en direct remplacent le relevé du 13/12 pour départager les égalités de cœurs. (Le classement
-// des duels lui-même a quitté la rétro pour l'onglet Classement, DS-016.)
-function lireDuels(etat){
-  EP.forEach(e => { e.pts = 0; e.d = 0; });
-  etat.miniatures.forEach(m => { const e = EP.find(x => x.id === m.id); if (e) { e.pts = 3 * m.V + m.N + m.X; e.d = m.D; } });
-}
+// L'étiquette du votant selon son nombre de ♥ (textes arrêtés avec Guillaume le 14/12/2026, DS-019) : elle s'affiche
+// sur l'écran de fin et part dans le message de « Faire voter mes potes ». [de, à, étiquette, phrase ; {n} = ses ♥]
+const ETIQUETTES = [
+  [1, 1, 'Le Sniper', 'Une seule affiche sur 47. Un tir, pas de gaspillage.'],
+  [2, 2, 'Le Binôme', 'Deux cœurs, inséparables comme une charnière centrale.'],
+  [3, 3, 'Le Trident', 'Trois affiches, ton trio d\'attaque.'],
+  [4, 4, 'Le Carré magique', 'Quatre affiches, comme le milieu des Bleus de 1984.'],
+  [5, 5, 'Le Cinq majeur', 'Cinq choix, une équipe de basket. Mauvais sport, mais on valide.'],
+  [6, 6, 'Le Mercato', 'Six recrues d\'un coup. Tu n\'as pas peur de dépenser.'],
+  [7, 7, 'Le Numéro 7', 'Sept cœurs, le numéro des ailiers qui font le spectacle.'],
+  [8, 8, 'Les Quarts', 'Huit affiches, de quoi jouer des quarts de finale.'],
+  [9, 9, 'Le Renard des surfaces', 'Neuf cœurs, le numéro de l\'avant-centre. Tu sens les bons coups.'],
+  [10, 10, 'Le Meneur', 'Dix cœurs, le numéro du meneur de jeu. Tu distribues.'],
+  [11, 11, 'Le Onze de départ', 'Onze cœurs, une équipe entière. Personne sur le banc.'],
+  [12, 15, 'Le Recruteur', 'Plus de onze : tu remplis déjà le banc des remplaçants.'],
+  [16, 20, 'Le Directeur sportif', '{n} cœurs. Tu veux tout le monde dans l\'effectif.'],
+  [21, 30, 'Le Président', '{n} cœurs, la moitié de la saison, payée avec l\'argent du club.'],
+  [31, 40, 'Le Kop', '{n} cœurs sur 47. Comme la tribune qui chante 90 minutes, tu encourages presque tout le monde.'],
+  [41, 46, 'Le Sans-filtre', '{n} sur 47. Tu as liké presque toute la saison. Le principe du vote t\'a échappé.'],
+  [47, 47, 'Le Grand chelem', 'Les 47. Tu as tout aimé, on ne va pas te contredire.'],
+];
+const etiquette = n => { const t = ETIQUETTES.find(([a, b]) => n >= a && n <= b) || ETIQUETTES[ETIQUETTES.length - 1];
+  return { nom: t[2], phrase: t[3].replace('{n}', n) }; };
 
 // « La saison continue » : les deux dernières vidéos de la chaîne (/api/videos) ; sans réponse, les deux dernières
 // émissions de la rétro.
@@ -2018,7 +600,7 @@ let VIDEOS = EP.slice(-2).reverse().map(e => ({ id: e.v, titre: `${e.match} : ${
 function vidsHtml(){
   return `<div class="vids">${VIDEOS.map((x, i) => {
     const e = EP.find(a => a.v === x.id), neuve = i === 0 && x.publiee && Date.now() / 1000 - x.publiee < 8 * 86400;
-    return `<a class="vid" href="${x.lien}"><span class="im"><img src="${e ? e.mini : x.vignette}" alt="" loading="lazy"></span><span>${neuve ? '<span class="nw">Nouveau</span>' : ''}<b>${esc(x.titre)}</b><small>${x.publiee ? new Date(x.publiee * 1000).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) : ''}</small></span></a>`;
+    return `<a class="vid" href="${esc(x.lien)}"><span class="im"><img src="${esc(e ? e.mini : x.vignette)}" alt="" loading="lazy"></span><span>${neuve ? '<span class="nw">Nouveau</span>' : ''}<b>${esc(x.titre)}</b><small>${x.publiee ? new Date(x.publiee * 1000).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) : ''}</small></span></a>`;
   }).join('')}</div>`;
 }
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -2077,8 +659,10 @@ function mesCoeurs(){
   const l = EP.filter(e => mine.has(e.id));
   if (!l.length) return PC ? `<p>Tu n'as encore mis aucun cœur.<small>Reviens sur les mois et clique sur ♡ sous les affiches que tu préfères, ou double-clique sur l'image.</small></p>`
     : `<p>Tu n'as encore mis aucun cœur.<small>Reviens sur les mois et touche ♡ sous les affiches que tu préfères, ou touche deux fois l'image.</small></p>`;
-  const vus = l.slice(0, l.length > 8 ? 7 : 8);
-  return `<p>Tes cœurs : ${l.length} affiche${l.length > 1 ? 's' : ''}<small>Tu peux en ajouter ou en retirer jusqu'à la révélation.</small></p>
+  // Ton vote est compté (DS-019) : la confirmation, l'étiquette, puis une rangée de ses affiches.
+  const t = etiquette(l.length), vus = l.slice(0, l.length > 4 ? 3 : 4);
+  return `<p class="ok">✓ Ton vote est compté<small>${l.length} affiche${l.length > 1 ? 's' : ''} dans tes cœurs · modifiable jusqu'à la révélation</small></p>
+    <div class="etq"><span>Ton profil de votant</span><b class="disp">${t.nom}</b><small>${t.phrase}</small></div>
     <div class="mg">${vus.map(vignette).join('')}${l.length > vus.length ? `<span class="plus">+${l.length - vus.length}</span>` : ''}</div>`;
 }
 
@@ -2104,7 +688,7 @@ function slidesHtml(){
   out.push(`<section class="sl" data-k="o"><div class="in">
   <div class="o1 disp">${[...'2026'].map(c => `<span>${c}</span>`).join('')}</div>
   <div class="o2 disp"><span>${emissions(NB_EMISSIONS)}.</span><span>${vote ? 'À toi de voter.' : 'Une première saison.'}</span></div>
-  ${vote ? '<p class="pq">Tes ♥ élisent <b>l\'affiche de l\'année</b> et le coup de cœur de chaque mois.</p>' : ''}
+  ${vote ? '<p class="pq">Tes ♥ élisent <b>l\'affiche de l\'année</b> et le coup de cœur de chaque mois.<span class="pr">Résultat révélé dans une émission.</span></p>' : ''}
   <div class="hint">${PC ? '<span class="souris"></span>' : ''}${PC ? (vote ? 'Fais défiler, et mets ♥ à tes affiches préférées' : 'Fais défiler pour revivre l\'année') : (vote ? 'Glisse, et mets ♥ à tes affiches préférées' : 'Glisse pour revivre l\'année')} <i>→</i>${PC && PLEIN ? `<button class="pe2" data-plein>${iconePlein(false)}Plein écran <kbd>F</kbd></button>` : ''}</div></div>
   <div class="marq" aria-hidden="true"><div>${[...EP, ...EP].map(e => `<img src="${e.mini}" alt="">`).join('')}</div><div>${[...EP].reverse().concat([...EP].reverse()).map(e => `<img src="${e.mini}" alt="">`).join('')}</div></div></section>`);
   MOIS.forEach((nom, i) => {
@@ -2112,9 +696,9 @@ function slidesHtml(){
     const st = `style="--bg:${bg};${fg ? '--fg:' + fg : ''}"`;
     if (PC) {
       // PC : le nom du mois à la verticale, puis toutes ses affiches côte à côte sur deux rangs.
-      const fav = vote || !list.length ? null : [...list].sort(better)[0];
-      const ordre = fav ? [fav, ...list.filter(e => e !== fav)] : list;
-      const corps = list.length ? `<div class="grid">${ordre.map((e, k) => cartePC(e, e === fav, list.length === 1, k)).join('')}</div>`
+      const favs = vote ? [] : favoris(list);
+      const ordre = [...favs, ...list.filter(e => !favs.includes(e))];
+      const corps = list.length ? `<div class="grid">${ordre.map((e, k) => cartePC(e, favs.includes(e), list.length === 1, k)).join('')}</div>`
         : `<span class="soleil" aria-hidden="true">☀</span><p class="vide">La trêve.<b>Pas de match, pas d'affiche : on recharge les batteries.</b></p>`;
       out.push(`<section class="sl${light ? ' light' : ''}" data-k="m" data-m="${m}" ${st}><div class="mo">
         <div class="mhd"><h2 class="disp" style="--len:${nom.length}">${nom}</h2><small>${list.length ? emissions(list.length) : 'Saison 2026'}</small></div>${corps}</div></section>`);
@@ -2123,18 +707,17 @@ function slidesHtml(){
     let body;
     if (!list.length) body = `<p class="vide">${VIDE}</p>`;
     else {
-      // Pendant le vote, l'ordre des épisodes ; après, le coup de cœur du mois en tête.
-      const fav = vote ? null : [...list].sort(better)[0];
-      const ordre = fav ? [fav, ...list.filter(e => e !== fav)] : list;
+      // Pendant le vote, l'ordre des épisodes ; après, le ou les coups de cœur du mois en tête.
+      const favs = vote ? [] : favoris(list);
+      const ordre = [...favs, ...list.filter(e => !favs.includes(e))];
       const suite = MOIS[i + 1] ? `${MOIS[i + 1]} →` : 'La suite →';
       body = `${list.length > 1 ? `<span class="upk"><i>↓</i> ${list.length - 1} autre${list.length > 2 ? 's' : ''} affiche${list.length > 2 ? 's' : ''} en dessous</span>` : ''}
-        <div class="vw"><div class="vs" tabindex="0" aria-label="Affiches de ${nom.toLowerCase()}">${ordre.map(e => carte(e, e === fav, list.length === 1)).join('')}<div class="fin" aria-hidden="true">${suite}</div></div>
+        <div class="vw"><div class="vs" tabindex="0" aria-label="Affiches de ${nom.toLowerCase()}">${ordre.map(e => carte(e, favs.includes(e), list.length === 1)).join('')}<div class="fin" aria-hidden="true">${suite}</div></div>
         ${list.length > 1 ? `<div class="dots" aria-hidden="true">${ordre.map((_, j) => `<i${j ? '' : ' class="c"'}></i>`).join('')}</div>` : ''}</div>`;
     }
     out.push(`<section class="sl${light ? ' light' : ''}" data-k="m" data-m="${m}" ${st}><span class="mn disp" aria-hidden="true">${nom}</span><div class="in">
     <h2 class="mh disp">${nom}<small>${list.length ? emissions(list.length) : 'Saison 2026'}</small></h2>${body}</div></section>`);
   });
-  const [n1, n2, n3] = [...EP].sort(better);
   // Les écrans de fin sont rangés en deux colonnes (.ca, .cb) : côte à côte sur PC, l'une sous l'autre sur téléphone.
   if (vote) out.push(`<section class="sl rv" data-k="r"><div class="in"><div class="ca">
     <h2 class="disp">Votre <em>affiche</em> de l'année&nbsp;?</h2>
@@ -2143,14 +726,19 @@ function slidesHtml(){
     <a class="btn yt" href="https://www.youtube.com/@LeRacingClubPodcast?sub_confirmation=1">▶ S'abonner pour ne pas la rater</a>
     <button class="btn lc" id="share2">Faire voter mes potes</button></div></div></section>`);
   else {
-    const elue = `<p class="el">${n1.t}<small>Élue par vous · ${nbCoeurs(coeurs(n1))}</small></p>`;
+    // Après la révélation, le Top 10 (DS-019) : les affiches classées 10e ou mieux, ex aequo comprises (il peut y en
+    // avoir plus de dix). Le n° 1 en grand ; s'ils sont plusieurs à égalité, le premier de la saison en grand, les
+    // autres en tête de la liste, tous marqués 1.
+    const top = EP.filter(e => coeurs(e) > 0 && rang(e) <= 10).sort(better);
+    const n1 = top[0] || [...EP].sort(better)[0], reste = top.slice(1);
+    const avec = top.filter(e => e !== n1 && rang(e) === 1);
+    const elue = `<p class="el">${n1.t}<small>Élue par vous · ${nbCoeurs(coeurs(n1))}${avec.length ? ` · ex aequo avec ${avec.map(e => e.lab).join(', ')}` : ''}</small></p>`;
+    const liste = reste.length ? `<p class="kt">Le Top 10</p><div class="t10">${reste.map((e, k) =>
+      `<div class="p" style="--k:${reste.length - 1 - k}"><button data-n="${e.id}">${vignette(e)}</button><span>${rang(e)}</span></div>`).join('')}</div>` : '';
     out.push(`<section class="sl rv" data-k="r"><div class="conf" id="conf"></div><div class="in"><div class="ca">
     <h2 class="disp">Votre <em>affiche</em> de l'année</h2>${PC ? elue : ''}</div><div class="cb">
-    <div class="top3"><div class="p r2"><span>2</span><button data-n="${n2.id}">${thumb(n2)}</button></div><div class="p r3"><span>3</span><button data-n="${n3.id}">${thumb(n3)}</button></div></div>
-    <div class="one"><button data-n="${n1.id}">${thumb(n1)}</button><span class="n">1</span></div>${PC ? '' : elue}</div></div></section>`);
+    <div class="one"><button data-n="${n1.id}">${thumb(n1)}</button><span class="n">1</span></div>${PC ? '' : elue}${liste}</div></div></section>`);
   }
-  // L'écran « classement des duels » quittait la fin de la rétro le 13/12/2026 (DS-016) : il a désormais son onglet,
-  // Classement. Le dernier écran mène aux duels par « Passer aux duels → ».
   out.push(`<section class="sl" data-k="t" style="--bg:#A71B1C"><div class="in"><div class="ca">
   <div class="mc disp">Merci.</div>
   <!-- Mot des animateurs, écrit par Guillaume le 13/12/2026 (texte arrêté en séance, signé des prénoms de l'équipe). -->
@@ -2161,8 +749,7 @@ function slidesHtml(){
   <div class="stats"><div><b data-to="${NB_EMISSIONS}">0</b><span>émissions</span></div><div><b data-to="${EP.reduce((s, e) => s + e.vues, 0)}">0</b><span>vues</span></div></div>
   <p class="sig">L’équipe du Racing Club<small>Antoine, Guiche, Rémi, Val, Lucas, Guigui</small></p></div></div></section>`);
   const vids = vidsHtml();
-  const liens = `<a class="btn du" href="#duels">Passer aux duels →</a>
-  <a class="btn yt" href="https://www.youtube.com/@LeRacingClubPodcast?sub_confirmation=1">▶ S'abonner à la chaîne</a>
+  const liens = `<a class="btn yt" href="https://www.youtube.com/@LeRacingClubPodcast?sub_confirmation=1">▶ S'abonner à la chaîne</a>
   <div class="soc"><a href="https://x.com/racingclub_pod">Suivre sur 𝕏<small>@racingclub_pod</small></a><a href="https://www.instagram.com/leracingclubpodcast/">Instagram<small>@leracingclubpodcast</small></a></div>
   <button class="btn lc" id="share">Partager la rétro</button>`;
   // Téléphone : les vidéos d'abord, puis les liens ; PC : les liens à gauche, les vidéos en grand à droite.
@@ -2207,29 +794,19 @@ const step = k => go((PC ? cur : tgt) + k);
 let settle = 0;   // après un glissé du doigt, la cible des flèches suit l'écran où l'on s'est arrêté
 deck.addEventListener('scroll', () => { clearTimeout(settle); settle = setTimeout(() => { tgt = Math.round(deck.scrollLeft / deck.clientWidth); }, 160); }, { passive: true });
 
-// ===== Les onglets Rétro · Duels · Classement et les adresses (DS-016) =====
-// Chaque écran a son adresse. Un clic (onglet, frise, bouton) ajoute une étape à l'historique du navigateur ; glisser
-// ou faire défiler d'un écran à l'autre ne fait que mettre l'adresse à jour, pour que « retour » ne remonte pas la
-// rétro écran par écran. L'adresse nue ouvre l'écran d'arrivée réglé au back-office (ARRIVEE, lu sur /api/retro).
-let TAB = null, dernier = 0, ARRIVEE = 'retro', majAdresse = 0;
+// ===== Les adresses (DS-016) =====
+// Chaque écran a son adresse. Un clic (frise, bouton) ajoute une étape à l'historique du navigateur ; glisser ou faire
+// défiler d'un écran à l'autre ne fait que mettre l'adresse à jour, pour que « retour » ne remonte pas la rétro écran
+// par écran. L'adresse nue, une adresse inconnue ou mal formée (#%E0%A4%A) et les anciennes adresses des duels
+// (#duels, #jouer, #classement, #awards, supprimées par DS-019) ouvrent l'ouverture, #2026.
+let dernier = 0, majAdresse = 0, ouverte = false;
 function depuis(h){
-  h = decodeURIComponent(String(h).replace(/^#/, '')).toLowerCase();
-  if (h === 'duels' || h === 'jouer') return { tab: 'duels' };            // #jouer : l'ancienne page des duels
-  if (h === 'awards') return { tab: 'duels', ancre: 'awards' };
-  if (h === 'classement') return { tab: 'classement' };
-  if (h === 'retro') return { tab: 'retro', i: 0 };
-  const i = ECRANS.findIndex(e => e.id === h);
-  if (i >= 0) return { tab: 'retro', i };
-  return ARRIVEE === 'duels' ? { tab: 'duels' } : { tab: 'retro', i: 0 };
+  try { h = decodeURIComponent(String(h).replace(/^#/, '')).toLowerCase(); } catch { h = ''; }
+  return { i: Math.max(0, ECRANS.findIndex(e => e.id === h)) };
 }
 function ouvrir(r, doux){
-  const change = r.tab !== TAB;
-  TAB = r.tab; document.body.dataset.tab = TAB;
-  document.querySelectorAll('.men a').forEach(a => { if (a.dataset.tab === TAB) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  deck.inert = TAB !== 'retro'; $('#vue').inert = TAB === 'retro';
-  if (window.RC_DUELS) RC_DUELS.vue(TAB === 'retro' ? null : TAB, r.ancre, doux && !change);
-  if (TAB === 'retro') { const i = r.i ?? dernier; if (change || !doux) sauter(i); else go(i); }
-  majLiens(); hauteur();
+  if (doux && ouverte) go(r.i); else sauter(r.i);
+  ouverte = true; hauteur();
 }
 // Sans animation : en changeant d'onglet ou à l'arrivée.
 function sauter(i){
@@ -2242,21 +819,16 @@ function sauter(i){
 // L'écran courant : la frise le marque, « Rétro » y ramènera, l'adresse le suit.
 function marquer(i){
   document.querySelectorAll('.frise a').forEach(a => { const k = +a.dataset.i; a.classList.toggle('f', k <= i); a.classList.toggle('c', k === i); if (k === i) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); });
-  if (TAB !== 'retro') return;
-  dernier = i; majLiens();
+  dernier = i;
   clearTimeout(majAdresse);
-  majAdresse = setTimeout(() => { if (TAB !== 'retro') return; const h = '#' + ECRANS[dernier].id;
+  majAdresse = setTimeout(() => { const h = '#' + ECRANS[dernier].id;
     if (location.hash !== h && (location.hash || dernier)) history.replaceState(null, '', h); }, 250);
 }
-// « Rétro » ramène où l'on en était ; depuis la rétro, il ramène au début (comme avant DS-016).
-function majLiens(){ $('.men [data-tab=retro]').setAttribute('href', '#' + ECRANS[TAB === 'retro' ? 0 : dernier].id); }
-// La hauteur de l'en-tête : --hd pour le haut des onglets Duels et Classement ; sur PC, --top pour la rétro (l'en-tête
-// passe sur deux lignes sous 1280 px de large).
+// La hauteur de l'en-tête : sur PC, --top pour la rétro (l'en-tête passe sur deux lignes sous 1280 px de large).
 function hauteur(){
   const b = Math.round($('header').getBoundingClientRect().bottom);
   document.documentElement.style.setProperty('--hd', b + 'px');
   if (!PC) { document.body.style.removeProperty('--top'); return; }
-  if (TAB !== 'retro') return;
   const t = (b + 14) + 'px';
   if (document.body.style.getPropertyValue('--top') === t) return;
   document.body.style.setProperty('--top', t);
@@ -2266,10 +838,10 @@ new ResizeObserver(() => hauteur()).observe($('header'));
 addEventListener('hashchange', () => ouvrir(depuis(location.hash), true));
 // Un lien vers l'adresse où l'on est déjà ne change pas l'adresse : on l'ouvre quand même.
 document.addEventListener('click', e => {
-  const a = e.composedPath().find(n => n.tagName === 'A' && n.getAttribute('href')?.startsWith('#'));   // y compris dans les duels
+  const a = e.composedPath().find(n => n.tagName === 'A' && n.getAttribute('href')?.startsWith('#'));
   if (a && a.hash === location.hash && !e.defaultPrevented) { e.preventDefault(); ouvrir(depuis(a.hash), true); }
 });
-// Le logo : l'écran d'arrivée, à l'adresse nue.
+// Le logo : l'ouverture, à l'adresse nue.
 $('#lg').addEventListener('click', e => { e.preventDefault();
   if (location.hash) history.pushState(null, '', location.pathname + location.search); ouvrir(depuis(''), true); });
 
@@ -2338,7 +910,7 @@ function pcFrame(t = performance.now()){
 }
 addEventListener('scroll', () => { if (PC && !boucle) boucle = requestAnimationFrame(pcFrame); }, { passive: true });
 // Pavé tactile : un geste de côté fait avancer aussi.
-addEventListener('wheel', e => { if (PC && TAB === 'retro' && Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); scrollBy(0, e.deltaX); } }, { passive: false });
+addEventListener('wheel', e => { if (PC && Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); scrollBy(0, e.deltaX); } }, { passive: false });
 // Au clavier (Tab), l'élément atteint est ramené dans l'écran. Un clic sur une image ou dans le vide donne le focus à
 // la piste elle-même (tabindex="-1") : on l'ignore, sinon la piste, plus large que l'écran, ramenait au début.
 deck.addEventListener('focusin', e => { if (!PC || e.target === deck) return; const r = e.target.getBoundingClientRect();
@@ -2375,7 +947,6 @@ addEventListener('resize', frame);
 $('#prev').addEventListener('click', () => step(-1));
 $('#next').addEventListener('click', () => step(1));
 addEventListener('keydown', e => {
-  if (TAB !== 'retro') return;   // les flèches et F ne servent qu'à la rétro
   if ($('#dlg').open) return;
   if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey && !e.altKey && PC && PLEIN) basculerPlein();
   if (e.key === 'ArrowRight') step(1);
@@ -2529,30 +1100,29 @@ document.documentElement.style.setProperty('--ag', agrandir(false));
 // Partager : le menu de partage du téléphone ; sur PC (ou sans ce menu), le lien est copié.
 document.addEventListener('click', async e => {
   if (e.target.id !== 'share' && e.target.id !== 'share2') return;
-  const texte = MODE === 'v' ? 'Vote pour l\'affiche de l\'année du Racing Club ♥' : 'L\'affiche de l\'année du Racing Club est élue !';
+  // « Faire voter mes potes » (share2) reprend l'étiquette du votant (décision du 14/12/2026, DS-019).
+  const etq = e.target.id === 'share2' && MODE === 'v' && mine.size ? etiquette(mine.size) : null;
+  const texte = etq ? `Je suis ${etq.nom} au vote des affiches du Racing Club. Et toi ?`
+    : MODE === 'v' ? 'Vote pour l\'affiche de l\'année du Racing Club ♥' : 'L\'affiche de l\'année du Racing Club est élue !';
   if (!PC && navigator.share) { try { await navigator.share({ title: document.title, text: texte, url: ADRESSE }); } catch {} return; }
-  try { await navigator.clipboard.writeText(ADRESSE); toast('Lien copié : ' + ADRESSE.replace('https://', '')); }
+  // Sur PC, le message part avec le lien quand il porte l'étiquette : il se colle tel quel dans une conversation.
+  const copie = etq ? `${texte} ${ADRESSE}` : ADRESSE;
+  try { await navigator.clipboard.writeText(copie); toast(etq ? 'Message copié, à coller à tes potes' : 'Lien copié : ' + ADRESSE.replace('https://', '')); }
   catch { toast('Le lien : ' + ADRESSE.replace('https://', '')); }
 });
 
-// Au départ : l'état du vote et le classement des duels, lus ensemble (4 s au plus). Sans réponse, la page s'ouvre
-// quand même, en version vote, sans classement des duels. Les vidéos (YouTube peut être lent) arrivent ensuite.
+// Au départ : l'état du vote (4 s au plus ; sans réponse, la page s'ouvre quand même, en version vote). Les vidéos
+// (YouTube peut être lent) arrivent ensuite.
 const videos = sansAttendre(appel('/api/videos'), 8000);
-// Une adresse qui nomme l'onglet Duels ou Classement s'ouvre tout de suite, sans attendre la rétro ; l'adresse nue
-// attend la réponse du programme des votes, qui dit l'écran d'arrivée.
-if (location.hash && depuis(location.hash).tab !== 'retro') ouvrir(depuis(location.hash), false);
 (async () => {
-  const [r, etat] = await Promise.all(['/api/retro', '/api/etat'].map(c => sansAttendre(appel(c), 4000)));
+  const r = await sansAttendre(appel('/api/retro'), 4000);
   if (r && r.revelation) { MODE = 'r'; TOTAUX = r.coeurs || {}; }
-  if (r && r.arrivee === 'duels') ARRIVEE = 'duels';
-  if (etat && Array.isArray(etat.miniatures)) lireDuels(etat);
-  // L'onglet Classement montre en tête l'affiche élue par les cœurs, une fois révélée ; avant, elle reste secrète.
-  const n1 = MODE === 'r' ? [...EP].sort(better)[0] : null;
-  if (window.RC_DUELS) RC_DUELS.elue(n1 && { img: n1.img, titre: n1.pun, lab: n1.lab, coeurs: nbCoeurs(coeurs(n1)) });
-  if (!TAB) { const r1 = depuis(location.hash); if (r1.tab === 'retro') cur = r1.i; render(); ouvrir(r1, false); }
-  else render();
+  const r1 = depuis(location.hash); cur = r1.i; render(); ouvrir(r1, false);
   const v = await videos;
-  if (v && Array.isArray(v.videos) && v.videos.length) { VIDEOS = v.videos; document.querySelectorAll('.vids').forEach(x => { x.outerHTML = vidsHtml(); }); }
+  // Seulement des liens et des vignettes en https (DS-019) : une réponse inattendue ne glisse pas de javascript: ici.
+  const https = u => typeof u === 'string' && /^https:\/\//.test(u);
+  const sures = v && Array.isArray(v.videos) ? v.videos.filter(x => x && https(x.lien) && https(x.vignette) && typeof x.titre === 'string') : [];
+  if (sures.length) { VIDEOS = sures; document.querySelectorAll('.vids').forEach(x => { x.outerHTML = vidsHtml(); }); }
 })();
 }
 </script>

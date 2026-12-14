@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Racing Club · visuels à poster (maquette)</title>
+<!-- Lot L-racing-club-vote-coeurs, DS-020. Décision du 14/12/2026 : « Claude propose une maquette aux couleurs et
+     polices de la rétro, Guillaume la corrige, puis l'outil se construit » (dans le back-office). Cette maquette montre
+     les cinq visuels (vote ouvert, les candidates, Top 3, Top 5, Top 10) dans les cinq formats (carré, portrait 4:5,
+     story 9:16, paysage, aperçu du lien), avec des chiffres INVENTÉS : rien ne vient de la base. Les affiches sont
+     celles du site (racing-club/2026/img). La mise en page se calcule (poser()) : c'est elle que l'outil reprendra.
+     À ouvrir servie par le serveur d'essai : http://localhost:8080/maquettes/racing-club/visuels/ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;min-width:0}
+body{background:#1b1816;color:#f7f1e6;font:15px/1.4 "Plus Jakarta Sans",system-ui,sans-serif}
+/* la barre de la maquette */
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:12px 20px;background:#101010;border-bottom:2px solid #F6D40C}
+.bar h1{font:400 18px "Bowlby One";text-transform:uppercase;color:#F6D40C;white-space:nowrap}
+.grp{display:flex;align-items:center;gap:6px}
+.grp>span{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#a99f96;margin-right:2px}
+.grp button{font:800 14px "Plus Jakarta Sans";border:2px solid #F6D40C;background:none;color:#F6D40C;border-radius:999px;padding:6px 13px;cursor:pointer;white-space:nowrap}
+.grp button[aria-pressed=true]{background:#F6D40C;color:#111}
+.grp[hidden]{display:none}
+.note{padding:14px 20px 0;color:#cfc6bc;max-width:110ch}
+.note b{color:#f7f1e6}
+.galerie{display:flex;flex-wrap:wrap;gap:28px;padding:20px;align-items:flex-start}
+.ap{display:flex;flex-direction:column;gap:8px}
+.ap .cadre{position:relative;overflow:hidden;border-radius:6px;box-shadow:0 10px 30px #0008;cursor:zoom-in}
+.ap .cadre>.v{position:absolute;top:0;left:0;transform-origin:0 0}
+.ap>p{font-size:13px;color:#a99f96}.ap>p b{color:#f7f1e6;font-size:14px}
+#loupe{position:fixed;inset:0;z-index:20;background:#000e;display:none;place-items:center;cursor:zoom-out}
+#loupe.v{display:grid}
+#loupe .cadre{position:relative;overflow:hidden}
+#loupe .v{position:absolute;top:0;left:0;transform-origin:0 0}
+
+/* ——— le visuel, à sa vraie taille en pixels (celle de l'export) ——— */
+.v{--bg:#101010;--fg:#f7f1e6;--ac:#F6D40C;--mu:#a99f96;--tag-bg:#F6D40C;--tag-fg:#111;--band-bg:#F6D40C;--band-fg:#111;
+  position:relative;overflow:hidden;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;
+  padding:calc(var(--s) * 60px) calc(var(--s) * 64px) 0;font-family:"Plus Jakarta Sans",sans-serif}
+.v.rouge{--bg:#A71B1C;--mu:#f1c6bd}
+.v.or{--bg:#F6D40C;--fg:#111;--ac:#A71B1C;--mu:#6b5a12;--tag-bg:#111;--tag-fg:#F6D40C;--band-bg:#111;--band-fg:#F6D40C}
+/* Version A « titre fort », retenue par Guillaume le 14/12/2026 (« beaucoup de texte, la hiérarchie n'est pas
+   claire » sur la première maquette). Trois niveaux seulement : le titre, les affiches, l'adresse. Pas de surtitre,
+   pas de nom du podcast en toutes lettres (le logo suffit), pas de filigrane ; sous les affiches, le ♥ seul (le titre
+   est sur l'affiche). Les versions B, C et « Avant » restent dans l'historique du dépôt (commit 001dea3). */
+.v .vh{position:relative}
+.v .vh img{display:block;width:calc(var(--s) * 84px);height:calc(var(--s) * 84px)}
+.v .vti{position:relative;margin-top:calc(var(--s) * 8px)}
+/* Les accents des capitales de Bowlby One montent haut : le haut du É est à 1,11 fois la taille au-dessus de la ligne
+   de base (le E à 0,74). D'où l'interligne de 1.2 entre deux lignes, et .3em de marge au-dessus de la première :
+   sans elle, l'accent de « Élis » mordait de 14 à 20 px sur la ligne du dessus (relevé de Guillaume du 14/12/2026). */
+.v h2{font:400 calc(var(--s) * 104px)/1.2 "Bowlby One";text-transform:uppercase;color:var(--ac);padding-top:.3em}
+.v .vs{font:800 calc(var(--s) * 34px)/1.3 "Plus Jakarta Sans";margin-top:calc(var(--s) * 8px);max-width:34ch}
+.v .vs:empty{display:none}
+/* le mot mis en avant dans le titre (« BANGER ») : dans la couleur du texte, pour trancher sur le titre or */
+.v h2 em{font-style:normal;color:var(--fg)}
+.v .vb{position:relative;flex:1;min-height:0;margin:calc(var(--s) * 34px) 0;display:flex;justify-content:center;align-items:center;gap:calc(var(--s) * 22px)}
+.v .vf{position:relative;display:flex;align-items:center;justify-content:center;margin:0 calc(var(--s) * -64px);padding:calc(var(--s) * 22px) calc(var(--s) * 64px);background:var(--band-bg);color:var(--band-fg)}
+.v .vf b{font:400 calc(var(--s) * 34px)/1 "Bowlby One";text-transform:uppercase;white-space:nowrap}
+/* story : marges pour l'interface d'Instagram (le haut et le bas sont recouverts) */
+.v.story{padding-top:calc(var(--s) * 200px)}
+.v.story .vf{margin-bottom:calc(var(--s) * 200px);border-radius:0}
+.v.story h2{font-size:calc(var(--s) * 112px)}
+/* formats larges : le titre à gauche, les affiches à droite */
+.v.large{display:grid;grid-template-columns:34% 1fr;grid-template-rows:auto 1fr auto;column-gap:calc(var(--s) * 48px);padding-bottom:0}
+.v.large .vh{grid-column:1}.v.large .vti{grid-column:1;align-self:start}
+.v.large .vb{grid-column:2;grid-row:1 / 3;margin:0;padding:calc(var(--s) * 4px) 0 calc(var(--s) * 40px)}
+.v.large .vf{grid-column:1 / 3;margin-top:0}
+.v.large h2{font-size:calc(var(--s) * 88px)}
+
+/* les affiches */
+.zone{flex:none;display:flex;flex-wrap:wrap;gap:calc(var(--s) * 22px) calc(var(--s) * 18px);justify-content:center;align-content:center}
+.zone>.af{width:var(--w)}
+.af{position:relative;display:flex;flex-direction:column;gap:calc(var(--s) * 8px)}
+.af img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:calc(var(--s) * 12px);box-shadow:0 calc(var(--s) * 10px) calc(var(--s) * 30px) #0007}
+.af.h img{border:calc(var(--s) * 7px) solid var(--ac);border-radius:calc(var(--s) * 18px)}
+.or .af img{box-shadow:0 calc(var(--s) * 8px) calc(var(--s) * 22px) #0004}
+.tag{position:absolute;top:calc(var(--s) * -14px);left:calc(var(--s) * -10px);background:var(--tag-bg);color:var(--tag-fg);font:400 calc(var(--s) * 34px)/1 "Bowlby One";padding:calc(var(--s) * 8px) calc(var(--s) * 12px) calc(var(--s) * 6px);border-radius:calc(var(--s) * 8px);transform:rotate(-5deg);box-shadow:0 calc(var(--s) * 6px) calc(var(--s) * 16px) #0006}
+.af.h .tag{font-size:calc(var(--s) * 64px);top:calc(var(--s) * -26px);left:calc(var(--s) * -16px);padding:calc(var(--s) * 12px) calc(var(--s) * 18px) calc(var(--s) * 8px)}
+.tag small{font:800 .42em "Plus Jakarta Sans";text-transform:uppercase;letter-spacing:.04em;margin-left:.35em;vertical-align:.4em}
+.lb{display:flex;justify-content:flex-end;white-space:nowrap}
+.lb span{font:800 calc(var(--s) * 19px)/1.3 "Plus Jakarta Sans";color:var(--mu)}
+.af.h .lb span{font-size:calc(var(--s) * 26px);color:var(--ac)}
+.sans-coeurs .lb{display:none}
+/* vote ouvert : la mosaïque des 47 affiches, inclinée comme le bandeau d'ouverture du site */
+.mos{position:absolute;inset:calc(var(--s) * -40px) calc(var(--s) * -120px);display:grid;align-content:center;gap:calc(var(--s) * 14px);transform:rotate(-4deg)}
+.mos div{display:flex;gap:calc(var(--s) * 14px);justify-content:center}
+.mos img{flex:none;aspect-ratio:16/9;object-fit:cover;border-radius:calc(var(--s) * 10px);box-shadow:0 calc(var(--s) * 8px) calc(var(--s) * 20px) #0006}
+.v .vb.mosb{overflow:hidden;margin-left:calc(var(--s) * -64px);margin-right:calc(var(--s) * -64px)}
+.v.large .vb.mosb{margin:0 calc(var(--s) * -64px) 0 0}
+</style>
+</head>
+<body>
+<div class="bar">
+  <h1>Visuels à poster · maquette</h1>
+  <div class="grp" id="gV"><span>Visuel</span></div>
+  <div class="grp" id="gM"><span>Moment</span></div>
+  <div class="grp" id="gF"><span>Fond</span></div>
+  <div class="grp" id="gC"><span>♥ sur les Top</span></div>
+  <div class="grp" id="gE"><span>Égalités</span></div>
+</div>
+<p class="note">Chiffres <b>inventés</b> pour la maquette — aucun vote réel. Cliquer un visuel l'ouvre en grand.
+  Chaque visuel est fabriqué à sa vraie taille en pixels (celle de l'image exportée) ; la galerie le montre réduit.</p>
+<div class="galerie" id="gal"></div>
+<div id="loupe"></div>
+<script>
+const IMG = '../../../racing-club/2026/img/';
+const LOGO = '../../../racing-club/2026/logo.svg';
+const URL_SITE = 'dartois.studio/racing-club';
+// Les 47 affiches, dans l'ordre de la saison (41 épisodes et 6 débriefs de Ligue des champions, comme sur le site).
+const ORDRE = ['ep01','ep02','ep03','ep04','ep05','ep06','ep07','ep08','ep09','ep10','ep11','ep12','ep13','ep14','ep15','ep16',
+  'ep17','ep18','ep19','ep20','ep21','ep22','ep23','ep24','ep25','ep26','ep27','ldc1','ep28','ep29','ep30','ep31','ep32',
+  'ldc2','ep33','ldc3','ep34','ep35','ldc4','ep36','ep37','ep38','ep39','ldc5','ep40','ep41','ldc6'];
+// Un classement INVENTÉ (les onze premières) : [affiche, titre, étiquette courte, ♥]
+const FAUX = [['ep38','Digard nommé !','Ép. 38',412],['ep23','RC Lens, Til I Die !','Ép. 23',377],['ep20',"Pour l'Histoire !",'Ép. 20',351],
+  ['ep33','GOAT !','Ép. 33',298],['ldc6','Ligue des champions · J6','LdC J6',276],['ep25','5-2 Méfie-te !','Ép. 25',251],
+  ['ep01','Le Racing Clutch !','Ép. 1',233],['ep17','The Champiooooons !','Ép. 17',219],['ep40','High Five !','Ép. 40',197],
+  ['ep36','Bienvenue chez le psy !','Ép. 36',184],['ep39','Casse les c******s !','Ép. 39',161]];
+// Le cas « égalités » : deux affiches à la 3e place, deux à la 10e (décision du 14/12/2026 : toutes sont montrées).
+const EGAL = { ep33: 351, ep39: 184 };
+
+const FORMATS = [
+  { id: 'carre', nom: 'Carré', dim: '1080 × 1080', usage: 'Instagram, X, onglet Communauté YouTube', w: 1080, h: 1080, s: 1 },
+  { id: 'portrait', nom: 'Portrait 4:5', dim: '1080 × 1350', usage: 'Instagram (fil)', w: 1080, h: 1350, s: 1 },
+  { id: 'story', nom: 'Story 9:16', dim: '1080 × 1920', usage: 'Story Instagram', w: 1080, h: 1920, s: 1.08 },
+  { id: 'paysage', nom: 'Paysage 16:9', dim: '1600 × 900', usage: 'X', w: 1600, h: 900, s: .92, large: 1 },
+  { id: 'apercu', nom: 'Aperçu du lien', dim: '1200 × 630', usage: "L'image qui s'affiche quand on partage l'adresse (og:image)", w: 1200, h: 630, s: .66, large: 1 },
+];
+const VISUELS = [['ouvert', 'Vote ouvert'], ['cand', 'Les candidates'], ['top3', 'Top 3'], ['top5', 'Top 5'], ['top10', 'Top 10']];
+const MOMENTS = [['mi', 'Mi-parcours'], ['fin', 'Dernière ligne droite']];
+const FONDS = [['noir', 'Noir'], ['rouge', 'Rouge'], ['or', 'Or']];
+const P = new URLSearchParams(location.search);
+const etat = { v: P.get('v') || 'ouvert', m: P.get('m') || 'mi', f: P.get('f') || 'rouge', c: P.get('c') || 'oui', e: P.get('e') || 'non' };
+
+// Les textes : un titre, une ligne d'appel. Tous suivent la question du visuel « Vote ouvert » (le BANGER de 2026,
+// au « vous » du post de Guillaume) : les candidates la relancent, les Tops y répondent. Arrêtés en chat avec
+// Guillaume le 14/12/2026 (« le fil conseillé »). Espaces insécables : « 2026 ? », « dedans ? », « Top 5 » et
+// « vos ♥ » jamais coupés.
+function textes(v, m){
+  // « Une année de folie » est déjà dans le texte du post (retour de Guillaume du 14/12/2026) : le visuel ne porte que
+  // la question, sans ligne d'appel.
+  if (v === 'ouvert') return { t: "C'est quoi votre <em>banger</em> de 2026 ?", s: '' };
+  if (v === 'cand') return m === 'mi'
+    ? { t: 'Vos <em>bangers</em> à la mi-temps', s: "Dans le désordre. Le classement, c'est dans l'émission." }
+    : { t: 'Votre <em>banger</em> est dedans ?', s: 'Plus que quelques jours pour le faire monter.' };
+  if (v === 'top3') return { t: 'Votre <em>banger</em> de 2026', s: 'Et ses deux dauphins. Élus par vos ♥' };
+  if (v === 'top5') return { t: 'Le Top 5 des <em>bangers</em>', s: 'Élus par vos ♥' };
+  return { t: 'Les 10 <em>bangers</em> de 2026', s: 'Élus par vos ♥' };
+}
+
+function classement(){
+  const l = FAUX.map(([id, t, ep, c]) => ({ id, t, ep, c: etat.e === 'oui' && EGAL[id] ? EGAL[id] : c }));
+  l.sort((a, b) => b.c - a.c);
+  l.forEach(x => { x.r = 1 + l.filter(y => y.c > x.c).length; x.ex = l.filter(y => y.c === x.c).length > 1; });
+  return l;
+}
+
+// La mise en page : chaque zone reçoit le plus grand format d'affiche qui y tient, sur le meilleur nombre de colonnes.
+function grille(W, H, n, lab, gx, gy){
+  let best = { c: 1, w: 0 };
+  for (let c = 1; c <= n; c++) {
+    const r = Math.ceil(n / c);
+    const w = Math.min((W - (c - 1) * gx) / c, ((H - (r - 1) * gy) / r - lab) * 16 / 9);
+    if (w > best.w) best = { c, w };
+  }
+  return best;
+}
+const fig = (x, s, hero, avecLb) => `<div class="af${hero ? ' h' : ''}">${x.r ? `<span class="tag">${hero ? 'N°' : ''}${x.r}${x.ex ? '<small>ex aequo</small>' : ''}</span>` : ''}<img src="${IMG + x.id}.webp" alt="">${avecLb ? `<div class="lb"><span>${x.c} ♥</span></div>` : ''}</div>`;
+
+function poser(el, f, v){
+  const vb = el.querySelector('.vb'), s = f.s, W = vb.clientWidth, H = vb.clientHeight;
+  const gx = 18 * s, gy = 22 * s, gap = 34 * s;
+  if (v === 'ouvert') {
+    vb.classList.add('mosb');
+    const h = (f.large ? 120 : 132) * s, rangs = Math.ceil((H + 80 * s) / (h + 14 * s)) + 1, par = Math.ceil((vb.clientWidth + 260 * s) / (h * 16 / 9 + 14 * s)) + 1;
+    let k = 0, html = '';
+    for (let r = 0; r < rangs; r++) { html += '<div>'; for (let i = 0; i < par; i++) html += `<img src="${IMG}p/${ORDRE[(k++ * 7) % 47]}.webp" style="height:${h}px" alt="">`; html += '</div>'; k += 3; }
+    vb.innerHTML = `<div class="mos">${html}</div>`;
+    return;
+  }
+  const l = classement();
+  if (v === 'cand') {
+    // les 10 en tête, sans rang ni chiffre, rangées par date
+    const dix = l.filter(x => x.r <= 10).map(x => ({ ...x, r: 0 })).sort((a, b) => ORDRE.indexOf(a.id) - ORDRE.indexOf(b.id));
+    const g = grille(W, H, dix.length, 0, gx, gy);
+    vb.innerHTML = `<div class="zone" style="--w:${g.w}px;width:${g.c * g.w + (g.c - 1) * gx + 1}px">${dix.map(x => fig(x, s, 0, 0)).join('')}</div>`;
+    return;
+  }
+  const n = { top3: 3, top5: 5, top10: 10 }[v], top = l.filter(x => x.r <= n);
+  const heros = top.filter(x => x.r === 1), autres = top.filter(x => x.r > 1);
+  // la place des étiquettes sous les affiches : le ♥ seul, ou rien si les ♥ sont cachés
+  const sansC = el.classList.contains('sans-coeurs');
+  const labH = sansC ? 0 : 26 * s * 1.3 + 8 * s;
+  const labG = sansC ? 0 : 19 * s * 1.3 + 8 * s;
+  const part = { top3: .6, top5: .54, top10: .46 }[v];
+  // Deux dispositions essayées — le n° 1 à côté des autres, ou au-dessus — et la plus généreuse retenue
+  // (le n° 1 compte double).
+  const cote = () => {
+    const hw = grille(W * part - gap / 2, H, heros.length, labH, gx, gy), pris = hw.c * hw.w + (hw.c - 1) * gx;
+    return { large: 1, hw, gz: grille(W - pris - gap, H, autres.length, labG, gx, gy) };
+  };
+  const dessus = () => {
+    const hw = grille(W, H * part - gap / 2, heros.length, labH, gx, gy);
+    const rh = Math.ceil(heros.length / hw.c), pris = rh * (hw.w * 9 / 16 + labH) + (rh - 1) * gy;
+    return { large: 0, hw, gz: grille(W, H - pris - gap, autres.length, labG, gx, gy) };
+  };
+  const note = d => 2 * d.hw.w + d.gz.w;
+  const [a, b] = [cote(), dessus()], { large, hw, gz } = note(a) > note(b) ? a : b;
+  vb.style.flexDirection = large ? 'row' : 'column';
+  vb.style.gap = gap + 'px';
+  vb.innerHTML = `<div class="zone" style="--w:${hw.w}px;width:${hw.c * hw.w + (hw.c - 1) * gx + 1}px">${heros.map(x => fig(x, s, 1, 1)).join('')}</div>`
+    + `<div class="zone" style="--w:${gz.w}px;width:${gz.c * gz.w + (gz.c - 1) * gx + 1}px">${autres.map(x => fig(x, s, 0, 1)).join('')}</div>`;
+}
+
+function visuel(f, v){
+  const t = textes(v, etat.m);
+  const el = document.createElement('div');
+  el.className = `v ${etat.f} ${f.id}${f.large ? ' large' : ''}${etat.c === 'oui' || !v.startsWith('top') ? '' : ' sans-coeurs'}`;
+  el.style.cssText = `width:${f.w}px;height:${f.h}px;--s:${f.s}`;
+  el.innerHTML = `<div class="vh"><img src="${LOGO}" alt=""></div>
+    <div class="vti"><h2>${t.t}</h2><p class="vs">${t.s}</p></div>
+    <div class="vb"></div>
+    <div class="vf"><b>${URL_SITE}</b></div>`;
+  return el;
+}
+
+function rendre(){
+  const gal = document.getElementById('gal'); gal.innerHTML = '';
+  FORMATS.forEach(f => {
+    const k = Math.sqrt(270000 / (f.w * f.h)), ap = document.createElement('div');
+    ap.className = 'ap';
+    ap.innerHTML = `<div class="cadre" style="width:${Math.round(f.w * k)}px;height:${Math.round(f.h * k)}px"></div><p><b>${f.nom}</b> · ${f.dim}<br>${f.usage}</p>`;
+    const el = visuel(f, etat.v); el.style.transform = `scale(${k})`;
+    ap.firstChild.append(el); gal.append(ap);
+    poser(el, f, etat.v);
+    ap.firstChild.addEventListener('click', () => loupe(f));
+  });
+  const q = new URLSearchParams(etat); history.replaceState(null, '', '?' + q);
+  document.getElementById('gM').hidden = etat.v !== 'cand';
+  document.getElementById('gE').hidden = etat.v === 'ouvert';
+  document.getElementById('gC').hidden = !etat.v.startsWith('top');
+}
+
+function loupe(f){
+  const L = document.getElementById('loupe'), k = Math.min((innerWidth - 40) / f.w, (innerHeight - 40) / f.h);
+  L.innerHTML = `<div class="cadre" style="width:${f.w * k}px;height:${f.h * k}px"></div>`;
+  const el = visuel(f, etat.v); el.style.transform = `scale(${k})`;
+  L.firstChild.append(el); L.classList.add('v'); poser(el, f, etat.v);
+}
+document.getElementById('loupe').addEventListener('click', e => e.currentTarget.classList.remove('v'));
+addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('loupe').classList.remove('v'); });
+
+function groupe(id, cle, options){
+  const g = document.getElementById(id);
+  options.forEach(([val, nom]) => { const b = document.createElement('button'); b.textContent = nom; b.dataset.val = val;
+    b.addEventListener('click', () => { etat[cle] = val; maj(); }); g.append(b); });
+}
+function maj(){
+  document.querySelectorAll('.grp').forEach(g => g.querySelectorAll('button').forEach(b => {
+    const cle = { gV: 'v', gM: 'm', gF: 'f', gC: 'c', gE: 'e' }[g.id]; b.setAttribute('aria-pressed', etat[cle] === b.dataset.val); }));
+  rendre();
+}
+groupe('gV', 'v', VISUELS); groupe('gM', 'm', MOMENTS); groupe('gF', 'f', FONDS);
+groupe('gC', 'c', [['oui', 'Affichés'], ['non', 'Cachés']]); groupe('gE', 'e', [['non', 'Aucune'], ['oui', 'Deux cas ex aequo']]);
+// Les polices du site, chargées avant la mise en page (la même précaution servira avant l'export PNG).
+document.fonts.ready.then(maj);
+</script>
+</body>
+</html>

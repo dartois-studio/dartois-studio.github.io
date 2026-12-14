@@ -5,9 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Back-office · Racing Club Podcast</title>
-<!-- Lot L-racing-club-podcast, DS-009 : voir qui a voté, supprimer spams et doublons.
-     Servie par src/admin.js, après connexion par mot de passe. Les pseudos sont écrits par les votants :
-     toujours passés par esc() avant d'entrer dans la page. -->
+<!-- Lot L-racing-club-podcast, DS-009 ; refait pour les ♥ par DS-019 (lot L-racing-club-vote-coeurs) : voir qui a voté,
+     retirer et bloquer spams et doublons, compter les votants par jour, révéler le résultat. DS-020 : l'onglet Visuels
+     fabrique les images à poster (PNG) à partir des vrais cœurs.
+     Servie par src/admin.js, après connexion par mot de passe. -->
+<!-- Les polices du site (Bowlby One, Plus Jakarta Sans), pour les visuels à poster -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#141212;--ink2:#1e1b1b;--ink3:#2a2626;--line:#3a3434;--cream:#f4ecdf;--mute:#a39a8f;--gold:#f6d40c;--red:#c8102e;--red-hi:#ff4d5e;--ok:#3ccf7a}
 *{box-sizing:border-box}
@@ -22,7 +26,6 @@ main{padding:20px 24px;max-width:1200px}
 .resume b{display:block;font-size:24px;color:var(--gold)}
 .resume span{color:var(--mute);font-size:13px}
 .outils{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
-input[type=search]{background:var(--ink2);color:var(--cream);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:inherit;min-width:240px}
 label{color:var(--mute);display:inline-flex;gap:6px;align-items:center;cursor:pointer}
 button{font:inherit;border-radius:8px;border:1px solid var(--line);background:var(--ink3);color:var(--cream);padding:7px 12px;cursor:pointer}
 button:hover:not(:disabled){border-color:var(--gold)}
@@ -34,10 +37,11 @@ button.lien{background:none;border:0;color:var(--gold);padding:2px 4px;text-deco
 table{width:100%;border-collapse:collapse}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.04em;font-weight:600}
-td.n{text-align:right;font-variant-numeric:tabular-nums}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 tr.bloque td{color:var(--mute)}
-.pseudo{font-weight:700}
-.adr{display:inline-block;min-width:26px;text-align:center;border-radius:6px;padding:1px 6px;background:var(--ink3);border:1px solid var(--gold);color:var(--gold);font-weight:700;font-size:12px}
+.id{font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.adr{display:inline-block;min-width:26px;text-align:center;border-radius:6px;padding:1px 6px;background:var(--ink3);border:1px solid var(--gold);color:var(--gold);font-weight:700;font-size:12px;margin-right:4px}
+button.adr{cursor:pointer;font:700 12px system-ui,sans-serif}
 .etat{font-size:12px;font-weight:700;border-radius:6px;padding:2px 7px}
 .etat.b{background:var(--red);color:#fff}
 .vide,.note{color:var(--mute)}
@@ -51,27 +55,14 @@ dialog h3{margin:18px 0 6px;font-size:15px;color:var(--gold)}
 dialog ul{margin:0;padding-left:18px;max-height:40vh;overflow:auto}
 dialog li{margin:2px 0}
 .actes{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-/* DS-010 : les miniatures */
 .onglets{display:flex;gap:6px;padding:0 24px;border-bottom:1px solid var(--line)}
 .onglets button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--mute);padding:12px 14px;font-weight:700}
 .onglets button[aria-selected=true]{color:var(--cream);border-bottom-color:var(--gold)}
 .bloc{background:var(--ink2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:18px}
 .bloc h2{margin:0 0 4px;font-size:17px}
 .bloc p{margin:0 0 12px;color:var(--mute);font-size:13px}
-.champs{display:grid;grid-template-columns:110px 1fr 1fr;gap:10px 14px;align-items:end}
-.champs label{flex-direction:column;align-items:stretch;gap:4px;font-size:13px;cursor:default}
-.champs input:not([type=file]),dialog input{background:var(--ink);color:var(--cream);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;width:100%}
-.depot{display:flex;gap:14px;align-items:center;margin-top:12px;flex-wrap:wrap}
-.apercu{width:192px;aspect-ratio:16/9;border-radius:8px;background:var(--ink3);border:1px dashed var(--line);object-fit:cover}
-.alerte{border-color:var(--gold)}
-.alerte h2{color:var(--gold)}
-td.vign{width:120px} td.vign img,td.vign .sans{width:112px;aspect-ratio:16/9;border-radius:6px;object-fit:cover;display:block}
-td.vign .sans{background:var(--ink3);border:1px dashed var(--gold);color:var(--gold);font-size:11px;display:grid;place-items:center;text-align:center}
-tr.retiree td{color:var(--mute)} tr.retiree td.vign img{opacity:.35}
-.etat.s{background:var(--ok);color:var(--ink)} .etat.r{background:var(--ink3);color:var(--mute)} .etat.nv{background:var(--gold);color:var(--ink)}
-td a{color:var(--gold);word-break:break-all}
 .boutons{display:flex;gap:6px;flex-wrap:wrap}
-@media (max-width:700px){.champs{grid-template-columns:1fr}}
+td .boutons button{padding:4px 9px;font-size:13px}
 /* Colonnes triables : un clic trie, un second inverse */
 th button.tri{all:unset;cursor:pointer;display:inline-flex;gap:4px;align-items:center}
 th button.tri:hover,th button.tri:focus-visible{color:var(--cream)}
@@ -79,125 +70,174 @@ th button.tri::after{content:'↕';opacity:.35;font-size:11px}
 th button.tri[data-sens=asc]::after{content:'▲';opacity:1;color:var(--gold)}
 th button.tri[data-sens=desc]::after{content:'▼';opacity:1;color:var(--gold)}
 th.n button.tri{flex-direction:row-reverse}
-td .boutons button{padding:4px 9px;font-size:13px}
-/* Fiche d'un votant : son podium et ses prix, en miniatures */
-.cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.carte{background:var(--ink);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.carte.or{border-color:var(--gold)}
-.carte img,.carte .sans{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
-.carte .sans{background:var(--ink3);color:var(--mute);font-size:12px;display:grid;place-items:center}
-.carte div.l{padding:6px 8px;font-size:13px;line-height:1.3}
-.carte b{display:block}
-.carte span{color:var(--mute)}
-/* Ajouter une miniature : le formulaire s'ouvre sur demande */
-.ouvrir{margin-bottom:18px}
-.titre-bloc{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-/* Les dernières vidéos de la chaîne, à cliquer pour remplir le lien */
-.videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:8px;max-height:330px;overflow:auto}
-.video{all:unset;cursor:pointer;background:var(--ink);border:2px solid var(--line);border-radius:10px;overflow:hidden;font-size:12px;line-height:1.3}
-.video:hover,.video:focus-visible{border-color:var(--cream)}
-.video[aria-pressed=true]{border-color:var(--gold)}
-.video img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
-.video div{padding:5px 7px}
-.video span{display:block;color:var(--mute);margin-top:2px}
-.video.prise{opacity:.45}
-.yt-note{font-size:12px;color:var(--mute);margin-top:6px}
+/* Les nouveaux votants par jour : une barre par jour */
+.jours{display:grid;grid-template-columns:auto 1fr auto auto;gap:4px 12px;align-items:center;font-size:13px;font-variant-numeric:tabular-nums}
+.jours .barre{height:12px;background:var(--gold);border-radius:3px;min-width:2px}
+.jours span{color:var(--mute)}
+.deux{display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:18px;align-items:start}
+@media (max-width:900px){.deux{grid-template-columns:1fr}}
+/* L'onglet Visuels (DS-020) : les choix, les textes, la galerie des cinq formats */
+.choix{display:flex;gap:10px 22px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.choix .grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.choix .grp>span{color:var(--mute);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-right:2px}
+.choix button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--ink);font-weight:700}
+.textes{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center;max-width:820px;margin-bottom:10px}
+.textes input{font:inherit;background:var(--ink);color:var(--cream);border:1px solid var(--line);border-radius:8px;padding:7px 10px;width:100%}
+.textes input:focus{outline:none;border-color:var(--gold)}
+.attention{color:var(--gold);font-weight:700}
+.vgal{display:flex;flex-wrap:wrap;gap:26px;align-items:flex-start;margin-top:6px}
+.vap{display:flex;flex-direction:column;gap:8px}
+.vap .cadre{position:relative;overflow:hidden;border-radius:6px;box-shadow:0 10px 30px #0008;cursor:zoom-in}
+.vap .cadre>.v,#vLoupe .cadre>.v{position:absolute;top:0;left:0;transform-origin:0 0}
+.vap p{margin:0;font-size:13px;color:var(--mute)}
+.vap p b{color:var(--cream)}
+#vLoupe{position:fixed;inset:0;z-index:20;background:#000e;display:none;place-items:center;cursor:zoom-out}
+#vLoupe.ouverte{display:grid}
+#vLoupe .cadre{position:relative;overflow:hidden}
+</style>
+<!-- DS-020 : le visuel à poster, à sa vraie taille en pixels (celle de l'image exportée). Version A « titre fort » de la
+     maquette maquettes/racing-club/visuels/, retenue le 14/12/2026. Ce bloc est aussi recopié dans l'image exportée :
+     il ne doit dépendre d'aucune autre règle de la page. -->
+<style id="cssVisuel">
+.v,.v *{box-sizing:border-box;margin:0;min-width:0}
+.v{--bg:#101010;--fg:#f7f1e6;--ac:#F6D40C;--mu:#a99f96;--tag-bg:#F6D40C;--tag-fg:#111;--band-bg:#F6D40C;--band-fg:#111;
+  position:relative;overflow:hidden;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;text-align:left;
+  padding:calc(var(--s) * 60px) calc(var(--s) * 64px) 0;font:15px/1.4 "Plus Jakarta Sans",sans-serif}
+.v.rouge{--bg:#A71B1C;--mu:#f1c6bd}
+.v.or{--bg:#F6D40C;--fg:#111;--ac:#A71B1C;--mu:#6b5a12;--tag-bg:#111;--tag-fg:#F6D40C;--band-bg:#111;--band-fg:#F6D40C}
+.v .vh{position:relative}
+.v .vh img{display:block;width:calc(var(--s) * 84px);height:calc(var(--s) * 84px)}
+.v .vti{position:relative;margin-top:calc(var(--s) * 8px)}
+/* Les accents des capitales de Bowlby One montent haut : interligne de 1.2 et .3em de marge au-dessus de la première
+   ligne, sinon l'accent d'un É mord sur la ligne du dessus (relevé de Guillaume du 14/12/2026). */
+.v h2{font:400 calc(var(--s) * 104px)/1.2 "Bowlby One";text-transform:uppercase;color:var(--ac);padding-top:.3em}
+.v .vs{font:800 calc(var(--s) * 34px)/1.3 "Plus Jakarta Sans";margin-top:calc(var(--s) * 8px);max-width:34ch}
+.v .vs:empty{display:none}
+/* le mot mis en avant dans le titre (« BANGER ») : dans la couleur du texte, pour trancher sur le titre or */
+.v h2 em{font-style:normal;color:var(--fg)}
+.v .vb{position:relative;flex:1;min-height:0;margin:calc(var(--s) * 34px) 0;display:flex;justify-content:center;align-items:center;gap:calc(var(--s) * 22px)}
+.v .vf{position:relative;display:flex;align-items:center;justify-content:center;margin:0 calc(var(--s) * -64px);padding:calc(var(--s) * 22px) calc(var(--s) * 64px);background:var(--band-bg);color:var(--band-fg)}
+.v .vf b{font:400 calc(var(--s) * 34px)/1 "Bowlby One";text-transform:uppercase;white-space:nowrap}
+/* story : marges pour l'interface d'Instagram (le haut et le bas sont recouverts) */
+.v.story{padding-top:calc(var(--s) * 200px)}
+.v.story .vf{margin-bottom:calc(var(--s) * 200px)}
+.v.story h2{font-size:calc(var(--s) * 112px)}
+/* formats larges : le titre à gauche, les affiches à droite */
+.v.large{display:grid;grid-template-columns:34% 1fr;grid-template-rows:auto 1fr auto;column-gap:calc(var(--s) * 48px);padding-bottom:0}
+.v.large .vh{grid-column:1}.v.large .vti{grid-column:1;align-self:start}
+.v.large .vb{grid-column:2;grid-row:1 / 3;margin:0;padding:calc(var(--s) * 4px) 0 calc(var(--s) * 40px)}
+.v.large .vf{grid-column:1 / 3;margin-top:0}
+.v.large h2{font-size:calc(var(--s) * 88px)}
+/* les affiches */
+.v .zone{flex:none;display:flex;flex-wrap:wrap;gap:calc(var(--s) * 22px) calc(var(--s) * 18px);justify-content:center;align-content:center}
+.v .zone>.af{width:var(--w)}
+.v .af{position:relative;display:flex;flex-direction:column;gap:calc(var(--s) * 8px)}
+.v .af img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:calc(var(--s) * 12px);box-shadow:0 calc(var(--s) * 10px) calc(var(--s) * 30px) #0007}
+.v .af.h img{border:calc(var(--s) * 7px) solid var(--ac);border-radius:calc(var(--s) * 18px)}
+.v.or .af img{box-shadow:0 calc(var(--s) * 8px) calc(var(--s) * 22px) #0004}
+/* nowrap : sur une petite affiche, « 9 ex aequo » passait sur deux lignes et cachait toute l'affiche */
+.v .tag{white-space:nowrap;position:absolute;top:calc(var(--s) * -14px);left:calc(var(--s) * -10px);background:var(--tag-bg);color:var(--tag-fg);font:400 calc(var(--s) * 34px)/1 "Bowlby One";padding:calc(var(--s) * 8px) calc(var(--s) * 12px) calc(var(--s) * 6px);border-radius:calc(var(--s) * 8px);transform:rotate(-5deg);box-shadow:0 calc(var(--s) * 6px) calc(var(--s) * 16px) #0006}
+.v .af.h .tag{font-size:calc(var(--s) * 64px);top:calc(var(--s) * -26px);left:calc(var(--s) * -16px);padding:calc(var(--s) * 12px) calc(var(--s) * 18px) calc(var(--s) * 8px)}
+.v .tag small{font:800 .42em "Plus Jakarta Sans";text-transform:uppercase;letter-spacing:.04em;margin-left:.35em;vertical-align:.4em}
+/* sous les affiches, le nombre de ♥ seul (le titre est déjà sur l'affiche) */
+.v .lb{display:flex;justify-content:flex-end;white-space:nowrap}
+.v .lb span{font:800 calc(var(--s) * 19px)/1.3 "Plus Jakarta Sans";color:var(--mu)}
+.v .af.h .lb span{font-size:calc(var(--s) * 26px);color:var(--ac)}
+.v.sans-coeurs .lb{display:none}
+.v .rien{font:800 calc(var(--s) * 30px)/1.3 "Plus Jakarta Sans";color:var(--mu);text-align:center}
+/* vote ouvert : la mosaïque des 47 affiches, inclinée comme le bandeau d'ouverture du site */
+.v .mos{position:absolute;inset:calc(var(--s) * -60px) calc(var(--s) * -120px);display:grid;align-content:center;gap:calc(var(--s) * 14px);transform:rotate(-4deg)}
+.v .mos div{display:flex;gap:calc(var(--s) * 14px);justify-content:center}
+.v .mos img{flex:none;aspect-ratio:16/9;object-fit:cover;border-radius:calc(var(--s) * 10px);box-shadow:0 calc(var(--s) * 8px) calc(var(--s) * 20px) #0006}
+.v .vb.mosb{overflow:hidden;margin-left:calc(var(--s) * -64px);margin-right:calc(var(--s) * -64px)}
+/* formats larges : la mosaïque monte jusqu'au bord haut (elle annule le haut de la marge du visuel, sinon une bande vide la coiffe) */
+.v.large .vb.mosb{margin:calc(var(--s) * -60px) calc(var(--s) * -64px) 0 0}
 </style>
 </head>
 <body>
 <header>
   <h1>Back-office · <em>Racing Club Podcast</em></h1>
-  <p id="sousTitre">Qui a voté, et retirer les votes des spams et des doublons. Une suppression retire ces votes du classement et des Racing Awards.</p>
+  <p id="sousTitre">Qui a voté avec des ♥, et retirer les cœurs des spams et des doublons.</p>
 </header>
 <nav class="onglets" role="tablist">
   <button role="tab" aria-selected="true" data-onglet="votants">Votants</button>
-  <button role="tab" aria-selected="false" data-onglet="miniatures">Miniatures</button>
   <button role="tab" aria-selected="false" data-onglet="retro">Rétro 2026</button>
+  <button role="tab" aria-selected="false" data-onglet="visuels">Visuels</button>
 </nav>
 
-<!-- DS-015 : la rétro 2026 (dartois.studio/racing-club/2026/). Les totaux se voient ici avant la révélation ;
-     le public ne les voit qu'après. -->
+<main id="vVotants">
+  <div class="resume" id="resume"></div>
+  <div class="deux">
+    <div>
+      <div class="outils">
+        <label><input type="checkbox" id="fAdresse"> seulement les adresses partagées</label>
+        <label><input type="checkbox" id="fBloques"> seulement les bloqués</label>
+        <span id="fLettre" hidden><button type="button" class="adr" id="filtreLettre"></button> <button type="button" class="lien" id="sansLettre">tous</button></span>
+        <button id="recharger">Recharger</button>
+      </div>
+      <div class="selection" id="selection" hidden>
+        <span><b id="nSel">0</b> votant(s) choisi(s)</span>
+        <button class="danger" id="supprSel">Retirer leurs cœurs</button>
+        <button class="danger" id="bloqSel">Retirer leurs cœurs et les bloquer</button>
+        <button id="viderSel">Tout décocher</button>
+      </div>
+      <table>
+        <thead id="vTete"><tr><th><input type="checkbox" id="tous" aria-label="Tout cocher"></th><th>Votant</th>
+          <th title="Les votants qui partagent la même lettre ont voté depuis la même adresse internet (même box, même réseau mobile… ou la même personne). Un clic sur une lettre ne montre qu'elle."><button class="tri" data-tri="adresse">Adresse</button></th>
+          <th class="n"><button class="tri" data-tri="coeurs">Cœurs</button></th>
+          <th><button class="tri" data-tri="premier">Premier cœur</button></th><th><button class="tri" data-tri="dernier">Dernier cœur</button></th><th></th></tr></thead>
+        <tbody id="liste"><tr><td colspan="7" class="vide">Chargement…</td></tr></tbody>
+      </table>
+    </div>
+    <div class="bloc">
+      <h2>Nouveaux votants par jour</h2>
+      <p>Un votant compte le jour de son premier cœur encore posé (heure de Paris). Le total cumule les jours.</p>
+      <div class="jours" id="jours"></div>
+    </div>
+  </div>
+  <p class="note">Une même adresse n'est pas forcément un doublon : une famille, un bureau ou un réseau mobile partagent la leur.
+    « Retirer leurs cœurs » les efface des totaux : le votant peut revenir et repart de zéro. « Bloquer » refuse en plus
+    tout cœur venant ensuite de ce navigateur. L'adresse internet elle-même n'est jamais gardée, seulement une empreinte.</p>
+</main>
+
+<!-- DS-015 : la rétro 2026. Les totaux se voient ici avant la révélation ; le public ne les voit qu'après. -->
 <main id="vRetro" hidden>
   <div class="resume" id="rResume"></div>
   <div class="bloc" id="rEtat"></div>
-  <div class="bloc" id="rArrivee"></div>
   <table>
     <thead><tr><th class="n">Rang</th><th>Affiche</th><th class="n">Cœurs</th></tr></thead>
     <tbody id="rListe"><tr><td colspan="3" class="vide">Chargement…</td></tr></tbody>
   </table>
-  <p class="note">À égalité de cœurs, la page départage par les points des duels : l'ordre de ce tableau peut donc différer du sien sur une égalité.
-    Supprimer ou bloquer un votant (onglet Votants) retire aussi ses cœurs.</p>
+  <p class="note">À égalité de cœurs, même rang : la page montre les ex aequo ensemble (deux couronnes pour un mois, tous les ex aequo à la 10e place du Top 10).
+    Retirer les cœurs d'un votant (onglet Votants) recalcule ces totaux.</p>
 </main>
 
-<main id="vMiniatures" hidden>
-  <div class="resume" id="mResume"></div>
-  <div class="bloc alerte" id="sansImage" hidden>
-    <h2></h2>
-    <p>Choisis d'un coup tous les fichiers d'images (WebP, PNG ou JPG) : chacun va à la miniature dont le numéro est dans son nom (« …_Ep04.webp » → épisode 4).</p>
-    <button type="button" class="danger" data-importer>Importer des images…</button>
+<!-- DS-020 : les visuels à poster, fabriqués à partir des vrais cœurs, téléchargés en PNG -->
+<main id="vVisuels" hidden>
+  <div class="choix">
+    <div class="grp" id="gV"><span>Visuel</span></div>
+    <div class="grp" id="gM"><span>Moment</span></div>
+    <div class="grp" id="gF"><span>Fond</span></div>
+    <div class="grp" id="gC"><span>♥ sous les affiches</span></div>
   </div>
-  <button type="button" class="danger ouvrir" id="ouvrirAjout">＋ Ajouter une nouvelle miniature</button>
-  <form class="bloc" id="ajout" hidden>
-    <div class="titre-bloc"><h2>Ajouter la miniature de la semaine</h2><button type="button" id="fermerAjout">Annuler</button></div>
-    <p>Elle entre dans le site tout de suite, comme « Nouvelle » : elle joue ses premiers duels en priorité.</p>
-    <div class="champs">
-      <label>Épisode n°<input type="number" name="ep" min="1" max="999" required></label>
-      <label>Titre<input type="text" name="titre" maxlength="80" required></label>
-      <label>Lien vers l'épisode (facultatif)<input type="url" name="lien" placeholder="https://…" maxlength="300"></label>
+  <div class="bloc">
+    <div class="textes">
+      <label for="vTitre">Titre</label><input id="vTitre" maxlength="80" autocomplete="off">
+      <label for="vAppel">Ligne d'appel</label><input id="vAppel" maxlength="140" autocomplete="off" placeholder="(aucune)">
     </div>
-    <div class="yt-note" id="ytNoteAjout"></div>
-    <div class="videos" id="ytAjout"></div>
-    <div class="depot">
-      <img class="apercu" id="apercu" alt="" hidden><div class="apercu" id="apercuVide"></div>
-      <div>
-        <input type="file" name="image" accept="image/webp,image/png,image/jpeg" required>
-        <div class="note">PNG ou JPG : allégée en WebP ici même avant l'envoi.</div>
-      </div>
-      <button class="danger" type="submit" id="ajouter">Ajouter au site</button>
-    </div>
-  </form>
+    <p>Le mot « banger » ressort tout seul dans la couleur du texte. Les retouches durent le temps de la page.
+      <button type="button" class="lien" id="vPrevu">Revenir au texte prévu</button></p>
+  </div>
   <div class="outils">
-    <label><input type="checkbox" id="fRetirees" checked> montrer les retirées</label>
-    <button type="button" data-importer>Importer des images…</button>
-    <button type="button" id="mRecharger">Recharger</button>
+    <span id="vInfo" class="vide"></span>
+    <button type="button" id="vTout">Télécharger les 5 formats</button>
+    <button type="button" id="vRecharger">Recharger les cœurs</button>
   </div>
-  <table>
-    <thead id="mTete"><tr><th></th><th class="n"><button class="tri" data-tri="ep">Ép.</button></th><th><button class="tri" data-tri="titre">Titre</button></th>
-      <th><button class="tri" data-tri="lien">Lien</button></th><th class="n"><button class="tri" data-tri="matchs">Matchs</button></th>
-      <th><button class="tri" data-tri="etat">État</button></th><th></th></tr></thead>
-    <tbody id="mListe"><tr><td colspan="7" class="vide">Chargement…</td></tr></tbody>
-  </table>
-  <p class="note">Retirer une miniature la sort des duels, du classement et des Racing Awards de la page, sans effacer ses votes : la remettre les retrouve.</p>
-  <input type="file" id="fichiers" accept="image/webp,image/png,image/jpeg" multiple hidden>
-  <input type="file" id="fichier" accept="image/webp,image/png,image/jpeg" hidden>
+  <div class="vgal" id="vGal"></div>
+  <p class="note">Les candidates : les 10 affiches en tête (plus, s'il y a des ex aequo à la 10e place), rangées dans l'ordre de la
+    saison, sans rang ni chiffre. Les Top : rang et ♥ réels ; les ex aequo partagent le rang. Cliquer un visuel l'ouvre en grand.</p>
 </main>
-
-<main id="vVotants">
-  <div class="resume" id="resume"></div>
-  <div class="outils">
-    <input type="search" id="q" placeholder="Chercher un pseudo…" aria-label="Chercher un pseudo">
-    <label><input type="checkbox" id="fAdresse"> seulement les adresses partagées</label>
-    <label><input type="checkbox" id="fBloques"> seulement les bloqués</label>
-    <button id="recharger">Recharger</button>
-  </div>
-  <div class="selection" id="selection" hidden>
-    <span><b id="nSel">0</b> votant(s) choisi(s)</span>
-    <button class="danger" id="supprSel">Supprimer ces votants</button>
-    <button class="danger" id="bloqSel">Supprimer leurs votes et les bloquer</button>
-    <button id="viderSel">Tout décocher</button>
-  </div>
-  <table>
-    <thead id="vTete"><tr><th><input type="checkbox" id="tous" aria-label="Tout cocher"></th><th><button class="tri" data-tri="pseudo">Pseudo</button></th>
-      <th title="Les votants qui partagent la même lettre ont voté depuis la même adresse internet (même box, même réseau mobile… ou la même personne)"><button class="tri" data-tri="adresse">Adresse</button></th>
-      <th><button class="tri" data-tri="cree">Premier vote</button></th><th><button class="tri" data-tri="dernier">Dernier vote</button></th>
-      <th class="n"><button class="tri" data-tri="duels">Duels</button></th><th class="n"><button class="tri" data-tri="choix">Podium et prix</button></th><th></th></tr></thead>
-    <tbody id="liste"><tr><td colspan="8" class="vide">Chargement…</td></tr></tbody>
-  </table>
-  <p class="note" id="note"></p>
-  <p class="note">Une même adresse n'est pas forcément un doublon : une famille, un bureau ou un réseau mobile partagent la leur.
-    « Supprimer » efface le votant et tous ses votes : s'il revient, il repart de zéro. « Bloquer » le garde dans la liste
-    et refuse ensuite tout vote venant de ce navigateur ; l'adresse internet elle-même n'est jamais gardée, seulement une empreinte.</p>
-</main>
+<div id="vLoupe"></div>
 
 <dialog id="fiche"></dialog>
 <div id="msg" role="status"></div>
@@ -205,49 +245,44 @@ td .boutons button{padding:4px 9px;font-size:13px}
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
-const date = t => new Date(t * 1000).toLocaleString('fr-FR', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
-const PRIX = { or:'🥇 Or', argent:'🥈 Argent', bronze:'🥉 Bronze', image:'🎨 Plus belle image', drole:'😂 Plus drôle', seum:'💔 Plus grand seum', titre:'🎣 Meilleur titre', ref:'🎬 Meilleure réf' };
+const date = t => t ? new Date(t * 1000).toLocaleString('fr-FR', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' }) : '—';
+const court = id => id.slice(0, 8);   // assez pour reconnaître un votant à l'œil
 
-let VOTANTS = [];
+let VOTANTS = [], LETTRE = null;
 const choisis = new Set();
 
 // Tri des colonnes : un clic trie, un second inverse. Les nombres et les dates commencent par le plus
 // grand, les textes par A ; une case vide va toujours en bas.
-const DECROISSANT = new Set(['cree', 'dernier', 'duels', 'choix', 'ep', 'matchs', 'etat']);
-function trier(liste, t, valeur){
-  if (!t.cle) return liste;
-  const f = t.sens === 'asc' ? 1 : -1, vide = x => x === null || x === undefined || x === '';
+const DECROISSANT = new Set(['coeurs', 'premier', 'dernier']);
+const tri = { cle:'dernier', sens:'desc' };   // l'ordre donné par le programme
+const valeur = (v, cle) => cle === 'adresse' ? (v.adresses[0] || '') : v[cle];
+function trier(liste){
+  const f = tri.sens === 'asc' ? 1 : -1, vide = x => x === null || x === undefined || x === '';
   return [...liste].sort((a, b) => {
-    const x = valeur(a, t.cle), y = valeur(b, t.cle);
+    const x = valeur(a, tri.cle), y = valeur(b, tri.cle);
     if (vide(x) || vide(y)) return vide(x) - vide(y);
-    return f * (typeof x === 'string' ? x.localeCompare(y, 'fr', { sensitivity:'base', numeric:true }) : x - y);
+    return f * (typeof x === 'string' ? x.localeCompare(y, 'fr', { numeric:true }) : x - y);
   });
 }
-function brancherTri(tete, t, rafraichir){
-  const marquer = () => tete.querySelectorAll('button.tri').forEach(b => {
-    const actif = b.dataset.tri === t.cle;
-    b.dataset.sens = actif ? t.sens : '';
-    b.parentElement.setAttribute('aria-sort', actif ? (t.sens === 'asc' ? 'ascending' : 'descending') : 'none');
+function marquerTri(){
+  $('#vTete').querySelectorAll('button.tri').forEach(b => {
+    const actif = b.dataset.tri === tri.cle;
+    b.dataset.sens = actif ? tri.sens : '';
+    b.parentElement.setAttribute('aria-sort', actif ? (tri.sens === 'asc' ? 'ascending' : 'descending') : 'none');
   });
-  tete.addEventListener('click', ev => {
-    const b = ev.target.closest('button.tri'); if (!b) return;
-    t.sens = t.cle === b.dataset.tri ? (t.sens === 'asc' ? 'desc' : 'asc') : (DECROISSANT.has(b.dataset.tri) ? 'desc' : 'asc');
-    t.cle = b.dataset.tri;
-    marquer(); rafraichir();
-  });
-  marquer();
 }
-const triVotants = { cle:'dernier', sens:'desc' };   // l'ordre donné par le programme
-const valeurVotant = (v, cle) => v[cle];
+$('#vTete').addEventListener('click', ev => {
+  const b = ev.target.closest('button.tri'); if (!b) return;
+  tri.sens = tri.cle === b.dataset.tri ? (tri.sens === 'asc' ? 'desc' : 'asc') : (DECROISSANT.has(b.dataset.tri) ? 'desc' : 'asc');
+  tri.cle = b.dataset.tri;
+  marquerTri(); afficher();
+});
+marquerTri();
 
 async function api(chemin, corps){
   const r = await fetch(chemin, corps === undefined ? { cache:'no-store' }
     : { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(corps) });
-  return reponse(r);
-}
-
-// Session finie (30 jours, ou mot de passe changé) : recharger montre la page de connexion.
-async function reponse(r){
+  // Session finie (30 jours, ou mot de passe changé) : recharger montre la page de connexion.
   if (r.status === 401) { location.reload(); throw new Error('connexion requise'); }
   const data = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(data.erreur || `erreur ${r.status}`);
@@ -255,36 +290,45 @@ async function reponse(r){
 }
 let tm;
 function message(txt, err){ const m = $('#msg'); m.textContent = txt; m.className = err ? 'err' : ''; m.style.display = 'block'; clearTimeout(tm); tm = setTimeout(() => m.style.display = 'none', 4000); }
+const nombre = n => Number(n).toLocaleString('fr-FR');
 
 async function charger(){
   try {
-    const d = await api('/api/votants' + ($('#q').value.trim() ? '?q=' + encodeURIComponent($('#q').value.trim()) : ''));
+    const d = await api('/api/votants');
     VOTANTS = d.votants;
     const r = d.resume;
-    $('#resume').innerHTML = [[r.votants, 'votants'], [r.duels, 'duels comptés'], [r.podiums, 'podiums ou prix donnés'], [r.bloques, 'bloqués']]
-      .map(([n, t]) => `<div><b>${Number(n).toLocaleString('fr-FR')}</b><span>${t}</span></div>`).join('');
-    $('#note').textContent = VOTANTS.length >= d.limite ? `Seuls les ${d.limite} votants les plus récents sont montrés : cherche un pseudo pour retrouver les autres.` : '';
+    $('#resume').innerHTML = [[r.votants, 'votants'], [r.coeurs, 'cœurs posés'], [r.aujourdhui, 'nouveaux aujourd\'hui'], [r.bloques, 'bloqués']]
+      .map(([n, t]) => `<div><b>${nombre(n)}</b><span>${t}</span></div>`).join('');
+    const max = Math.max(1, ...d.parJour.map(j => j.nouveaux));
+    const jourLisible = j => new Date(j + 'T12:00:00').toLocaleDateString('fr-FR', { weekday:'short', day:'numeric', month:'short' });
+    $('#jours').innerHTML = d.parJour.length ? d.parJour.slice().reverse().map(j => `<span>${jourLisible(j.jour)}</span>
+        <div class="barre" style="width:${Math.round(100 * j.nouveaux / max)}%"></div><b>${nombre(j.nouveaux)}</b><span>${nombre(j.total)} en tout</span>`).join('')
+      : '<span>Aucun cœur pour l\'instant.</span>';
     for (const id of [...choisis]) if (!VOTANTS.some(v => v.id === id)) choisis.delete(id);
     afficher();
   } catch (e) {
-    $('#liste').innerHTML = `<tr><td colspan="8" class="vide">Impossible de lire les votants : ${esc(e.message)}</td></tr>`;
+    $('#liste').innerHTML = `<tr><td colspan="7" class="vide">Impossible de lire les votants : ${esc(e.message)}</td></tr>`;
   }
 }
 
+const visibles = () => trier(VOTANTS.filter(v => (!$('#fAdresse').checked || v.adresses.length) && (!$('#fBloques').checked || v.bloque)
+  && (!LETTRE || v.adresses.includes(LETTRE))));
+
 function afficher(){
-  const l = trier(VOTANTS.filter(v => (!$('#fAdresse').checked || v.adresse) && (!$('#fBloques').checked || v.bloque)), triVotants, valeurVotant);
+  const l = visibles();
   $('#liste').innerHTML = l.length ? l.map(v => `<tr class="${v.bloque ? 'bloque' : ''}">
-      <td><input type="checkbox" data-sel="${esc(v.id)}" ${choisis.has(v.id) ? 'checked' : ''} aria-label="Choisir ${esc(v.pseudo)}"></td>
-      <td><span class="pseudo">${esc(v.pseudo)}</span> ${v.bloque ? '<span class="etat b">bloqué</span>' : ''}</td>
-      <td>${v.adresse ? `<span class="adr" title="${v.memeAdresse} votants depuis cette adresse">${esc(v.adresse)}</span>` : ''}</td>
-      <td>${date(v.cree)}</td><td>${date(v.dernier)}</td>
-      <td class="n">${v.duels}</td><td class="n">${v.choix}</td>
+      <td><input type="checkbox" data-sel="${esc(v.id)}" ${choisis.has(v.id) ? 'checked' : ''} aria-label="Choisir le votant ${esc(court(v.id))}"></td>
+      <td><span class="id" title="${esc(v.id)}">${esc(court(v.id))}</span> ${v.bloque ? '<span class="etat b">bloqué</span>' : ''}</td>
+      <td>${v.adresses.map(a => `<button type="button" class="adr" data-lettre="${esc(a)}" title="${v.memeAdresse} votants depuis cette adresse : ne montrer qu'eux">${esc(a)}</button>`).join('')}</td>
+      <td class="n">${v.coeurs}</td><td>${date(v.premier)}</td><td>${date(v.dernier)}</td>
       <td><div class="boutons"><button class="lien" data-voir="${esc(v.id)}">Voir</button>
-        <button class="danger" data-suppr="${esc(v.id)}" title="Effacer ce votant et tous ses votes">Supprimer</button></div></td></tr>`).join('')
-    : '<tr><td colspan="8" class="vide">Aucun votant.</td></tr>';
+        ${v.coeurs ? `<button class="danger" data-suppr="${esc(v.id)}" title="Retirer tous ses cœurs des totaux">Retirer</button>` : ''}</div></td></tr>`).join('')
+    : '<tr><td colspan="7" class="vide">Aucun votant.</td></tr>';
   $('#tous').checked = l.length > 0 && l.every(v => choisis.has(v.id));
   $('#selection').hidden = !choisis.size;
   $('#nSel').textContent = choisis.size;
+  $('#fLettre').hidden = !LETTRE;
+  $('#filtreLettre').textContent = LETTRE || '';
 }
 
 $('#liste').addEventListener('change', ev => {
@@ -293,64 +337,55 @@ $('#liste').addEventListener('change', ev => {
   afficher();
 });
 $('#tous').addEventListener('change', ev => {
-  const l = VOTANTS.filter(v => (!$('#fAdresse').checked || v.adresse) && (!$('#fBloques').checked || v.bloque));
-  l.forEach(v => ev.target.checked ? choisis.add(v.id) : choisis.delete(v.id));
+  visibles().forEach(v => ev.target.checked ? choisis.add(v.id) : choisis.delete(v.id));
   afficher();
 });
 $('#liste').addEventListener('click', ev => {
-  const b = ev.target.closest('[data-voir],[data-suppr]'); if (!b) return;
-  b.dataset.voir ? voir(b.dataset.voir) : supprimer([b.dataset.suppr], false);
+  const b = ev.target.closest('[data-voir],[data-suppr],[data-lettre]'); if (!b) return;
+  if (b.dataset.lettre) { LETTRE = b.dataset.lettre; afficher(); }
+  else if (b.dataset.voir) voir(b.dataset.voir);
+  else supprimer([b.dataset.suppr], false);
 });
-brancherTri($('#vTete'), triVotants, afficher);
+$('#sansLettre').addEventListener('click', () => { LETTRE = null; afficher(); });
 $('#viderSel').addEventListener('click', () => { choisis.clear(); afficher(); });
 $('#supprSel').addEventListener('click', () => supprimer([...choisis], false));
 $('#bloqSel').addEventListener('click', () => supprimer([...choisis], true));
 ['#fAdresse', '#fBloques'].forEach(s => $(s).addEventListener('change', afficher));
 $('#recharger').addEventListener('click', charger);
-let tq; $('#q').addEventListener('input', () => { clearTimeout(tq); tq = setTimeout(charger, 300); });
 
 async function supprimer(ids, bloquer){
   if (!ids.length) return;
-  const noms = ids.map(id => (VOTANTS.find(v => v.id === id) || {}).pseudo || '?');
-  const qui = ids.length > 1 ? `${ids.length} votants (${noms.slice(0, 5).join(', ')}${ids.length > 5 ? '…' : ''})` : `« ${noms[0]} »`;
+  const n = ids.reduce((s, id) => s + ((VOTANTS.find(v => v.id === id) || {}).coeurs || 0), 0);
+  const qui = ids.length > 1 ? `${ids.length} votants` : `le votant ${court(ids[0])}`;
   const question = bloquer
-    ? `Retirer TOUS les votes de ${qui} — duels, podium et prix — et les bloquer ?\nIls restent dans la liste, marqués bloqués : plus aucun vote accepté depuis ces navigateurs.`
-    : `Supprimer ${qui} ?\nLe votant et tous ses votes — duels, podium et prix — sont effacés. S'il revient voter, il repart de zéro (pour l'en empêcher : « bloquer »).`;
-  if (!confirm(`${question}\n\nLe classement et les Racing Awards seront recalculés sans eux. On ne pourra pas revenir en arrière.`)) return;
+    ? `Retirer les ${n} cœur(s) de ${qui} et les bloquer ?\nPlus aucun cœur ne sera accepté depuis ces navigateurs (« Débloquer » dans leur fiche pour revenir en arrière).`
+    : `Retirer les ${n} cœur(s) de ${qui} ?\nS'ils reviennent voter, ils repartent de zéro (pour les en empêcher : « bloquer »).`;
+  if (!confirm(`${question}\n\nLes totaux de la rétro seront recalculés sans eux. Les cœurs retirés ne reviennent pas.`)) return;
   try {
     const r = await api('/api/supprimer', { votants: ids, bloquer });
-    message(bloquer ? `${r.duels} duel(s), ${r.choix} choix et ${r.coeurs} cœur(s) retirés, ${r.bloques} votant(s) bloqué(s). Classement, Racing Awards et rétro recalculés.`
-      : `${r.effaces} votant(s) supprimé(s), avec ${r.duels} duel(s), ${r.choix} choix et ${r.coeurs} cœur(s). Classement, Racing Awards et rétro recalculés.`);
+    message(`${r.coeurs} cœur(s) retiré(s)${bloquer ? `, ${r.bloques} votant(s) bloqué(s)` : ''}. Totaux recalculés.`);
     ids.forEach(id => choisis.delete(id));
     if ($('#fiche').open) $('#fiche').close();
     charger();
-  } catch (e) { message('Rien n\'a été supprimé : ' + e.message, true); }
+  } catch (e) { message('Rien n\'a été retiré : ' + e.message, true); }
 }
 
 async function debloquer(id){
-  try { await api('/api/debloquer', { votant: id }); message('Votant débloqué : ses prochains votes seront acceptés.'); $('#fiche').close(); charger(); }
+  try { await api('/api/debloquer', { votant: id }); message('Votant débloqué : ses prochains cœurs seront acceptés.'); $('#fiche').close(); charger(); }
   catch (e) { message('Pas débloqué : ' + e.message, true); }
 }
 
 async function voir(id){
   const f = $('#fiche');
   try {
-    const { votant: v, duels, choix } = await api('/api/votant?id=' + encodeURIComponent(id));
-    const ordre = Object.keys(PRIX); choix.sort((a, b) => ordre.indexOf(a.prix) - ordre.indexOf(b.prix));   // le podium d'abord
-    const res = d => d.resultat === 'nul' ? `Ép. ${d.gauche} et Ép. ${d.droite} : impossible de choisir`
-      : `Ép. ${d.resultat === 'gauche' ? d.gauche : d.droite} bat Ép. ${d.resultat === 'gauche' ? d.droite : d.gauche}${d.exploit ? ' ⚡' : ''}`;
-    f.innerHTML = `<h2>${esc(v.pseudo)} ${v.bloque ? '<span class="etat b">bloqué</span>' : ''}</h2>
-      <div class="note">Premier vote le ${date(v.cree)} · identifiant ${esc(v.id)}</div>
-      <h3>Podium et prix (${choix.length})</h3>
-      ${choix.length ? `<div class="cartes">${choix.map(c => `<div class="carte ${c.prix === 'or' ? 'or' : ''}">
-          ${c.image ? `<img src="/img/${encodeURIComponent(c.image)}" alt="Épisode ${c.ep}" loading="lazy">` : '<div class="sans">sans image</div>'}
-          <div class="l"><b>${PRIX[c.prix] || esc(c.prix)}</b><span>Ép. ${c.ep}${c.titre && c.titre !== 'Épisode ' + c.ep ? ' · ' + esc(c.titre) : ''}</span></div>
-        </div>`).join('')}</div>` : '<div class="vide">Aucun.</div>'}
-      <h3>Duels (${duels.length})</h3>
-      ${duels.length ? `<ul>${duels.map(d => `<li>${date(d.cree)} · ${res(d)}</li>`).join('')}</ul>` : '<div class="vide">Aucun.</div>'}
+    const { votant: v, coeurs } = await api('/api/votant?id=' + encodeURIComponent(id));
+    f.innerHTML = `<h2>Votant <span class="id">${esc(court(v.id))}</span> ${v.bloque ? '<span class="etat b">bloqué</span>' : ''}</h2>
+      <div class="note">identifiant ${esc(v.id)}</div>
+      <h3>Cœurs (${coeurs.length})</h3>
+      ${coeurs.length ? `<ul>${coeurs.map(c => `<li>${date(c.cree)} · ${esc(c.nom)}</li>`).join('')}</ul>` : '<div class="vide">Aucun.</div>'}
       <div class="actes">
-        <button class="danger" data-act="suppr">Supprimer ce votant</button>
-        ${v.bloque ? '<button data-act="debloq">Débloquer</button>' : '<button class="danger" data-act="bloq">Supprimer ses votes et le bloquer</button>'}
+        ${coeurs.length ? '<button class="danger" data-act="suppr">Retirer ses cœurs</button>' : ''}
+        ${v.bloque ? '<button data-act="debloq">Débloquer</button>' : '<button class="danger" data-act="bloq">Retirer ses cœurs et le bloquer</button>'}
         <button data-act="fermer">Fermer</button>
       </div>`;
     f.onclick = ev => {
@@ -362,22 +397,20 @@ async function voir(id){
   } catch (e) { message('Fiche illisible : ' + e.message, true); }
 }
 
-/* ================= Les miniatures (DS-010) ================= */
+/* ================= Les onglets ================= */
 
 const SOUS_TITRES = {
   votants: $('#sousTitre').textContent,
-  miniatures: 'Les miniatures du site : ajouter celle de la semaine, changer un numéro, un titre, un lien ou une image, en retirer une.',
   retro: 'La rétro 2026 : les cœurs du public sur les affiches de l\'année, et le bouton qui révèle le résultat.',
+  visuels: 'Les visuels à poster : vote ouvert, les candidates, Top 3, 5 et 10, avec les vrais cœurs, en images PNG.',
 };
+const VUES = { votants: '#vVotants', retro: '#vRetro', visuels: '#vVisuels' };
 document.querySelector('.onglets').addEventListener('click', ev => {
   const b = ev.target.closest('[data-onglet]'); if (!b) return;
   document.querySelectorAll('[data-onglet]').forEach(x => x.setAttribute('aria-selected', x === b));
-  $('#vVotants').hidden = b.dataset.onglet !== 'votants';
-  $('#vMiniatures').hidden = b.dataset.onglet !== 'miniatures';
-  $('#vRetro').hidden = b.dataset.onglet !== 'retro';
+  for (const [onglet, vue] of Object.entries(VUES)) $(vue).hidden = b.dataset.onglet !== onglet;
   $('#sousTitre').textContent = SOUS_TITRES[b.dataset.onglet];
-  if (b.dataset.onglet === 'miniatures' && !MINIS) chargerMinis();
-  if (b.dataset.onglet === 'retro') chargerRetro();
+  ({ votants: charger, retro: chargerRetro, visuels: chargerVisuels })[b.dataset.onglet]();
 });
 
 /* ================= La rétro 2026 (DS-015) ================= */
@@ -385,17 +418,13 @@ document.querySelector('.onglets').addEventListener('click', ev => {
 async function chargerRetro(){
   try {
     const r = await api('/api/retro');
-    $('#rResume').innerHTML = `<div><b>${r.coeurs}</b><span>cœurs posés</span></div><div><b>${r.votants}</b><span>votants</span></div>
+    $('#rResume').innerHTML = `<div><b>${nombre(r.coeurs)}</b><span>cœurs posés</span></div><div><b>${nombre(r.votants)}</b><span>votants</span></div>
       <div><b>${r.revelation ? 'Révélé' : 'Vote ouvert'}</b><span>dartois.studio/racing-club</span></div>`;
     $('#rEtat').innerHTML = r.revelation
-      ? `<h2>Le résultat est révélé</h2><p>Le vote est clos : la page montre l'affiche n° 1 et le coup de cœur de chaque mois, et refuse les nouveaux cœurs.</p>
+      ? `<h2>Le résultat est révélé</h2><p>Le vote est clos : la page montre le Top 10 et le coup de cœur de chaque mois, et refuse les nouveaux cœurs.</p>
          <button type="button" data-reveler="non">Revenir au vote</button>`
       : `<h2>Le vote est ouvert</h2><p>Le public pose ses cœurs ; il ne voit pas les totaux. Le jour de l'émission, un clic : la page montre le résultat à tous.</p>
          <button type="button" class="danger" data-reveler="oui">Révéler le résultat</button>`;
-    // L'écran d'arrivée du site (DS-016) : ce qu'ouvre l'adresse nue dartois.studio/racing-club.
-    const autre = r.arrivee === 'duels' ? 'retro' : 'duels', nom = a => a === 'duels' ? 'les duels' : 'la rétro';
-    $('#rArrivee').innerHTML = `<h2>Le site s'ouvre sur ${nom(r.arrivee)}</h2><p>C'est ce qu'affiche dartois.studio/racing-club quand on y arrive sans autre précision. La rétro tant que dure le vote et quelques semaines après la révélation, puis les duels. Les liens qui nomment un onglet (#duels, #classement, #2026…) l'ouvrent toujours.</p>
-       <button type="button" data-arrivee="${autre}">Ouvrir le site sur ${nom(autre)}</button>`;
     let rang = 0, avant = null;
     $('#rListe').innerHTML = r.affiches.map((a, i) => {
       if (a.n !== avant) { rang = i + 1; avant = a.n; }
@@ -407,7 +436,7 @@ $('#rEtat').addEventListener('click', async ev => {
   const b = ev.target.closest('[data-reveler]'); if (!b) return;
   const oui = b.dataset.reveler === 'oui';
   const question = oui
-    ? 'Révéler le résultat de la rétro 2026 ?\nTout le monde verra l\'affiche n° 1 et les cœurs de chaque affiche, et le vote sera clos.'
+    ? 'Révéler le résultat de la rétro 2026 ?\nTout le monde verra le Top 10 et le coup de cœur de chaque mois, et le vote sera clos.'
     : 'Revenir au vote ?\nLa page cache à nouveau le résultat et accepte de nouveau les cœurs.';
   if (!confirm(question)) return;
   try {
@@ -417,230 +446,257 @@ $('#rEtat').addEventListener('click', async ev => {
   } catch (e) { message('Rien n\'a changé : ' + e.message, true); }
 });
 
-$('#rArrivee').addEventListener('click', async ev => {
-  const b = ev.target.closest('[data-arrivee]'); if (!b) return;
-  try {
-    await api('/api/site/arrivee', { arrivee: b.dataset.arrivee });
-    message(b.dataset.arrivee === 'duels' ? 'Le site s\'ouvre maintenant sur les duels.' : 'Le site s\'ouvre maintenant sur la rétro.');
-    chargerRetro();
-  } catch (e) { message('Rien n\'a changé : ' + e.message, true); }
-});
+/* ================= Les visuels à poster (DS-020) ================= */
 
-let MINIS = null, NOUVELLE = null;
-const IMAGE_MAX = 600 * 1024;   // même limite que le programme (src/admin.js)
+// La maquette maquettes/racing-club/visuels/ (version A, retenue le 14/12/2026), branchée sur les vrais totaux de
+// /api/retro. Les affiches, le logo et les polices viennent du site et de Google Fonts : tous répondent avec
+// « Access-Control-Allow-Origin: * » (relevé le 14/12/2026), ce qui permet de les recopier dans l'image exportée.
+const SITE = 'https://dartois.studio/racing-club/2026/';
+const IMG = SITE + 'img/', LOGO = SITE + 'logo.svg', URL_SITE = 'dartois.studio/racing-club';
+const POLICES = document.querySelector('link[href*="fonts.googleapis.com/css2"]').href;
+// Les 47 affiches dans l'ordre de la saison (41 épisodes et 6 débriefs de Ligue des champions, comme sur le site).
+const ORDRE = ['ep01','ep02','ep03','ep04','ep05','ep06','ep07','ep08','ep09','ep10','ep11','ep12','ep13','ep14','ep15','ep16',
+  'ep17','ep18','ep19','ep20','ep21','ep22','ep23','ep24','ep25','ep26','ep27','ldc1','ep28','ep29','ep30','ep31','ep32',
+  'ldc2','ep33','ldc3','ep34','ep35','ldc4','ep36','ep37','ep38','ep39','ldc5','ep40','ep41','ldc6'];
+const FORMATS = [
+  { id: 'carre', nom: 'Carré', dim: '1080 × 1080', usage: 'Instagram, X, onglet Communauté YouTube', w: 1080, h: 1080, s: 1 },
+  { id: 'portrait', nom: 'Portrait 4:5', dim: '1080 × 1350', usage: 'Instagram (fil)', w: 1080, h: 1350, s: 1 },
+  { id: 'story', nom: 'Story 9:16', dim: '1080 × 1920', usage: 'Story Instagram', w: 1080, h: 1920, s: 1.08 },
+  { id: 'paysage', nom: 'Paysage 16:9', dim: '1600 × 900', usage: 'X', w: 1600, h: 900, s: .92, large: 1 },
+  { id: 'apercu', nom: 'Aperçu du lien', dim: '1200 × 630', usage: 'L\'image qui s\'affiche quand on partage l\'adresse (og:image)', w: 1200, h: 630, s: .66, large: 1 },
+];
+const VISUELS = [['ouvert', 'Vote ouvert'], ['cand', 'Les candidates'], ['top3', 'Top 3'], ['top5', 'Top 5'], ['top10', 'Top 10']];
+const MOMENTS = [['mi', 'Mi-parcours'], ['fin', 'Dernière ligne droite']];
+const FONDS = [['noir', 'Noir'], ['rouge', 'Rouge'], ['or', 'Or']];
+const TOPS = { top3: 3, top5: 5, top10: 10 };
+const vEtat = { v: 'ouvert', m: 'mi', f: 'rouge', c: 'oui' };
 
-async function envoyer(chemin, formulaire){
-  return reponse(await fetch(chemin, { method:'POST', body: formulaire }));
+// Les textes arrêtés en chat avec Guillaume le 14/12/2026 (« le fil conseillé ») : tous suivent la question du
+// visuel « Vote ouvert » — les candidates la relancent, les Tops y répondent.
+const NB = ' ';
+const TEXTES_PREVUS = {
+  ouvert: { t: `C'est quoi votre banger de${NB}2026${NB}?`, s: '' },
+  'cand-mi': { t: 'Vos bangers à la mi-temps', s: 'Dans le désordre. Le classement, c\'est dans l\'émission.' },
+  'cand-fin': { t: `Votre banger est dedans${NB}?`, s: 'Plus que quelques jours pour le faire monter.' },
+  top3: { t: `Votre banger de${NB}2026`, s: `Et ses deux dauphins. Élus par vos${NB}♥` },
+  top5: { t: `Le Top${NB}5 des bangers`, s: `Élus par vos${NB}♥` },
+  top10: { t: `Les 10 bangers de${NB}2026`, s: `Élus par vos${NB}♥` },
+};
+const RETOUCHES = {};   // les textes retouchés dans l'onglet, par visuel, le temps de la page
+const cleTexte = () => vEtat.v === 'cand' ? 'cand-' + vEtat.m : vEtat.v;
+const texte = () => RETOUCHES[cleTexte()] || TEXTES_PREVUS[cleTexte()];
+// Typographie : pas de « ? » ni de « ♥ » seuls en début de ligne.
+const typo = s => s.replace(/ ([?!:;»♥])/g, NB + '$1').replace(/« /g, '«' + NB);
+const titreHtml = t => esc(typo(t)).replace(/(^|[^\p{L}])(bangers?)(?!\p{L})/giu, '$1<em>$2</em>');
+
+let RETRO = null;   // la réponse de /api/retro
+
+// Le classement réel : les affiches qui ont au moins un cœur ; à égalité, même rang (« ex aequo »), puis l'ordre de la saison.
+function classement(){
+  const l = (RETRO ? RETRO.affiches : []).filter(a => a.n > 0).map(a => ({ id: a.id, c: a.n }));
+  l.forEach(x => { x.r = 1 + l.filter(y => y.c > x.c).length; x.ex = l.filter(y => y.c === x.c).length > 1; });
+  return l.sort((a, b) => a.r - b.r || ORDRE.indexOf(a.id) - ORDRE.indexOf(b.id));
 }
 
-// Toute image part en WebP, comme décidé au lot Miniatures Racing Club : un PNG ou un JPG est allégé ici,
-// à 1280 points de large au plus. Un WebP assez léger part tel quel.
-async function versWebP(fichier){
-  if (fichier.type === 'image/webp' && fichier.size <= IMAGE_MAX) return fichier;
-  const bmp = await createImageBitmap(fichier);
-  const l = Math.min(1280, bmp.width), h = Math.round(bmp.height * l / bmp.width);
-  const c = document.createElement('canvas'); c.width = l; c.height = h;
-  c.getContext('2d').drawImage(bmp, 0, 0, l, h);
-  for (const q of [0.85, 0.75, 0.6]) {
-    const b = await new Promise(ok => c.toBlob(ok, 'image/webp', q));
-    if (!b || b.type !== 'image/webp') throw new Error('ce navigateur ne sait pas écrire de WebP (essayer Chrome ou Edge)');
-    if (b.size <= IMAGE_MAX) return b;
+// La mise en page : chaque zone reçoit le plus grand format d'affiche qui y tient, sur le meilleur nombre de colonnes.
+function grille(W, H, n, lab, gx, gy){
+  let best = { c: 1, w: 0 };
+  for (let c = 1; c <= n; c++) {
+    const r = Math.ceil(n / c);
+    const w = Math.min((W - (c - 1) * gx) / c, ((H - (r - 1) * gy) / r - lab) * 16 / 9);
+    if (w > best.w) best = { c, w };
   }
-  throw new Error('image trop lourde, même allégée');
+  return best;
 }
+const fig = (x, hero) => `<div class="af${hero ? ' h' : ''}">${x.r ? `<span class="tag">${hero ? 'N°' : ''}${x.r}${x.ex ? '<small>ex aequo</small>' : ''}</span>` : ''}`
+  + `<img src="${IMG + x.id}.webp" alt="">${x.r ? `<div class="lb"><span>${nombre(x.c)}${NB}♥</span></div>` : ''}</div>`;
+const zone = (g, gx, liste, hero) => `<div class="zone" style="--w:${g.w}px;width:${g.c * g.w + (g.c - 1) * gx + 1}px">${liste.map(x => fig(x, hero)).join('')}</div>`;
 
-async function chargerMinis(){
-  try {
-    const d = await api('/api/miniatures');
-    MINIS = d.miniatures; NOUVELLE = d.nouvelle;
-    const site = MINIS.filter(m => m.active), sans = MINIS.filter(m => !m.image);
-    $('#mResume').innerHTML = [[site.length, 'dans le site'], [MINIS.length - site.length, 'retirées'], [sans.length, 'sans image']]
-      .map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`).join('');
-    $('#sansImage').hidden = !sans.length;
-    $('#sansImage h2').textContent = `${sans.length} miniature${sans.length > 1 ? 's n\'ont' : ' n\'a'} pas encore d'image dans la base`;
-    const f = $('#ajout');
-    if (!f.ep.value) { f.ep.value = Math.max(0, ...MINIS.map(m => m.ep)) + 1; f.titre.value = 'Épisode ' + f.ep.value; }
-    afficherMinis();
-  } catch (e) {
-    $('#mListe').innerHTML = `<tr><td colspan="7" class="vide">Impossible de lire les miniatures : ${esc(e.message)}</td></tr>`;
+// L'élément doit être dans la page : la place des affiches se mesure après celle du titre.
+function poser(el, f, v){
+  const vb = el.querySelector('.vb'), s = f.s, W = vb.clientWidth, H = vb.clientHeight;
+  const gx = 18 * s, gy = 22 * s, gap = 34 * s;
+  if (v === 'ouvert') {
+    vb.classList.add('mosb');
+    const h = (f.large ? 120 : 132) * s, rangs = Math.ceil((H + 120 * s) / (h + 14 * s)) + 1, par = Math.ceil((W + 260 * s) / (h * 16 / 9 + 14 * s)) + 1;
+    let k = 0, html = '';
+    for (let r = 0; r < rangs; r++) { html += '<div>'; for (let i = 0; i < par; i++) html += `<img src="${IMG}p/${ORDRE[(k++ * 7) % 47]}.webp" style="height:${h}px" alt="">`; html += '</div>'; k += 3; }
+    vb.innerHTML = `<div class="mos">${html}</div>`;
+    return;
   }
-}
-
-const triMinis = { cle:'ep', sens:'desc' };   // l'ordre donné par le programme
-// État : la « Nouvelle » d'abord, puis celles du site, puis les retirées.
-const valeurMini = (m, cle) => cle === 'etat' ? (m.id === NOUVELLE ? 2 : m.active ? 1 : 0) : m[cle];
-
-function afficherMinis(){
-  const l = trier(MINIS.filter(m => m.active || $('#fRetirees').checked), triMinis, valeurMini);
-  $('#mListe').innerHTML = l.length ? l.map(m => `<tr class="${m.active ? '' : 'retiree'}">
-      <td class="vign">${m.image ? `<img src="/img/${encodeURIComponent(m.image)}" alt="" loading="lazy">` : '<div class="sans">sans image</div>'}</td>
-      <td class="n"><b>${m.ep}</b></td>
-      <td>${esc(m.titre)}</td>
-      <td>${m.lien ? `<a href="${esc(m.lien)}" target="_blank" rel="noopener">${esc(m.lien.replace(/^https:\/\/(www\.)?/, ''))}</a>` : '<span class="vide">—</span>'}</td>
-      <td class="n">${m.matchs}</td>
-      <td>${m.active ? '<span class="etat s">dans le site</span>' : '<span class="etat r">retirée</span>'}${m.id === NOUVELLE ? ' <span class="etat nv">Nouvelle</span>' : ''}</td>
-      <td><div class="boutons">
-        <button data-mod="${esc(m.id)}">Modifier</button>
-        <button data-img="${esc(m.id)}">${m.image ? 'Changer l\'image' : 'Envoyer l\'image'}</button>
-        ${m.active ? `<button data-retirer="${esc(m.id)}">Retirer</button>` : `<button data-remettre="${esc(m.id)}" ${m.image ? '' : 'disabled title="Envoyer une image d\'abord"'}>Remettre</button>`}
-      </div></td></tr>`).join('')
-    : '<tr><td colspan="7" class="vide">Aucune miniature.</td></tr>';
-}
-
-const parId = id => MINIS.find(m => m.id === id);
-$('#fRetirees').addEventListener('change', afficherMinis);
-$('#mRecharger').addEventListener('click', chargerMinis);
-brancherTri($('#mTete'), triMinis, () => MINIS && afficherMinis());
-
-// Le formulaire d'ajout ne s'ouvre que sur demande ; à l'ouverture, il cherche les dernières vidéos de la
-// chaîne et pré-remplit le lien avec la plus récente qui n'est encore reliée à aucune miniature.
-function ouvrirAjout(oui){
-  $('#ajout').hidden = !oui; $('#ouvrirAjout').hidden = oui;
-  if (oui) { $('#ajout').ep.focus(); montrerVideos($('#ytAjout'), $('#ytNoteAjout'), $('#ajout').lien, null, true); }
-}
-$('#ouvrirAjout').addEventListener('click', () => ouvrirAjout(true));
-$('#fermerAjout').addEventListener('click', () => ouvrirAjout(false));
-
-/* Les dernières vidéos de la chaîne (src/youtube.js) : un clic met leur lien dans le champ */
-let VIDEOS = null;
-const dateCourte = t => new Date(t * 1000).toLocaleDateString('fr-FR', { day:'numeric', month:'short', year:'numeric' });
-// Même lecture que le programme : watch?v=, youtu.be/, shorts/, live/
-function idVideo(lien){
-  let u; try { u = new URL(lien); } catch { return null; }
-  const h = u.hostname.replace(/^(www|m)\./, '');
-  const id = h === 'youtu.be' ? u.pathname.slice(1)
-    : h === 'youtube.com' ? (u.searchParams.get('v') || (u.pathname.match(/^\/(?:shorts|live|embed)\/([^/]+)/) || [])[1]) : null;
-  return id && /^[A-Za-z0-9_-]{11}$/.test(id) ? id : null;
-}
-async function montrerVideos(boite, note, champ, sauf, preremplir){
-  boite.innerHTML = ''; note.textContent = 'Recherche des dernières vidéos de la chaîne…';
-  try { VIDEOS = VIDEOS || (await api('/api/youtube')).videos; }
-  catch (e) { note.textContent = `Vidéos de la chaîne indisponibles (${e.message}).`; return; }
-  if (!VIDEOS.length) { note.textContent = 'La chaîne n\'a renvoyé aucune vidéo : coller le lien à la main.'; return; }
-  // les vidéos déjà reliées à une autre miniature
-  const prises = new Set((MINIS || []).filter(m => m.lien && m.id !== sauf).map(m => idVideo(m.lien)).filter(Boolean));
-  const libre = VIDEOS.find(v => !prises.has(v.id));
-  const auto = preremplir && !champ.value && libre;
-  if (auto) champ.value = libre.lien;
-  note.textContent = auto
-    ? `Lien pré-rempli avec la dernière vidéo pas encore reliée (« ${libre.titre} ») : vérifier que c'est bien cet épisode, sinon en choisir une autre.`
-    : 'Les dernières vidéos de la chaîne : un clic met son lien dans le champ, un second l\'enlève.';
-  const dessiner = () => {
-    const choisi = idVideo(champ.value);
-    boite.innerHTML = VIDEOS.map(v => `<button type="button" class="video ${prises.has(v.id) ? 'prise' : ''}" data-video="${esc(v.id)}" aria-pressed="${v.id === choisi}" title="${esc(v.titre)}">
-        <img src="${esc(v.vignette)}" alt="" loading="lazy"><div>${esc(v.titre)}<span>${v.publiee ? dateCourte(v.publiee) : ''}${prises.has(v.id) ? ' · déjà reliée' : ''}</span></div></button>`).join('');
+  const l = classement();
+  if (!l.length) { vb.innerHTML = '<p class="rien">Pas encore de cœur.</p>'; return; }
+  if (v === 'cand') {
+    // les 10 en tête, sans rang ni chiffre, rangées dans l'ordre de la saison
+    const dix = l.filter(x => x.r <= 10).map(x => ({ ...x, r: 0 })).sort((a, b) => ORDRE.indexOf(a.id) - ORDRE.indexOf(b.id));
+    vb.innerHTML = zone(grille(W, H, dix.length, 0, gx, gy), gx, dix, 0);
+    return;
+  }
+  const top = l.filter(x => x.r <= TOPS[v]);
+  const heros = top.filter(x => x.r === 1), autres = top.filter(x => x.r > 1);
+  // la place du ♥ sous les affiches, ou rien si les ♥ sont cachés
+  const sansC = el.classList.contains('sans-coeurs');
+  const labH = sansC ? 0 : 26 * s * 1.3 + 8 * s, labG = sansC ? 0 : 19 * s * 1.3 + 8 * s;
+  const part = autres.length ? { top3: .6, top5: .54, top10: .46 }[v] : 1;
+  // Deux dispositions essayées — le n° 1 à côté des autres, ou au-dessus — et la plus généreuse retenue
+  // (le n° 1 compte double).
+  const cote = () => {
+    const hw = grille(W * part - gap / 2, H, heros.length, labH, gx, gy), pris = hw.c * hw.w + (hw.c - 1) * gx;
+    return { large: 1, hw, gz: grille(W - pris - gap, H, autres.length, labG, gx, gy) };
   };
-  dessiner();
-  boite.onclick = ev => {
-    const b = ev.target.closest('[data-video]'); if (!b) return;
-    const v = VIDEOS.find(x => x.id === b.dataset.video);
-    champ.value = idVideo(champ.value) === v.id ? '' : v.lien;
-    dessiner();
+  const dessus = () => {
+    const hw = grille(W, H * part - gap / 2, heros.length, labH, gx, gy);
+    const rh = Math.ceil(heros.length / hw.c), pris = rh * (hw.w * 9 / 16 + labH) + (rh - 1) * gy;
+    return { large: 0, hw, gz: grille(W, H - pris - gap, autres.length, labG, gx, gy) };
   };
-  champ.oninput = dessiner;
+  const note = d => 2 * d.hw.w + d.gz.w;
+  const [a, b] = [cote(), dessus()], { large, hw, gz } = note(a) > note(b) ? a : b;
+  vb.style.flexDirection = large ? 'row' : 'column';
+  vb.style.gap = gap + 'px';
+  vb.innerHTML = zone(hw, gx, heros, 1) + (autres.length ? zone(gz, gx, autres, 0) : '');
 }
 
-// Le titre suit le numéro tant qu'on ne l'a pas changé à la main.
-$('#ajout').ep.addEventListener('input', ev => {
-  const t = ev.target.form.titre;
-  if (!t.value || /^Épisode \d*$/.test(t.value)) t.value = 'Épisode ' + ev.target.value;
-});
-$('#ajout').image.addEventListener('change', ev => {
-  const f = ev.target.files[0];
-  $('#apercu').hidden = !f; $('#apercuVide').hidden = !!f;
-  if (f) $('#apercu').src = URL.createObjectURL(f);
-});
-$('#ajout').addEventListener('submit', async ev => {
-  ev.preventDefault();
-  const f = ev.target, b = $('#ajouter');
-  b.disabled = true;
-  try {
-    const fd = new FormData();
-    fd.append('ep', f.ep.value); fd.append('titre', f.titre.value); fd.append('lien', f.lien.value);
-    fd.append('image', await versWebP(f.image.files[0]), 'image.webp');
-    await envoyer('/api/miniature/ajouter', fd);
-    message(`Épisode ${f.ep.value} ajouté : il est dans le site, comme « Nouvelle ».`);
-    f.reset(); $('#apercu').hidden = true; $('#apercuVide').hidden = false;
-    ouvrirAjout(false);
-    await chargerMinis();
-  } catch (e) { message('Pas ajoutée : ' + e.message, true); }
-  finally { b.disabled = false; }
-});
-
-// Une image pour une miniature (bouton « Changer l'image »)
-let cible = null;
-$('#mListe').addEventListener('click', async ev => {
-  const b = ev.target.closest('button'); if (!b) return;
-  if (b.dataset.img) { cible = b.dataset.img; $('#fichier').value = ''; $('#fichier').click(); }
-  if (b.dataset.mod) modifierMini(parId(b.dataset.mod));
-  if (b.dataset.retirer) {
-    const m = parId(b.dataset.retirer);
-    if (!confirm(`Retirer l'épisode ${m.ep} du site ?\n\nIl sort des duels, du classement et des Racing Awards. Ses votes sont gardés : le remettre les retrouve.`)) return;
-    changer(m, { active: false }, `Épisode ${m.ep} retiré du site.`);
-  }
-  if (b.dataset.remettre) { const m = parId(b.dataset.remettre); changer(m, { active: true }, `Épisode ${m.ep} remis dans le site.`); }
-});
-$('#fichier').addEventListener('change', async ev => {
-  const f = ev.target.files[0], m = parId(cible); if (!f || !m) return;
-  try { await envoyerImage(m, f); message(`Image de l'épisode ${m.ep} changée.`); chargerMinis(); }
-  catch (e) { message('Image pas changée : ' + e.message, true); }
-});
-async function envoyerImage(m, fichier){
-  const fd = new FormData();
-  fd.append('id', m.id); fd.append('image', await versWebP(fichier), 'image.webp');
-  return envoyer('/api/miniature/image', fd);
+function visuel(f){
+  const v = vEtat.v, t = texte(), el = document.createElement('div');
+  el.className = `v ${vEtat.f} ${f.id}${f.large ? ' large' : ''}${vEtat.c === 'oui' || !TOPS[v] ? '' : ' sans-coeurs'}`;
+  el.style.cssText = `width:${f.w}px;height:${f.h}px;--s:${f.s}`;
+  el.innerHTML = `<div class="vh"><img src="${LOGO}" alt=""></div>
+    <div class="vti"><h2>${titreHtml(t.t)}</h2><p class="vs">${esc(typo(t.s))}</p></div>
+    <div class="vb"></div>
+    <div class="vf"><b>${URL_SITE}</b></div>`;
+  return el;
 }
 
-async function changer(m, champs, ok){
-  try { await api('/api/miniature/modifier', { id: m.id, ...champs }); message(ok); chargerMinis(); }
-  catch (e) { message('Pas changé : ' + e.message, true); }
-}
+// Les polices du site chargées avant toute mise en page : la hauteur du titre décide de la place des affiches.
+let policesPretes;
+const attendrePolices = () => policesPretes ||= Promise.all(['400 104px "Bowlby One"', '800 34px "Plus Jakarta Sans"', '600 20px "Plus Jakarta Sans"']
+  .map(p => document.fonts.load(p, 'BANGER é ♥'))).catch(() => {});
 
-function modifierMini(m){
-  const f = $('#fiche');
-  f.innerHTML = `<h2>Épisode ${m.ep}</h2>
-    <form method="dialog" id="fMod">
-      <h3>Numéro d'épisode</h3><input type="number" name="ep" min="1" max="999" value="${m.ep}" required>
-      <h3>Titre</h3><input type="text" name="titre" maxlength="80" value="${esc(m.titre)}" required>
-      <h3>Lien vers l'épisode</h3><input type="url" name="lien" maxlength="300" placeholder="https://… (vide : pas de lien)" value="${esc(m.lien || '')}">
-      <div class="yt-note" id="ytNoteMod"></div><div class="videos" id="ytMod"></div>
-      <div class="actes"><button class="danger" value="ok">Enregistrer</button><button value="annuler" formnovalidate>Annuler</button></div>
-    </form>`;
-  f.onclick = ev => { if (ev.target === f) f.close(); };
-  $('#fMod').addEventListener('submit', ev => {
-    if (ev.submitter && ev.submitter.value !== 'ok') return;
-    const x = ev.target;
-    changer(m, { ep: Number(x.ep.value), titre: x.titre.value, lien: x.lien.value }, `Épisode ${x.ep.value} enregistré.`);
+async function rendreVisuels(){
+  await attendrePolices();
+  const gal = $('#vGal'); gal.innerHTML = '';
+  FORMATS.forEach(f => {
+    const k = Math.sqrt(270000 / (f.w * f.h)), ap = document.createElement('div');
+    ap.className = 'vap';
+    ap.innerHTML = `<div class="cadre" style="width:${Math.round(f.w * k)}px;height:${Math.round(f.h * k)}px"></div>
+      <p><b>${f.nom}</b> · ${f.dim}<br>${esc(f.usage)}</p><div><button type="button" data-png="${f.id}">Télécharger en PNG</button></div>`;
+    const el = visuel(f); el.style.transform = `scale(${k})`;
+    ap.firstChild.append(el); gal.append(ap);
+    poser(el, f, vEtat.v);
+    ap.firstChild.addEventListener('click', () => loupe(f));
   });
-  f.showModal();
-  montrerVideos($('#ytMod'), $('#ytNoteMod'), $('#fMod').lien, m.id, false);
+  const t = texte();
+  if (document.activeElement !== $('#vTitre')) $('#vTitre').value = t.t;
+  if (document.activeElement !== $('#vAppel')) $('#vAppel').value = t.s;
+  $('#gM').hidden = vEtat.v !== 'cand';
+  $('#gC').hidden = !TOPS[vEtat.v];
+  document.querySelectorAll('#vVisuels .grp button').forEach(b => b.setAttribute('aria-pressed', vEtat[b.dataset.cle] === b.dataset.val));
+  infoVisuels();
 }
 
-// L'import groupé : chaque fichier va à la miniature dont le numéro est dans son nom (« …Ep04… »).
-document.querySelectorAll('[data-importer]').forEach(b => b.addEventListener('click', () => { $('#fichiers').value = ''; $('#fichiers').click(); }));
-$('#fichiers').addEventListener('change', async ev => {
-  const fichiers = [...ev.target.files]; if (!fichiers.length) return;
-  const parEp = new Map(MINIS.map(m => [m.ep, m]));
-  const plan = [], ignores = [];
-  for (const f of fichiers) {
-    const n = (f.name.match(/ep(?:isode)?[\s_-]*0*(\d{1,3})/i) || [])[1];
-    const m = n && parEp.get(Number(n));
-    if (!m) ignores.push(f.name);
-    else plan.push([m, f]);
-  }
-  // Pour un même épisode, un WebP passe avant un PNG ou un JPG (déjà allégé).
-  const choix = new Map();
-  for (const [m, f] of plan) if (!choix.has(m.id) || f.type === 'image/webp') choix.set(m.id, [m, f]);
-  if (!choix.size) return message('Aucun fichier ne porte un numéro d\'épisode de la liste (« Ep04 »).', true);
-  if (!confirm(`${choix.size} image(s) à envoyer${ignores.length ? `, ${ignores.length} fichier(s) sans épisode reconnu laissé(s) de côté` : ''}.\nLes miniatures qui avaient déjà une image la verront remplacée. Continuer ?`)) return;
-  let faits = 0; const ratés = [];
-  for (const [m, f] of choix.values()) {
-    message(`Envoi ${faits + ratés.length + 1} / ${choix.size}…`);
-    try { await envoyerImage(m, f); faits++; } catch (e) { ratés.push(`Ép. ${m.ep} : ${e.message}`); }
-  }
-  message(`${faits} image(s) envoyée(s)${ratés.length ? `, ${ratés.length} en échec — ${ratés.slice(0, 3).join(' ; ')}` : ''}.`, ratés.length > 0);
-  chargerMinis();
+function infoVisuels(){
+  if (!RETRO) { $('#vInfo').textContent = 'Cœurs pas encore lus.'; return; }
+  const l = classement(), n = TOPS[vEtat.v];
+  let info = `${nombre(RETRO.coeurs)} cœurs de ${nombre(RETRO.votants)} votants, lus ${new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}.`;
+  if (n && !RETRO.revelation) info += ' <span class="attention">Résultat pas encore révélé : un Top posté maintenant dévoile le classement avant l\'émission.</span>';
+  if ((n || vEtat.v === 'cand') && l.length < (n || 10)) info += ` <span class="attention">Seulement ${l.length} affiche(s) avec des cœurs.</span>`;
+  $('#vInfo').innerHTML = info;
+}
+
+function loupe(f){
+  const L = $('#vLoupe'), k = Math.min((innerWidth - 40) / f.w, (innerHeight - 40) / f.h);
+  L.innerHTML = `<div class="cadre" style="width:${f.w * k}px;height:${f.h * k}px"></div>`;
+  const el = visuel(f); el.style.transform = `scale(${k})`;
+  L.firstChild.append(el); L.classList.add('ouverte'); poser(el, f, vEtat.v);
+}
+$('#vLoupe').addEventListener('click', ev => ev.currentTarget.classList.remove('ouverte'));
+addEventListener('keydown', ev => { if (ev.key === 'Escape') $('#vLoupe').classList.remove('ouverte'); });
+
+async function chargerVisuels(){
+  try { RETRO = await api('/api/retro'); }
+  catch (e) { message('Cœurs illisibles : ' + e.message, true); }
+  rendreVisuels();
+}
+
+// Les choix : un groupe de boutons par réglage.
+[['#gV', 'v', VISUELS], ['#gM', 'm', MOMENTS], ['#gF', 'f', FONDS], ['#gC', 'c', [['oui', 'Affichés'], ['non', 'Cachés']]]].forEach(([g, cle, options]) => {
+  options.forEach(([val, nom]) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = nom; b.dataset.cle = cle; b.dataset.val = val;
+    b.addEventListener('click', () => { vEtat[cle] = val; rendreVisuels(); });
+    $(g).append(b);
+  });
 });
+let tmTexte;
+['#vTitre', '#vAppel'].forEach(s => $(s).addEventListener('input', () => {
+  RETOUCHES[cleTexte()] = { t: $('#vTitre').value, s: $('#vAppel').value };
+  clearTimeout(tmTexte); tmTexte = setTimeout(rendreVisuels, 200);
+}));
+$('#vPrevu').addEventListener('click', () => { delete RETOUCHES[cleTexte()]; rendreVisuels(); });
+$('#vRecharger').addEventListener('click', chargerVisuels);
+
+/* ---------- L'export en PNG ----------
+   Le visuel est recopié dans une image SVG (foreignObject), avec son style, les polices et les images intégrées en
+   données : une image SVG ne charge rien d'autre. Dessinée dans un canevas à la taille du format, elle sort en PNG. */
+const enDonnees = new Map();
+function donnees(url){
+  if (!enDonnees.has(url)) {
+    enDonnees.set(url, fetch(url).then(r => { if (!r.ok) throw new Error(`${url.split('/').pop()} : erreur ${r.status}`); return r.blob(); })
+      .then(b => new Promise((ok, ko) => { const lu = new FileReader(); lu.onload = () => ok(lu.result); lu.onerror = () => ko(lu.error); lu.readAsDataURL(b); }))
+      .catch(e => { enDonnees.delete(url); throw e; }));
+  }
+  return enDonnees.get(url);
+}
+// Les polices de Google, chaque fichier intégré ; « block » plutôt que « swap » : jamais la police de secours dans l'image.
+let cssPolices;
+const policesEnDonnees = () => cssPolices ||= fetch(POLICES).then(r => r.text()).then(async css => {
+  const urls = [...new Set([...css.matchAll(/url\((https:[^)]+)\)/g)].map(m => m[1]))];
+  const d = await Promise.all(urls.map(donnees));
+  urls.forEach((u, i) => { css = css.split(u).join(d[i]); });
+  return css.replace(/font-display:\s*swap/g, 'font-display: block');
+}).catch(e => { cssPolices = null; throw e; });
+
+async function fabriquer(f){
+  await attendrePolices();
+  const el = visuel(f), hote = document.createElement('div');
+  hote.style.cssText = 'position:fixed;left:-30000px;top:0';
+  hote.append(el); document.body.append(hote);
+  try {
+    poser(el, f, vEtat.v);
+    const [polices] = await Promise.all([policesEnDonnees(), ...[...el.querySelectorAll('img')].map(async i => { i.src = await donnees(i.src); })]);
+    const style = ($('#cssVisuel').textContent + polices).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${f.w}" height="${f.h}"><foreignObject x="0" y="0" width="${f.w}" height="${f.h}">`
+      + `<div xmlns="http://www.w3.org/1999/xhtml"><style>${style}</style>${new XMLSerializer().serializeToString(el)}</div></foreignObject></svg>`;
+    const img = new Image();
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    await img.decode();
+    const cv = document.createElement('canvas');
+    cv.width = f.w; cv.height = f.h;
+    cv.getContext('2d').drawImage(img, 0, 0);
+    return await new Promise((ok, ko) => cv.toBlob(b => b ? ok(b) : ko(new Error('image vide')), 'image/png'));
+  } finally { hote.remove(); }
+}
+
+async function telecharger(f){
+  const b = await fabriquer(f), a = document.createElement('a');
+  a.href = URL.createObjectURL(b);
+  a.download = `racing-club-${cleTexte()}-${f.id}.png`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+}
+async function occuper(bouton, travail){
+  const avant = bouton.textContent;
+  bouton.disabled = true; bouton.textContent = 'Fabrication…';
+  try { await travail(); }
+  catch (e) { message('Image pas fabriquée : ' + e.message, true); }
+  finally { bouton.disabled = false; bouton.textContent = avant; }
+}
+$('#vGal').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-png]'); if (!b) return;
+  occuper(b, () => telecharger(FORMATS.find(f => f.id === b.dataset.png)));
+});
+// Le navigateur peut demander, une fois, l'autorisation de télécharger plusieurs fichiers.
+$('#vTout').addEventListener('click', ev => occuper(ev.currentTarget, async () => { for (const f of FORMATS) await telecharger(f); }));
 
 charger();
 </script>
