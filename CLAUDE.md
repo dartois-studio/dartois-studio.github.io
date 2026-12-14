@@ -41,7 +41,8 @@
   Pour essayer, lancer le programme sur l'ordinateur (`worker/` : `npm run base:locale`, puis
   `npm run dev`, port 8787), servir le dépôt sur `http://localhost:8080` (adresse autorisée par
   `ORIGINES` de `worker/.dev.vars` seulement, pas en ligne — sur un nouvel ordinateur, recopier la
-  ligne donnée en commentaire dans `worker/wrangler.toml`), puis ouvrir `racing-club/?api=http://127.0.0.1:8787` — le paramètre `api`
+  ligne donnée en commentaire dans `worker/wrangler.toml`, et ajouter `SEL=` suivi d'une valeur au hasard :
+  le secret local, jamais envoyé sur GitHub, dépôt public), puis ouvrir `racing-club/?api=http://127.0.0.1:8787` — le paramètre `api`
   n'est lu que sur localhost.
 - Le navigateur garde son votant et ses cœurs (`localStorage`, clés `racing-club-*`) : les effacer pour
   revoter en nouveau votant.
