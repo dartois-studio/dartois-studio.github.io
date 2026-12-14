@@ -676,14 +676,15 @@
         "date": "2026-12-13",
         "arret": "Lot déployé : PR #6 intégrée le 13/12/2026 (fusion 43e7c21), GitHub Pages publié (built). dartois.studio/racing-club/ vérifié en ligne le 14/12/2026 : pages identiques au dépôt, onglets Rétro/Duels/Classement, retour navigateur, survol de l'onglet actif lisible, renvois racing-club-podcast/ (→ #duels, #classement, #awards) et racing-club/2026/ (→ #2026), en 360 px, 1024 px et 1440 px. Passage à Déployé écrit dans suivi.json, rangé (8673735) et envoyé sur GitHub.",
         "reste": "Rien d'obligatoire sur ce lot. Seul le bloc « Le site s'ouvre sur la rétro » du back-office en ligne (bouton de bascule de l'écran d'arrivée) reste à confirmer par Guillaume, seul à avoir le mot de passe. Non vérifiés en ligne : un vote réel, le défilement de #awards, le plein écran. LOT SUIVANT, à part : L-racing-club-duels-simples (DS-017), à lancer depuis la main locale."
-      }
+      },
+      "merged": "2026-12-13"
     },
     {
       "id": "L-racing-club-vote-coeurs",
       "name": "Racing Club — ouvrir le vote des cœurs",
       "goal": "Préparer dartois.studio/racing-club/ à l'ouverture du vote : les ♥ de la rétro deviennent le seul vote (duels et classement des duels supprimés), l'écran de fin récompense le votant (confirmation, étiquette selon le nombre de ♥, appel adapté), le Top 10 se dévoile après la révélation, et le back-office sait voir et bloquer les votants des ♥, compter les votants par jour et fabriquer les visuels à poster. Le lot se clôt quand ce site est en ligne, vérifié sur un vrai téléphone.",
       "order": 8,
-      "status": "Mergé — à déployer",
+      "status": "Déployé",
       "difficulty": "Difficile",
       "branch": "lot/racing-club-vote-coeurs",
       "pr": 7,
@@ -736,9 +737,11 @@
       ],
       "reprise": {
         "date": "2026-12-14",
-        "arret": "DS-020 : onglet Visuels essayé par Guillaume dans Chrome, téléchargement PNG et taille du titre du Top 10 validés. Dernière correction (visuel « Vote ouvert » en paysage et en aperçu du lien : mosaïque jusqu'au bord haut, worker/src/admin.html) rangée c72bab8 et envoyée. Suivi clos dans le dernier commit de la PR n°7 : DS-019 et DS-020 à Fait, lot à « Mergé — à déployer », pr 7. Back-office local arrêté.",
-        "reste": "1) Guillaume intègre la PR n°7 (pas encore intégrée). 2) DS-019 : Guillaume lance les commandes de mise en ligne (worker/wrangler.toml, back-office compris), puis essai de dartois.studio/racing-club/ sur un vrai téléphone. 3) Après cet essai : passer le lot à Déployé dans suivi.json, sans PR de solde."
-      }
+        "arret": "Lot déployé le 14/12/2026 : migration 0007 posée en ligne, programme des votes (racing-club-votes) et back-office (racing-club-admin) déployés (/api/etat en 404, /api/retro et /api/videos en 200), puis PR n°7 intégrée (fusion 289b1d9) et page dartois.studio/racing-club/ publiée par GitHub Pages (duels et classement disparus). Page essayée par Guillaume sur son téléphone : « test ok ». Passage à Déployé écrit dans suivi.json, sans PR de solde.",
+        "reste": "Rien : lot clos. Reste hors lot : poster les visuels du back-office (onglet Visuels) et ouvrir le vote dans une émission."
+      },
+      "prState": "merged",
+      "merged": "2026-12-14"
     }
   ],
   "defaults": {
