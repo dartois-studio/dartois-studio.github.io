@@ -1,10 +1,10 @@
 # L-racing-club-manege · Racing Club — toutes ses affiches sur « Ton vote est compté »
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 14/12/2026 13:15. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 14/12/2026 13:20. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
-_En cours · Moyen · branche `lot/racing-club-manege` · 1 ticket(s) ouvert(s) · 0 % fait (0/2 points)_
+_Mergé — à déployer · Moyen · branche `lot/racing-club-manege` · PR #8 · 0 ticket(s) ouvert(s) · 100 % fait (2/2 points)_
 
-Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé (PR) → Intégré (merge) → Déployé (déploiement) → Terminé
+Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → **[ Intégré (merge) ]** → Déployé (déploiement) → Terminé
 
 ## Reprise (2026-12-14)
 
@@ -15,13 +15,13 @@ Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé 
 
 Rendre plus fun l'écran de fin de la rétro pendant le vote (#elue) : toutes les affiches likées visibles (au moins 10-15), sans carte dans l'écran, dans le style du site. Le lot se clôt quand ce site est en ligne.
 
-## Tickets ouverts (1)
+## Tickets ouverts (0)
 
-- DS-021 · P2 · En cours · L-racing-club-manege — Racing Club : montrer toutes ses affiches likées sur « Ton vote est compté » (#elue)
+_Aucun._
 
-  Sur l'écran de fin de la rétro pendant le vote (#elue), la carte « Ton vote est compté » ne montre que trois vignettes et un « +N ». Montrer toutes les affiches likées (au moins jusqu'à 10-15), sans carte dans l'écran (le texte sur le fond, comme la colonne de gauche), dans le style du reste du site. Pistes proposées le 14/12/2026 : 1 bandes de ses affiches qui défilent (comme l'ouverture), 2 pile de stickers en éventail (recommandée jusqu'à ~20, bandes au-delà), 3 album de vignettes à 47 cases, 4 tifo en mosaïque plein fond. D'abord des maquettes jetables dans maquettes/racing-club/, puis le site.
-  Modèle recommandé : Sonnet 5.5 (maquettes), Opus 5.5 pour le site.
+## Livrés (1)
 
+- DS-021 · Fait — Racing Club : montrer toutes ses affiches likées sur « Ton vote est compté » (#elue)
 
 ## Décisions (8)
 

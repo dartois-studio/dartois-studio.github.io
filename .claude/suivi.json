@@ -310,9 +310,12 @@
       "dom": "",
       "lot": "L-racing-club-manege",
       "prio": "P2",
-      "stat": "En cours",
+      "stat": "Fait",
+      "codedWith": "Claude Code",
+      "model": "Opus 5.5",
+      "difficulty": "Moyen",
       "captures": [],
-      "updated": "2026-12-14T10:55:08.384Z"
+      "updated": "2026-12-14T18:00:00.000Z"
     }
   ],
   "categories": [
@@ -761,9 +764,11 @@
       "name": "Racing Club — toutes ses affiches sur « Ton vote est compté »",
       "goal": "Rendre plus fun l'écran de fin de la rétro pendant le vote (#elue) : toutes les affiches likées visibles (au moins 10-15), sans carte dans l'écran, dans le style du site. Le lot se clôt quand ce site est en ligne.",
       "order": 9,
-      "status": "En cours",
+      "status": "Mergé — à déployer",
       "difficulty": "Moyen",
       "branch": "lot/racing-club-manege",
+      "pr": 8,
+      "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/8",
       "decisions": [
         {
           "date": "2026-12-14",
