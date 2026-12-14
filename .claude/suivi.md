@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 14/12/2026 11:55:15 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 14/12/2026 12:12:57 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -153,9 +153,10 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Pro
 _Objectif : Rendre plus fun l'écran de fin de la rétro pendant le vote (#elue) : toutes les affiches likées visibles (au moins 10-15), sans carte dans l'écran, dans le style du site. Le lot se clôt quand ce site est en ligne._
 _statut : En cours · branche `lot/racing-club-manege`_
 Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé (PR) → Intégré (merge) → Déployé (déploiement) → Terminé
-> ↩ **Reprise** 2026-12-14 — arrêt : DS-021 : le manège 3D (racing-club/index.html) a été codé puis rejeté par Guillaume ; code retiré, jamais rangé. Quatre pistes proposées (DS-021, desc) ; Guillaume a demandé : « fais tes recommandations en maquette ». Aucune maquette faite. · reste : 1. Maquettes jetables très rapides dans maquettes/racing-club/ : piste 2 (pile de stickers en éventail, de 1 à ~20 affiches) et son repli piste 1 (bandes qui défilent, au-delà de 20), texte posé sur le fond sans carte ; les montrer à Guillaume par lien sur un serveur d'essai. 2. Après son choix, coder sur #elue. · tenté sans succès : Manège 3D en couronnes dans la carte (rejeté : hors style du site, cadre dans le cadre).
+> ↩ **Reprise** 2026-12-14 — arrêt : DS-021 : maquette maquettes/racing-club/elue/index.html faite (pile de stickers ≤ 20 ♥, bandes au-delà ; vrac, deux rangées, éventail ; bords ; stickers déplaçables). Guillaume a choisi Auto + vrac sans bord. Vérifiée PC et téléphone en mise en page ; animations non vues tourner (navigateur intégré en arrière-plan). · reste : 1. Maquette : ajouter un bouton « Ranger » avec une idée fun (ex. les stickers se rangent en album, puis se rejettent en vrac), mettre vrac et sans bord par défaut, montrer http://localhost:8080/maquettes/racing-club/elue/. 2. Après son accord, coder Auto + vrac sans bord sur #elue (racing-club/index.html), stickers gardés dans leur zone ; sur téléphone, glisser un sticker ne change pas d'écran (touch-action sur les stickers), à essayer sur son téléphone.
 > 📌 2026-12-14 — Remarque de Guillaume du 14/12/2026 sur #elue : « cette page manque de fun, ne pas voir toutes les images est dommage », avec en référence le carrousel circulaire de reactbits.dev. Retenu : un manège 3D en CSS (sans bibliothèque) dans la carte « Ton vote est compté » ; une couronne jusqu'à 16 affiches, deux jusqu'à 32, trois au-delà, en sens contraires ; affiches de dos en cartes sombres marquées ♥ ; sur PC on le fait tourner à la souris, sur téléphone il tourne seul (le glissé y change d'écran) ; un clic ouvre l'affiche en grand.
 > 📌 2026-12-14 — Manège 3D codé puis rejeté par Guillaume le 14/12/2026 : « ça ne va pas avec le reste du site », et « pas de cadre dans le cadre ». On ne refait ni couronne 3D ni carte encadrée dans l'écran ; le code est retiré (jamais rangé). Les pistes se maquettent avant tout code, en maquettes jetables très rapides.
+> 📌 2026-12-14 — Choix de Guillaume sur la maquette maquettes/racing-club/elue/ : « Auto », la pile de stickers jusqu'à 20 ♥ et les bandes qui défilent au-delà ; la pile en vrac (jetée au hasard, calée sur le bord gauche du texte), sans bord, stickers déplaçables à la main. Écartés : l'éventail et les deux rangées, et les bords crème épais (« je ne suis pas vraiment sûr »). Demandé en plus : un bouton « Ranger » avec une idée fun.
 - DS-021 · P2 · **En cours** · _Feature_ — Racing Club : montrer toutes ses affiches likées sur « Ton vote est compté » (#elue)
 
 ## Détail par statut

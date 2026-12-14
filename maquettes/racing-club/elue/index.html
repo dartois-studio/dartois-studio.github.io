@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#elue pendant le vote · pile de stickers ou bandes (maquette)</title>
+<!-- Lot L-racing-club-manege, DS-021 (14/12/2026). Maquette jetable : l'écran de fin de la rétro pendant le vote (#elue),
+     sans carte « Ton vote est compté », toutes les affiches likées visibles.
+     Piste 2 : pile de stickers en éventail (recommandée de 1 à ~20 affiches). Piste 1 : bandes qui défilent, comme
+     l'ouverture (repli au-delà de 20). « Auto » prend la pile jusqu'à 20, les bandes au-delà.
+     Page autonome : rien n'est branché sur la vraie page ni sur le programme des votes. Les affiches viennent de
+     racing-club/2026/img/p/. À servir par le serveur d'essai :
+     http://localhost:8080/maquettes/racing-club/elue/ -->
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#101010;--gold:#F6D40C;--red:#A71B1C;--cream:#f7f1e6;--mute:#a99f96;--yt:#e62117}
+*{box-sizing:border-box;margin:0;min-width:0}
+html,body{height:100%}
+body{background:#060606;color:var(--cream);font:15px/1.4 "Plus Jakarta Sans",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+.disp{font-family:"Bowlby One",sans-serif;font-weight:400;text-transform:uppercase;line-height:.95}
+
+/* ----- la barre de la maquette (pas dans le site) ----- */
+.bar{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:10px 16px;background:#1c1816;border-bottom:1px solid #38302c;font-weight:600;font-size:13px}
+.bar b{font-weight:800;color:var(--gold)}
+.grp{display:flex;gap:4px;align-items:center}
+.grp span{color:var(--mute);margin-right:4px}
+.bar button{font:800 13px "Plus Jakarta Sans";background:#2c2622;color:var(--cream);border:0;border-radius:999px;padding:7px 12px;cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--gold);color:#111}
+.bar input[type=range]{width:180px;accent-color:var(--gold)}
+#nb{font:800 15px "Plus Jakarta Sans";min-width:2.2ch;display:inline-block;text-align:right;color:var(--gold)}
+.note{color:var(--mute);font-weight:600}
+
+/* ----- la scène : l'écran du site, en PC (toute la place) ou en téléphone (390 × 844, mis à l'échelle) ----- */
+#zone{flex:1;min-height:0;display:grid;place-items:center;overflow:hidden;position:relative}
+#ecran{position:relative;overflow:hidden;background:var(--ink)}
+.pc #ecran{position:absolute;inset:0}
+.tel #ecran{width:390px;height:844px;flex:none;border-radius:34px;box-shadow:0 0 0 10px #222,0 30px 80px #000;transform:scale(var(--z,1))}
+header{position:absolute;inset:0 0 auto;z-index:10;padding:10px 16px 8px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(#101010 70%,#10101000)}
+header img{height:34px}
+.sub{background:var(--yt);color:#fff;font-weight:800;font-size:14px;padding:8px 14px;border-radius:999px}
+.pc header{inset:14px 24px auto;height:58px;padding:0 10px 0 22px;border-radius:999px;background:#101010d9;box-shadow:0 10px 30px #0006}
+.fr{display:flex;gap:2px;flex:1;margin:0 26px}
+.fr i{flex:1;height:3px;background:#2c2622;border-radius:2px}
+.fr i.c{background:var(--gold)}
+.tel .fr{position:absolute;left:16px;right:16px;bottom:2px;margin:0}
+
+.sl{position:absolute;inset:0;padding:110px 20px 80px;display:flex;flex-direction:column}
+.pc .sl{padding:110px 5vw 60px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:5vw;align-items:center}
+.ca,.cb{display:flex;flex-direction:column;position:relative;z-index:2}
+h2{font-size:clamp(34px,10vw,44px)}
+h2 em{font-style:normal;color:var(--gold)}
+.pc h2{font-size:clamp(44px,5.4vw,84px)}
+.vq{font-size:16px;margin-top:10px;max-width:32ch}
+.vq b{color:var(--gold)}
+.pc .vq{font-size:21px;margin-top:14px}
+
+/* le texte posé sur le fond, sans carte : la confirmation, puis le profil du votant */
+.ok{color:var(--gold);font-weight:800;font-size:15px;margin-top:16px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ok small{color:var(--mute);font-weight:600;font-size:12.5px}
+.pc .ok{margin-top:0;font-size:18px}
+.etq{margin-top:8px}
+.etq span{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.etq b{display:block;font-size:clamp(24px,7vw,30px);margin-top:3px}
+.etq small{display:block;font-size:14px;margin-top:3px;line-height:1.35;max-width:36ch}
+.pc .etq{margin-top:12px}
+.pc .etq b{font-size:40px}
+.pc .etq small{font-size:16px}
+
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:12px;border:0;border-radius:999px;font:800 17px "Plus Jakarta Sans";cursor:pointer;width:100%}
+.btn.yt{background:var(--yt);color:#fff}
+.btn.lc{background:none;border:2px solid var(--cream);color:var(--cream);min-height:46px;font-size:15px;margin-top:8px}
+.pc .btn{max-width:440px}
+.btns{position:relative;z-index:3}
+
+/* ===== Piste 2 : la pile de stickers =====
+   Chaque affiche est un sticker (bord crème épais, fin ou absent, et une ombre). Trois dispositions : en éventail,
+   en vrac (jetés au hasard, « Rejouer » les relance), en deux rangées. La pile part du bord gauche du texte et
+   prend toute la largeur de la colonne. Arrivée : les stickers tombent un par un et se collent.
+   Survol (PC) : le sticker se soulève. Glisser : on le déplace, il passe sur le dessus ; clic : il passe sur le
+   dessus ; double-clic : l'affiche en grand. --x, --y : le centre du sticker dans la pile, en px. */
+.pile{position:relative;height:var(--ph,230px);margin-top:10px;flex:none}
+.pc .pile{--ph:min(36vh,330px);margin-top:18px}
+/* téléphone : la pile prend la place qui reste entre le profil et les boutons */
+.tel .pile{height:auto;flex:1;min-height:130px;max-height:240px;margin-bottom:6px}
+.b-epais{--bd:4px}.b-fins{--bd:2px}.b-aucun{--bd:0px}
+.stk{position:absolute;left:0;top:0;width:var(--w);aspect-ratio:16/9;
+  transform:translate(calc(var(--x) - 50%),calc(var(--y) - 50%)) rotate(var(--a));
+  border:var(--bd,2px) solid var(--cream);border-radius:9px;background:#222 center/cover;box-shadow:0 8px 22px #000b,0 2px 0 #0006;
+  cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;transition:transform .3s cubic-bezier(.2,.9,.3,1.3),box-shadow .3s}
+.stk.arr{animation:colle .5s cubic-bezier(.2,.9,.3,1.2) backwards;animation-delay:calc(var(--k) * 70ms)}
+@keyframes colle{from{opacity:0;transform:translate(calc(var(--x) - 50%),calc(var(--y) - 50% - 40px)) rotate(calc(var(--a) + 18deg)) scale(1.5)}}
+.pc .stk:hover{transform:translate(calc(var(--x) - 50%),calc(var(--y) - 50% - 14px)) rotate(calc(var(--a) * .4)) scale(1.06);box-shadow:0 22px 40px #000c}
+.stk.tient,.pc .stk.tient:hover{transition:box-shadow .2s;cursor:grabbing;transform:translate(calc(var(--x) - 50%),calc(var(--y) - 50%)) rotate(calc(var(--a) * .5)) scale(1.08);box-shadow:0 26px 50px #000d}
+.stk.top{animation:dessus .35s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes dessus{40%{transform:translate(calc(var(--x) - 50%),calc(var(--y) - 50% - 24px)) rotate(0) scale(1.12)}}
+.pile .cpt{position:absolute;right:0;top:-6px;pointer-events:none;font:400 13px/1 "Bowlby One";background:var(--gold);color:#111;padding:6px 10px 5px;border-radius:6px;rotate:6deg;z-index:100;box-shadow:0 4px 12px #0006}
+
+/* ===== Piste 1 : les bandes qui défilent =====
+   Ses affiches, en bandes penchées qui défilent en sens contraires, comme l'ouverture ; plein écran en largeur, sous
+   le texte. Deux bandes jusqu'à 30 affiches, trois au-delà. */
+.marq{position:absolute;left:-30px;right:-30px;transform:rotate(-4deg);display:grid;gap:10px;z-index:1;pointer-events:none}
+.tel .marq{bottom:214px}
+.pc .marq{bottom:40px;opacity:.95}
+.marq div{display:flex;gap:10px;width:max-content;animation:mq var(--t,60s) linear infinite}
+.marq div:nth-child(2){animation-direction:reverse}
+.marq img{height:var(--mh,74px);aspect-ratio:16/9;border-radius:8px;object-fit:cover;display:block}
+.pc .marq img{height:var(--mh,120px)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* PC + bandes : le texte remonte, les bandes passent en bas sur toute la largeur */
+.pc.p-bandes .sl{align-items:start;padding-top:140px}
+.tel .cb{flex:1}
+.tel .btns{margin-top:auto}
+
+dialog{border:0;padding:0;background:transparent;max-width:min(560px,94vw);width:100%}
+dialog::backdrop{background:#000d}
+dialog img{display:block;width:100%;border-radius:12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <b>#elue pendant le vote · maquette</b>
+  <div class="grp"><span>Piste</span>
+    <button data-p="auto" aria-pressed="true">Auto (pile ≤ 20, bandes au-delà)</button>
+    <button data-p="pile" aria-pressed="false">2 · Pile de stickers</button>
+    <button data-p="bandes" aria-pressed="false">1 · Bandes</button></div>
+  <div class="grp"><span>Pile</span>
+    <button data-d="vrac" aria-pressed="true">En vrac</button>
+    <button data-d="rangees" aria-pressed="false">Deux rangées</button>
+    <button data-d="eventail" aria-pressed="false">Éventail</button></div>
+  <div class="grp"><span>Bords</span>
+    <button data-b="fins" aria-pressed="true">Fins</button>
+    <button data-b="epais" aria-pressed="false">Épais</button>
+    <button data-b="aucun" aria-pressed="false">Aucun</button></div>
+  <div class="grp"><span>Écran</span>
+    <button data-v="pc" aria-pressed="true">PC</button>
+    <button data-v="tel" aria-pressed="false">Téléphone</button></div>
+  <div class="grp"><span>Mes ♥</span><input type="range" id="n" min="1" max="47" value="8"><span id="nb">8</span></div>
+  <button id="rejouer">↻ Rejouer (relance le vrac)</button>
+  <span class="note" id="note"></span>
+</div>
+<div id="zone"><div id="ecran"></div></div>
+<dialog id="dlg"><img alt=""></dialog>
+<script>
+const IDS = [...Array(41)].map((_, i) => 'ep' + String(i + 1).padStart(2, '0')).concat(['ldc1','ldc2','ldc3','ldc4','ldc5','ldc6']);
+const IMG = id => `../../../racing-club/2026/img/p/${id}.webp`;
+const GRAND = id => `../../../racing-club/2026/img/${id}.webp`;
+// L'étiquette du votant, reprise du site (ETIQUETTES, DS-019).
+const ETQ = [[1,1,'Le Sniper','Une seule affiche sur 47. Un tir, pas de gaspillage.'],[2,2,'Le Binôme','Deux cœurs, inséparables comme une charnière centrale.'],
+  [3,3,'Le Trident','Trois affiches, ton trio d\'attaque.'],[4,4,'Le Carré magique','Quatre affiches, comme le milieu des Bleus de 1984.'],
+  [5,5,'Le Cinq majeur','Cinq choix, une équipe de basket. Mauvais sport, mais on valide.'],[6,6,'Le Mercato','Six recrues d\'un coup. Tu n\'as pas peur de dépenser.'],
+  [7,7,'Le Numéro 7','Sept cœurs, le numéro des ailiers qui font le spectacle.'],[8,8,'Les Quarts','Huit affiches, de quoi jouer des quarts de finale.'],
+  [9,9,'Le Renard des surfaces','Neuf cœurs, le numéro de l\'avant-centre. Tu sens les bons coups.'],[10,10,'Le Meneur','Dix cœurs, le numéro du meneur de jeu. Tu distribues.'],
+  [11,11,'Le Onze de départ','Onze cœurs, une équipe entière. Personne sur le banc.'],[12,15,'Le Recruteur','Plus de onze : tu remplis déjà le banc des remplaçants.'],
+  [16,20,'Le Directeur sportif','{n} cœurs. Tu veux tout le monde dans l\'effectif.'],[21,30,'Le Président','{n} cœurs, la moitié de la saison, payée avec l\'argent du club.'],
+  [31,40,'Le Kop','{n} cœurs sur 47. Comme la tribune qui chante 90 minutes, tu encourages presque tout le monde.'],
+  [41,46,'Le Sans-filtre','{n} sur 47. Tu as liké presque toute la saison. Le principe du vote t\'a échappé.'],[47,47,'Le Grand chelem','Les 47. Tu as tout aimé, on ne va pas te contredire.']];
+const etq = n => { const t = ETQ.find(([a, b]) => n >= a && n <= b); return { nom: t[2], phrase: t[3].replace('{n}', n) }; };
+
+// Ses ♥ : un tirage fixe dans la saison (le même pour un même nombre), rangé dans l'ordre de la saison.
+const ordreTirage = [...IDS].map((id, i) => [id, Math.sin(i * 12.9898) * 43758.5453 % 1]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+const mesCoeurs = n => ordreTirage.slice(0, n).sort((a, b) => IDS.indexOf(a) - IDS.indexOf(b));
+// Un petit hasard fixe par affiche, pour que la pile ait l'air jetée à la main.
+const h = (s, k) => { let x = 0; for (const c of s + k) x = (x * 31 + c.charCodeAt(0)) | 0; return ((x >>> 0) % 1000) / 1000 - .5; };
+
+const S = { piste: 'auto', vue: 'pc', n: 8, dispo: 'vrac', bords: 'fins', graine: 1 };
+const $ = s => document.querySelector(s);
+// Un hasard rejouable : la même graine donne le même vrac ; « Rejouer » change la graine.
+const tirage = g => () => { g = (g + 0x6D2B79F5) | 0; let t = Math.imul(g ^ (g >>> 15), 1 | g); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+
+// La pile est d'abord posée vide de positions ; placer() mesure sa place (largeur de la colonne, hauteur restante)
+// et calcule le centre, la taille et l'angle de chaque sticker.
+const pile = (l) => `<div class="pile" id="pile">${l.map((id, k) =>
+  `<span class="stk arr" data-id="${id}" style="--k:${k};background-image:url(${IMG(id)})"></span>`).join('')}<span class="cpt">${l.length} ♥</span></div>`;
+
+function placer(){
+  const p = $('#pile'); if (!p) return;
+  const W = p.offsetWidth, H = p.offsetHeight, pc = S.vue === 'pc', els = [...p.querySelectorAll('.stk')], n = els.length;
+  const ht = w => w * 9 / 16, R = tirage(S.graine * 1000 + n), j = a => (R() - .5) * a;
+  let pos;
+  if (S.dispo === 'eventail') {
+    // L'éventail, calé à gauche : une rangée jusqu'à 10, deux au-delà (la première moitié derrière, plus haut) ; le
+    // milieu de chaque rangée plus haut que les bords, penché vers les bords.
+    const pct = pc ? (n <= 3 ? .46 : n <= 6 ? .4 : n <= 10 ? .34 : .3) : (n <= 3 ? .56 : n <= 6 ? .48 : n <= 10 ? .4 : .32);
+    const rangs = n > 10 ? [Math.floor(n / 2), n - Math.floor(n / 2)] : [n];
+    pos = []; rangs.forEach((r, ri) => {
+      const w = W * pct * (rangs.length > 1 && ri === 0 ? .9 : 1), h = ht(w), span = Math.min(W - w, (r - 1) * w * .62);
+      const base = rangs.length === 1 ? H / 2 + H * .06 : ri === 0 ? H * .36 : H - h / 2 - 8, A = Math.min(16, 4 + r * 1.5);
+      for (let i = 0; i < r; i++) { const t = r > 1 ? i / (r - 1) * 2 - 1 : 0;
+        pos.push({ w, x: w / 2 + (r > 1 ? i / (r - 1) * span : 0), y: base - (1 - t * t) * H * .07 + j(8), a: t * A + j(8) }); }
+    });
+  } else if (S.dispo === 'rangees') {
+    // Deux rangées (une seule jusqu'à 3), sur toute la largeur, la seconde décalée d'un demi-pas ; à peine penchés.
+    const nr = n <= 3 ? 1 : 2, parRang = [Math.ceil(n / nr), n - Math.ceil(n / nr)].slice(0, nr);
+    const r1 = parRang[0], w = Math.min(W * (pc ? .42 : .5), W / (r1 * .5 + .5), H / (nr * .9 + .1) * 16 / 9), h = ht(w);
+    pos = []; parRang.forEach((r, ri) => {
+      const pas = r1 > 1 ? (W - w) / (r1 - (nr > 1 ? .5 : 1)) : 0, x0 = w / 2 + (ri ? pas / 2 : 0);
+      const y = nr === 1 ? H / 2 : H / 2 + (ri ? 1 : -1) * h * .47;
+      for (let i = 0; i < r; i++) pos.push({ w, x: x0 + i * pas + j(10), y: y + j(12), a: j(10) });
+    });
+  } else {
+    // En vrac : une grille invisible, chaque sticker dans une case tirée au sort, bougé et penché au hasard ; la
+    // taille vient de la place disponible (les stickers couvrent environ 1,6 fois la pile).
+    const w = Math.max(W * .2, Math.min(Math.sqrt(1.6 * W * H / (n * .5625)), W * (pc ? .46 : .56))), h = ht(w);
+    const cols = Math.max(1, Math.min(n, Math.round(Math.sqrt(n * W / H * .9)))), rows = Math.ceil(n / cols);
+    const cw = cols > 1 ? (W - w) / (cols - 1) : 0, ch = rows > 1 ? (H - h) / (rows - 1) : 0;
+    const cases = [...Array(cols * rows).keys()].sort(() => R() - .5).slice(0, n);
+    pos = cases.map(c => ({ w, x: w / 2 + (c % cols) * cw + j(cw * .7 || w * .3), y: (rows > 1 ? h / 2 + Math.floor(c / cols) * ch : H / 2) + j(ch * .6 || h * .3), a: j(28) }));
+  }
+  const ordre = S.dispo === 'vrac' ? [...pos.keys()].sort(() => R() - .5) : [...pos.keys()];
+  els.forEach((el, i) => { const q = pos[i], h = ht(q.w);
+    q.x = Math.max(q.w / 2, Math.min(W - q.w / 2, q.x)); q.y = Math.max(h / 2, Math.min(H - h / 2, q.y));
+    el.style.setProperty('--w', q.w.toFixed(0) + 'px'); el.style.setProperty('--x', q.x.toFixed(0) + 'px');
+    el.style.setProperty('--y', q.y.toFixed(0) + 'px'); el.style.setProperty('--a', q.a.toFixed(1) + 'deg');
+    el.style.zIndex = ordre.indexOf(i) + 1; });
+}
+
+function bandes(l, pc){
+  // Assez d'affiches pour remplir la bande, puis doublées pour la boucle. Deux bandes jusqu'à 30, trois au-delà ;
+  // peu d'affiches : plus grandes et plus lentes.
+  const nb = pc && l.length > 30 ? 3 : 2;   // téléphone : deux bandes au plus, la place manque entre le profil et les boutons
+  const parts = nb === 2 && l.length >= 6 ? [l.filter((_, i) => i % 2 === 0), l.filter((_, i) => i % 2)]
+    : nb === 3 ? [0, 1, 2].map(r => l.filter((_, i) => i % 3 === r)) : [l, [...l].reverse()];
+  const mh = pc ? (l.length <= 6 ? 150 : nb === 3 ? 96 : 120) : (l.length <= 6 ? 66 : 56);
+  return `<div class="marq" aria-hidden="true" style="--mh:${mh}px">${parts.map((p, i) => {
+    let s = []; while (s.length < 14) s = s.concat(p);
+    return `<div style="--t:${s.length * (pc ? 5 : 4) + i * 12}s">${[...s, ...s].map(id => `<img src="${IMG(id)}" alt="">`).join('')}</div>`;
+  }).join('')}</div>`;
+}
+
+function rendre(){
+  const l = mesCoeurs(S.n), pc = S.vue === 'pc', t = etq(S.n);
+  const piste = S.piste === 'auto' ? (S.n <= 20 ? 'pile' : 'bandes') : S.piste;
+  document.body.className = `${S.vue} p-${piste} b-${S.bords}`;
+  $('#note').textContent = S.piste === 'auto' ? `→ ${piste === 'pile' ? 'pile' : 'bandes'} à ${S.n} ♥` : '';
+  const texte = `<div class="ca"><h2 class="disp">Votre <em>affiche</em> de l'année&nbsp;?</h2>
+    <p class="vq">C'est vous qui l'élisez, à coups de cœur. <b>Le résultat sera révélé dans une prochaine émission.</b></p></div>`;
+  const vote = `<p class="ok">✓ Ton vote est compté<small>${S.n} affiche${S.n > 1 ? 's' : ''} dans tes cœurs · modifiable jusqu'à la révélation</small></p>
+    <div class="etq"><span>Ton profil de votant</span><b class="disp">${t.nom}</b><small>${t.phrase}</small></div>`;
+  const btns = `<div class="btns"><button class="btn yt">▶ S'abonner pour ne pas la rater</button><button class="btn lc">Faire voter mes potes</button></div>`;
+  $('#ecran').innerHTML = `<header><img src="../logos/logo_LRC_colors-2.svg" alt="">${pc ? `<div class="fr">${'<i></i>'.repeat(13)}<i class="c"></i><i></i><i></i></div>` : `<div class="fr">${'<i></i>'.repeat(13)}<i class="c"></i><i></i><i></i></div>`}<span class="sub">S'abonner ▶</span></header>
+    <section class="sl">${texte}<div class="cb">${vote}${piste === 'pile' ? pile(l) : ''}${btns}</div></section>${piste === 'bandes' ? bandes(l, pc) : ''}`;
+  echelle(); placer();
+}
+
+function echelle(){
+  const z = $('#zone'); $('#ecran').style.setProperty('--z', Math.min(1, (z.clientHeight - 40) / 844, (z.clientWidth - 40) / 390));
+}
+
+// Les boutons de la barre : [attribut, clé de S].
+[['p', 'piste'], ['v', 'vue'], ['d', 'dispo'], ['b', 'bords']].forEach(([a, cle]) =>
+  document.querySelectorAll(`[data-${a}]`).forEach(b => b.onclick = () => { S[cle] = b.dataset[a];
+    document.querySelectorAll(`[data-${a}]`).forEach(x => x.setAttribute('aria-pressed', x === b)); rendre(); }));
+$('#n').oninput = e => { S.n = +e.target.value; $('#nb').textContent = S.n; rendre(); };
+$('#rejouer').onclick = () => { S.graine++; rendre(); };
+addEventListener('resize', () => { echelle(); placer(); });
+// Glisser un sticker : il suit le doigt ou la souris et passe sur le dessus. Sans glisser, un clic le fait passer
+// sur le dessus. En téléphone, l'écran est mis à l'échelle : on divise le déplacement par --z.
+// Dans le vrai site sur téléphone, le glissé change d'écran : il faudra le réserver aux stickers (touch-action).
+let zHaut = 200, prise = null;
+$('#ecran').addEventListener('pointerdown', e => { const s = e.target.closest('.stk'); if (!s) return;
+  e.preventDefault(); s.setPointerCapture(e.pointerId); s.classList.remove('arr', 'top'); s.style.zIndex = ++zHaut;
+  const z = S.vue === 'tel' ? +$('#ecran').style.getPropertyValue('--z') || 1 : 1;
+  prise = { s, z, px: e.clientX, py: e.clientY, x0: parseFloat(s.style.getPropertyValue('--x')), y0: parseFloat(s.style.getPropertyValue('--y')), bouge: false }; });
+$('#ecran').addEventListener('pointermove', e => { if (!prise) return;
+  const dx = (e.clientX - prise.px) / prise.z, dy = (e.clientY - prise.py) / prise.z;
+  if (!prise.bouge && Math.hypot(dx, dy) < 4) return;
+  prise.bouge = true; prise.s.classList.add('tient');
+  prise.s.style.setProperty('--x', (prise.x0 + dx).toFixed(0) + 'px'); prise.s.style.setProperty('--y', (prise.y0 + dy).toFixed(0) + 'px'); });
+const lacher = () => { if (!prise) return; const { s, bouge } = prise; prise = null; s.classList.remove('tient');
+  if (!bouge) { void s.offsetWidth; s.classList.add('top'); } };
+$('#ecran').addEventListener('pointerup', lacher); $('#ecran').addEventListener('pointercancel', lacher);
+$('#ecran').addEventListener('dblclick', e => { const s = e.target.closest('.stk'); if (!s) return;
+  $('#dlg img').src = GRAND(s.dataset.id); $('#dlg').showModal(); });
+$('#dlg').onclick = () => $('#dlg').close();
+rendre();
+</script>
+</body>
+</html>

@@ -1,13 +1,13 @@
 # dartois-studio — suivi actif
 
-_Sommaire dérivé de `suivi.json` le 14/12/2026 11:55. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
+_Sommaire dérivé de `suivi.json` le 14/12/2026 12:12. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
 
 **Résumé** — 1 ouverts · 1 lots non clos · en cours : L-racing-club-manege · branche : lot/racing-club-manege
 **Avancement** — 95 % (36 points faits sur 38, pondéré par la difficulté ; 1 ticket(s) sans difficulté, comptés Moyen)
 
 ## Reprise
 
-- **L-racing-club-manege** (2026-12-14) — DS-021 : le manège 3D (racing-club/index.html) a été codé puis rejeté par Guillaume ; code retiré, jamais rangé. → `.claude/lots/L-racing-club-manege.md`
+- **L-racing-club-manege** (2026-12-14) — DS-021 : maquette maquettes/racing-club/elue/index.html faite (pile de stickers ≤ 20 ♥, bandes au-delà ; vrac, deux rangées, éventail ; bords ; […] → `.claude/lots/L-racing-club-manege.md`
 
 ## Lots non clos (1)
 
