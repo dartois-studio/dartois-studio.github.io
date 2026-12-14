@@ -173,6 +173,7 @@ body:not(.pc) .card .heart{min-height:56px;padding:0 24px;font-size:17px}
 .etq span{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 .etq b{display:block;font-size:clamp(22px,6.6vw,30px);color:var(--cream);margin-top:4px}
 .etq small{display:block;font-size:14px;margin-top:4px;line-height:1.35}
+body:not(.pc) .rv .mes .ok small{display:none}   /* le détail du vote : seul « Ton vote est compté » reste */
 .pc .etq b{font-size:34px}
 .pc .etq small{font-size:16px}
 @media(max-height:740px){body:not(.pc) .t10{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 6px}body:not(.pc) .rv .one{width:82%}}
@@ -194,7 +195,7 @@ body:not(.pc) .card .heart{min-height:56px;padding:0 24px;font-size:17px}
    de #pile (téléphone : la place entre l'étiquette et les boutons ; caché sur PC, où ils partent du bas de l'écran),
    puis se glissent partout. --x, --y : le centre du sticker dans la table, en px ; --w sa largeur ; --a son angle. */
 body:not(.pc) .rv .cb,body:not(.pc) .rv .mes{display:flex;flex-direction:column;flex:1;min-height:0}
-.pile{flex:1 1 0;min-height:0;max-height:240px;margin:10px 0 4px}
+.pile{flex:1 1 0;min-height:0;margin:6px 0 2px}
 .pc .pile{display:none}
 .table{position:absolute;left:0;right:0;top:var(--top);bottom:0;z-index:1;pointer-events:none}
 .table.mini{visibility:hidden}
@@ -245,6 +246,13 @@ body:not(.pc) .ranger{padding:9px 14px}   /* plus haut à toucher du doigt */
 [data-k=t] .mt{font-size:15.5px;margin-top:8px}
 [data-k=t] .mt b{color:var(--gold);font-weight:800}
 [data-k=t] .stats,[data-k=t] .sig{margin-top:16px}
+/* téléphone peu haut : le mot des animateurs doit finir au-dessus des flèches (relevé le 15/12/2026 sur un téléphone :
+   la signature passait derrière) */
+@media(max-height:760px){body:not(.pc) [data-k=t] .mc{font-size:clamp(44px,14vw,64px)}
+  body:not(.pc) [data-k=t] .mt{font-size:14px;line-height:1.38;margin-top:6px}
+  body:not(.pc) [data-k=t] .stats,body:not(.pc) [data-k=t] .sig{margin-top:10px}
+  body:not(.pc) [data-k=t] .stats b{font-size:clamp(20px,5.4vw,28px)}
+  body:not(.pc) [data-k=t] .sig{font-size:16px}body:not(.pc) [data-k=t] .sig small{font-size:12px}}
 /* suite */
 .h2{font-size:clamp(30px,9vw,44px)}
 .vids{display:grid;gap:10px;margin-top:14px}
@@ -263,7 +271,8 @@ body:not(.pc) .ranger{padding:9px 14px}   /* plus haut à toucher du doigt */
 .soc a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:58px;border-radius:14px;background:#1c1816;border:1px solid #38302c;text-decoration:none;font-weight:800}
 .soc small{font-weight:600;font-size:12px;color:var(--mute)}
 /* nav */
-.nav{position:fixed;bottom:16px;z-index:10;width:48px;height:48px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:22px;cursor:pointer}
+.nav{position:fixed;bottom:16px;z-index:10;width:48px;height:48px;border-radius:50%;border:0;background:#000a;color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
+.nav svg{display:block}
 #prev{left:14px}#next{right:14px}
 .nav[hidden]{display:none}
 /* le temps de lire l'état du vote (≤ 4 s), la page reste noire ; puis elle s'affiche d'un coup */
@@ -507,8 +516,8 @@ html:has(.pc){height:auto;scrollbar-width:none}
 </header>
 <main id="deck" tabindex="-1"></main>
 <div id="rail" aria-hidden="true"></div>
-<button class="nav" id="prev" aria-label="Précédent" hidden>←</button>
-<button class="nav" id="next" aria-label="Suivant">→</button>
+<button class="nav" id="prev" aria-label="Précédent" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button>
+<button class="nav" id="next" aria-label="Suivant"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
 <dialog id="dlg"><button class="x" aria-label="Fermer">✕</button><img id="dImg" alt=""><div class="dt"><b id="dPun"></b><small id="dMeta"></small><a class="btn yt" id="dLink" href="#">▶ Voir l'émission</a></div></dialog>
 <div id="toast" role="status"></div>
 
@@ -828,7 +837,7 @@ function placer(){
   // En vrac : une grille invisible, chaque sticker dans une case tirée au sort, bougé et penché au hasard ; la
   // taille vient de la place disponible (les stickers couvrent environ 1,6 fois la zone sur téléphone, 1,1 fois sur
   // PC où la bande est large), sans dépasser sa hauteur.
-  const w = Math.max(Math.min(W * .2, H / .5625 * .9), Math.min(Math.sqrt((PC ? 1.1 : 1.6) * W * H / (n * .5625)), W * (PC ? .46 : .56), H / .5625 * .9)), h = ht(w);
+  const w = Math.max(Math.min(W * .2, H / .5625 * .9), Math.min(Math.sqrt((PC ? 1.1 : 2.3) * W * H / (n * .5625)), W * (PC ? .46 : .7), H / .5625 * .9)), h = ht(w);
   const cols = Math.max(1, Math.min(n, Math.round(Math.sqrt(n * W / H * .9)))), rows = Math.ceil(n / cols);
   const cw = cols > 1 ? (W - w) / (cols - 1) : 0, ch = rows > 1 ? (H - h) / (rows - 1) : 0;
   const cases = [...Array(cols * rows).keys()].sort(() => R() - .5).slice(0, n);
