@@ -776,6 +776,10 @@
         {
           "date": "2026-12-14",
           "txt": "Choix de Guillaume sur la maquette maquettes/racing-club/elue/ : « Auto », la pile de stickers jusqu'à 20 ♥ et les bandes qui défilent au-delà ; la pile en vrac (jetée au hasard, calée sur le bord gauche du texte), sans bord, stickers déplaçables à la main. Écartés : l'éventail et les deux rangées, et les bords crème épais (« je ne suis pas vraiment sûr »). Demandé en plus : un bouton « Ranger » avec une idée fun."
+        },
+        {
+          "date": "2026-12-14",
+          "txt": "Bouton « Ranger » : l'album Panini, accepté par Guillaume (« Oui, coder le site »). Les stickers volent un par un dans une grille, dans l'ordre de la saison, avec leur numéro sur 47, et le compteur devient « Album n/47 » ; « En vrac ! » les ramasse en paquet puis les rejette au hasard. Sur le site, un toucher ou un clic sur un sticker ouvre l'affiche en grand (dans la maquette, il le passait seulement sur le dessus) ; glisser le déplace, sans sortir de la pile ni changer d'écran. Sur les téléphones peu hauts (375 × 667), le texte de l'écran se resserre pour laisser 83 px à la pile."
         }
       ],
       "reprise": {

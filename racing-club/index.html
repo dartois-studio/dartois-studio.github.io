@@ -148,23 +148,62 @@ header{position:fixed;inset:0 0 auto;z-index:10;padding:10px 16px 8px;background
 /* version vote : l'écran qui attend la révélation */
 .vq{font-size:18px;margin-top:12px;max-width:32ch}
 .vq b{color:var(--gold)}
-.mes{margin-top:16px;background:#1c1816;border:1px solid #38302c;border-radius:14px;padding:12px}
+/* l'écran de fin pendant le vote (DS-019) : la confirmation, puis l'étiquette du votant selon son nombre de ♥. Depuis
+   DS-021 (14/12/2026), le texte est posé sur le fond, sans carte (« pas de cadre dans le cadre »), et suivi de toutes
+   ses affiches. */
+.mes{margin-top:16px}
 .mes p{font-weight:800;font-size:15px}
 .mes p small{display:block;font-weight:600;font-size:13px;color:var(--mute)}
-/* l'écran de fin pendant le vote (DS-019) : la confirmation, puis l'étiquette du votant selon son nombre de ♥ */
 .mes .ok{color:var(--gold)}
-.etq{margin-top:10px;padding-top:10px;border-top:1px solid #38302c}
+.etq{margin-top:10px}
 .etq span{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 .etq b{display:block;font-size:clamp(22px,6.6vw,30px);color:var(--cream);margin-top:4px}
 .etq small{display:block;font-size:14px;margin-top:4px;line-height:1.35}
 .pc .etq b{font-size:34px}
 .pc .etq small{font-size:16px}
-/* téléphone peu haut (375 × 667) : sans la rangée de vignettes, la confirmation, l'étiquette et les deux boutons tiennent
-   au-dessus des flèches */
-@media(max-height:740px){body:not(.pc) .rv .mg{display:none}body:not(.pc) .t10{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 6px}body:not(.pc) .rv .one{width:82%}}
-.mg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
-.mg img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:5px}
-.mg .plus{display:grid;place-items:center;font-weight:800;font-size:13px;background:#2c2622;border-radius:5px;aspect-ratio:16/9}
+@media(max-height:740px){body:not(.pc) .t10{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 6px}body:not(.pc) .rv .one{width:82%}}
+/* téléphone peu haut (375 × 667) pendant le vote : le texte se resserre pour laisser de la place à la pile (DS-021) */
+@media(max-height:740px){body:not(.pc) [data-k=r] h2{font-size:clamp(28px,8.4vw,40px)}body:not(.pc) [data-k=r] .vq{font-size:15.5px;margin-top:8px}
+  body:not(.pc) .rv .mes{margin-top:10px}body:not(.pc) .rv .etq{margin-top:6px}body:not(.pc) .rv .etq b{font-size:24px}
+  body:not(.pc) .rv .btn.yt{min-height:48px;margin-top:8px}body:not(.pc) .rv .btn.lc{min-height:44px;margin-top:8px}}
+/* ===== Ses affiches sous l'étiquette (DS-021, maquette maquettes/racing-club/elue/, choix de Guillaume du 14/12/2026) =====
+   Jusqu'à 20 ♥ : une pile de stickers jetés en vrac, sans bord, déplaçables à la main ; un toucher ouvre l'affiche en
+   grand. Le bouton « Ranger » les fait voler un par un dans un album (l'ordre de la saison, leur numéro sur 47) ;
+   « En vrac ! » les ramasse en paquet et les rejette. Au-delà de 20 ♥ : deux bandes qui défilent, comme l'ouverture
+   (trois au-delà de 30 sur PC). Téléphone : la pile ou les bandes prennent la place qui reste entre l'étiquette et
+   les boutons ; PC : la pile a sa hauteur, les bandes passent en bas de l'écran sur toute la largeur.
+   --x, --y : le centre du sticker dans la pile, en px ; --w sa largeur ; --a son angle. */
+body:not(.pc) .rv .cb,body:not(.pc) .rv .mes{display:flex;flex-direction:column;flex:1;min-height:0}
+.pile{position:relative;flex:1 1 0;min-height:0;max-height:240px;margin:12px 0 4px}
+.pc .pile{flex:none;height:min(36vh,330px);max-height:none;margin:18px 0 6px}
+.pile.mini{visibility:hidden}
+.pst{position:absolute;left:0;top:0;width:var(--w);aspect-ratio:16/9;padding:0;border:0;border-radius:9px;background:#222 center/cover;
+  transform:translate(calc(var(--x) - 50%),calc(var(--y) - 50%)) rotate(var(--a));box-shadow:0 8px 22px #000b,0 2px 0 #0006;
+  cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .3s cubic-bezier(.2,.9,.3,1.3),box-shadow .3s}
+.pst:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.on .pst.arr{animation:colle .5s cubic-bezier(.2,.9,.3,1.2) backwards;animation-delay:calc(var(--k) * 70ms + .2s)}
+@keyframes colle{from{opacity:0;transform:translate(calc(var(--x) - 50%),calc(var(--y) - 50% - 40px)) rotate(calc(var(--a) + 18deg)) scale(1.5)}}
+.pc .pst:hover{transform:translate(calc(var(--x) - 50%),calc(var(--y) - 50% - 14px)) rotate(calc(var(--a) * .4)) scale(1.06);box-shadow:0 22px 40px #000c}
+.pst.tient,.pc .pst.tient:hover{transition:box-shadow .2s;cursor:grabbing;transform:translate(calc(var(--x) - 50%),calc(var(--y) - 50%)) rotate(calc(var(--a) * .5)) scale(1.08);box-shadow:0 26px 50px #000d}
+.pile .outils{position:absolute;right:0;top:-8px;z-index:900;display:flex;align-items:center;gap:8px}
+.pile .nbc{pointer-events:none;font:400 13px/1 "Bowlby One";background:var(--gold);color:#111;padding:6px 10px 5px;border-radius:6px;rotate:6deg;box-shadow:0 4px 12px #0006;white-space:nowrap}
+.ranger{font:800 12px "Plus Jakarta Sans";background:#101010d9;color:var(--cream);border:1.5px solid var(--cream);border-radius:999px;padding:5px 12px;cursor:pointer;box-shadow:0 4px 12px #0006;white-space:nowrap}
+body:not(.pc) .ranger{padding:9px 14px;margin:-4px 0}   /* plus haut à toucher du doigt */
+.pc .ranger:hover{background:var(--cream);color:#111}
+.pile.vole .pst{transition:transform .6s cubic-bezier(.25,1.35,.4,1) calc(var(--k) * 45ms),width .6s ease calc(var(--k) * 45ms),box-shadow .3s}
+.pile.ramasse .pst{transition:transform .28s cubic-bezier(.5,0,.8,.4),width .28s ease-in}
+.pst::after{content:attr(data-num);position:absolute;left:calc(var(--w) * .035);bottom:calc(var(--w) * .035);font:400 clamp(6px,calc(var(--w) * .085),11px)/1 "Bowlby One";background:var(--gold);color:#111;padding:.35em .5em .25em;border-radius:.35em;transform-origin:0 100%;opacity:0;scale:.4;transition:opacity .2s,scale .2s}
+.pile.album .pst::after{opacity:1;scale:1;transition:opacity .25s calc(var(--k) * 45ms + .45s),scale .35s cubic-bezier(.2,.9,.3,1.6) calc(var(--k) * 45ms + .45s)}
+.zone{position:relative;flex:1 1 0;min-height:0;max-height:220px;margin:12px 0 4px}
+.bdes{display:grid;gap:10px;transform:rotate(-4deg);pointer-events:none}
+.zone .bdes{position:absolute;left:-50vw;right:-50vw;top:50%;translate:0 -50%}
+.bdes div{display:flex;gap:10px;width:max-content;animation:mq var(--t,60s) linear infinite}
+.bdes div:nth-child(2){animation-direction:reverse}
+.bdes img{height:var(--mh,56px);aspect-ratio:16/9;border-radius:8px;object-fit:cover;display:block}
+.zone.mini{visibility:hidden}
+#bdes{display:none}
+.pc .rv.bd #bdes{display:block;position:absolute;left:-30px;right:-30px;bottom:40px;z-index:0}
+.pc .rv.bd .in{align-content:start;z-index:1}
 /* merci */
 .mc{font-size:clamp(60px,19vw,120px);color:var(--gold)}
 .mt{font-size:17px;margin-top:10px;max-width:38ch}
@@ -332,10 +371,8 @@ html:has(.pc){height:auto;scrollbar-width:none}
 .pc .ca,.pc .cb{display:flex;flex-direction:column;min-width:0}
 .pc .rv h2{font-size:clamp(44px,5.4vw,84px)}
 .pc .vq{font-size:21px}
-.pc .mes{margin-top:0;padding:20px}
+.pc .mes{margin-top:0}
 .pc .mes p{font-size:18px}
-.pc .mg{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
-.pc .mg img,.pc .mg .plus{border-radius:8px}
 .pc .btn{max-width:440px}
 .pc .t10{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 12px}
 .pc .one{margin-top:22px}
@@ -659,11 +696,126 @@ function mesCoeurs(){
   const l = EP.filter(e => mine.has(e.id));
   if (!l.length) return PC ? `<p>Tu n'as encore mis aucun cœur.<small>Reviens sur les mois et clique sur ♡ sous les affiches que tu préfères, ou double-clique sur l'image.</small></p>`
     : `<p>Tu n'as encore mis aucun cœur.<small>Reviens sur les mois et touche ♡ sous les affiches que tu préfères, ou touche deux fois l'image.</small></p>`;
-  // Ton vote est compté (DS-019) : la confirmation, l'étiquette, puis une rangée de ses affiches.
-  const t = etiquette(l.length), vus = l.slice(0, l.length > 4 ? 3 : 4);
+  // Ton vote est compté (DS-019) : la confirmation, l'étiquette, puis toutes ses affiches (DS-021) : la pile jusqu'à
+  // 20 ♥, les bandes au-delà (sur PC, elles passent en bas de l'écran : elue() les pose).
+  const t = etiquette(l.length);
   return `<p class="ok">✓ Ton vote est compté<small>${l.length} affiche${l.length > 1 ? 's' : ''} dans tes cœurs · modifiable jusqu'à la révélation</small></p>
     <div class="etq"><span>Ton profil de votant</span><b class="disp">${t.nom}</b><small>${t.phrase}</small></div>
-    <div class="mg">${vus.map(vignette).join('')}${l.length > vus.length ? `<span class="plus">+${l.length - vus.length}</span>` : ''}</div>`;
+    ${l.length <= PILE_MAX ? pileHtml(l) : PC ? '' : `<div class="zone" aria-hidden="true">${bandesHtml(l)}</div>`}`;
+}
+
+// ===== Ses affiches en pile de stickers ou en bandes (DS-021) =====
+const PILE_MAX = 20;
+let ALBUM = false, GRAINE = 1;
+const ht = w => w * 9 / 16;
+// Un hasard rejouable : la même graine donne le même vrac ; « En vrac ! » change la graine.
+const tirage = g => () => { g = (g + 0x6D2B79F5) | 0; let t = Math.imul(g ^ (g >>> 15), 1 | g); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+// La pile est d'abord posée sans positions ; placer() mesure sa place et calcule le centre, la taille et l'angle de
+// chaque sticker.
+const pileHtml = l => `<div class="pile" id="pile">${l.map((e, k) =>
+  `<button class="pst arr" data-s="${e.id}" data-num="${String(EP.indexOf(e) + 1).padStart(2, '0')}" style="--k:${k};background-image:url(${e.mini})" aria-label="Affiche : ${esc(e.t)}"></button>`).join('')}
+  <div class="outils"><button class="ranger" id="ranger"></button><span class="nbc"></span></div></div>`;
+// Les bandes : assez d'affiches pour remplir chaque bande, puis doublées pour la boucle.
+function bandesHtml(l){
+  const nb = PC && l.length > 30 ? 3 : 2;
+  const parts = nb === 3 ? [0, 1, 2].map(r => l.filter((_, i) => i % 3 === r)) : [l.filter((_, i) => i % 2 === 0), l.filter((_, i) => i % 2)];
+  return `<div class="bdes">${parts.map((p, i) => { let s = []; while (s.length < 14) s = s.concat(p);
+    return `<div style="--t:${s.length * (PC ? 5 : 4) + i * 12}s">${[...s, ...s].map(e => `<img src="${e.mini}" alt="">`).join('')}</div>`; }).join('')}</div>`;
+}
+// Après chaque affichage de l'écran (render, un cœur donné, un redimensionnement) : les bandes du PC, puis la place
+// de chaque sticker.
+function elue(){
+  const s = deck.querySelector('.rv'), bz = $('#bdes'); if (!s || !bz) return;
+  const l = EP.filter(e => mine.has(e.id)), bd = PC && l.length > PILE_MAX;
+  s.classList.toggle('bd', bd);
+  if (bd !== !!bz.firstChild || (bd && bz.dataset.n !== String(l.length))) { bz.innerHTML = bd ? bandesHtml(l) : ''; bz.dataset.n = l.length; }
+  placer();
+}
+function placer(){
+  const s = deck.querySelector('.rv'); if (!s) return;
+  // Les bandes : leurs affiches prennent la hauteur qui reste (sous le texte sur PC, entre l'étiquette et les boutons
+  // sur téléphone).
+  const zone = s.querySelector('.zone');
+  if (zone) { const H = zone.offsetHeight; zone.classList.toggle('mini', H < 60);
+    zone.style.setProperty('--mh', Math.round(Math.max(36, Math.min(66, (H - 24) / 2))) + 'px'); }
+  const bz = $('#bdes');
+  if (PC && bz && bz.firstChild) {
+    const sr = s.getBoundingClientRect(), nb = bz.querySelectorAll('.bdes > div').length;
+    const bas = Math.max(...[...s.querySelectorAll('.ca,.cb')].map(c => c.getBoundingClientRect().bottom)) - sr.top;
+    const reste = s.offsetHeight - 40 - bas - 24 - Math.sin(4 * Math.PI / 180) * sr.width / 2;
+    bz.style.setProperty('--mh', Math.round(Math.max(56, Math.min(nb === 3 ? 96 : 120, (reste - (nb - 1) * 10) / nb))) + 'px');
+  }
+  const p = $('#pile'); if (!p) return;
+  const W = p.offsetWidth, H = p.offsetHeight, els = [...p.querySelectorAll('.pst')], n = els.length;
+  p.classList.toggle('mini', H < 64);
+  const R = tirage(GRAINE * 1000 + n), j = a => (R() - .5) * a;
+  let pos;
+  if (ALBUM) {
+    // L'album : une grille droite, dans l'ordre de la saison, calée à gauche, sous le bouton et le compteur ; le
+    // nombre de colonnes est celui qui donne les plus grandes vignettes.
+    const g = PC ? 10 : 7, top = 30, Hu = H - top; let best = { w: 0, c: 1 };
+    for (let c = 1; c <= n; c++) { const r = Math.ceil(n / c), w = Math.min((W - (c - 1) * g) / c, (Hu - (r - 1) * g) / r * 16 / 9);
+      if (w > best.w) best = { w, c }; }
+    const { w, c } = best, h = ht(w), r = Math.ceil(n / c), y0 = top + (Hu - (r * h + (r - 1) * g)) / 2;
+    pos = els.map((_, i) => ({ w, x: w / 2 + (i % c) * (w + g), y: y0 + h / 2 + Math.floor(i / c) * (h + g), a: 0 }));
+  } else {
+    // En vrac : une grille invisible, chaque sticker dans une case tirée au sort, bougé et penché au hasard ; la
+    // taille vient de la place disponible (les stickers couvrent environ 1,6 fois la pile).
+    const w = Math.max(W * .2, Math.min(Math.sqrt(1.6 * W * H / (n * .5625)), W * (PC ? .46 : .56))), h = ht(w);
+    const cols = Math.max(1, Math.min(n, Math.round(Math.sqrt(n * W / H * .9)))), rows = Math.ceil(n / cols);
+    const cw = cols > 1 ? (W - w) / (cols - 1) : 0, ch = rows > 1 ? (H - h) / (rows - 1) : 0;
+    const cases = [...Array(cols * rows).keys()].sort(() => R() - .5).slice(0, n);
+    pos = cases.map(c => ({ w, x: w / 2 + (c % cols) * cw + j(cw * .7 || w * .3), y: (rows > 1 ? h / 2 + Math.floor(c / cols) * ch : H / 2) + j(ch * .6 || h * .3), a: j(28) }));
+  }
+  const ordre = ALBUM ? [...pos.keys()] : [...pos.keys()].sort(() => R() - .5);
+  els.forEach((el, i) => { const q = pos[i], h = ht(q.w);
+    q.x = Math.max(q.w / 2, Math.min(W - q.w / 2, q.x)); q.y = Math.max(h / 2, Math.min(H - h / 2, q.y));
+    el.style.setProperty('--w', q.w.toFixed(0) + 'px'); el.style.setProperty('--x', q.x.toFixed(0) + 'px');
+    el.style.setProperty('--y', q.y.toFixed(0) + 'px'); el.style.setProperty('--a', q.a.toFixed(1) + 'deg');
+    el.style.zIndex = ordre.indexOf(i) + 1; });
+  p.classList.toggle('album', ALBUM);
+  $('#ranger').textContent = ALBUM ? '✶ En vrac !' : '▦ Ranger';
+  p.querySelector('.nbc').textContent = ALBUM ? `Album ${n}/${EP.length}` : `${n} ♥`;
+}
+// « Ranger » : les stickers volent dans l'album, un par un. « En vrac ! » : ils se ramassent en paquet au milieu de la
+// pile, puis sont rejetés au hasard (un nouveau tirage à chaque fois).
+let minuteur;
+function basculer(){
+  const p = $('#pile'); if (!p) return; clearTimeout(minuteur);
+  const els = [...p.querySelectorAll('.pst')], fin = () => p.classList.remove('ramasse', 'vole');
+  const voler = () => { p.classList.remove('ramasse'); void p.offsetWidth; p.classList.add('vole'); placer();
+    minuteur = setTimeout(fin, 700 + els.length * 45); };
+  els.forEach(el => el.classList.remove('arr', 'tient'));
+  if (ALBUM) {
+    ALBUM = false; GRAINE++; p.classList.remove('album', 'vole'); p.classList.add('ramasse');
+    const W = p.offsetWidth, H = p.offsetHeight, w = Math.min(W * .4, H * 16 / 9 * .7);
+    els.forEach((el, i) => { el.style.setProperty('--w', w.toFixed(0) + 'px');
+      el.style.setProperty('--x', (W / 2 + (i % 3 - 1) * 4).toFixed(0) + 'px'); el.style.setProperty('--y', (H / 2 - i * 1.5).toFixed(0) + 'px');
+      el.style.setProperty('--a', ((i * 37 % 30) - 15) + 'deg'); });
+    $('#ranger').textContent = '…'; minuteur = setTimeout(voler, 320);
+  } else { ALBUM = true; voler(); }
+}
+// Glisser un sticker : il suit le doigt ou la souris, passe sur le dessus et reste dans la pile. Sur téléphone, le
+// glissé ne change pas d'écran (touch-action: none sur les stickers). Sans glisser, un toucher ou un clic ouvre
+// l'affiche en grand.
+let zHaut = 200, prise = null;
+function pstDown(e){
+  const s = e.target.closest('.pst'); if (!s || e.button > 0) return;
+  e.preventDefault(); s.setPointerCapture(e.pointerId); s.classList.remove('arr'); s.style.zIndex = ++zHaut;
+  prise = { s, px: e.clientX, py: e.clientY, x0: parseFloat(s.style.getPropertyValue('--x')), y0: parseFloat(s.style.getPropertyValue('--y')), bouge: false };
+}
+function pstMove(e){
+  if (!prise) return;
+  const dx = e.clientX - prise.px, dy = e.clientY - prise.py;
+  if (!prise.bouge && Math.hypot(dx, dy) < 6) return;
+  prise.bouge = true; prise.s.classList.add('tient');
+  const p = prise.s.parentNode, w = prise.s.offsetWidth, h = ht(w);
+  prise.s.style.setProperty('--x', Math.max(w / 2, Math.min(p.offsetWidth - w / 2, prise.x0 + dx)).toFixed(0) + 'px');
+  prise.s.style.setProperty('--y', Math.max(h / 2, Math.min(p.offsetHeight - h / 2, prise.y0 + dy)).toFixed(0) + 'px');
+}
+function pstUp(e){
+  if (!prise) return; const { s, bouge } = prise; prise = null; s.classList.remove('tient');
+  if (!bouge && e.type === 'pointerup') ouvrirAffiche(s.dataset.s);
 }
 
 // ----- Plein écran sur PC (DS-015, maquette coeurs.html, choix de Guillaume du 13/12/2026) -----
@@ -724,7 +876,7 @@ function slidesHtml(){
     <p class="vq">C'est vous qui l'élisez, à coups de cœur. <b>Le résultat sera révélé dans une prochaine émission.</b></p></div><div class="cb">
     <div class="mes" id="mes">${mesCoeurs()}</div>
     <a class="btn yt" href="https://www.youtube.com/@LeRacingClubPodcast?sub_confirmation=1">▶ S'abonner pour ne pas la rater</a>
-    <button class="btn lc" id="share2">Faire voter mes potes</button></div></div></section>`);
+    <button class="btn lc" id="share2">Faire voter mes potes</button></div></div><div id="bdes" aria-hidden="true"></div></section>`);
   else {
     // Après la révélation, le Top 10 (DS-019) : les affiches classées 10e ou mieux, ex aequo comprises (il peut y en
     // avoir plus de dix). Le n° 1 en grand ; s'ils sont plusieurs à égalité, le premier de la saison en grand, les
@@ -772,7 +924,7 @@ function render(){
   if (PC) { S = [...deck.querySelectorAll('.sl')]; N = S.length; cur = -1; tgt = garde; pcLayout(garde); return; }
   deck.style.transform = ''; $('#rail').style.height = '';
   S = [...document.querySelectorAll('.sl')]; N = S.length; cur = -1; tgt = garde;
-  ouvertureTel();
+  ouvertureTel(); elue();
   document.body.classList.toggle('res', MODE === 'r');
   const conf = $('#conf');
   if (conf) conf.innerHTML = Array.from({ length: 46 }, (_, i) => `<i style="left:${(i * 37) % 100}%;background:${['#F6D40C', '#A71B1C', '#f7f1e6'][i % 3]};--d:${2.4 + (i % 5) * .4}s;--w:${2 + (i % 7) * .12}s"></i>`).join('');
@@ -872,9 +1024,9 @@ function ouvertureTel(){
   const max = innerHeight >= 820 ? 100 : 84;
   m.style.setProperty('--mh', Math.round(Math.max(48, Math.min(max, place / 2))) + 'px');
 }
-if (document.fonts) document.fonts.ready.then(() => { if (!S.length) return; if (PC) ouverturePC(); else ouvertureTel(); });
+if (document.fonts) document.fonts.ready.then(() => { if (!S.length) return; if (PC) ouverturePC(); else ouvertureTel(); placer(); });
 function pcLayout(garde){
-  ouverturePC();
+  ouverturePC(); elue();
   deck.style.transform = 'translate3d(0,0,0)';
   OFF = S.map(s => s.offsetLeft);
   CARTES = [...deck.querySelectorAll('.card')].map(el => ({ el, x: el.getBoundingClientRect().left }));
@@ -925,7 +1077,7 @@ addEventListener('resize', () => { clearTimeout(redim); redim = setTimeout(() =>
   if (!S.length) return;   // pas encore affichée : le premier affichage prendra la bonne mise en page
   if (PCQ.matches !== PC) { PC = PCQ.matches; if (!PC) scrollTo(0, 0); render(); }
   else if (PC) { const g = Math.max(0, cur); cur = -1; pcLayout(g); }
-  else ouvertureTel();
+  else { ouvertureTel(); placer(); }
 }, 120); });
 
 function frame(){
@@ -1014,7 +1166,7 @@ function montrer(n, eclat){
     b.setAttribute('aria-pressed', mine.has(n)); b.innerHTML = libCoeur(e);
     if (eclat) { const bu = card.querySelector('.burst'); bu.classList.remove('go'); void bu.offsetWidth; bu.classList.add('go'); }
   }
-  const mes = $('#mes'); if (mes) mes.innerHTML = mesCoeurs();
+  const mes = $('#mes'); if (mes) { mes.innerHTML = mesCoeurs(); elue(); }
   compteur(n, eclat, card);
 }
 // Une file par affiche : chaque envoi dit l'état du moment, si bien que des touches rapides finissent toujours
@@ -1038,14 +1190,23 @@ function coeur(n, seulementAjouter){
 deck.addEventListener('click', e => {
   if (e.target.closest('[data-plein]')) { basculerPlein(); return; }
   const h = e.target.closest('[data-h]'); if (h) { coeur(h.dataset.h); return; }
-  const b = e.target.closest('[data-n]'); if (!b) return;
-  const ep = EP.find(x => x.id === b.dataset.n);
+  if (e.target.closest('#ranger')) { basculer(); return; }
+  // Un sticker s'ouvre au toucher (pstUp) ; au clavier (Entrée, Espace), par son clic.
+  const s = e.target.closest('.pst'); if (s) { if (!e.detail) ouvrirAffiche(s.dataset.s); return; }
+  const b = e.target.closest('[data-n]'); if (b) ouvrirAffiche(b.dataset.n);
+});
+deck.addEventListener('pointerdown', pstDown);
+deck.addEventListener('pointermove', pstMove);
+deck.addEventListener('pointerup', pstUp); deck.addEventListener('pointercancel', pstUp);
+// L'affiche en grand (Top 10, stickers de « Ton vote est compté »).
+function ouvrirAffiche(id){
+  const ep = EP.find(x => x.id === id); if (!ep) return;
   $('#dImg').src = ep.img; $('#dImg').alt = `Affiche : ${ep.t}`;
   $('#dPun').textContent = ep.t;
   $('#dMeta').textContent = `${ep.lab} · ${ep.match} · ${dateFr(ep.date)}`;
   $('#dLink').href = ep.url;
   dlg.showModal();
-});
+}
 deck.addEventListener('dblclick', e => { const p = e.target.closest('.pic'); if (p) coeur(p.closest('.card').dataset.c, true); });
 const dlg = $('#dlg');
 dlg.querySelector('.x').addEventListener('click', () => dlg.close());

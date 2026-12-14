@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 14/12/2026 12:12:57 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 14/12/2026 12:25:19 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -157,6 +157,7 @@ Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé 
 > 📌 2026-12-14 — Remarque de Guillaume du 14/12/2026 sur #elue : « cette page manque de fun, ne pas voir toutes les images est dommage », avec en référence le carrousel circulaire de reactbits.dev. Retenu : un manège 3D en CSS (sans bibliothèque) dans la carte « Ton vote est compté » ; une couronne jusqu'à 16 affiches, deux jusqu'à 32, trois au-delà, en sens contraires ; affiches de dos en cartes sombres marquées ♥ ; sur PC on le fait tourner à la souris, sur téléphone il tourne seul (le glissé y change d'écran) ; un clic ouvre l'affiche en grand.
 > 📌 2026-12-14 — Manège 3D codé puis rejeté par Guillaume le 14/12/2026 : « ça ne va pas avec le reste du site », et « pas de cadre dans le cadre ». On ne refait ni couronne 3D ni carte encadrée dans l'écran ; le code est retiré (jamais rangé). Les pistes se maquettent avant tout code, en maquettes jetables très rapides.
 > 📌 2026-12-14 — Choix de Guillaume sur la maquette maquettes/racing-club/elue/ : « Auto », la pile de stickers jusqu'à 20 ♥ et les bandes qui défilent au-delà ; la pile en vrac (jetée au hasard, calée sur le bord gauche du texte), sans bord, stickers déplaçables à la main. Écartés : l'éventail et les deux rangées, et les bords crème épais (« je ne suis pas vraiment sûr »). Demandé en plus : un bouton « Ranger » avec une idée fun.
+> 📌 2026-12-14 — Bouton « Ranger » : l'album Panini, accepté par Guillaume (« Oui, coder le site »). Les stickers volent un par un dans une grille, dans l'ordre de la saison, avec leur numéro sur 47, et le compteur devient « Album n/47 » ; « En vrac ! » les ramasse en paquet puis les rejette au hasard. Sur le site, un toucher ou un clic sur un sticker ouvre l'affiche en grand (dans la maquette, il le passait seulement sur le dessus) ; glisser le déplace, sans sortir de la pile ni changer d'écran. Sur les téléphones peu hauts (375 × 667), le texte de l'écran se resserre pour laisser 83 px à la pile.
 - DS-021 · P2 · **En cours** · _Feature_ — Racing Club : montrer toutes ses affiches likées sur « Ton vote est compté » (#elue)
 
 ## Détail par statut
