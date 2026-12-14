@@ -805,8 +805,8 @@
       ],
       "reprise": {
         "date": "2026-12-14",
-        "arret": "DS-021 « la table » rangée (53335d2), pas envoyée : sur #elue (racing-club/index.html), les stickers se glissent sur tout l'écran, sous les boutons, depuis une zone de départ (PC : bas de l'écran ; téléphone : entre l'étiquette et les boutons). Vérifiée au navigateur intégré, PC 1907/1024 et téléphone 375×812/667. Les deux remarques de Guillaume qui ont suivi ne sont pas codées.",
-        "reste": "1. Demander à Guillaume où poser le compteur et « Ranger » (« mal placés » : sous le profil sur PC, en haut à droite de la zone sur téléphone), puis coder avec le nouveau « Ranger » qui remet le vrac de départ (décision du 14/12, l'album est retiré). 2. Réessai par Guillaume : http://localhost:8080/racing-club/?api=http://127.0.0.1:8787#elue (serveurs 8080 et 8787). 3. Sur son accord : push puis PR du lot. 4. Après merge et mise en ligne : essai sur téléphone, puis clôture (codedWith, model, difficulty sur DS-021)."
+        "arret": "DS-021 à Fait, lot Mergé — à déployer : PR n°8 intégrée (9a4229f), GitHub Pages reconstruit, dartois.studio/racing-club/ sert le nouveau « Ranger » (vérifié par HTTP, pas encore sur un vrai téléphone). Branche sauvegarde/miniatures-png envoyée sur GitHub.",
+        "reste": "1. Guillaume essaie sur son téléphone https://dartois.studio/racing-club/#elue : glisser un sticker, « Ranger », rond ⤢. 2. Si c'est bon : lot à Déployé dans suivi.json, commit sur main, push. Sinon : correction dans un nouveau lot."
       }
     }
   ],

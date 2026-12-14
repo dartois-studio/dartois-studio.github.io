@@ -1,13 +1,13 @@
 # dartois-studio — suivi actif
 
-_Sommaire dérivé de `suivi.json` le 14/12/2026 13:20. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
+_Sommaire dérivé de `suivi.json` le 14/12/2026 13:33. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
 
 **Résumé** — 0 ouverts · 1 lots non clos · en cours : L-racing-club-manege · branche : lot/racing-club-manege
 **Avancement** — 100 % (38 points faits sur 38, pondéré par la difficulté)
 
 ## Reprise
 
-- **L-racing-club-manege** (2026-12-14) — DS-021 « la table » rangée (53335d2), pas envoyée : sur #elue (racing-club/index.html), les stickers se glissent sur tout l'écran, sous les boutons, […] → `.claude/lots/L-racing-club-manege.md`
+- **L-racing-club-manege** (2026-12-14) — DS-021 à Fait, lot Mergé — à déployer : PR n°8 intégrée (9a4229f), GitHub Pages reconstruit, dartois.studio/racing-club/ sert le nouveau « […] → `.claude/lots/L-racing-club-manege.md`
 
 ## Lots non clos (1)
 
