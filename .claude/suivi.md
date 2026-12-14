@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 14/12/2026 08:56:16 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 14/12/2026 09:10:05 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -8,8 +8,8 @@ _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticke
 
 | Statut | P0 | P1 | P2 | P3 | Total |
 |---|---:|---:|---:|---:|---:|
-| À faire | 0 | 1 | 1 | 0 | 2 |
-| En cours | 0 | 0 | 0 | 0 | 0 |
+| À faire | 0 | 0 | 1 | 0 | 1 |
+| En cours | 0 | 1 | 0 | 0 | 1 |
 | En PR | 0 | 0 | 0 | 0 | 0 |
 | Fait | 0 | 0 | 16 | 0 | 16 |
 | Parké | 0 | 0 | 0 | 0 | 0 |
@@ -144,12 +144,24 @@ Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé 
 > 📌 2026-12-14 — Point 3, étiquettes de l'écran de fin : ton chambreur retenu, mais avec des phrases explicites qui disent ce que le nombre de ♥ veut dire — une référence seule (« sniper », « kop ») ne se comprend pas hors contexte. Textes en cours d'écriture en chat avec Guillaume ; rien n'entre dans la page avant qu'ils soient arrêtés.
 > 📌 2026-12-14 — Point 3 tranché — étiquettes arrêtées avec Guillaume (en « tu », {n} = nombre de ♥ du votant) : 1 Le Sniper « Une seule affiche sur 47. Un tir, pas de gaspillage. » · 2 Le Binôme « Deux cœurs, inséparables comme une charnière centrale. » · 3 Le Trident « Trois affiches, ton trio d'attaque. » · 4 Le Carré magique « Quatre affiches, comme le milieu des Bleus de 1984. » · 5 Le Cinq majeur « Cinq choix, une équipe de basket. Mauvais sport, mais on valide. » · 6 Le Mercato « Six recrues d'un coup. Tu n'as pas peur de dépenser. » · 7 Le Numéro 7 « Sept cœurs, le numéro des ailiers qui font le spectacle. » · 8 Les Quarts « Huit affiches, de quoi jouer des quarts de finale. » · 9 Le Renard des surfaces « Neuf cœurs, le numéro de l'avant-centre. Tu sens les bons coups. » · 10 Le Meneur « Dix cœurs, le numéro du meneur de jeu. Tu distribues. » · 11 Le Onze de départ « Onze cœurs, une équipe entière. Personne sur le banc. » · 12-15 Le Recruteur « Plus de onze : tu remplis déjà le banc des remplaçants. » · 16-20 Le Directeur sportif « {n} cœurs. Tu veux tout le monde dans l'effectif. » · 21-30 Le Président « {n} cœurs, la moitié de la saison, payée avec l'argent du club. » · 31-40 Le Kop « {n} cœurs sur 47. Comme la tribune qui chante 90 minutes, tu encourages presque tout le monde. » · 41-46 Le Sans-filtre « {n} sur 47. Tu as liké presque toute la saison. Le principe du vote t'a échappé. » · 47 Le Grand chelem « Les 47. Tu as tout aimé, on ne va pas te contredire. »
 > 📌 2026-12-14 — Appel de l'écran de fin : pas de bouton « Ton top 3 en commentaire » — envoyer le votant écrire sous une vidéo qui ne parle pas du vote fait un grand écart (relevé par Guillaume). L'étiquette devient ce qu'on partage : un seul appel pour tous, « Faire voter mes potes », dont le message reprend l'étiquette (« Je suis Le Trident au vote des affiches du Racing Club. Et toi ? ») ; le bouton « S'abonner pour ne pas la rater » reste. Le top 3 en commentaire se demande dans l'émission (à l'oral ou en commentaire épinglé), à des gens déjà sur YouTube : la décision de tester l'envie d'un top 3 tient, seul l'endroit change.
-- DS-019 · P1 · **À faire** · _Feature_ — Racing Club : le site prêt à ouvrir le vote des cœurs (duels retirés, écran de fin qui récompense, Top 10, votants des ♥ blocables)
+- DS-019 · P1 · **En cours** · _Feature_ — Racing Club : le site prêt à ouvrir le vote des cœurs (duels retirés, écran de fin qui récompense, Top 10, votants des ♥ blocables)
 - DS-020 · P2 · **À faire** · _Feature_ — Racing Club : outil de visuels à poster dans le back-office (candidates, Top 3, 5, 10)
 
 ## Détail par statut
 
-### À faire (2)
+### À faire (1)
+
+#### DS-020 · Feature · P2 · 
+**Racing Club : outil de visuels à poster dans le back-office (candidates, Top 3, 5, 10)**
+
+Dans le back-office, un outil qui fabrique les visuels à poster à partir des totaux de ♥ : « les candidates » (sans ordre ni chiffres, pour les posts pendant le vote : mi-parcours, dernière ligne droite), puis Top 3, Top 5, Top 10 (après la révélation). Formats : carré, portrait Instagram 4:5, story 9:16, paysage X/YouTube. Export en image (PNG). Sert aussi à fabriquer l'image d'aperçu du lien (og:image, aujourd'hui une seule affiche, ep33.webp).
+À vérifier : les affiches de la rétro (racing-club/2026/img, servies par GitHub Pages) doivent être lisibles par le canevas du back-office (en-tête CORS) ; les polices du site chargées avant l'export.
+Le cadre et la mise en page viennent de Guillaume (maquette ou consignes) ; si cet outil retarde l'ouverture du vote, il sort dans un lot à part (décision du lot).
+Modèle recommandé : Opus 5.5.
+
+<sub>créé le 2026-12-14T00:38:33.062Z</sub>
+
+### En cours (1)
 
 #### DS-019 · Feature · P1 · 
 **Racing Club : le site prêt à ouvrir le vote des cœurs (duels retirés, écran de fin qui récompense, Top 10, votants des ♥ blocables)**
@@ -161,17 +173,7 @@ BACK-OFFICE — 20) onglet Votants refait pour les votants des ♥ (cœurs par v
 Vérifications : npm run essai, admin:essai, retro:essai, connexion:essai mis à jour ; page vue sur PC, à 375 px et sur un vrai téléphone.
 Modèle recommandé : Opus 5.5 (changement du programme des votes).
 
-<sub>créé le 2026-12-14T00:38:32.962Z</sub>
-
-#### DS-020 · Feature · P2 · 
-**Racing Club : outil de visuels à poster dans le back-office (candidates, Top 3, 5, 10)**
-
-Dans le back-office, un outil qui fabrique les visuels à poster à partir des totaux de ♥ : « les candidates » (sans ordre ni chiffres, pour les posts pendant le vote : mi-parcours, dernière ligne droite), puis Top 3, Top 5, Top 10 (après la révélation). Formats : carré, portrait Instagram 4:5, story 9:16, paysage X/YouTube. Export en image (PNG). Sert aussi à fabriquer l'image d'aperçu du lien (og:image, aujourd'hui une seule affiche, ep33.webp).
-À vérifier : les affiches de la rétro (racing-club/2026/img, servies par GitHub Pages) doivent être lisibles par le canevas du back-office (en-tête CORS) ; les polices du site chargées avant l'export.
-Le cadre et la mise en page viennent de Guillaume (maquette ou consignes) ; si cet outil retarde l'ouverture du vote, il sort dans un lot à part (décision du lot).
-Modèle recommandé : Opus 5.5.
-
-<sub>créé le 2026-12-14T00:38:33.062Z</sub>
+<sub>créé le 2026-12-14T00:38:32.962Z · maj 2026-12-14T08:10:03.323Z</sub>
 
 ### Fait (16)
 

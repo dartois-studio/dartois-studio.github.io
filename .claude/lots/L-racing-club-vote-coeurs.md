@@ -1,6 +1,6 @@
 # L-racing-club-vote-coeurs · Racing Club — ouvrir le vote des cœurs
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 14/12/2026 08:56. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 14/12/2026 09:10. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
 _Planifié · Difficile · branche `lot/racing-club-vote-coeurs` · 2 ticket(s) ouvert(s) · 0 % fait (0/4 points)_
 
@@ -17,7 +17,7 @@ Préparer dartois.studio/racing-club/ à l'ouverture du vote : les ♥ de la ré
 
 ## Tickets ouverts (2)
 
-- DS-019 · P1 · À faire · L-racing-club-vote-coeurs — Racing Club : le site prêt à ouvrir le vote des cœurs (duels retirés, écran de fin qui récompense, Top 10, votants des ♥ blocables)
+- DS-019 · P1 · En cours · L-racing-club-vote-coeurs — Racing Club : le site prêt à ouvrir le vote des cœurs (duels retirés, écran de fin qui récompense, Top 10, votants des ♥ blocables)
 
   Préparer racing-club/ à l'ouverture du vote : les ♥ de la rétro deviennent le seul vote, l'écran de fin récompense, le Top 10 se dévoile après la révélation. Inventaire du 14/12/2026, lu dans le code (décisions du lot L-racing-club-vote-coeurs).
   PAGE (racing-club/index.html) — 1) supprimer le menu Rétro · Duels · Classement (un seul onglet restant : plus de menu) ; 2) supprimer les onglets Duels et Classement et tout le code des duels dans la racine fantôme (podium, prix, Racing Awards, pseudo, image de partage du podium) ; 3) #duels, #classement, #awards et racing-club-podcast/ mènent à la rétro (#2026) ; 4) titre de la page sans « duels et classement » ; 5) premier écran : ajouter « Résultat révélé dans une émission » (sans date) ; 6) les mois, les ♥ et les résultats des matchs sous les affiches (V/N/D) ne changent pas ; 7) écran « L'élue » pendant le vote : « Ton vote est compté » ; 8) étiquette selon le nombre de ♥ : 17 paliers, textes arrêtés le 14/12/2026 (décisions du lot) ; 9) un seul appel pour tous, « Faire voter mes potes », dont le message partagé reprend l'étiquette (« Je suis Le Trident au vote des affiches du Racing Club. Et toi ? ») ; le bouton « S'abonner » reste ; aucun bouton vers un commentaire YouTube ; 10) « La suite » : retirer « Passer aux duels → » ; 11) après la révélation : Top 10 au lieu du podium ; 12) égalité : ex aequo, au lieu des points des duels (better()), y compris pour la couronne « coup de cœur du mois » ; 13) ne plus lire /api/etat au chargement ; 14) adresse mal formée (#%E0%A4%A) : decodeURIComponent protégé ; 15) zones tactiles de la frise à 44 px ; 16) /api/videos : n'accepter que des liens https et échapper titres et vignettes.

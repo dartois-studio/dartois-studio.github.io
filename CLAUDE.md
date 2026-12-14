@@ -28,10 +28,14 @@
 
 ## Essayer le site `racing-club/` sans écrire de vote en ligne
 
-- Depuis DS-016 (13/12/2026), un seul site à `racing-club/` : la rétro, les duels et le classement sont des onglets
-  de la même page (`#2026`, `#janvier`… `#la-suite`, `#duels`, `#classement`, `#awards`). La page des duels y vit
-  dans une racine fantôme : dans la console, `document.getElementById('duels').shadowRoot` pour la lire.
-  `racing-club-podcast/` et `racing-club/2026/` ne sont plus que des renvois.
+- Depuis DS-019 (14/12/2026), `racing-club/` n'est plus que la rétro : les ♥ sont le seul vote, les duels, le
+  classement et les Racing Awards sont supprimés (leurs votes restent en base, jamais affichés). Les écrans :
+  `#2026`, `#janvier`… `#decembre`, `#elue`, `#merci`, `#la-suite` ; les anciennes adresses `#duels`,
+  `#classement`, `#awards` mènent à `#2026`. `racing-club-podcast/` et `racing-club/2026/` ne sont plus que des
+  renvois.
+- Pour voir le résultat révélé (Top 10, couronnes, ex aequo) sans cliquer 47 cœurs : poser des cœurs par
+  `POST /api/coeur` avec plusieurs votants, puis révéler dans le back-office local (onglet « Rétro 2026 ») ;
+  « Revenir au vote » ensuite.
 
 - La page parle au programme des votes en ligne (base D1 réelle) : un clic de vote y écrit vraiment.
   Pour essayer, lancer le programme sur l'ordinateur (`worker/` : `npm run base:locale`, puis
@@ -39,21 +43,20 @@
   `ORIGINES` de `worker/.dev.vars` seulement, pas en ligne — sur un nouvel ordinateur, recopier la
   ligne donnée en commentaire dans `worker/wrangler.toml`), puis ouvrir `racing-club/?api=http://127.0.0.1:8787` — le paramètre `api`
   n'est lu que sur localhost.
-- Le navigateur garde votant, duels joués et podium (`localStorage`, clés `racing-club-*`) : les
-  effacer pour rejouer en nouveau votant.
+- Le navigateur garde son votant et ses cœurs (`localStorage`, clés `racing-club-*`) : les effacer pour
+  revoter en nouveau votant.
 - Le back-office (DS-009) est un second programme sur la même base : `npm run admin:dev` dans `worker/`
   (port 8788), puis `http://127.0.0.1:8788/`, mot de passe local `essai-local-du-back-office`. En ligne,
   le mot de passe est le secret `MOT_DE_PASSE`, posé par Guillaume seul : ne jamais le demander.
-  Vérifications : `npm run essai`, `npm run admin:essai` (les deux programmes lancés ; elles vident la
-  base d'essai locale), `npm run connexion:essai`.
+  Son onglet Votants montre les votants des ♥ (retirer, bloquer, nouveaux votants par jour).
+  Vérifications : `npm run essai`, `npm run retro:essai`, `npm run admin:essai` (les deux programmes lancés ;
+  elles vident les cœurs de la base d'essai locale), `npm run connexion:essai`.
 - Arrêter la tâche de fond qui a lancé `npm run dev` ne tue pas wrangler : son `node.exe` (wrangler
   `cli.js dev`) et l'enfant `workerd.exe` gardent le port (8787, 8788). Relevé le 12/12/2026 : arrêter
   le `node.exe` parent par son numéro, puis vérifier le port, avant de relancer ou d'appliquer une
   migration locale.
-- La rétro 2026 (onglet Rétro, DS-015) parle au même programme : même essai, adresse
-  `http://localhost:8080/racing-club/?api=http://127.0.0.1:8787#2026`. L'écran d'arrivée de l'adresse nue se
-  bascule dans le même onglet du back-office (DS-016). Ses cœurs se lisent et se révèlent dans
-  le back-office local, onglet « Rétro 2026 ». Vérification : `npm run retro:essai`. Ce navigateur garde ses cœurs
+- Adresse d'essai de la rétro : `http://localhost:8080/racing-club/?api=http://127.0.0.1:8787#2026`. Ses cœurs
+  se lisent et se révèlent dans le back-office local, onglet « Rétro 2026 ». Ce navigateur garde ses cœurs
   (`racing-club-retro-coeurs`) et son votant (`racing-club-retro-votant`).
 - Sans `?api=`, une page servie sur `http://localhost:8080` parle au programme des votes en ligne, qui la
   refuse (CORS, relevé le 13/12/2026 sur la rétro) : rien ne s'y écrit, et les erreurs CORS de la console
