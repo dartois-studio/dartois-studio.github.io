@@ -1,6 +1,6 @@
 # L-racing-club-manege · Racing Club — toutes ses affiches sur « Ton vote est compté »
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 14/12/2026 12:25. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 14/12/2026 12:27. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
 _En cours · Moyen · branche `lot/racing-club-manege` · 1 ticket(s) ouvert(s) · 0 % fait (0/2 points)_
 
@@ -8,8 +8,8 @@ Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé 
 
 ## Reprise (2026-12-14)
 
-- **Arrêt** — DS-021 : maquette maquettes/racing-club/elue/index.html faite (pile de stickers ≤ 20 ♥, bandes au-delà ; vrac, deux rangées, éventail ; bords ; stickers déplaçables). Guillaume a choisi Auto + vrac sans bord. Vérifiée PC et téléphone en mise en page ; animations non vues tourner (navigateur intégré en arrière-plan).
-- **Reste** — 1. Maquette : ajouter un bouton « Ranger » avec une idée fun (ex. les stickers se rangent en album, puis se rejettent en vrac), mettre vrac et sans bord par défaut, montrer http://localhost:8080/maquettes/racing-club/elue/. 2. Après son accord, coder Auto + vrac sans bord sur #elue (racing-club/index.html), stickers gardés dans leur zone ; sur téléphone, glisser un sticker ne change pas d'écran (touch-action sur les stickers), à essayer sur son téléphone.
+- **Arrêt** — DS-021 codé sur #elue (racing-club/index.html) : pile de stickers en vrac sans bord jusqu'à 20 ♥, bandes au-delà (en bas sur PC), bouton Ranger (album Panini), toucher = affiche en grand, glissé gardé dans la pile. Rangé (commits d6f3402, 76b00de : zoom recentré après retour de Guillaume), pas envoyé. Vérifié dans le navigateur intégré : 375×812, 375×667, PC 1280×800, cœur réel sur le programme local ; glissé au doigt non vérifié.
+- **Reste** — 1. Faire réessayer Guillaume (lien d'essai #elue avec ?api=, programme local lancé), zoom compris. 2. Sur son accord : push puis PR du lot. 3. Après merge et mise en ligne : essai sur son téléphone (glisser un sticker ne change pas d'écran), puis clôture (codedWith, model, difficulty sur DS-021).
 
 ## But
 

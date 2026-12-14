@@ -1,13 +1,13 @@
 # dartois-studio — suivi actif
 
-_Sommaire dérivé de `suivi.json` le 14/12/2026 12:25. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
+_Sommaire dérivé de `suivi.json` le 14/12/2026 12:27. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
 
 **Résumé** — 1 ouverts · 1 lots non clos · en cours : L-racing-club-manege · branche : lot/racing-club-manege
 **Avancement** — 95 % (36 points faits sur 38, pondéré par la difficulté ; 1 ticket(s) sans difficulté, comptés Moyen)
 
 ## Reprise
 
-- **L-racing-club-manege** (2026-12-14) — DS-021 : maquette maquettes/racing-club/elue/index.html faite (pile de stickers ≤ 20 ♥, bandes au-delà ; vrac, deux rangées, éventail ; bords ; […] → `.claude/lots/L-racing-club-manege.md`
+- **L-racing-club-manege** (2026-12-14) — DS-021 codé sur #elue (racing-club/index.html) : pile de stickers en vrac sans bord jusqu'à 20 ♥, bandes au-delà (en bas sur PC), bouton Ranger […] → `.claude/lots/L-racing-club-manege.md`
 
 ## Lots non clos (1)
 
