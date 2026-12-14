@@ -1,17 +1,21 @@
 # dartois-studio — suivi actif
 
-_Sommaire dérivé de `suivi.json` le 14/12/2026 11:31. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
+_Sommaire dérivé de `suivi.json` le 14/12/2026 11:55. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
 
-**Résumé** — 0 ouverts · 0 lots non clos · en cours : — · branche : —
-**Avancement** — 100 % (36 points faits sur 36, pondéré par la difficulté)
+**Résumé** — 1 ouverts · 1 lots non clos · en cours : L-racing-club-manege · branche : lot/racing-club-manege
+**Avancement** — 95 % (36 points faits sur 38, pondéré par la difficulté ; 1 ticket(s) sans difficulté, comptés Moyen)
 
-## Lots non clos (0)
+## Reprise
 
-_Aucun._
+- **L-racing-club-manege** (2026-12-14) — DS-021 : le manège 3D (racing-club/index.html) a été codé puis rejeté par Guillaume ; code retiré, jamais rangé. → `.claude/lots/L-racing-club-manege.md`
 
-## Tickets ouverts (0)
+## Lots non clos (1)
 
-_Aucun._
+- **L-racing-club-manege** · Racing Club — toutes ses affiches sur « Ton vote est compté » · En cours · au travail · 1 ticket(s) ouvert(s) · reprise du 2026-12-14
+
+## Tickets ouverts (1)
+
+_+ 1 ticket(s) de L-racing-club-manege — dans sa page._
 
 ## Gains mesurés (0 sur 0)
 
