@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 14/12/2026 13:51:37 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 14/12/2026 23:59:49 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -11,10 +11,10 @@ _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticke
 | À faire | 0 | 0 | 0 | 0 | 0 |
 | En cours | 0 | 0 | 0 | 0 | 0 |
 | En PR | 0 | 0 | 0 | 0 | 0 |
-| Fait | 0 | 1 | 18 | 0 | 19 |
+| Fait | 0 | 1 | 19 | 0 | 20 |
 | Parké | 0 | 0 | 0 | 0 | 0 |
 | Abandonné | 0 | 0 | 0 | 0 | 0 |
-| **Total** | 0 | 1 | 18 | 0 | **19** |
+| **Total** | 0 | 1 | 19 | 0 | **20** |
 
 ## Par lot
 
@@ -164,9 +164,18 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Pro
 > 📌 2026-12-14 — Placement choisi par Guillaume (les quatre options recommandées) : le compteur « N ♥ » est retiré (le nombre est déjà sous « Ton vote est compté ») ; « Ranger » se pose au bord des stickers — PC, en haut à droite de leur zone, en bas de l'écran ; téléphone, en bas à droite de la zone, juste au-dessus des boutons — et n'apparaît que lorsqu'un sticker a été déplacé, puis se cache une fois tout rangé. Écartés : le coin bas-droit de l'écran et la ligne « Ton vote est compté » sur PC ; la ligne du profil et le bas gauche sur téléphone ; « Ranger » toujours visible.
 - DS-021 · P2 · **Fait** · _Feature_ — Racing Club : montrer toutes ses affiches likées sur « Ton vote est compté » (#elue) · Codé avec **Claude Code** · Modèle **Opus 5.5** · Difficulté **Moyen** · Conseillé **Sonnet 5.5**
 
+### Racing Club — parcours de vote simplifié sur téléphone — 1
+_Objectif : Un seul geste sur téléphone (glisser de côté) pour parcourir la rétro et voter : une affiche par écran, le ♥ sous le pouce. Le lot se clôt quand la page est en ligne et essayée sur un vrai téléphone._
+_statut : Mergé — à déployer · PR #9 (mergée le 2026-12-14) · branche `lot/racing-club-parcours-mobile`_
+Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → **[ Intégré (merge) ]** → Déployé (déploiement) → Terminé
+> ↩ **Reprise** 2026-12-14 — arrêt : PR n°9 intégrée (fusion 5d1dba3) le 14/12/2026 ; le lot a été noté dans le suivi après le merge, sans PR de solde. Vérifié à 390 px dans le navigateur intégré (écrans, frise, adresse, flèches, bouton d'ouverture) ; glissé du doigt, double-toucher et mode « résultat révélé » non essayés. · reste : Publication par GitHub Pages, puis essai de Guillaume sur son téléphone (glissé, ♥, #elue) ; ensuite passage à Déployé. Ticket DS-022 créé à la main : l'outil ticket.js de l'Atelier n'est pas sur cet ordinateur.
+> 📌 2026-12-14 — Demande de Guillaume : éviter les glissés dans les deux sens sur téléphone. Retenu : une affiche par écran (le défilé vertical d'un mois disparaît), 47 glissés au lieu de 12 pour tout parcourir, la frise saute au mois. Écarté : un bouton « Affiche suivante » sous le défilé vertical (essayé, remplacé), et grouper les mois à une ou deux affiches sur le même écran (piste ouverte si le parcours paraît trop long).
+> 📌 2026-12-14 — Laissés tels quels, choix de Guillaume : le bandeau d'affiches qui défile et Plus Jakarta Sans (alertes du détecteur), le mélange tu/vous de l'écran final, « Ranger » et « L'élue », le profil « Le Sans-filtre », le toucher en deux temps sur les stickers de #elue. PC inchangé.
+- DS-022 · P2 · **Fait** · _Feature_ — Racing Club : parcours de vote simplifié sur téléphone (un seul geste de côté) · Codé avec **Claude Code** · Modèle **Sonnet 5.5** · Difficulté **Moyen** · Conseillé **Sonnet 5.5**
+
 ## Détail par statut
 
-### Fait (19)
+### Fait (20)
 
 #### DS-019 · Feature · P1 · 
 **Racing Club : le site prêt à ouvrir le vote des cœurs (duels retirés, écran de fin qui récompense, Top 10, votants des ♥ blocables)**
@@ -316,3 +325,10 @@ Sur l'écran de fin de la rétro pendant le vote (#elue), la carte « Ton vote e
 Modèle recommandé : Sonnet 5.5 (maquettes), Opus 5.5 pour le site.
 
 <sub>créé le 2026-12-14T10:43:52.182Z · maj 2026-12-14T18:00:00.000Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Moyen · Conseillé Sonnet 5.5</sub>
+
+#### DS-022 · Feature · P2 · 
+**Racing Club : parcours de vote simplifié sur téléphone (un seul geste de côté)**
+
+Critique /impeccable de la rétro (14/12/2026, 28/40) : sur téléphone, deux axes de glissé (de côté entre mois, vers le bas entre affiches d'un mois) et des gestes cachés. Remarque de Guillaume : « compliqué de voir qu'il faut scroller vers le bas pour voir les autres affiches ». Fait : une affiche par écran (47 + juillet), ♥ et « Voir l'émission » en bas sous le pouce, points « Affiche n sur m », bouton « Voir les affiches » à l'ouverture, puce « ♥ n » dans l'en-tête, « S'abonner » en contour dans l'en-tête, « Faire voter mes potes » devant « S'abonner » sur l'écran de fin, soleil de juillet repris de la version PC. Accessibilité : frise plus lisible, noms des ♥ « J'aime : titre », bouton « Agrandir » au clavier sur PC, zones de toucher de 44 px, double-toucher sans zoom. Ouverture rendue au bout de 1,5 s au plus, polices inutilisées retirées. PC inchangé.
+
+<sub>créé le 2026-12-14T23:00:00.000Z · Codé avec Claude Code · Modèle Sonnet 5.5 · Difficulté Moyen · Conseillé Sonnet 5.5</sub>

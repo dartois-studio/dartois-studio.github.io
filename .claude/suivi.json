@@ -1,5 +1,5 @@
 {
-  "nextId": 22,
+  "nextId": 23,
   "entries": [
     {
       "n": 1,
@@ -316,6 +316,22 @@
       "difficulty": "Moyen",
       "captures": [],
       "updated": "2026-12-14T18:00:00.000Z"
+    },
+    {
+      "n": 22,
+      "created": "2026-12-14T23:00:00.000Z",
+      "title": "Racing Club : parcours de vote simplifié sur téléphone (un seul geste de côté)",
+      "desc": "Critique /impeccable de la rétro (14/12/2026, 28/40) : sur téléphone, deux axes de glissé (de côté entre mois, vers le bas entre affiches d'un mois) et des gestes cachés. Remarque de Guillaume : « compliqué de voir qu'il faut scroller vers le bas pour voir les autres affiches ». Fait : une affiche par écran (47 + juillet), ♥ et « Voir l'émission » en bas sous le pouce, points « Affiche n sur m », bouton « Voir les affiches » à l'ouverture, puce « ♥ n » dans l'en-tête, « S'abonner » en contour dans l'en-tête, « Faire voter mes potes » devant « S'abonner » sur l'écran de fin, soleil de juillet repris de la version PC. Accessibilité : frise plus lisible, noms des ♥ « J'aime : titre », bouton « Agrandir » au clavier sur PC, zones de toucher de 44 px, double-toucher sans zoom. Ouverture rendue au bout de 1,5 s au plus, polices inutilisées retirées. PC inchangé.",
+      "type": "Feature",
+      "dom": "",
+      "lot": "L-racing-club-parcours-mobile",
+      "prio": "P2",
+      "stat": "Fait",
+      "codedWith": "Claude Code",
+      "model": "Sonnet 5.5",
+      "difficulty": "Moyen",
+      "captures": [],
+      "updated": "2026-12-14T23:00:00.000Z"
     }
   ],
   "categories": [
@@ -808,6 +824,34 @@
         "arret": "Lot déployé le 14/12/2026 : PR n°8 intégrée (9a4229f), dartois.studio/racing-club/ sert le nouveau « Ranger ». Essai sur téléphone de #elue par Guillaume : « ça me va ». Passage à Déployé écrit dans suivi.json, sans PR de solde.",
         "reste": "Rien : lot clos."
       }
+    },
+    {
+      "id": "L-racing-club-parcours-mobile",
+      "name": "Racing Club — parcours de vote simplifié sur téléphone",
+      "goal": "Un seul geste sur téléphone (glisser de côté) pour parcourir la rétro et voter : une affiche par écran, le ♥ sous le pouce. Le lot se clôt quand la page est en ligne et essayée sur un vrai téléphone.",
+      "order": 10,
+      "status": "Mergé — à déployer",
+      "difficulty": "Moyen",
+      "branch": "lot/racing-club-parcours-mobile",
+      "pr": 9,
+      "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/9",
+      "prState": "merged",
+      "decisions": [
+        {
+          "date": "2026-12-14",
+          "txt": "Demande de Guillaume : éviter les glissés dans les deux sens sur téléphone. Retenu : une affiche par écran (le défilé vertical d'un mois disparaît), 47 glissés au lieu de 12 pour tout parcourir, la frise saute au mois. Écarté : un bouton « Affiche suivante » sous le défilé vertical (essayé, remplacé), et grouper les mois à une ou deux affiches sur le même écran (piste ouverte si le parcours paraît trop long)."
+        },
+        {
+          "date": "2026-12-14",
+          "txt": "Laissés tels quels, choix de Guillaume : le bandeau d'affiches qui défile et Plus Jakarta Sans (alertes du détecteur), le mélange tu/vous de l'écran final, « Ranger » et « L'élue », le profil « Le Sans-filtre », le toucher en deux temps sur les stickers de #elue. PC inchangé."
+        }
+      ],
+      "reprise": {
+        "date": "2026-12-14",
+        "arret": "PR n°9 intégrée (fusion 5d1dba3) le 14/12/2026 ; le lot a été noté dans le suivi après le merge, sans PR de solde. Vérifié à 390 px dans le navigateur intégré (écrans, frise, adresse, flèches, bouton d'ouverture) ; glissé du doigt, double-toucher et mode « résultat révélé » non essayés.",
+        "reste": "Publication par GitHub Pages, puis essai de Guillaume sur son téléphone (glissé, ♥, #elue) ; ensuite passage à Déployé. Ticket DS-022 créé à la main : l'outil ticket.js de l'Atelier n'est pas sur cet ordinateur."
+      },
+      "merged": "2026-12-14"
     }
   ],
   "defaults": {
@@ -938,5 +982,5 @@
     },
     "extensions": []
   },
-  "savedAt": "2026-12-14T00:38:32.860Z"
+  "savedAt": "2026-12-14T22:59:43.537Z"
 }
