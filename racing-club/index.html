@@ -248,7 +248,7 @@ dialog img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-ra
 dialog .dt{padding:12px 2px}
 dialog .dt b{display:block;font:400 26px/1 "Bowlby One";text-transform:uppercase}
 dialog .dt small{color:var(--mute)}
-dialog .x{position:absolute;top:-46px;right:0;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111;font-size:20px;cursor:pointer}
+dialog .x{position:absolute;top:-58px;right:0;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111;font-size:20px;cursor:pointer}
 /* Sur PC, une affiche d'un mois s'ouvre en grand (classe zoom) : titre, match, cœur, « Voir l'émission », ‹ › pour
    passer aux autres. --xh : la bande du haut où se tient la croix, pour qu'elle reste dans l'écran ; --ih : la
    hauteur de l'image, relevée à l'ouverture, pour centrer les chevrons sur l'affiche. */
@@ -278,7 +278,20 @@ dialog.suite .zv{display:grid;place-items:center;position:absolute;top:calc(var(
 dialog.suite .zv svg{width:22px;height:22px}
 dialog.suite .zv:disabled{opacity:0;pointer-events:none}
 dialog.suite .zp{left:8px}dialog.suite .zs{right:8px}
-@media(min-width:700px){dialog.suite .zv{width:52px;height:52px;top:calc(var(--ih,50%) / 2 - 26px)}dialog.suite .zv:disabled{opacity:.2}dialog.suite .zp{left:-68px}dialog.suite .zs{right:-68px}}
+/* Sur un écran large, l'affiche prend la place de l'écran, comme celle des mois : la croix dans une bande au-dessus
+   (--xh), à 20 px de l'affiche ; le titre et « Voir l'émission » sur une ligne. */
+@media(min-width:700px){
+  dialog.suite{--xh:64px;max-width:none;width:min(100vw - 200px,(100vh - 250px) * 16 / 9,1500px);padding-top:var(--xh)}
+  dialog.suite .x{top:0;right:0;display:grid;place-items:center}
+  dialog.suite img{border-radius:16px;box-shadow:0 30px 90px #000}
+  dialog.suite .dt{display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:center;padding:16px 2px 0}
+  dialog.suite .dt b{font-size:30px;line-height:1.05}
+  dialog.suite .dt small{grid-column:1;font-size:15px;margin-top:6px}
+  dialog.suite .dt .btn{grid-column:2;grid-row:1/3;margin:0;min-height:48px;padding:0 22px;width:auto;font-size:16px}
+  dialog.suite .zv{width:56px;height:56px;top:calc(var(--xh) + var(--ih,50%) / 2 - 28px)}
+  dialog.suite .zv:hover{transform:scale(1.1)}
+  dialog.suite .zp{left:-80px}dialog.suite .zs{right:-80px}
+}
 #toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);z-index:20;max-width:90vw;background:#fff;color:#111;padding:12px 16px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s}
 #toast.v{opacity:1}
 button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -1223,9 +1236,11 @@ function afficherAffiche(id){
   $('#dPun').textContent = ep.t;
   $('#dMeta').textContent = `${ep.lab} · ${ep.match} · ${dateFr(ep.date)}`;
   $('#dLink').href = ep.url;
-  const k = SUITE.indexOf(id); dlg.dataset.id = id;
-  dlg.querySelector('.zp').disabled = k <= 0; dlg.querySelector('.zs').disabled = k >= SUITE.length - 1;
+  // En boucle : après la dernière, la première revient (et inversement) ; ‹ › ne s'éteignent qu'avec une seule affiche.
+  dlg.dataset.id = id;
+  dlg.querySelector('.zp').disabled = dlg.querySelector('.zs').disabled = SUITE.length < 2;
 }
+addEventListener('resize', () => { if (dlg.open) dlg.style.setProperty('--ih', $('#dImg').offsetHeight + 'px'); });
 deck.addEventListener('dblclick', e => { const p = e.target.closest('.pic'); if (p) coeur(p.closest('.card').dataset.c, true); });
 const dlg = $('#dlg');
 dlg.querySelector('.x').addEventListener('click', () => dlg.close());
@@ -1258,11 +1273,13 @@ document.documentElement.style.setProperty('--ag', agrandir(false));
     $('#dMeta').textContent = e.match + ' · ' + dateFr(e.date);
     $('#dLink').href = e.url;
     h.setAttribute('aria-pressed', mine.has(id)); h.innerHTML = libCoeur(e); h.disabled = MODE === 'r';
-    const l = ordre(), k = l.indexOf(id); pr.disabled = k <= 0; sv.disabled = k >= l.length - 1;
+    pr.disabled = sv.disabled = ordre().length < 2;
   }
+  // En boucle, comme les affiches de « Ton vote est compté » : après Décembre, Janvier revient.
+  const tour = (l, id, s) => l[(l.indexOf(id) + s + l.length) % l.length];
   const pas = s => {
-    if (!dlg.classList.contains('zoom')) { const k = SUITE.indexOf(dlg.dataset.id) + s; if (k >= 0 && k < SUITE.length) afficherAffiche(SUITE[k]); return; }
-    const l = ordre(), k = l.indexOf(n) + s; if (k >= 0 && k < l.length) voir(l[k]);
+    if (!dlg.classList.contains('zoom')) { if (SUITE.length > 1) afficherAffiche(tour(SUITE, dlg.dataset.id, s)); return; }
+    const l = ordre(); if (l.length > 1) voir(tour(l, n, s));
   };
   // Glisser l'affiche vers la gauche ou la droite (doigt ou souris) : la suivante ou la précédente.
   let gl = null;
