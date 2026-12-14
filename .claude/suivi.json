@@ -874,7 +874,7 @@
       "name": "Racing Club — émission 42 dans la rétro",
       "goal": "Ajouter l'Ép. 42 (Nice, « Sang froid ! », 14/12/2026) à la rétro : page, images, programme des votes et back-office. Le lot se clôt quand le programme des votes, le back-office et la page sont en ligne.",
       "order": 11,
-      "status": "Mergé — à déployer",
+      "status": "Déployé",
       "difficulty": "Facile",
       "branch": "lot/racing-club-emission-42",
       "decisions": [
@@ -889,8 +889,8 @@
       ],
       "reprise": {
         "date": "2026-12-15",
-        "arret": "PR n°10 intégrée le 15/12/2026 (fusion 90f4b6b). Numéro de PR noté après le merge, sans PR de solde. Programme des votes, back-office et page : pas encore déployés.",
-        "reste": "Déployer racing-club-votes et racing-club-admin, puis attendre la page (GitHub Pages) ; essayer un ♥ sur l'Ép. 42 ; passage à Déployé."
+        "arret": "Lot déployé le 15/12/2026 : programme des votes (racing-club-votes, version 29a3331f) et back-office (racing-club-admin, version b19901dc) mis en ligne, puis page publiée par GitHub Pages (PR n°10, fusion 90f4b6b). Premier essai d'un ♥ sur l'Ép. 42 refusé (« Cœur pas enregistré ») tant que le programme n'était pas déployé ; essai ensuite : « ça marche ». Passage à Déployé écrit dans suivi.json, sans PR de solde.",
+        "reste": "Rien : lot clos."
       },
       "pr": 10,
       "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/10",
@@ -1026,5 +1026,5 @@
     },
     "extensions": []
   },
-  "savedAt": "2026-12-14T23:14:12.758Z"
+  "savedAt": "2026-12-14T23:33:08.456Z"
 }
