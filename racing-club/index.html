@@ -169,12 +169,14 @@ header{position:fixed;inset:0 0 auto;z-index:10;padding:10px 16px 8px;background
 /* ===== Ses affiches sous l'étiquette (DS-021, maquette maquettes/racing-club/elue/, choix de Guillaume du 14/12/2026) =====
    Jusqu'à 20 ♥ : une pile de stickers jetés en vrac, sans bord, déplaçables à la main ; un toucher ramène un sticker
    devant, et le sticker de devant porte le rond jaune « en grand » (.ag), qui ouvre l'affiche en grand (choix de
-   Guillaume du 14/12/2026 : un seul toucher faisait les deux). Rangés en album, un toucher l'ouvre directement. Le bouton « Ranger » les fait voler un par un dans un album (l'ordre de la saison, leur numéro sur 47) ;
-   « En vrac ! » les ramasse en paquet et les rejette. Au-delà de 20 ♥ : deux bandes qui défilent, comme l'ouverture
+   Guillaume du 14/12/2026 : un seul toucher faisait les deux). Dès qu'un sticker a été déplacé, le bouton « Ranger »
+   apparaît : il ramène chacun à sa place de départ dans le vrac, le même tirage (remarque de Guillaume du 14/12/2026,
+   l'album abandonné) ; posé au bord des stickers (PC : en haut à droite de leur zone ; téléphone : en bas à droite,
+   juste au-dessus des boutons), sans compteur. Au-delà de 20 ♥ : deux bandes qui défilent, comme l'ouverture
    (trois au-delà de 30 sur PC). Téléphone : la pile ou les bandes prennent la place qui reste entre l'étiquette et
    les boutons ; PC : les bandes passent en bas de l'écran sur toute la largeur.
    « La table » (choix de Guillaume du 14/12/2026) : les stickers sont dans .table, une couche sur tout l'écran sous
-   l'en-tête, au-dessus du titre et des phrases, sous les boutons, le compteur et « Ranger » (z-index 2). Ils partent
+   l'en-tête, au-dessus du titre et des phrases, sous les boutons et « Ranger » (z-index 2). Ils partent
    de #pile (téléphone : la place entre l'étiquette et les boutons ; caché sur PC, où ils partent du bas de l'écran),
    puis se glissent partout. --x, --y : le centre du sticker dans la table, en px ; --w sa largeur ; --a son angle. */
 body:not(.pc) .rv .cb,body:not(.pc) .rv .mes{display:flex;flex-direction:column;flex:1;min-height:0}
@@ -183,7 +185,7 @@ body:not(.pc) .rv .cb,body:not(.pc) .rv .mes{display:flex;flex-direction:column;
 .table{position:absolute;left:0;right:0;top:var(--top);bottom:0;z-index:1;pointer-events:none}
 .table.mini{visibility:hidden}
 .table .pst{pointer-events:auto}
-.rv .btn,.mes .outils{position:relative;z-index:2}
+.rv .btn{position:relative;z-index:2}
 .pst{position:absolute;left:0;top:0;width:var(--w);aspect-ratio:16/9;padding:0;border:0;border-radius:9px;background:#222 center/cover;
   transform:translate(calc(var(--x) - 50%),calc(var(--y) - 50%)) rotate(var(--a));box-shadow:0 8px 22px #000b,0 2px 0 #0006;
   cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .3s cubic-bezier(.2,.9,.3,1.3),box-shadow .3s}
@@ -192,23 +194,18 @@ body:not(.pc) .rv .cb,body:not(.pc) .rv .mes{display:flex;flex-direction:column;
 @keyframes colle{from{opacity:0;transform:translate(calc(var(--x) - 50%),calc(var(--y) - 50% - 40px)) rotate(calc(var(--a) + 18deg)) scale(1.5)}}
 .pc .pst:hover{transform:translate(calc(var(--x) - 50%),calc(var(--y) - 50% - 14px)) rotate(calc(var(--a) * .4)) scale(1.06);box-shadow:0 22px 40px #000c}
 .pst.tient,.pc .pst.tient:hover{transition:box-shadow .2s;cursor:grabbing;transform:translate(calc(var(--x) - 50%),calc(var(--y) - 50%)) rotate(calc(var(--a) * .5)) scale(1.08);box-shadow:0 26px 50px #000d}
-.mes .outils{display:flex;align-items:center;gap:12px;margin-top:16px}
-/* téléphone : une ligne de plus prendrait 41 px aux stickers (la zone disparaîtrait à 375 × 667) ; le compteur et
-   « Ranger » se posent en haut à droite de la zone de départ, toujours au-dessus des stickers. */
-body:not(.pc) .mes .outils{height:0;margin:0;justify-content:flex-end;align-items:flex-start;gap:8px;translate:0 8px}
-.mes .nbc{pointer-events:none;font:400 13px/1 "Bowlby One";background:var(--gold);color:#111;padding:6px 10px 5px;border-radius:6px;rotate:6deg;box-shadow:0 4px 12px #0006;white-space:nowrap}
-.ranger{font:800 12px "Plus Jakarta Sans";background:#101010d9;color:var(--cream);border:1.5px solid var(--cream);border-radius:999px;padding:5px 12px;cursor:pointer;box-shadow:0 4px 12px #0006;white-space:nowrap}
-body:not(.pc) .ranger{padding:9px 14px;margin:-4px 0}   /* plus haut à toucher du doigt */
+/* « Ranger » : sur la section, au-dessus de la table ; placer() pose son coin bas-droit (--rx, --ry) au bord de la zone
+   de départ. Caché tant qu'aucun sticker n'a bougé. */
+.ranger{position:absolute;left:var(--rx);top:var(--ry);translate:-100% -100%;z-index:2;font:800 12px "Plus Jakarta Sans";background:#101010d9;color:var(--cream);border:1.5px solid var(--cream);border-radius:999px;padding:5px 12px;cursor:pointer;box-shadow:0 4px 12px #0006;white-space:nowrap;animation:pop .35s cubic-bezier(.2,.9,.3,1.6)}
+body:not(.pc) .ranger{padding:9px 14px}   /* plus haut à toucher du doigt */
 .pc .ranger:hover{background:var(--cream);color:#111}
+@keyframes pop{from{opacity:0;scale:.5}}
 .table.vole .pst{transition:transform .6s cubic-bezier(.25,1.35,.4,1) calc(var(--k) * 45ms),width .6s ease calc(var(--k) * 45ms),box-shadow .3s}
-.table.ramasse .pst{transition:transform .28s cubic-bezier(.5,0,.8,.4),width .28s ease-in}
-.pst::after{content:attr(data-num);position:absolute;left:calc(var(--w) * .035);bottom:calc(var(--w) * .035);font:400 clamp(6px,calc(var(--w) * .085),11px)/1 "Bowlby One";background:var(--gold);color:#111;padding:.35em .5em .25em;border-radius:.35em;transform-origin:0 100%;opacity:0;scale:.4;transition:opacity .2s,scale .2s}
-.table.album .pst::after{opacity:1;scale:1;transition:opacity .25s calc(var(--k) * 45ms + .45s),scale .35s cubic-bezier(.2,.9,.3,1.6) calc(var(--k) * 45ms + .45s)}
 .pst .ag{position:absolute;right:-12px;top:-12px;width:clamp(34px,calc(var(--w) * .18),42px);aspect-ratio:1;border-radius:50%;
   background:var(--ag) center/contain no-repeat;filter:drop-shadow(0 3px 6px #000a);cursor:zoom-in;opacity:0;scale:.3;pointer-events:none;transition:opacity .2s,scale .25s cubic-bezier(.2,.9,.3,1.6)}
 .pst.devant .ag{opacity:1;scale:1;pointer-events:auto}
 .pc .pst.devant .ag:hover{scale:1.15}
-.table.album .ag,.table.vole .ag,.table.ramasse .ag,.pst.tient .ag{opacity:0;pointer-events:none}
+.table.vole .ag,.pst.tient .ag{opacity:0;pointer-events:none}
 .zone{position:relative;flex:1 1 0;min-height:0;max-height:220px;margin:12px 0 4px}
 .bdes{display:grid;gap:10px;transform:rotate(-4deg);pointer-events:none}
 .zone .bdes{position:absolute;left:-50vw;right:-50vw;top:50%;translate:0 -50%}
@@ -736,29 +733,28 @@ function mesCoeurs(){
   if (!l.length) return PC ? `<p>Tu n'as encore mis aucun cœur.<small>Reviens sur les mois et clique sur ♡ sous les affiches que tu préfères, ou double-clique sur l'image.</small></p>`
     : `<p>Tu n'as encore mis aucun cœur.<small>Reviens sur les mois et touche ♡ sous les affiches que tu préfères, ou touche deux fois l'image.</small></p>`;
   // Ton vote est compté (DS-019) : la confirmation, l'étiquette, puis toutes ses affiches (DS-021) : les stickers
-  // jusqu'à 20 ♥ (le compteur et « Ranger » dans le texte ; les stickers eux-mêmes sur la table de l'écran, posés par
-  // elue()), les bandes au-delà (sur PC, elles passent en bas de l'écran : elue() les pose).
+  // jusqu'à 20 ♥ (les stickers eux-mêmes sur la table de l'écran, posés par elue(), et « Ranger » sur la section),
+  // les bandes au-delà (sur PC, elles passent en bas de l'écran : elue() les pose).
   const t = etiquette(l.length);
   return `<p class="ok">✓ Ton vote est compté<small>${l.length} affiche${l.length > 1 ? 's' : ''} dans tes cœurs · modifiable jusqu'à la révélation</small></p>
     <div class="etq"><span>Ton profil de votant</span><b class="disp">${t.nom}</b><small>${t.phrase}</small></div>
-    ${l.length <= PILE_MAX ? `<div class="outils"><span class="nbc"></span><button class="ranger" id="ranger"></button></div><div class="pile" id="pile" aria-hidden="true"></div>`
+    ${l.length <= PILE_MAX ? `<div class="pile" id="pile" aria-hidden="true"></div>`
       : PC ? '' : `<div class="zone" aria-hidden="true">${bandesHtml(l)}</div>`}`;
 }
 
 // ===== Ses affiches en pile de stickers ou en bandes (DS-021) =====
 const PILE_MAX = 20;
-let ALBUM = false, GRAINE = 1;
 const ht = w => w * 9 / 16;
-// Un hasard rejouable : la même graine donne le même vrac ; « En vrac ! » change la graine.
+// Un hasard rejouable : la même graine donne le même vrac, celui que « Ranger » remet.
 const tirage = g => () => { g = (g + 0x6D2B79F5) | 0; let t = Math.imul(g ^ (g >>> 15), 1 | g); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 // « La table » (choix de Guillaume du 14/12/2026, après sa capture où la pile débordait sur les boutons) : les
 // stickers vivent dans une couche qui couvre tout l'écran (#table), au-dessus du titre et des phrases, sous les
-// boutons, le compteur et « Ranger ». Ils sont jetés dans une zone de départ (téléphone : la place laissée entre
+// boutons et « Ranger ». Ils sont jetés dans une zone de départ (téléphone : la place laissée entre
 // l'étiquette et les boutons, #pile ; PC : le bas de l'écran sur toute la largeur, sous le texte), puis se glissent
 // partout. Les stickers sont d'abord posés sans positions ; placer() mesure la zone et calcule le centre, la taille et
 // l'angle de chacun.
 const stickersHtml = l => l.map((e, k) =>
-  `<button class="pst arr" data-s="${e.id}" data-num="${String(EP.indexOf(e) + 1).padStart(2, '0')}" style="--k:${k};background-image:url(${e.mini})" aria-label="Affiche : ${esc(e.t)}"><span class="ag" aria-hidden="true"></span></button>`).join('');
+  `<button class="pst arr" data-s="${e.id}" style="--k:${k};background-image:url(${e.mini})" aria-label="Affiche : ${esc(e.t)}"><span class="ag" aria-hidden="true"></span></button>`).join('');
 // Les bandes : assez d'affiches pour remplir chaque bande, puis doublées pour la boucle.
 function bandesHtml(l){
   const nb = PC && l.length > 30 ? 3 : 2;
@@ -805,39 +801,27 @@ function placer(){
   // Sous 36 px, rien (les stickers seraient illisibles) ; entre 36 et 64 px (téléphone peu haut, nom de profil sur
   // deux lignes : 43 px à 375 × 667), de petits stickers, qu'on peut emmener partout.
   T.classList.toggle('mini', H < 36);
-  const R = tirage(GRAINE * 1000 + n), j = a => (R() - .5) * a;
-  let pos;
-  if (ALBUM) {
-    // L'album : une grille droite, dans l'ordre de la saison (calée à gauche sur téléphone, sous le compteur et
-    // « Ranger » ; centrée sur PC) ; le nombre de colonnes est celui qui donne les plus grandes vignettes.
-    // Zone peu haute (téléphone peu haut) : l'album se met à gauche du compteur et de « Ranger » plutôt que dessous.
-    const g = PC ? 12 : 7, bas = !PC && H < 90, top = PC || bas ? 0 : 30, Hu = H - top, Wa = bas ? W - 200 : W; let best = { w: 0, c: 1 };
-    for (let c = 1; c <= n; c++) { const r = Math.ceil(n / c), w = Math.min((Wa - (c - 1) * g) / c, (Hu - (r - 1) * g) / r * 16 / 9);
-      if (w > best.w) best = { w, c }; }
-    const { w, c } = best, h = ht(w), r = Math.ceil(n / c), y0 = top + (Hu - (r * h + (r - 1) * g)) / 2;
-    const x0 = PC ? (W - (c * w + (c - 1) * g)) / 2 : 0;
-    pos = els.map((_, i) => ({ w, x: x0 + w / 2 + (i % c) * (w + g), y: y0 + h / 2 + Math.floor(i / c) * (h + g), a: 0 }));
-  } else {
-    // En vrac : une grille invisible, chaque sticker dans une case tirée au sort, bougé et penché au hasard ; la
-    // taille vient de la place disponible (les stickers couvrent environ 1,6 fois la zone sur téléphone, 1,1 fois sur
-    // PC où la bande est large), sans dépasser sa hauteur.
-    const w = Math.max(Math.min(W * .2, H / .5625 * .9), Math.min(Math.sqrt((PC ? 1.1 : 1.6) * W * H / (n * .5625)), W * (PC ? .46 : .56), H / .5625 * .9)), h = ht(w);
-    const cols = Math.max(1, Math.min(n, Math.round(Math.sqrt(n * W / H * .9)))), rows = Math.ceil(n / cols);
-    const cw = cols > 1 ? (W - w) / (cols - 1) : 0, ch = rows > 1 ? (H - h) / (rows - 1) : 0;
-    const cases = [...Array(cols * rows).keys()].sort(() => R() - .5).slice(0, n);
-    pos = cases.map(c => ({ w, x: w / 2 + (c % cols) * cw + j(cw * .7 || w * .3), y: (rows > 1 ? h / 2 + Math.floor(c / cols) * ch : H / 2) + j(ch * .6 || h * .3), a: j(28) }));
-  }
-  const ordre = ALBUM ? [...pos.keys()] : [...pos.keys()].sort(() => R() - .5);
+  const R = tirage(1000 + n), j = a => (R() - .5) * a;
+  // En vrac : une grille invisible, chaque sticker dans une case tirée au sort, bougé et penché au hasard ; la
+  // taille vient de la place disponible (les stickers couvrent environ 1,6 fois la zone sur téléphone, 1,1 fois sur
+  // PC où la bande est large), sans dépasser sa hauteur.
+  const w = Math.max(Math.min(W * .2, H / .5625 * .9), Math.min(Math.sqrt((PC ? 1.1 : 1.6) * W * H / (n * .5625)), W * (PC ? .46 : .56), H / .5625 * .9)), h = ht(w);
+  const cols = Math.max(1, Math.min(n, Math.round(Math.sqrt(n * W / H * .9)))), rows = Math.ceil(n / cols);
+  const cw = cols > 1 ? (W - w) / (cols - 1) : 0, ch = rows > 1 ? (H - h) / (rows - 1) : 0;
+  const cases = [...Array(cols * rows).keys()].sort(() => R() - .5).slice(0, n);
+  const pos = cases.map(c => ({ w, x: w / 2 + (c % cols) * cw + j(cw * .7 || w * .3), y: (rows > 1 ? h / 2 + Math.floor(c / cols) * ch : H / 2) + j(ch * .6 || h * .3), a: j(28) }));
+  const ordre = [...pos.keys()].sort(() => R() - .5);
   els.forEach((el, i) => { const q = pos[i], h = ht(q.w);
     q.x = X0 + Math.max(q.w / 2, Math.min(W - q.w / 2, q.x)); q.y = Y0 + Math.max(h / 2, Math.min(H - h / 2, q.y));
     el.style.setProperty('--w', q.w.toFixed(0) + 'px'); el.style.setProperty('--x', q.x.toFixed(0) + 'px');
     el.style.setProperty('--y', q.y.toFixed(0) + 'px'); el.style.setProperty('--a', q.a.toFixed(1) + 'deg');
     el.style.zIndex = ordre.indexOf(i) + 1; });
   devant(els[ordre[n - 1]]);
-  T.classList.toggle('album', ALBUM);
-  const rg = $('#ranger'), nbc = $('#mes .nbc');
-  if (rg) rg.textContent = ALBUM ? '✶ En vrac !' : '▦ Ranger';
-  if (nbc) nbc.textContent = ALBUM ? `Album ${n}/${EP.length}` : `${n} ♥`;
+  // « Ranger » au bord de la zone : PC, en haut à droite, à cheval sur son bord haut (le texte est 28 px plus haut) ;
+  // téléphone, en bas à droite, juste au-dessus des boutons. Tout est à sa place : il se cache.
+  const rg = $('#ranger');
+  if (rg) { rg.style.setProperty('--rx', (T.offsetLeft + X0 + W).toFixed(0) + 'px');
+    rg.style.setProperty('--ry', (T.offsetTop + Y0 + (PC ? 12 : H)).toFixed(0) + 'px'); rg.hidden = true; }
 }
 // La zone de départ des stickers, en px dans la table : sur téléphone, la place laissée entre l'étiquette et les
 // boutons (#pile) ; sur PC, le bas de l'écran sous le texte, sur toute la largeur (comme les bandes).
@@ -852,28 +836,22 @@ function zoneDepart(){
   const z = $('#pile'); if (!z) return null; const zr = z.getBoundingClientRect();
   return { X0: zr.left - tr.left, Y0: zr.top - tr.top, W: zr.width, H: zr.height };
 }
-// « Ranger » : les stickers, où qu'ils soient sur l'écran, volent dans l'album, un par un. « En vrac ! » : ils se
-// ramassent en paquet au milieu de la zone de départ, puis sont rejetés au hasard (un nouveau tirage à chaque fois).
+// « Ranger » (remarque de Guillaume du 14/12/2026 : « ranger doit juste remettre le vrac comme il l'était ») : les
+// stickers, où qu'ils soient sur l'écran, revolent l'un après l'autre à leur place de départ (le même tirage, le même
+// ordre de pile), puis le bouton se cache.
 let minuteur;
-function basculer(){
-  const p = $('#table'), Z = zoneDepart(); if (!p || !Z) return; clearTimeout(minuteur);
-  const els = [...p.querySelectorAll('.pst')], fin = () => p.classList.remove('ramasse', 'vole');
-  const voler = () => { p.classList.remove('ramasse'); void p.offsetWidth; p.classList.add('vole'); placer();
-    minuteur = setTimeout(fin, 700 + els.length * 45); };
+function ranger(){
+  const p = $('#table'); if (!p) return; clearTimeout(minuteur);
+  const els = [...p.querySelectorAll('.pst')];
   els.forEach(el => el.classList.remove('arr', 'tient'));
-  if (ALBUM) {
-    ALBUM = false; GRAINE++; p.classList.remove('album', 'vole'); p.classList.add('ramasse');
-    const { X0, Y0, W, H } = Z, w = Math.min(W * .4, H * 16 / 9 * .7, 360);
-    els.forEach((el, i) => { el.style.setProperty('--w', w.toFixed(0) + 'px');
-      el.style.setProperty('--x', (X0 + W / 2 + (i % 3 - 1) * 4).toFixed(0) + 'px'); el.style.setProperty('--y', (Y0 + H / 2 - i * 1.5).toFixed(0) + 'px');
-      el.style.setProperty('--a', ((i * 37 % 30) - 15) + 'deg'); });
-    $('#ranger').textContent = '…'; minuteur = setTimeout(voler, 320);
-  } else { ALBUM = true; voler(); }
+  p.classList.remove('vole'); void p.offsetWidth; p.classList.add('vole'); placer();
+  minuteur = setTimeout(() => p.classList.remove('vole'), 700 + els.length * 45);
 }
 // Glisser un sticker : il suit le doigt ou la souris, passe sur le dessus et va n'importe où sur l'écran (la table,
 // sous l'en-tête), sans en sortir. Sur téléphone, le
 // glissé ne change pas d'écran (touch-action: none sur les stickers). Sans glisser, un toucher ramène le sticker devant
-// (il prend le rond « en grand ») ; un toucher sur ce rond, ou sur un sticker de l'album, ouvre l'affiche en grand.
+// (il prend le rond « en grand ») ; un toucher sur ce rond ouvre l'affiche en grand. Un sticker déplacé fait
+// apparaître « Ranger ».
 let zHaut = 200, prise = null;
 function devant(s){ if (!s) return; s.parentNode.querySelectorAll('.pst.devant').forEach(x => x.classList.remove('devant')); s.classList.add('devant'); }
 function pstDown(e){
@@ -893,7 +871,8 @@ function pstMove(e){
 }
 function pstUp(e){
   if (!prise) return; const { s, bouge, ag } = prise; prise = null; s.classList.remove('tient');
-  if (!bouge && e.type === 'pointerup' && (ag || ALBUM)) ouvrirAffiche(s.dataset.s, suiteDe(s));
+  if (bouge) { const rg = $('#ranger'); if (rg) rg.hidden = false; }
+  else if (e.type === 'pointerup' && ag) ouvrirAffiche(s.dataset.s, suiteDe(s));
 }
 
 // ----- Plein écran sur PC (DS-015, maquette coeurs.html, choix de Guillaume du 13/12/2026) -----
@@ -954,7 +933,7 @@ function slidesHtml(){
     <p class="vq">C'est vous qui l'élisez, à coups de cœur. <b>Le résultat sera révélé dans une prochaine émission.</b></p></div><div class="cb">
     <div class="mes" id="mes">${mesCoeurs()}</div>
     <a class="btn yt" href="https://www.youtube.com/@LeRacingClubPodcast?sub_confirmation=1">▶ S'abonner pour ne pas la rater</a>
-    <button class="btn lc" id="share2">Faire voter mes potes</button></div></div><div id="bdes" aria-hidden="true"></div><div class="table" id="table"></div></section>`);
+    <button class="btn lc" id="share2">Faire voter mes potes</button></div></div><div id="bdes" aria-hidden="true"></div><div class="table" id="table"></div><button class="ranger" id="ranger" hidden>↺ Ranger</button></section>`);
   else {
     // Après la révélation, le Top 10 (DS-019) : les affiches classées 10e ou mieux, ex aequo comprises (il peut y en
     // avoir plus de dix). Le n° 1 en grand ; s'ils sont plusieurs à égalité, le premier de la saison en grand, les
@@ -1268,7 +1247,7 @@ function coeur(n, seulementAjouter){
 deck.addEventListener('click', e => {
   if (e.target.closest('[data-plein]')) { basculerPlein(); return; }
   const h = e.target.closest('[data-h]'); if (h) { coeur(h.dataset.h); return; }
-  if (e.target.closest('#ranger')) { basculer(); return; }
+  if (e.target.closest('#ranger')) { ranger(); return; }
   // Un sticker s'ouvre au toucher (pstUp) ; au clavier (Entrée, Espace), par son clic.
   const s = e.target.closest('.pst'); if (s) { if (!e.detail) ouvrirAffiche(s.dataset.s, suiteDe(s)); return; }
   const b = e.target.closest('[data-n]'); if (b) ouvrirAffiche(b.dataset.n, suiteDe(b));

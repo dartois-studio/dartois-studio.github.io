@@ -1,6 +1,6 @@
 # L-racing-club-manege · Racing Club — toutes ses affiches sur « Ton vote est compté »
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 14/12/2026 13:10. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 14/12/2026 13:15. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
 _En cours · Moyen · branche `lot/racing-club-manege` · 1 ticket(s) ouvert(s) · 0 % fait (0/2 points)_
 
@@ -23,7 +23,7 @@ Rendre plus fun l'écran de fin de la rétro pendant le vote (#elue) : toutes le
   Modèle recommandé : Sonnet 5.5 (maquettes), Opus 5.5 pour le site.
 
 
-## Décisions (7)
+## Décisions (8)
 
 - 📌 2026-12-14 — Remarque de Guillaume du 14/12/2026 sur #elue : « cette page manque de fun, ne pas voir toutes les images est dommage », avec en référence le carrousel circulaire de reactbits.dev. Retenu : un manège 3D en CSS (sans bibliothèque) dans la carte « Ton vote est compté » ; une couronne jusqu'à 16 affiches, deux jusqu'à 32, trois au-delà, en sens contraires ; affiches de dos en cartes sombres marquées ♥ ; sur PC on le fait tourner à la souris, sur téléphone il tourne seul (le glissé y change d'écran) ; un clic ouvre l'affiche en grand.
 - 📌 2026-12-14 — Manège 3D codé puis rejeté par Guillaume le 14/12/2026 : « ça ne va pas avec le reste du site », et « pas de cadre dans le cadre ». On ne refait ni couronne 3D ni carte encadrée dans l'écran ; le code est retiré (jamais rangé). Les pistes se maquettent avant tout code, en maquettes jetables très rapides.
@@ -32,3 +32,4 @@ Rendre plus fun l'écran de fin de la rétro pendant le vote (#elue) : toutes le
 - 📌 2026-12-14 — Ouvrir un sticker en grand : un toucher le ramène seulement devant, et le sticker de devant porte le rond jaune ⤢ du site, qui ouvre l'affiche en grand ; rangés en album, un toucher ouvre directement (choix de Guillaume : « 2 »). Remarque d'origine : « un seul clic fait passer le sticker devant et en même temps ouvre en zoom ». Écartés : le double-clic (il donne un ♥ sur les mois, et ne se devine pas au doigt), agrandir le sticker sur place par poignée ou molette (la molette défile, la poignée est trop petite au doigt). L'affiche en grand feuillette ses affiches en boucle (‹ ›, clavier, glissé).
 - 📌 2026-12-14 — « La table », acceptée par Guillaume (« Oui, coder ») après sa capture à 1907 × 977 où la pile débordait sur les boutons, et sa remarque « on ne peut plus emmener les stickers sur toute la page, c'était fun » : les stickers vivent sur tout l'écran (sous l'en-tête), au-dessus du titre et des phrases, toujours sous les boutons, le compteur et « Ranger ». Ils partent d'une zone : PC, le bas de l'écran sur toute la largeur sous le texte remonté en haut (comme les bandes) ; téléphone, la place entre l'étiquette et les boutons. « Ranger » rappelle tous les stickers où qu'ils soient. Le compteur et « Ranger » passent dans le texte sur PC ; sur téléphone ils se posent en haut à droite de la zone (une ligne de plus la faisait disparaître à 375 × 667). Remplace « sans sortir de la pile ». Écarté : garder la colonne de droite en autorisant seulement d'en sortir.
 - 📌 2026-12-14 — Remarque de Guillaume après « la table » : « plutôt que ranger en ligne, ranger doit juste remettre le vrac comme il l'était ». L'album Panini (grille numérotée, « Album n/47 », « En vrac ! ») est abandonné : « Ranger » ramène les stickers déplacés à leur place de départ dans le vrac (le même tirage). Remplace la décision du bouton « Ranger » en album. Il trouve aussi le bouton et le compteur « mal placés » : où les poser reste à lui demander.
+- 📌 2026-12-14 — Placement choisi par Guillaume (les quatre options recommandées) : le compteur « N ♥ » est retiré (le nombre est déjà sous « Ton vote est compté ») ; « Ranger » se pose au bord des stickers — PC, en haut à droite de leur zone, en bas de l'écran ; téléphone, en bas à droite de la zone, juste au-dessus des boutons — et n'apparaît que lorsqu'un sticker a été déplacé, puis se cache une fois tout rangé. Écartés : le coin bas-droit de l'écran et la ligne « Ton vote est compté » sur PC ; la ligne du profil et le bas gauche sur téléphone ; « Ranger » toujours visible.
