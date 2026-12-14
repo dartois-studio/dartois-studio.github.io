@@ -1,13 +1,13 @@
 # dartois-studio — suivi actif
 
-_Sommaire dérivé de `suivi.json` le 14/12/2026 09:10. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
+_Sommaire dérivé de `suivi.json` le 14/12/2026 09:20. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
 
 **Résumé** — 2 ouverts · 1 lots non clos · en cours : — · branche : —
 **Avancement** — 89 % (31 points faits sur 35, pondéré par la difficulté ; 2 ticket(s) sans difficulté, comptés Moyen)
 
 ## Reprise
 
-- **L-racing-club-vote-coeurs** (2026-12-14) — Lot créé le 14/12/2026 : DS-019 (site prêt à ouvrir) et DS-020 (outil de visuels) inscrits, branche lot/racing-club-vote-coeurs (renommée depuis […] → `.claude/lots/L-racing-club-vote-coeurs.md`
+- **L-racing-club-vote-coeurs** (2026-12-14) — DS-019 codé, en cours : worker/ (routes des duels fermées, blocage des votants des ♥, migration 0007), back-office (Votants refait, compteur par […] → `.claude/lots/L-racing-club-vote-coeurs.md`
 
 ## Lots non clos (1)
 

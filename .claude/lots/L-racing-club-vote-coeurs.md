@@ -1,6 +1,6 @@
 # L-racing-club-vote-coeurs · Racing Club — ouvrir le vote des cœurs
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 14/12/2026 09:10. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 14/12/2026 09:20. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
 _Planifié · Difficile · branche `lot/racing-club-vote-coeurs` · 2 ticket(s) ouvert(s) · 0 % fait (0/4 points)_
 
@@ -8,8 +8,8 @@ Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé 
 
 ## Reprise (2026-12-14)
 
-- **Arrêt** — Lot créé le 14/12/2026 : DS-019 (site prêt à ouvrir) et DS-020 (outil de visuels) inscrits, branche lot/racing-club-vote-coeurs (renommée depuis lot/racing-club-tournoi-perso), rangée en local (8b1e6ad), pas envoyée. L-racing-club-tournoi-perso et DS-018 à la corbeille. Rien du site, de worker/ ni du back-office n'est touché.
-- **Reste** — 1) Faire trancher les 4 points « À TRANCHER » du lot : onglet Miniatures, ex aequo du coup de cœur du mois, textes des étiquettes (en texte d'abord), cadre des visuels. 2) DS-019 : d'abord worker/ (fermer /api/duel, /api/prix, /api/etat ; blocage des votants des ♥ ; compteur par jour), puis le back-office, puis racing-club/index.html ; essai sur un vrai téléphone. 3) DS-020 une fois le cadre donné par Guillaume.
+- **Arrêt** — DS-019 codé, en cours : worker/ (routes des duels fermées, blocage des votants des ♥, migration 0007), back-office (Votants refait, compteur par jour, Miniatures retiré), racing-club/index.html (rétro seule, étiquette, Top 10 avec ex aequo). Essais 16/28/60/21 verts ; page vue sur PC et à 375 px. Envoyé sur lot/racing-club-vote-coeurs, PR n°7 ouverte. Rien n'est en ligne.
+- **Reste** — 1) Guillaume lance les 3 commandes de mise en ligne (worker/wrangler.toml, section DS-019) avant d'intégrer la PR n°7, puis essai sur un vrai téléphone ; DS-019 passe alors à Fait (codedWith, model, difficulty). 2) DS-020 : proposer à Guillaume une maquette des visuels à poster aux couleurs et polices de la rétro, puis construire l'outil dans le back-office, sur la même PR.
 
 ## But
 
