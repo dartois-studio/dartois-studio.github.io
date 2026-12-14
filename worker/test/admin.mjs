@@ -80,6 +80,7 @@ const page = await fetch(ADMIN + '/', { headers: { Cookie: SESSION } });
 const pageTexte = await page.text();
 verifier('la page du back-office s\'ouvre', page.status === 200 && /Qui a voté/.test(pageTexte));
 verifier('… sans onglet Miniatures ni bascule des duels', !/data-onglet="miniatures"/.test(pageTexte) && !/s'ouvre sur les duels/.test(pageTexte));
+verifier('… avec l\'onglet Visuels (DS-020) et son style recopié dans les images', /data-onglet="visuels"/.test(pageTexte) && /<style id="cssVisuel">/.test(pageTexte));
 for (const chemin of ['/api/miniatures', '/api/youtube', '/img/ep04-00000000.webp']) {
   verifier(`${chemin} fermé (404)`, (await admin(chemin)).status === 404);
 }
