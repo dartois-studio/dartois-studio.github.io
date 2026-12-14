@@ -1,0 +1,170 @@
+{
+  "app": "racing-club-tri",
+  "version": 1,
+  "exporte_le": "2026-12-11T15:57:00.521Z",
+  "format": "yt",
+  "size": 300,
+  "sort": "desc",
+  "cats": [
+    {
+      "id": "cmxj3hbn37o7j",
+      "emo": "🐐",
+      "name": "GOAT",
+      "max": 1,
+      "items": [],
+      "episodes": []
+    },
+    {
+      "id": "cmxj3hbn3jfft",
+      "emo": "🏆",
+      "name": "Coupe de France",
+      "max": null,
+      "items": [
+        "Ep15",
+        "Ep18",
+        "Ep19",
+        "Ep20"
+      ],
+      "episodes": [
+        "Épisode 15",
+        "Épisode 18",
+        "Épisode 19",
+        "Épisode 20"
+      ]
+    },
+    {
+      "id": "cmxj3hbn3nwk3",
+      "emo": "💔",
+      "name": "Le plus beau seum",
+      "max": null,
+      "items": [
+        "Ep10",
+        "Ep13",
+        "Ep39",
+        "Ep35",
+        "Ep41"
+      ],
+      "episodes": [
+        "Épisode 10",
+        "Épisode 13",
+        "Épisode 39",
+        "Épisode 35",
+        "Épisode 41"
+      ]
+    },
+    {
+      "id": "cmxj3hbn3v7oh",
+      "emo": "🎬",
+      "name": "Meilleure réf",
+      "max": null,
+      "items": [
+        "Ep14",
+        "Ep08",
+        "Ep16",
+        "Ep27",
+        "Ep17",
+        "Ep21",
+        "Ep37"
+      ],
+      "episodes": [
+        "Épisode 14",
+        "Épisode 8",
+        "Épisode 16",
+        "Épisode 27",
+        "Épisode 17",
+        "Épisode 21",
+        "Épisode 37"
+      ]
+    },
+    {
+      "id": "cmxj3hbn36cmx",
+      "emo": "🎣",
+      "name": "Meilleur titre",
+      "max": null,
+      "items": [
+        "Ep06",
+        "Ep29",
+        "Ep38",
+        "Ep36",
+        "Ep32"
+      ],
+      "episodes": [
+        "Épisode 6",
+        "Épisode 29",
+        "Épisode 38",
+        "Épisode 36",
+        "Épisode 32"
+      ]
+    },
+    {
+      "id": "cmxj3klcti166",
+      "emo": "🎨",
+      "name": "La plus belle image",
+      "max": null,
+      "items": [
+        "Ep04",
+        "Ep11",
+        "Ep23",
+        "Ep24",
+        "Ep25",
+        "Ep33",
+        "Ep40"
+      ],
+      "episodes": [
+        "Épisode 4",
+        "Épisode 11",
+        "Épisode 23",
+        "Épisode 24",
+        "Épisode 25",
+        "Épisode 33",
+        "Épisode 40"
+      ]
+    },
+    {
+      "id": "cmxj3lszh9fp6",
+      "emo": "💀",
+      "name": "(Pas) Visionnaire",
+      "max": null,
+      "items": [
+        "Ep22",
+        "Ep30",
+        "Ep34"
+      ],
+      "episodes": [
+        "Épisode 22",
+        "Épisode 30",
+        "Épisode 34"
+      ]
+    },
+    {
+      "id": "cmxj3nov39t5x",
+      "emo": "👀",
+      "name": "Meilleur détournement",
+      "max": null,
+      "items": [
+        "Ep07",
+        "Ep09",
+        "Ep26"
+      ],
+      "episodes": [
+        "Épisode 7",
+        "Épisode 9",
+        "Épisode 26"
+      ]
+    },
+    {
+      "id": "cmxj4f5vtvyt2",
+      "emo": "🔴",
+      "name": "Pas classé",
+      "max": null,
+      "items": [
+        "Ep28",
+        "Ep31"
+      ],
+      "episodes": [
+        "Épisode 28",
+        "Épisode 31"
+      ]
+    }
+  ]
+}
