@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Navigation de la rétro · quatre variantes (maquette)</title>
+<!-- Lot L-racing-club-nav, DS-022 (15/12/2026). Maquette jetable : quatre façons de naviguer dans la rétro 2026, à la
+     place de la frise, des flèches, du rail et de la barre de progression (cinq façons d'avancer, visibles ensemble).
+     A · Menu plein écran à vignettes (Lando Norris, ERA, Sondaven) — un seul bouton dans l'en-tête.
+     B · Compteur seul (« 03 / 15 ») qui ouvre la liste, et une seule flèche Suivant.
+     C · Dock d'affiches : une vignette par écran, l'affiche grandit au survol (au doigt sur téléphone).
+     D · Index vertical à droite, qui sert aussi d'avancement ; on glisse dessus pour feuilleter.
+     Les écrans sont simplifiés (une grille d'affiches par mois) : seule la navigation est à juger. Rien n'est branché
+     sur le programme des votes. Affiches : racing-club/2026/img/. À servir par le serveur d'essai :
+     http://localhost:8080/maquettes/racing-club/nav/?v=a (v = a, b, c ou d ; e = pc ou tel) -->
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Plus+Jakarta+Sans:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#101010;--gold:#F6D40C;--red:#A71B1C;--cream:#f7f1e6;--mute:#a99f96;--yt:#e62117}
+*{box-sizing:border-box;margin:0;min-width:0}
+html,body{height:100%}
+body{background:#060606;color:var(--cream);font:15px/1.4 "Plus Jakarta Sans",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;color:inherit}
+.disp{font-family:"Bowlby One",sans-serif;font-weight:400;text-transform:uppercase;line-height:.95}
+
+/* ----- la barre de la maquette (pas dans le site) ----- */
+.bar{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:10px 16px;background:#1c1816;border-bottom:1px solid #38302c;font-weight:600;font-size:13px;position:relative;z-index:50}
+.bar b{font-weight:800;color:var(--gold)}
+.grp{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.grp>span{color:var(--mute);margin-right:4px}
+.bar button{font:800 13px "Plus Jakarta Sans";background:#2c2622;color:var(--cream);border:0;border-radius:999px;padding:7px 12px;cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--gold);color:#111}
+.note{color:var(--mute);font-weight:600;flex:1 1 320px}
+.nu .bar{gap:6px 10px;padding:8px 10px}.nu .note,.nu .grp.ec{display:none}
+
+/* ----- la scène : PC (toute la place) ou téléphone (390 × 844 mis à l'échelle ; tout l'écran sur un vrai téléphone) ----- */
+#zone{flex:1;min-height:0;display:grid;place-items:center;overflow:hidden;position:relative}
+#ecran{position:relative;overflow:hidden;background:var(--ink);container-type:size}
+.pc #ecran{position:absolute;inset:0}
+.tel #ecran{width:390px;height:844px;flex:none;border-radius:34px;box-shadow:0 0 0 10px #222,0 30px 80px #000;transform:scale(var(--z,1))}
+.nu #ecran{position:absolute;inset:0;width:auto;height:auto;border-radius:0;box-shadow:none;transform:none}
+
+header{position:absolute;inset:0 0 auto;z-index:30;display:flex;align-items:center;gap:10px;padding:12px 16px 14px;background:linear-gradient(#101010 62%,#10101000)}
+header .lg{display:block;flex:none}
+header .lg img{height:34px;display:block}
+header .sp{flex:1}
+.sub{background:var(--yt);color:#fff;font-weight:800;font-size:14px;padding:8px 14px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.pc header{inset:14px 24px auto;height:58px;padding:0 10px 0 22px;border-radius:999px;background:#101010d9;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px #0006}
+.menu-ouvert.pc header{background:#1a1614d9}
+
+/* ----- les écrans (simplifiés) ----- */
+#deck{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+#deck::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden;background:var(--bg,var(--ink));color:var(--fg,var(--cream));padding:92px 20px 112px;display:flex;flex-direction:column}
+.pc .sl{padding:108px 6cqw 118px}
+[data-v=d] .sl{padding-right:58px}
+.pc[data-v=d] .sl{padding-right:13cqw}
+.mt{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap}
+.mt h2{font-size:min(15cqw,90px,calc((100cqw - 80px) / (var(--l) * .82)))}
+.pc .mt h2{font-size:min(7.5cqw,12cqh)}
+.mt small{font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.ps{display:flex;flex-direction:column;gap:18px;margin-top:14px;overflow-y:auto;flex:1;min-height:0;scrollbar-width:none;padding-bottom:24px}
+.ps::-webkit-scrollbar{display:none}
+.pc .ps{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:26px 32px;align-content:center;overflow:visible;padding:0;width:min(100%,calc(var(--c) * ((100cqh - 600px) / 2 * 16 / 9 + 32px)))}
+.po img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;box-shadow:0 14px 40px #0008;transition:transform .35s cubic-bezier(.2,.9,.3,1.2),box-shadow .35s}
+.pc .po:hover img{transform:translateY(-6px) rotate(-1deg) scale(1.03);box-shadow:0 26px 60px #000a}
+.po figcaption{margin-top:8px}
+.po b{display:block;font-size:15px;line-height:1.25}
+.po small{display:block;font-size:12px;opacity:.7}
+.vide{margin:auto 0;font:400 clamp(26px,8cqw,52px)/1.05 "Bowlby One";text-transform:uppercase;max-width:13ch}
+.vide span{display:block;font-size:2.6em;color:var(--gold)}
+/* ouverture */
+.o1{font-size:min(36cqw,30cqh);color:var(--gold);letter-spacing:-.02em;line-height:.85}
+.o2{font-size:min(8cqw,5.4cqh);margin-top:12px}
+.o2 span{color:var(--gold)}
+.hint{margin-top:18px;font-weight:800;font-size:16px;color:var(--gold);display:flex;gap:8px}
+.hint i{font-style:normal;animation:nudge 1.2s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(9px)}}
+.marq{position:absolute;left:-30px;right:-30px;bottom:min(150px,18cqh);overflow:hidden;transform:rotate(-4deg)}
+.pc .marq{bottom:110px;transform:rotate(-3deg)}
+.marq div{display:flex;gap:10px;width:max-content;animation:mq 110s linear infinite}
+.marq img{height:min(84px,11cqh);aspect-ratio:16/9;border-radius:8px;object-fit:cover}
+.pc .marq img{height:min(140px,14cqh)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* fins */
+.big{font-size:min(17cqw,12cqh);color:var(--gold)}
+.tx{font-size:17px;margin-top:12px;max-width:34ch;font-weight:600}
+.pc .tx{font-size:21px}
+.stk{position:relative;flex:1;min-height:180px;margin-top:10px}
+.stk img{position:absolute;width:min(62%,420px);aspect-ratio:16/9;object-fit:cover;border-radius:10px;box-shadow:0 16px 40px #000b}
+.stats{display:flex;gap:28px;margin-top:22px;flex-wrap:wrap}
+.stats div{border-top:3px solid var(--gold);padding-top:8px}
+.stats b{display:block;font:400 min(10cqw,64px)/1 "Bowlby One"}
+.stats span{font-size:13px;opacity:.8}
+.vids{display:grid;gap:10px;margin-top:16px;max-width:620px}
+.vid{display:grid;grid-template-columns:42% 1fr;gap:12px;align-items:center;background:#1c1816;border:1px solid #38302c;border-radius:12px;padding:8px}
+.vid img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block}
+.vid b{font-size:14px;display:block}.vid small{font-size:12px;color:var(--mute)}
+
+/* ===== A · Menu plein écran ===== */
+.va,.vb,.vc,.vd{display:none}
+[data-v=a] .va,[data-v=b] .vb,[data-v=c] .vc,[data-v=d] .vd{display:revert}
+.mb{display:none;align-items:center;gap:10px;border:2px solid #ffffff38;background:#ffffff10;border-radius:999px;padding:6px 8px 6px 14px;cursor:pointer;font-weight:800;font-size:14px;white-space:nowrap;transition:border-color .2s,background .2s}
+[data-v=a] .mb{display:inline-flex}
+.mb:hover{border-color:var(--gold)}
+.mb .lb{display:inline-block;min-width:4ch;text-align:left}
+.mb .bg{position:relative;width:26px;height:26px;border-radius:50%;background:var(--gold)}
+.mb .bg i{position:absolute;left:7px;right:7px;height:2px;background:#111;border-radius:2px;transition:transform .35s cubic-bezier(.6,0,.2,1),top .35s}
+.mb .bg i:first-child{top:10px}.mb .bg i:last-child{top:14px}
+.menu-ouvert .mb .bg i:first-child{top:12px;transform:rotate(45deg)}
+.menu-ouvert .mb .bg i:last-child{top:12px;transform:rotate(-45deg)}
+#menu{position:absolute;inset:0;z-index:20;background:radial-gradient(120% 90% at 85% 10%,#2a1414,#101010 60%);clip-path:circle(0px at var(--cx,90%) var(--cy,40px));visibility:hidden;transition:clip-path .65s cubic-bezier(.7,0,.2,1),visibility 0s .65s}
+.menu-ouvert #menu{clip-path:circle(150% at var(--cx,90%) var(--cy,40px));visibility:visible;transition:clip-path .65s cubic-bezier(.7,0,.2,1)}
+.mi{position:absolute;inset:0;padding:84px 20px 24px;display:flex;flex-direction:column;overflow-y:auto}
+.pc .mi{padding:110px 6cqw 50px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:5cqw;align-items:center}
+.ml{display:flex;flex-direction:column;gap:6px}
+.ml .g2{display:grid;gap:0 28px}
+.pc .ml .g2{grid-template-columns:1fr 1fr;grid-template-rows:repeat(6,auto);grid-auto-flow:column}
+.ml .g3{display:flex;flex-direction:column}
+.pc .ml .g3{flex-direction:row;gap:30px;margin-top:10px}
+.ml .g1{margin-bottom:6px}
+.e{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--cream);padding:4px 0;cursor:pointer;opacity:0;transform:translateY(24px);transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.3,1.2),color .2s}
+.menu-ouvert .e{opacity:1;transform:none;transition-delay:calc(.25s + var(--k) * 28ms)}
+.e .n{font:700 11px "JetBrains Mono";color:var(--mute);width:2.2ch;align-self:flex-start;margin-top:6px}
+.e .t{font-size:26px;transition:transform .3s cubic-bezier(.2,.9,.3,1.3)}
+.pc .e .t{font-size:min(4.2cqh,3.1cqw)}
+.e .th{display:flex;margin-left:auto;padding-left:8px}
+.e .th img{width:34px;aspect-ratio:16/9;object-fit:cover;border-radius:3px;box-shadow:0 2px 6px #000a;margin-left:-14px;border:1px solid #0006}
+.pc .e .th{display:none}
+.e:hover .t,.e:focus-visible .t{color:var(--gold);transform:translateX(10px)}
+.e.c .t{color:var(--gold)}
+.e.c .n{color:var(--gold)}
+.e.c .n::after{content:"●";display:block;font-size:9px;margin-top:2px}
+.e.vide0 .t{opacity:.45}
+.mp{display:none}
+.pc .mp{display:flex;flex-direction:column;align-items:center;gap:22px}
+.fan{position:relative;width:100%;aspect-ratio:16/10}
+.fan img{position:absolute;left:12%;top:14%;width:76%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;box-shadow:0 24px 70px #000c;transition:transform .5s cubic-bezier(.2,.9,.3,1.2),opacity .3s}
+.fan img:nth-child(1){transform:translate(-14%,6%) rotate(-9deg) scale(.86);z-index:1}
+.fan img:nth-child(2){transform:translate(14%,4%) rotate(8deg) scale(.86);z-index:2}
+.fan img:nth-child(3){transform:none;z-index:3}
+.fan.re img{transform:translate(0,30px) rotate(0) scale(.8);opacity:0;transition:none}
+.mpl{text-align:center}
+.mpl b{display:block;font:400 min(5cqh,40px)/1 "Bowlby One";text-transform:uppercase;color:var(--gold)}
+.mpl small{color:var(--mute);font-weight:600;font-size:14px}
+
+/* ===== B · Compteur seul ===== */
+#cptw{position:absolute;left:18px;bottom:22px;z-index:25}
+.pc #cptw{left:40px;bottom:34px}
+#cpt{display:flex;align-items:flex-end;gap:12px;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.cn{position:relative;display:block;height:1em;overflow:hidden;font-size:54px;line-height:1;width:1.55em;color:var(--na,var(--gold));transition:color .4s}
+.pc .cn{font-size:80px}
+.cn span{position:absolute;left:0;top:0;transition:transform .45s cubic-bezier(.6,0,.2,1)}
+.cn span.bas{transform:translateY(105%)}.cn span.haut{transform:translateY(-105%)}
+.ct{display:flex;flex-direction:column;padding-bottom:4px}
+.ct{color:var(--nf,var(--cream));transition:color .4s}
+.ct b{font:400 20px/1 "Bowlby One";text-transform:uppercase}
+.pc .ct b{font-size:26px}
+.ct small{font-weight:700;font-size:12px;color:inherit;opacity:.7;margin-top:6px;display:flex;align-items:center;gap:6px}
+.ct small u{text-decoration:none;border:1.5px solid currentColor;border-radius:999px;padding:1px 8px;transition:color .2s}
+#cpt:hover .ct small u{color:var(--gold)}
+#pick{position:absolute;left:0;bottom:calc(100% + 14px);width:min(340px,calc(100cqw - 36px));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:12px;background:#1a1614f2;backdrop-filter:blur(12px);border:1px solid #38302c;border-radius:18px;box-shadow:0 20px 50px #000c;transform-origin:0 100%;transform:scale(.6) translateY(20px);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.2,.9,.3,1.3),opacity .2s}
+#pick.v{transform:none;opacity:1;pointer-events:auto}
+#pick button{border:0;border-radius:10px;background:#2c2622;padding:9px 0;font-weight:800;font-size:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+#pick button i{font:700 10px "JetBrains Mono";font-style:normal;color:var(--mute)}
+#pick button:hover{background:#3a322d}
+#pick button.c{background:var(--gold);color:#111}#pick button.c i{color:#111}
+.nx{position:absolute;right:18px;bottom:24px;z-index:25;width:58px;height:58px;border-radius:50%;border:2px solid var(--nf,var(--cream));color:var(--nf,var(--cream));background:none;font-size:22px;cursor:pointer;transition:background .2s,color .2s,transform .2s,border-color .2s}
+.pc .nx{right:40px;bottom:40px;width:66px;height:66px}
+.nx:hover{background:var(--gold);color:#111;border-color:var(--gold);transform:scale(1.08)}
+
+/* ===== C · Dock d'affiches ===== */
+#dock{position:absolute;left:50%;bottom:16px;translate:-50% 0;z-index:25;touch-action:none}
+.pc #dock{bottom:24px}
+.dk{display:flex;align-items:flex-end;gap:3px;padding:7px 8px;background:#101010cc;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #ffffff1f;border-radius:14px;box-shadow:0 14px 40px #000a}
+.pc .dk{gap:6px;padding:9px 12px;border-radius:18px}
+.tl{--s:1;position:relative;flex:none;width:calc(19px * var(--s));height:calc(13px * var(--s));padding:0;border:0;border-radius:3px;background:var(--c,#2c2622) center/cover;cursor:pointer;transition:width .14s,height .14s,opacity .2s;opacity:.55;display:grid;place-items:center;font:400 7px/1 "Bowlby One";color:#111}
+.pc .tl{width:calc(50px * var(--s));height:calc(28px * var(--s));border-radius:5px;font-size:12px}
+.tl:hover,.tl.c,.tl.sc{opacity:1}
+.tl.c{outline:2px solid var(--gold);outline-offset:2px}
+.tl.c::after{content:"";position:absolute;left:50%;bottom:-8px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--gold)}
+.pc .tl.c::after{bottom:-9px}
+.dkl{position:absolute;left:50%;bottom:calc(100% + 10px);translate:-50% 0;white-space:nowrap;background:var(--cream);color:#111;font-weight:800;font-size:12px;padding:4px 10px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none}
+#pv{position:absolute;z-index:26;bottom:66px;left:50%;width:min(240px,62cqw);translate:-50% 12px;opacity:0;pointer-events:none;transition:opacity .2s,translate .25s cubic-bezier(.2,.9,.3,1.3)}
+.pc #pv{bottom:104px;width:300px}
+#pv.v{opacity:1;translate:-50% 0}
+#pv img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;box-shadow:0 22px 50px #000d;border:3px solid var(--cream)}
+#pv div{margin-top:8px;text-align:center;text-shadow:0 2px 10px #000}
+#pv b{font:400 22px/1 "Bowlby One";text-transform:uppercase;color:var(--gold);display:block}
+#pv small{font-weight:700;font-size:12px}
+
+/* ===== D · Index vertical ===== */
+#idx{position:absolute;z-index:25;right:6px;top:96px;bottom:110px;width:46px;touch-action:none;cursor:pointer}
+.pc #idx{right:34px;top:120px;bottom:60px;width:auto}
+#idx ol{list-style:none;padding:0;height:100%;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;padding-right:16px}
+.pc #idx ol{padding-right:22px}
+#idx .trk{position:absolute;right:5px;top:0;bottom:0;width:2px;background:color-mix(in srgb,currentColor 22%,transparent);border-radius:2px}
+.pc #idx .trk{right:7px}
+#idx .trk i{position:absolute;left:0;right:0;top:0;height:var(--p,0%);background:var(--na,var(--gold));border-radius:2px;transition:height .45s cubic-bezier(.6,0,.2,1)}
+#idx li{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:10px;line-height:1}
+#idx{color:var(--nf,var(--cream))}
+#idx .s{font:700 11px "JetBrains Mono";color:inherit;opacity:.55;width:2.4ch;text-align:right;transition:color .2s,opacity .2s}
+.pc #idx .s{font-size:12px}
+#idx .f{font:400 18px/1 "Bowlby One";text-transform:uppercase;white-space:nowrap;max-width:0;overflow:hidden;opacity:0;transition:max-width .4s cubic-bezier(.2,.9,.3,1),opacity .25s}
+.pc #idx .f{font-size:22px}
+#idx li::after{content:"";position:absolute;right:-14px;width:6px;height:6px;border-radius:50%;background:color-mix(in srgb,currentColor 40%,transparent);transition:background .2s,transform .2s}
+.pc #idx li::after{right:-18px}
+#idx li.c .s{color:var(--na,var(--gold));opacity:1}
+#idx li.c::after{background:var(--na,var(--gold));transform:scale(1.7)}
+.pc #idx li:hover .f,.pc #idx li.c .f{max-width:14ch;opacity:1}
+.pc #idx li:hover .s{opacity:1}
+.pc #idx li.c .f{color:var(--na,var(--gold))}
+#bul{position:absolute;z-index:26;left:50%;top:50%;translate:-50% -50%;scale:.85;opacity:0;pointer-events:none;text-align:center;transition:opacity .2s,scale .25s cubic-bezier(.2,.9,.3,1.4);background:#101010e0;backdrop-filter:blur(12px);border:1px solid #ffffff22;border-radius:22px;padding:18px 22px;min-width:220px;box-shadow:0 20px 60px #000c}
+#bul.v{opacity:1;scale:1}
+#bul b{display:block;font:400 40px/1 "Bowlby One";text-transform:uppercase;color:var(--gold)}
+#bul small{display:block;margin-top:6px;font-weight:700;font-size:13px;color:var(--mute)}
+#bul .th{display:flex;justify-content:center;gap:6px;margin-top:12px}
+#bul .th img{width:64px;aspect-ratio:16/9;object-fit:cover;border-radius:5px}
+
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="pc" data-v="a">
+<div class="bar">
+  <span><b>Navigation de la rétro</b> · maquette</span>
+  <div class="grp" id="gv"><span>Variante</span>
+    <button data-v="a">A · Menu</button><button data-v="b">B · Compteur</button><button data-v="c">C · Dock d'affiches</button><button data-v="d">D · Index</button></div>
+  <div class="grp ec" id="ge"><span>Écran</span><button data-e="pc">PC</button><button data-e="tel">Téléphone</button></div>
+  <span class="note" id="note"></span>
+</div>
+<div id="zone"><div id="ecran">
+  <header>
+    <a class="lg" href="#" id="lg" title="Retour à l'ouverture"><img src="../../../racing-club/2026/logo.svg" alt="Le Racing Club"></a>
+    <span class="sp"></span>
+    <button class="mb" id="mb" aria-expanded="false" aria-controls="menu"><span class="lb" id="mbl">2026</span><span class="bg" aria-hidden="true"><i></i><i></i></span></button>
+    <a class="sub" href="#" onclick="return false">S'abonner ▶</a>
+  </header>
+  <main id="deck"></main>
+
+  <!-- A -->
+  <div id="menu" class="va" aria-hidden="true"><div class="mi"><nav class="ml" id="ml" aria-label="Les écrans de la rétro"></nav>
+    <div class="mp"><div class="fan" id="fan"></div><div class="mpl"><b id="mpb"></b><small id="mps"></small></div></div></div></div>
+  <!-- B -->
+  <div id="cptw" class="vb"><div id="pick" role="menu"></div>
+    <button id="cpt" aria-expanded="false" aria-controls="pick"><span class="cn disp" id="cn"><span>00</span></span><span class="ct"><b id="ctl">2026</b><small>sur <span id="ctt"></span> <u>tout voir</u></small></span></button></div>
+  <button class="nx vb" id="nx" aria-label="Écran suivant">→</button>
+  <!-- C -->
+  <div id="pv" class="vc" aria-hidden="true"><img alt=""><div><b></b><small></small></div></div>
+  <nav id="dock" class="vc" aria-label="Les écrans de la rétro"><div class="dk" id="dk"></div><span class="dkl" id="dkl"></span></nav>
+  <!-- D -->
+  <nav id="idx" class="vd" aria-label="Les écrans de la rétro"><div class="trk"><i></i></div><ol id="ol"></ol></nav>
+  <div id="bul" class="vd" aria-hidden="true"><b></b><small></small><div class="th"></div></div>
+</div></div>
+
+<script>
+// Les émissions de 2026, reprises de racing-club/index.html : [épisode, date, titre de l'affiche] et les débriefs de
+// Ligue des champions [image, titre, date].
+const D = [[1,"2026-01-12","Le Racing Clutch !"],[2,"2026-01-19","Dreamin' !"],[3,"2026-01-26","Gagner le rebond !"],[4,"2026-02-02","Le caviar Udol !"],
+[5,"2026-02-09","Vu du banc !"],[6,"2026-02-16","Paris fessé !"],[7,"2026-02-23","Un rocher dans la chaussure !"],[8,"2026-03-02","Un bon matelas !"],
+[9,"2026-03-09","Super Racing !"],[10,"2026-03-16","À la pêche !"],[11,"2026-03-23","SCOré !"],[12,"2026-03-30","Soft Power !"],[13,"2026-04-13","La clim ?"],
+[14,"2026-04-20","Big Flow & All-in !"],[15,"2026-04-27","Contre-coup !"],[16,"2026-05-04","Objectif Ligue des champions !"],[17,"2026-05-11","The Champiooooons !"],
+[18,"2026-05-18","The Last Dance !"],[19,"2026-05-20","Bouquet final !"],[20,"2026-05-25","Pour l'Histoire !"],[21,"2026-06-01","Le bilan, sagement !"],
+[22,"2026-06-29","Topp Coach !"],[23,"2026-08-10","RC Lens, Til I Die !"],[24,"2026-08-17","Culture de la gagne !"],[25,"2026-08-24","5-2 Méfie-te !"],
+[26,"2026-08-31","Sous l'eau !"],[27,"2026-09-07","Vertige !"],[28,"2026-09-14","Double face !"],[29,"2026-09-15","Toppmöller licencié !"],
+[30,"2026-09-21","Nouveau départ ?"],[31,"2026-09-28","Le mercato"],[32,"2026-10-11","Avec la niaque !"],[33,"2026-10-19","GOAT !"],[34,"2026-10-26","Lancés !"],
+[35,"2026-11-02","Le néant !"],[36,"2026-11-09","Bienvenue chez le psy !"],[37,"2026-11-12","Cahuzac débarqué"],[38,"2026-11-16","Digard nommé !"],
+[39,"2026-11-23","Casse les c******s !"],[40,"2026-11-30","High Five !"],[41,"2026-12-07","Clean Shit !"]];
+const X = [["ldc1","Ligue des champions · J1","2026-09-11"],["ldc2","Ligue des champions · J2","2026-10-14"],["ldc3","Ligue des champions · J3","2026-10-22"],
+["ldc4","Ligue des champions · J4","2026-11-05"],["ldc5","Ligue des champions · J5","2026-11-25"],["ldc6","Ligue des champions · J6","2026-12-10"]];
+const IMG = '../../../racing-club/2026/img/';
+const EP = [...D.map(([n, date, pun]) => { const id = 'ep' + String(n).padStart(2, '0'); return { id, pun, lab: `Épisode ${n}`, date }; }),
+  ...X.map(([id, t, date]) => ({ id, pun: t.split(' · ').pop(), lab: t.split(' · ')[0], date }))].sort((a, b) => a.date.localeCompare(b.date));
+EP.forEach(e => { e.m = +e.date.slice(5, 7); e.img = IMG + e.id + '.webp'; e.mini = IMG + 'p/' + e.id + '.webp'; });
+const jour = d => new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
+const MOIS = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+const COUL = [['#101010'],['#A71B1C'],['#161311'],['#F6D40C','#111'],['#A71B1C'],['#f7f1e6','#111'],['#101010'],['#A71B1C'],['#F6D40C','#111'],['#161311'],['#A71B1C'],['#101010']];
+const par = ids => ids.map(id => EP.find(e => e.id === id));
+const emis = n => `${n} émission${n > 1 ? 's' : ''}`;
+
+// Les seize écrans : l'ouverture, les douze mois, l'élue, merci, la suite.
+const S = [
+  { k: 'o', lab: '2026', court: '26', eps: par(['ep23', 'ep38', 'ep33']), info: `${EP.length} émissions, leurs affiches` },
+  ...MOIS.map((n, i) => { const eps = EP.filter(e => e.m === i + 1);
+    return { k: 'm', lab: n, court: n.slice(0, 1), abr: n.length > 5 ? n.slice(0, 4) + '.' : n, eps, info: eps.length ? emis(eps.length) : 'la trêve, pas d\'émission', bg: COUL[i][0], fg: COUL[i][1] }; }),
+  { k: 'r', lab: "L'élue", court: '♛︎', eps: par(['ep20', 'ep41', 'ep29']), info: 'l\'affiche de l\'année' },
+  { k: 't', lab: 'Merci', court: '♥︎', eps: par(['ep01', 'ep17', 'ep21']), info: 'le mot des animateurs', bg: '#A71B1C' },
+  { k: 's', lab: 'La suite', court: '▶︎', eps: EP.slice(-3).reverse(), info: 'les dernières vidéos' },
+];
+const N = S.length;
+const deux = i => String(i + 1).padStart(2, '0');
+
+// ----- les écrans -----
+const deck = document.getElementById('deck');
+const carte = e => `<figure class="po"><img src="${e.img}" alt="" loading="lazy"><figcaption><b>${e.pun}</b><small>${e.lab} · ${jour(e.date)}</small></figcaption></figure>`;
+deck.innerHTML = S.map((s, i) => {
+  const st = s.bg ? ` style="--bg:${s.bg};${s.fg ? '--fg:' + s.fg : ''}"` : '';
+  if (s.k === 'o') return `<section class="sl"><h1 class="disp o1">2026</h1><p class="disp o2">Une saison, ${EP.length} émissions,<br><span>leurs affiches.</span></p>
+    <p class="hint">Fais défiler <i>→</i></p><div class="marq"><div>${[...EP, ...EP].map(e => `<img src="${e.mini}" alt="">`).join('')}</div></div></section>`;
+  if (s.k === 'm') { const n = s.eps.length, c = n <= 2 ? Math.max(n, 1) : Math.min(4, Math.ceil(n / 2));
+    return `<section class="sl"${st}><div class="mt"><h2 class="disp" style="--l:${s.lab.length}">${s.lab}</h2><small>${s.info}</small></div>
+      ${n ? `<div class="ps" style="--c:${c}">${s.eps.map(carte).join('')}</div>` : `<p class="vide">Pas d'émission en juillet : la trêve. <span>☀︎</span></p>`}</section>`; }
+  if (s.k === 'r') return `<section class="sl"><h2 class="disp big">L'élue</h2><p class="tx">Mets un ♥ à tes affiches préférées : l'affiche de l'année sera révélée ici.</p>
+    <div class="stk">${s.eps.map((e, j) => `<img src="${e.img}" alt="" style="left:${[4, 30, 14][j]}%;top:${[6, 20, 44][j]}%;rotate:${[-7, 6, -2][j]}deg">`).join('')}</div></section>`;
+  if (s.k === 't') return `<section class="sl"${st}><h2 class="disp big" style="color:var(--gold)">Merci !</h2><p class="tx">Dix ans qu'on se connaît, une saison à vous la raconter. Sérieusement, sans se prendre au sérieux.</p>
+    <div class="stats"><div><b>${EP.length}</b><span>émissions</span></div><div><b>150 000</b><span>vues sur l'année</span></div></div></section>`;
+  return `<section class="sl"><h2 class="disp big">La suite</h2><p class="tx">Les dernières vidéos de la chaîne.</p>
+    <div class="vids">${s.eps.map(e => `<div class="vid"><img src="${e.mini}" alt=""><div><b>${e.pun}</b><small>${e.lab} · ${jour(e.date)}</small></div></div>`).join('')}</div></section>`;
+}).join('');
+
+// ----- aller d'un écran à l'autre -----
+let cur = 0;
+const veutAnim = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;
+function go(i, doux = true){
+  i = Math.max(0, Math.min(N - 1, i));
+  deck.scrollTo({ left: i * deck.clientWidth, behavior: doux && veutAnim() ? 'smooth' : 'auto' });
+  if (!doux) { const avant = cur; cur = i; maj(avant); }
+}
+deck.addEventListener('scroll', () => { const i = Math.round(deck.scrollLeft / deck.clientWidth); if (i !== cur) { const avant = cur; cur = i; maj(avant); } }, { passive: true });
+// PC : un cran de molette = un écran
+let verrou = 0;
+deck.addEventListener('wheel', e => {
+  if (!document.body.classList.contains('pc')) return;
+  e.preventDefault();
+  const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+  if (Math.abs(d) < 6 || Date.now() < verrou) return;
+  verrou = Date.now() + 650; go(cur + (d > 0 ? 1 : -1));
+}, { passive: false });
+// la souris dans le téléphone simulé : un glissé de la souris remplace le doigt
+let gx = null;
+deck.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && document.body.classList.contains('tel')) gx = e.clientX; });
+addEventListener('pointerup', e => { if (gx === null) return; const dx = e.clientX - gx; gx = null; if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1)); });
+document.getElementById('lg').onclick = e => { e.preventDefault(); fermerMenu(); go(0); };
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') { fermerMenu(); fermerPick(); return; }
+  if (document.body.classList.contains('menu-ouvert')) return;
+  if (['ArrowRight', 'PageDown'].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+  if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+});
+
+// ===== A · Menu plein écran =====
+const mb = document.getElementById('mb'), menu = document.getElementById('menu'), ml = document.getElementById('ml');
+const ent = (i) => { const s = S[i];
+  return `<a href="#" class="e${s.k === 'm' && !s.eps.length ? ' vide0' : ''}" data-i="${i}" style="--k:${i}"><span class="n">${deux(i)}</span><span class="t disp">${s.lab}</span>
+    <span class="th">${s.eps.slice(0, 3).map(e => `<img src="${e.mini}" alt="">`).join('')}</span></a>`; };
+ml.innerHTML = `<div class="g1">${ent(0)}</div><div class="g2">${S.map((s, i) => s.k === 'm' ? ent(i) : '').join('')}</div><div class="g3">${[13, 14, 15].map(i => i < N ? ent(i) : '').join('')}</div>`;
+const fan = document.getElementById('fan');
+let apercu = -1;
+function montre(i){
+  if (i === apercu) return; apercu = i; const s = S[i];
+  const imgs = s.eps.length ? s.eps.slice(0, 3) : par(['ep21', 'ep22', 'ep23']);
+  fan.classList.add('re');
+  fan.innerHTML = [...imgs].reverse().map(e => `<img src="${e.img}" alt="">`).join('');
+  requestAnimationFrame(() => requestAnimationFrame(() => fan.classList.remove('re')));
+  document.getElementById('mpb').textContent = s.lab;
+  document.getElementById('mps').textContent = s.info;
+}
+function ouvrirMenu(){
+  const r = mb.getBoundingClientRect(), z = document.getElementById('ecran').getBoundingClientRect(), k = z.width / document.getElementById('ecran').offsetWidth;
+  menu.style.setProperty('--cx', (r.left + r.width / 2 - z.left) / k + 'px'); menu.style.setProperty('--cy', (r.top + r.height / 2 - z.top) / k + 'px');
+  apercu = -1; montre(cur);
+  document.body.classList.add('menu-ouvert'); mb.setAttribute('aria-expanded', 'true'); menu.setAttribute('aria-hidden', 'false');
+  document.getElementById('mbl').textContent = 'Fermer';
+}
+function fermerMenu(){
+  if (!document.body.classList.contains('menu-ouvert')) return;
+  document.body.classList.remove('menu-ouvert'); mb.setAttribute('aria-expanded', 'false'); menu.setAttribute('aria-hidden', 'true');
+  document.getElementById('mbl').textContent = S[cur].lab;
+}
+mb.onclick = () => document.body.classList.contains('menu-ouvert') ? fermerMenu() : ouvrirMenu();
+ml.addEventListener('mouseover', e => { const a = e.target.closest('.e'); if (a) montre(+a.dataset.i); });
+ml.addEventListener('focusin', e => { const a = e.target.closest('.e'); if (a) montre(+a.dataset.i); });
+ml.addEventListener('click', e => { const a = e.target.closest('.e'); if (!a) return; e.preventDefault(); go(+a.dataset.i, false); fermerMenu(); });
+
+// ===== B · Compteur seul =====
+const cn = document.getElementById('cn'), pick = document.getElementById('pick'), cpt = document.getElementById('cpt');
+document.getElementById('ctt').textContent = N;
+pick.innerHTML = S.map((s, i) => `<button data-i="${i}" role="menuitem"><i>${deux(i)}</i>${s.abr || s.lab}</button>`).join('');
+function roule(avant){
+  const neuf = document.createElement('span'); neuf.textContent = deux(cur);
+  if (!veutAnim() || avant === undefined) { cn.replaceChildren(neuf); return; }
+  const vers = cur > avant ? 'bas' : 'haut', part = cur > avant ? 'haut' : 'bas';
+  neuf.className = vers; cn.querySelectorAll('span').forEach(o => { o.className = part; setTimeout(() => o.remove(), 460); });
+  cn.append(neuf); requestAnimationFrame(() => requestAnimationFrame(() => neuf.className = ''));
+}
+const fermerPick = () => { pick.classList.remove('v'); cpt.setAttribute('aria-expanded', 'false'); };
+cpt.onclick = () => { const v = pick.classList.toggle('v'); cpt.setAttribute('aria-expanded', v); };
+pick.onclick = e => { const b = e.target.closest('button'); if (b) { go(+b.dataset.i); fermerPick(); } };
+document.getElementById('ecran').addEventListener('pointerdown', e => { if (!e.target.closest('#cptw')) fermerPick(); });
+document.getElementById('nx').onclick = () => go(cur === N - 1 ? 0 : cur + 1);
+
+// ===== C · Dock d'affiches =====
+const dk = document.getElementById('dk'), pv = document.getElementById('pv'), dkl = document.getElementById('dkl');
+dk.innerHTML = S.map((s, i) => { const e = s.k === 'm' ? s.eps[0] : null;
+  const fond = e ? `background-image:url(${e.mini})` : `--c:${s.k === 'o' || s.k === 'r' ? 'var(--gold)' : s.k === 't' ? 'var(--red)' : s.k === 's' ? 'var(--yt)' : s.bg}`;
+  return `<button class="tl" data-i="${i}" style="${fond}" aria-label="${s.lab}">${e ? '' : s.k === 'm' ? '☀︎' : s.court}</button>`; }).join('');
+const tuiles = [...dk.children];
+let survol = -1;
+function apercuDock(i){
+  if (i === survol) return; survol = i;
+  tuiles.forEach((t, k) => t.classList.toggle('sc', k === i));
+  if (i < 0) { pv.classList.remove('v'); dkl.style.opacity = 0; return; }
+  const s = S[i], e = s.eps[0] || S[0].eps[0];
+  pv.querySelector('img').src = e.img; pv.querySelector('b').textContent = s.lab; pv.querySelector('small').textContent = s.info;
+  pv.classList.add('v');
+}
+function loupe(x){   // l'effet « dock » : les vignettes proches du pointeur grandissent (PC seulement)
+  if (!document.body.classList.contains('pc')) return;
+  tuiles.forEach(t => { const r = t.getBoundingClientRect(), d = Math.abs(x - (r.left + r.width / 2));
+    t.style.setProperty('--s', (1 + .7 * Math.max(0, 1 - d / 140)).toFixed(3)); });
+}
+const tuileA = x => { let best = 0, bd = 1e9; tuiles.forEach((t, k) => { const r = t.getBoundingClientRect(), d = Math.abs(x - (r.left + r.width / 2)); if (d < bd) { bd = d; best = k; } }); return best; };
+let glisse = false;
+dk.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && !glisse) { loupe(e.clientX); apercuDock(tuileA(e.clientX)); } else if (glisse) apercuDock(tuileA(e.clientX)); });
+dk.addEventListener('pointerleave', e => { if (glisse) return; tuiles.forEach(t => t.style.setProperty('--s', 1)); apercuDock(-1); });
+dk.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && document.body.classList.contains('pc')) return; glisse = true; capte(dk, e); apercuDock(tuileA(e.clientX)); });
+dk.addEventListener('pointerup', e => { if (glisse) { glisse = false; const i = survol; apercuDock(-1); if (i >= 0) go(i); } });
+dk.addEventListener('click', e => { const t = e.target.closest('.tl'); if (t && document.body.classList.contains('pc')) go(+t.dataset.i); });
+
+// ===== D · Index vertical =====
+const ol = document.getElementById('ol'), idx = document.getElementById('idx'), bul = document.getElementById('bul');
+ol.innerHTML = S.map((s, i) => `<li data-i="${i}"><span class="f">${s.lab}</span><span class="s">${s.court}</span></li>`).join('');
+const lis = [...ol.children];
+const liA = y => { let best = 0, bd = 1e9; lis.forEach((l, k) => { const r = l.getBoundingClientRect(), d = Math.abs(y - (r.top + r.height / 2)); if (d < bd) { bd = d; best = k; } }); return best; };
+let feuillette = -1;
+function bulle(i){
+  if (i === feuillette) return; feuillette = i;
+  if (i < 0) { bul.classList.remove('v'); return; }
+  const s = S[i]; bul.querySelector('b').textContent = s.lab; bul.querySelector('small').textContent = s.info;
+  bul.querySelector('.th').innerHTML = s.eps.slice(0, 3).map(e => `<img src="${e.mini}" alt="">`).join('');
+  bul.classList.add('v');
+}
+let tire = false;
+const capte = (el, e) => { try { el.setPointerCapture(e.pointerId); } catch {} };
+idx.addEventListener('pointerdown', e => { tire = true; capte(idx, e); if (e.pointerType !== 'mouse') bulle(liA(e.clientY)); e.preventDefault(); });
+idx.addEventListener('pointermove', e => { if (tire && (e.pointerType !== 'mouse' || feuillette >= 0 || e.buttons)) bulle(liA(e.clientY)); });
+idx.addEventListener('pointerup', e => { if (!tire) return; tire = false; const i = feuillette >= 0 ? feuillette : liA(e.clientY); bulle(-1); go(i); });
+
+// ----- mettre à jour la navigation -----
+function maj(avant){
+  const s = S[cur], ec = document.getElementById('ecran');
+  // la navigation posée sur l'écran prend ses couleurs : sur les mois à fond clair (jaune, crème), encre noire
+  ec.style.setProperty('--nf', s.fg || '#f7f1e6'); ec.style.setProperty('--na', s.fg ? '#111' : '#F6D40C');
+  if (!document.body.classList.contains('menu-ouvert')) document.getElementById('mbl').textContent = s.lab;
+  ml.querySelectorAll('.e').forEach(a => a.classList.toggle('c', +a.dataset.i === cur));
+  roule(avant); document.getElementById('ctl').textContent = s.lab;
+  pick.querySelectorAll('button').forEach(b => b.classList.toggle('c', +b.dataset.i === cur));
+  document.getElementById('nx').textContent = cur === N - 1 ? '↺' : '→';
+  document.getElementById('nx').setAttribute('aria-label', cur === N - 1 ? 'Revenir au début' : 'Écran suivant');
+  tuiles.forEach((t, k) => t.classList.toggle('c', k === cur));
+  lis.forEach((l, k) => l.classList.toggle('c', k === cur));
+  idx.querySelector('.trk i').style.setProperty('--p', (cur / (N - 1) * 100) + '%');
+}
+
+// ----- la barre de la maquette -----
+const NOTES = {
+  a: 'Un seul bouton dans l\'en-tête : le nom de l\'écran et ☰. Il ouvre un menu plein écran ; survoler un mois (PC) montre ses affiches en éventail.',
+  b: 'Un compteur en bas à gauche (n° et nom de l\'écran) : un clic ouvre la liste des seize écrans. Une seule flèche, Suivant.',
+  c: 'Un dock d\'affiches en bas : une vignette par écran, qui grandit au survol avec l\'affiche en aperçu. Téléphone : glisser le doigt sur le dock.',
+  d: 'Un index vertical à droite, qui sert aussi d\'avancement. PC : le nom du mois s\'ouvre au survol. Téléphone : glisser le doigt pour feuilleter.',
+};
+const q = new URLSearchParams(location.search);
+const petit = matchMedia('(max-width: 600px)').matches;
+let V = ['a', 'b', 'c', 'd'].includes(q.get('v')) ? q.get('v') : 'a', E = petit ? 'tel' : q.get('e') === 'tel' ? 'tel' : 'pc';
+document.body.classList.toggle('nu', petit);
+function echelle(){
+  const z = document.getElementById('zone');
+  document.getElementById('ecran').style.setProperty('--z', Math.min(1, (z.clientHeight - 40) / 844, (z.clientWidth - 40) / 390));
+}
+function regle(){
+  fermerMenu(); fermerPick();
+  document.body.dataset.v = V; document.body.classList.toggle('pc', E === 'pc'); document.body.classList.toggle('tel', E === 'tel');
+  document.querySelectorAll('#gv button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === V));
+  document.querySelectorAll('#ge button').forEach(b => b.setAttribute('aria-pressed', b.dataset.e === E));
+  document.getElementById('note').textContent = NOTES[V];
+  history.replaceState(null, '', `?v=${V}&e=${E}`);
+  echelle(); requestAnimationFrame(() => deck.scrollTo({ left: cur * deck.clientWidth }));
+}
+document.getElementById('gv').onclick = e => { const b = e.target.closest('button'); if (b) { V = b.dataset.v; regle(); } };
+document.getElementById('ge').onclick = e => { const b = e.target.closest('button'); if (b) { E = b.dataset.e; regle(); } };
+addEventListener('resize', () => { echelle(); deck.scrollTo({ left: cur * deck.clientWidth }); });
+regle(); maj();
+</script>
+</body>
+</html>

@@ -10,6 +10,8 @@
      Le mur (les 47 affiches sur une surface qu'on explore, zoom de caméra), le tunnel (on traverse les affiches),
      le paquet de cartes (on jette celle du dessus), la roue (un arc d'affiches qu'on fait tourner), le tableau
      d'affichage (lamelles et lettres qui tournent, comme au stade), les découpes (bandes sang et or).
+     Ajout du 15/12/2026 (p=rangees) : les cartes rangées, la carte lancée se pose sur un paquet à gauche (vues) ou
+     à droite (à venir) au lieu de s'envoler ; revenir en arrière est le même geste dans l'autre sens.
      Les menus de la première maquette (A, D) peuvent se poser par-dessus n'importe laquelle.
      Page autonome, rien n'est branché sur le programme des votes. Affiches : racing-club/2026/img/.
      http://localhost:8080/maquettes/racing-club/passages/?p=mur (p = mur, tunnel, cartes, roue, tableau, decoupes ;
@@ -98,6 +100,7 @@ header img{height:34px;display:block}
 .ct.div span{font:700 13px "JetBrains Mono";opacity:.7;display:flex;justify-content:space-between}
 .pc .ct.div span{font-size:16px}
 .pk-m{position:absolute;left:0;right:0;top:50%;translate:0 -50%;text-align:center;font-size:24cqw;opacity:.09;white-space:nowrap;pointer-events:none}
+.pk-c{position:absolute;translate:-50% 0;font:700 13px "JetBrains Mono";opacity:.6;white-space:nowrap;pointer-events:none}
 .pk-fin{position:absolute;left:50%;top:50%;translate:-50% -50%;text-align:center;display:none}
 .pk-fin.v{display:block}
 .pk-fin b{display:block;font-size:min(9cqw,64px);color:var(--gold)}
@@ -162,7 +165,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 <div class="bar">
   <span><b>Passages d'affiche en affiche</b> · maquette</span>
   <div class="grp" id="gp"><span>Piste</span>
-    <button data-p="mur">Le mur</button><button data-p="tunnel">Le tunnel</button><button data-p="cartes">Les cartes</button><button data-p="roue">La roue</button><button data-p="tableau">Le tableau</button><button data-p="decoupes">Les découpes</button></div>
+    <button data-p="mur">Le mur</button><button data-p="tunnel">Le tunnel</button><button data-p="cartes">Les cartes</button><button data-p="rangees">Cartes rangées</button><button data-p="roue">La roue</button><button data-p="tableau">Le tableau</button><button data-p="decoupes">Les découpes</button></div>
   <div class="grp ec" id="ge"><span>Écran</span><button data-e="pc">PC</button><button data-e="tel">Téléphone</button></div>
   <span class="note" id="note"></span>
 </div>
@@ -370,10 +373,10 @@ PISTES.cartes = {
       <button class="rond" id="rep" aria-label="Reprendre la carte" style="right:${tel ? 18 : 44}px;bottom:${tel ? 24 : 40}px">↶</button>`;
     const pile = stage.querySelector('.pile'), lm = stage.querySelector('.pk-m'), finEl = stage.querySelector('.pk-fin');
     items.forEach((it, i) => { const el = document.createElement('div'); el.className = 'ct' + (it.e ? '' : ' div');
-      el.style.cssText = `width:${CW}px;height:${CH}px;margin:${-CH / 2}px 0 0 ${-CW / 2}px;display:none`;
+      el.style.cssText = `width:${CW}px;height:${CH}px;margin:${-CH / 2}px 0 0 ${-CW / 2}px;display:none;padding:${CH * .08}px ${CW * .07}px`;
       if (it.e) el.innerHTML = `<img src="${it.e.img}" alt="">`;
       else { const c = coul(it.m); el.style.setProperty('--bg', c.bg); el.style.setProperty('--fg', c.fg);
-        el.innerHTML = `<span><span>${deux(it.m)} / 12</span><span>2026</span></span><b class="disp">${it.nom}</b><span><span>${it.n ? it.n + ' émission' + (it.n > 1 ? 's' : '') : 'la trêve'}</span><span>${it.n ? 'jette →' : '☀︎'}</span></span>`; }
+        el.innerHTML = `<span><span>${deux(it.m)} / 12</span><span>2026</span></span><b class="disp" style="font-size:${Math.min(CW * .13, CW * .84 / (it.nom.length * .86)).toFixed(0)}px">${it.nom}</b><span><span>${it.n ? it.n + ' émission' + (it.n > 1 ? 's' : '') : 'la trêve'}</span><span>${it.n ? 'jette →' : '☀︎'}</span></span>`; }
       pile.append(el); it.el = el; });
     let top = items.findIndex(it => it.e && it.e.i === cur);
     if (top > 0 && !items[top - 1].e) top--;   // premier du mois : on part de l'intercalaire
@@ -383,7 +386,7 @@ PISTES.cartes = {
       items.forEach((it, i) => { const kk = i - top, el = it.el;
         if (kk < 0) { if (!el.dataset.vole) el.style.display = 'none'; return; }
         if (kk > 3) { el.style.display = 'none'; return; }
-        el.style.display = 'block'; el.style.zIndex = 50 - kk; el.style.opacity = 1;
+        el.style.display = ''; el.style.zIndex = 50 - kk; el.style.opacity = 1;
         el.style.transition = 'transform .45s cubic-bezier(.2,.9,.3,1.2),opacity .3s'; el.style.transform = pose(i, kk); });
       finEl.classList.toggle('v', top >= items.length);
       const it = items[Math.min(top, items.length - 1)];
@@ -423,6 +426,67 @@ PISTES.cartes = {
     finEl.querySelector('button').onclick = () => { top = 0; hist.length = 0; rendu(); };
     rendu();
     hint(tel ? 'Lance l\'affiche d\'un coup de doigt' : 'Attrape l\'affiche et lance-la', sig);
+  },
+};
+
+// ----- Les cartes rangées : la carte lancée se range sur un paquet à gauche (vues) ou à droite (à venir) -----
+PISTES.rangees = {
+  note: 'Les cartes ne s\'envolent plus : lancée vers la gauche, l\'affiche se range sur le paquet des vues et la suivante arrive du paquet de droite ; lancée vers la droite, elle retourne sur le paquet à venir et la précédente revient. Un clic sur un paquet, la molette ou les flèches marchent aussi.',
+  monte({ W, H, sig, tel }){
+    const items = [];
+    MOIS.forEach((nom, mi) => { const eps = EP.filter(e => e.m === mi + 1); items.push({ m: mi + 1, nom, n: eps.length }); eps.forEach(e => items.push({ e, m: mi + 1 })); });
+    const CW = tel ? W * .8 : Math.min(W * .44, (H - 330) * 16 / 9), CH = CW * 9 / 16;
+    const SIDE = tel ? .55 : .5;   // la taille des cartes rangées
+    const XS = tel ? W / 2 + CW * SIDE / 2 - 42 : Math.min(W / 2 - CW * SIDE / 2 - 36, CW / 2 + CW * SIDE / 2 + 60);
+    stage.innerHTML = `<div class="pk-m disp"></div><div class="pile"></div>`;
+    const pile = stage.querySelector('.pile'), lm = stage.querySelector('.pk-m');
+    if (!tel) pile.insertAdjacentHTML('beforeend', `<span class="pk-c" id="cg" style="left:${-XS}px;top:${CH * SIDE / 2 + 34}px"></span><span class="pk-c" id="cd" style="left:${XS}px;top:${CH * SIDE / 2 + 34}px"></span>`);
+    items.forEach((it, i) => { const el = document.createElement('div'); el.className = 'ct' + (it.e ? '' : ' div');
+      el.style.cssText = `width:${CW}px;height:${CH}px;margin:${-CH / 2}px 0 0 ${-CW / 2}px;display:none;padding:${CH * .08}px ${CW * .07}px`;
+      if (it.e) el.innerHTML = `<img src="${it.e.img}" alt="">`;
+      else { const c = coul(it.m); el.style.setProperty('--bg', c.bg); el.style.setProperty('--fg', c.fg);
+        el.innerHTML = `<span><span>${deux(it.m)} / 12</span><span>2026</span></span><b class="disp" style="font-size:${Math.min(CW * .13, CW * .84 / (it.nom.length * .86)).toFixed(0)}px">${it.nom}</b><span><span>${it.n ? it.n + ' émission' + (it.n > 1 ? 's' : '') : 'la trêve'}</span><span>${it.n ? '← range' : '☀︎'}</span></span>`; }
+      pile.append(el); it.el = el; });
+    let c = items.findIndex(it => it.e && it.e.i === cur);
+    if (c > 0 && !items[c - 1].e) c--;   // premier du mois : on part de l'intercalaire
+    // la pose d'une carte : au centre (k = 0) ou sur un paquet (k < 0 à gauche, k > 0 à droite), d = profondeur dans le paquet
+    const pose = (i, k) => { if (!k) return { x: 0, y: 0, r: 0, s: 1 };
+      const sg = Math.sign(k), d = Math.abs(k) - 1;
+      return { x: sg * (XS + d * 7), y: d * 6 - (tel ? 0 : 10), r: sg * (4 + ((i * 7) % 5 - 2) * 1.6), s: SIDE }; };
+    const tf = p => `translate(${p.x}px,${p.y}px) rotate(${p.r}deg) scale(${p.s})`;
+    const mix = (a, b, t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, r: a.r + (b.r - a.r) * t, s: a.s + (b.s - a.s) * t });
+    const TR = 'transform .55s cubic-bezier(.2,.9,.3,1.12),opacity .35s';
+    function rendu(){
+      items.forEach((it, i) => { const k = i - c, el = it.el, d = Math.abs(k);
+        if (d > 6) { el.style.display = 'none'; return; }
+        el.style.display = ''; el.style.zIndex = k ? 40 - d : 50; el.style.opacity = d > 5 ? 0 : 1;
+        el.style.transition = TR; el.style.transform = tf(pose(i, k)); el.style.cursor = k ? 'pointer' : 'grab'; });
+      const it = items[c];
+      fond(it.m); lm.textContent = MOIS[it.m - 1];
+      if (it.e) { hud(it.e.i); cap(it.e.i); } else { hudMois(it.m); cap(-1, false); }
+      if (!tel) { const vues = items.slice(0, c).filter(x => x.e).length, avenir = items.slice(c + 1).filter(x => x.e).length;
+        $('#cg').textContent = vues ? `← ${vues} vue${vues > 1 ? 's' : ''}` : ''; $('#cd').textContent = avenir ? `${avenir} à venir →` : ''; }
+    }
+    const va = d => { const j = Math.max(0, Math.min(items.length - 1, c + d)); if (j === c) { rendu(); return; } c = j; rendu(); };
+    glisser(stage, sig, {
+      debut(e, p){ this.el = p.cible.closest('.ct') === items[c].el ? items[c].el : null; },
+      bouge(dx, dy){ if (!this.el) return;
+        const t = Math.min(1, Math.abs(dx) / XS), sg = Math.sign(dx), s = 1 - t * (1 - SIDE);
+        this.el.style.transition = 'none'; this.el.style.transform = tf({ x: dx, y: dy * .35, r: dx / 18, s });
+        // la carte qui va prendre la place sort de l'autre paquet, à mesure
+        const n = c - sg, cible = items[n];
+        items.forEach((it, i) => { if (i !== c && it !== cible && it.el.dataset.tire) { delete it.el.dataset.tire; it.el.style.transition = TR; it.el.style.transform = tf(pose(i, i - c)); } });
+        if (cible) { cible.el.dataset.tire = 1; cible.el.style.transition = 'none'; cible.el.style.transform = tf(mix(pose(n, n - c), pose(n, 0), t * .45)); } },
+      fin(dx, dy, p){
+        items.forEach(it => delete it.el.dataset.tire);
+        if (!p.m) { const el = p.cible.closest('.ct'); const i = items.findIndex(it => it.el === el);
+          va(i < 0 || i === c ? 1 : Math.sign(i - c)); return; }
+        if (this.el && (Math.abs(dx) > W * .15 || Math.abs(p.vx) > 8)) va(Math.sign(dx || p.vx) < 0 ? 1 : -1); else rendu();
+      },
+    });
+    crans(sig, 420, va); touches(sig, va);
+    rendu();
+    hint(tel ? 'Range l\'affiche à gauche d\'un coup de doigt' : 'Range l\'affiche à gauche, ou rends-la à droite', sig);
   },
 };
 
