@@ -872,8 +872,8 @@
       ],
       "reprise": {
         "date": "2026-12-15",
-        "arret": "DS-022 en cours, rangé sur lot/racing-club-nav (rien d'envoyé) : maquettes/racing-club/nav/ (menus A-D) et maquettes/racing-club/passages/ (six pistes), essayées PC et téléphone simulé. Guillaume garde les cartes et la roue.",
-        "reste": "Dans maquettes/racing-club/passages/ : (1) cartes, variante où la carte glissée se range sur les côtés, à gauche et à droite, au lieu de s'envoler ; (2) roue avec des affiches nettement plus grandes ; (3) roue, variante qui regroupe les affiches par mois. Retirer tableau et découpes. Servir le dépôt sur http://localhost:8080, essayer PC et téléphone, donner le lien à Guillaume."
+        "arret": "DS-022 en cours, rangé sur lot/racing-club-nav (commit 0130c13) : maquettes/racing-club/passages/ a sa 7e piste « Cartes rangées » (?p=rangees : la carte lancée se range sur le paquet des vues à gauche ou des à-venir à droite), essayée PC et téléphone simulé ; intercalaires de mois corrigés dans les deux pistes de cartes. Avis de Guillaume pas encore donné.",
+        "reste": "(1) Faire essayer Cartes rangées à Guillaume (http://localhost:8080/maquettes/racing-club/passages/?p=rangees) ; (2) roue avec des affiches nettement plus grandes ; (3) roue, variante qui regroupe les affiches par mois ; retirer tableau et découpes. Servir le dépôt sur http://localhost:8080, essayer PC et téléphone, donner le lien."
       }
     }
   ],
