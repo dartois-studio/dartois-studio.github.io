@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Passages d'affiche en affiche · six pistes (maquette)</title>
+<!-- Lot L-racing-club-nav, DS-022 (15/12/2026). Seconde maquette jetable, après maquettes/racing-club/nav/ (les menus).
+     Retour de Guillaume du 15/12/2026 : « les menus de nav sont bien, mais c'est encore très linéaire » ; il attendait
+     plus de créativité dans le passage d'une affiche à l'autre. Six pistes, toutes demandées :
+     Le mur (les 47 affiches sur une surface qu'on explore, zoom de caméra), le tunnel (on traverse les affiches),
+     le paquet de cartes (on jette celle du dessus), la roue (un arc d'affiches qu'on fait tourner), le tableau
+     d'affichage (lamelles et lettres qui tournent, comme au stade), les découpes (bandes sang et or).
+     Les menus de la première maquette (A, D) peuvent se poser par-dessus n'importe laquelle.
+     Page autonome, rien n'est branché sur le programme des votes. Affiches : racing-club/2026/img/.
+     http://localhost:8080/maquettes/racing-club/passages/?p=mur (p = mur, tunnel, cartes, roue, tableau, decoupes ;
+     e = pc ou tel) -->
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Plus+Jakarta+Sans:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#101010;--gold:#F6D40C;--red:#A71B1C;--cream:#f7f1e6;--mute:#a99f96;--yt:#e62117}
+*{box-sizing:border-box;margin:0;min-width:0}
+html,body{height:100%}
+body{background:#060606;color:var(--cream);font:15px/1.4 "Plus Jakarta Sans",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;color:inherit}
+.disp{font-family:"Bowlby One",sans-serif;font-weight:400;text-transform:uppercase;line-height:.95}
+
+/* ----- la barre de la maquette (pas dans le site) ----- */
+.bar{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:10px 16px;background:#1c1816;border-bottom:1px solid #38302c;font-weight:600;font-size:13px;position:relative;z-index:50}
+.bar>span>b{font-weight:800;color:var(--gold)}
+.grp{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.grp>span{color:var(--mute);margin-right:4px}
+.bar button{font:800 13px "Plus Jakarta Sans";background:#2c2622;color:var(--cream);border:0;border-radius:999px;padding:7px 12px;cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--gold);color:#111}
+.note{color:var(--mute);font-weight:600;flex:1 1 320px}
+.nu .bar{gap:6px 10px;padding:8px 10px}.nu .note,.nu .grp.ec,.nu .bar>span:first-child{display:none}
+
+/* ----- la scène ----- */
+#zone{flex:1;min-height:0;display:grid;place-items:center;overflow:hidden;position:relative}
+#ecran{position:relative;overflow:hidden;background:var(--ink);container-type:size}
+.pc #ecran{position:absolute;inset:0}
+.tel #ecran{width:390px;height:844px;flex:none;border-radius:34px;box-shadow:0 0 0 10px #222,0 30px 80px #000;transform:scale(var(--z,1))}
+.nu #ecran{position:absolute;inset:0;width:auto;height:auto;border-radius:0;box-shadow:none;transform:none}
+header{position:absolute;inset:0 0 auto;z-index:30;display:flex;align-items:center;gap:10px;padding:12px 16px 14px;background:linear-gradient(#101010 62%,#10101000);pointer-events:none}
+header>*{pointer-events:auto}
+header img{height:34px;display:block}
+.hud{flex:1;text-align:center;font-weight:800;font-size:13px;white-space:nowrap;overflow:hidden}
+.hud b{font:400 15px "Bowlby One";text-transform:uppercase;color:var(--gold)}
+.hud i{font:700 12px "JetBrains Mono";font-style:normal;color:var(--mute);margin-left:8px}
+.sub{background:var(--yt);color:#fff;font-weight:800;font-size:14px;padding:8px 14px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.pc header{inset:14px 24px auto;height:58px;padding:0 10px 0 22px;border-radius:999px;background:#101010d9;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px #0006}
+.pc .hud b{font-size:18px}
+#stage{position:absolute;inset:0;overflow:hidden;background:var(--ink);color:var(--cream);transition:background-color .6s,color .6s;touch-action:none;-webkit-user-select:none;user-select:none}
+#stage img{-webkit-user-drag:none;user-select:none}
+#cap{position:absolute;z-index:20;left:20px;right:20px;bottom:26px;pointer-events:none;opacity:0;transition:opacity .3s}
+.pc #cap{left:44px;right:auto;bottom:40px;max-width:46cqw}
+#cap.v{opacity:1}
+#cap b{display:block;font-size:24px;text-shadow:0 2px 14px #0006}
+.pc #cap b{font-size:min(3.4cqw,40px)}
+#cap small{display:block;margin-top:6px;font-weight:700;font-size:13px;opacity:.8}
+#cap.ar b,#cap.ar small{animation:capin .5s cubic-bezier(.2,.9,.3,1.2) both}
+#cap.ar small{animation-delay:.06s}
+@keyframes capin{from{opacity:0;transform:translateY(14px)}}
+#hint{position:absolute;z-index:25;left:50%;top:90px;translate:-50% 0;background:var(--cream);color:#111;font-weight:800;font-size:13px;padding:7px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 8px 24px #0008;pointer-events:none;opacity:0;transition:opacity .4s}
+.pc #hint{top:96px}
+#hint.v{opacity:1}
+.rond{position:absolute;z-index:22;width:52px;height:52px;border-radius:50%;border:2px solid currentColor;background:none;cursor:pointer;font-size:20px;display:grid;place-items:center;transition:background .2s,color .2s,border-color .2s}
+.rond:hover{background:var(--gold);color:#111;border-color:var(--gold)}
+.btnp{position:absolute;z-index:22;border:2px solid currentColor;background:#10101066;backdrop-filter:blur(8px);border-radius:999px;padding:9px 16px;font-weight:800;font-size:13px;cursor:pointer}
+.btnp:hover{background:var(--gold);color:#111;border-color:var(--gold)}
+
+/* ===== Le mur ===== */
+.mw{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.mc{position:absolute;border-radius:44px;background:var(--bg);color:var(--fg);transition:opacity .5s;box-shadow:0 0 0 3px #ffffff14,0 40px 120px #000}
+.mc h3{position:absolute;left:60px;top:44px;font-size:150px}
+.mc small{position:absolute;right:60px;top:92px;font:800 26px "Plus Jakarta Sans";letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.mc .so{position:absolute;left:0;right:0;top:420px;text-align:center;font:400 220px/1 "Bowlby One";color:var(--gold)}
+.mp{position:absolute;width:320px;transform:rotate(var(--r));transition:transform .4s,opacity .5s;cursor:zoom-in}
+.mp img{display:block;width:320px;height:180px;object-fit:cover;border-radius:12px;box-shadow:0 14px 34px #0009}
+.mp figcaption{font:800 19px/1.2 "Plus Jakarta Sans";margin-top:10px;color:var(--fg)}
+.zm .mp{opacity:.25}.zm .mp.on{opacity:1;transform:none;cursor:zoom-out}
+.zm .mp.on figcaption{opacity:0}
+.zm .mc{opacity:.5}
+
+/* ===== Le tunnel ===== */
+.tn{position:absolute;inset:0;perspective:1000px;perspective-origin:50% 48%;overflow:hidden}
+.tw{position:absolute;left:50%;top:48%;transform-style:preserve-3d}
+.tp{position:absolute;left:0;top:0;border-radius:14px;box-shadow:0 30px 80px #000b;will-change:transform,opacity}
+.tn-m{position:absolute;left:0;right:0;top:50%;translate:0 -50%;text-align:center;font-size:24cqw;opacity:.1;white-space:nowrap;pointer-events:none;transition:opacity .3s}
+.tn-m.re{animation:station .9s cubic-bezier(.2,.9,.3,1)}
+@keyframes station{from{transform:scale(1.6);opacity:0}}
+
+/* ===== Le paquet de cartes ===== */
+.pile{position:absolute;left:50%;top:47%}
+.pc .pile{top:50%}
+.ct{position:absolute;left:0;top:0;border-radius:16px;overflow:hidden;box-shadow:0 20px 50px #000a;background:#222;will-change:transform;cursor:grab}
+.ct img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ct.div{background:var(--bg);color:var(--fg);display:flex;flex-direction:column;justify-content:space-between;padding:6% 7%;border:3px solid color-mix(in srgb,var(--fg) 25%,transparent)}
+.ct.div b{font-size:min(11cqw,120px)}
+.ct.div span{font:700 13px "JetBrains Mono";opacity:.7;display:flex;justify-content:space-between}
+.pc .ct.div span{font-size:16px}
+.pk-m{position:absolute;left:0;right:0;top:50%;translate:0 -50%;text-align:center;font-size:24cqw;opacity:.09;white-space:nowrap;pointer-events:none}
+.pk-fin{position:absolute;left:50%;top:50%;translate:-50% -50%;text-align:center;display:none}
+.pk-fin.v{display:block}
+.pk-fin b{display:block;font-size:min(9cqw,64px);color:var(--gold)}
+.pk-fin button{position:static;margin-top:16px}
+
+/* ===== La roue ===== */
+.rp{position:absolute;left:0;top:0;border-radius:12px;box-shadow:0 16px 40px #000a;cursor:pointer;will-change:transform,opacity}
+.rim{position:absolute;border-radius:50%;border:2px solid currentColor;opacity:.2;pointer-events:none;
+  background:repeating-conic-gradient(currentColor 0 .25deg,transparent .25deg 10deg);-webkit-mask:radial-gradient(closest-side,transparent 55%,#000 56%);mask:radial-gradient(closest-side,transparent 55%,#000 56%)}
+.rim.ext{background:none;-webkit-mask:none;mask:none;border-width:3px;opacity:.14}
+.rm{position:absolute;left:0;top:0;font:400 22px "Bowlby One";text-transform:uppercase;white-space:nowrap;opacity:.35;transition:opacity .3s,color .3s;pointer-events:none}
+.pc .rm{font-size:26px}
+.rm.c{opacity:1;color:var(--acc)}
+.rc{position:absolute;z-index:5;pointer-events:none}
+.pc .rc{left:58cqw;right:5cqw;top:50%;translate:0 -50%}
+.tel .rc,.nu .rc{left:20px;right:20px;top:86px}
+.rc small{display:block;font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.rc b{display:block;font-size:min(5.4cqw,72px);margin-top:10px}
+.tel .rc b,.nu .rc b{font-size:30px;margin-top:6px}
+.rc span{display:block;margin-top:10px;font-weight:700;opacity:.75}
+.rc.re>*{animation:capin .5s cubic-bezier(.2,.9,.3,1.2) both}
+.rc.re b{animation-delay:.05s}.rc.re span{animation-delay:.1s}
+.rc i{display:inline-flex;margin-top:22px;font-style:normal;background:var(--yt);color:#fff;font-weight:800;font-size:16px;padding:12px 22px;border-radius:999px}
+.tel .rc i,.nu .rc i{display:none}
+
+/* ===== Le tableau d'affichage ===== */
+.tb{position:absolute;inset:0;background:radial-gradient(#ffffff0a 1px,transparent 1.5px) 0 0/14px 14px,#0c0b0a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:86px 16px 40px}
+.pc .tb{gap:24px;padding:100px 40px 50px}
+.tb-l,.tb-t{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;max-width:100%}
+.tb-l{font-size:13px}.pc .tb-l{font-size:17px}
+.tb-t{font-size:20px;min-height:2.8em;align-content:flex-start}.pc .tb-t{font-size:min(2.6cqw,36px)}
+.mot{display:flex;gap:2px}
+.mot i{position:relative;display:inline-block;min-width:.78em;text-align:center;font:400 1em/1.3 "Bowlby One";font-style:normal;color:var(--cream);background:linear-gradient(#26211d 50%,#1d1916 50%);border-radius:4px;padding:0 .08em;box-shadow:0 2px 0 #000}
+.mot i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#000a}
+.tb-l .mot i{color:var(--gold)}
+.mot i.tourne{color:#ffffff88}
+.tb-f{position:relative;perspective:1400px;border-radius:14px;box-shadow:0 0 0 8px #1d1916,0 0 0 10px #000,0 40px 90px #000}
+.tb-b,.st{background-size:var(--pw) var(--ph);background-repeat:no-repeat}
+.tb-b{position:absolute;inset:0;border-radius:14px}
+.st{position:absolute;left:0;right:0;backface-visibility:hidden;animation:flap .42s cubic-bezier(.3,.7,.4,1) both}
+.st.ar{transform-origin:50% 100%;animation-name:flap2}
+@keyframes flap{from{transform:rotateX(-96deg);filter:brightness(.3)}to{transform:none;filter:none}}
+@keyframes flap2{from{transform:rotateX(96deg);filter:brightness(.3)}to{transform:none;filter:none}}
+.tb-f::before{content:"";position:absolute;inset:0;z-index:3;border-radius:14px;pointer-events:none;background:repeating-linear-gradient(transparent 0 calc(var(--ph) / 12 - 1px),#0007 calc(var(--ph) / 12 - 1px) calc(var(--ph) / 12))}
+
+/* ===== Les découpes ===== */
+.dc{position:absolute;inset:0;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 20px 30px;gap:16px}
+.dc .nm{position:absolute;left:0;right:0;top:50%;translate:0 -50%;text-align:center;font-size:26cqw;opacity:.1;white-space:nowrap;pointer-events:none}
+.dc img{position:relative;display:block;border-radius:14px;box-shadow:0 30px 80px #000a}
+.dc .lg2{position:relative;text-align:center}
+.dc .lg2 b{display:block;font-size:26px}.pc .dc .lg2 b{font-size:min(3.4cqw,44px)}
+.dc .lg2 small{display:block;margin-top:6px;font-weight:700;opacity:.75}
+.dc.en .nm{animation:nmin .9s cubic-bezier(.2,.9,.3,1) both}
+@keyframes nmin{from{transform:translateY(30%) scale(1.3);opacity:0}}
+.bd{position:absolute;z-index:15;top:-30%;height:160%;pointer-events:none}
+
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body class="pc">
+<div class="bar">
+  <span><b>Passages d'affiche en affiche</b> · maquette</span>
+  <div class="grp" id="gp"><span>Piste</span>
+    <button data-p="mur">Le mur</button><button data-p="tunnel">Le tunnel</button><button data-p="cartes">Les cartes</button><button data-p="roue">La roue</button><button data-p="tableau">Le tableau</button><button data-p="decoupes">Les découpes</button></div>
+  <div class="grp ec" id="ge"><span>Écran</span><button data-e="pc">PC</button><button data-e="tel">Téléphone</button></div>
+  <span class="note" id="note"></span>
+</div>
+<div id="zone"><div id="ecran">
+  <div id="stage"></div>
+  <header><img src="../../../racing-club/2026/logo.svg" alt="Le Racing Club"><span class="hud"><b id="hm"></b><i id="hn"></i></span><a class="sub" href="#" onclick="return false">S'abonner ▶</a></header>
+  <div id="cap"></div>
+  <div id="hint"></div>
+</div></div>
+
+<script>
+// ----- les émissions de 2026 (reprises de racing-club/index.html) -----
+const D = [[1,"2026-01-12","Le Racing Clutch !"],[2,"2026-01-19","Dreamin' !"],[3,"2026-01-26","Gagner le rebond !"],[4,"2026-02-02","Le caviar Udol !"],
+[5,"2026-02-09","Vu du banc !"],[6,"2026-02-16","Paris fessé !"],[7,"2026-02-23","Un rocher dans la chaussure !"],[8,"2026-03-02","Un bon matelas !"],
+[9,"2026-03-09","Super Racing !"],[10,"2026-03-16","À la pêche !"],[11,"2026-03-23","SCOré !"],[12,"2026-03-30","Soft Power !"],[13,"2026-04-13","La clim ?"],
+[14,"2026-04-20","Big Flow & All-in !"],[15,"2026-04-27","Contre-coup !"],[16,"2026-05-04","Objectif Ligue des champions !"],[17,"2026-05-11","The Champiooooons !"],
+[18,"2026-05-18","The Last Dance !"],[19,"2026-05-20","Bouquet final !"],[20,"2026-05-25","Pour l'Histoire !"],[21,"2026-06-01","Le bilan, sagement !"],
+[22,"2026-06-29","Topp Coach !"],[23,"2026-08-10","RC Lens, Til I Die !"],[24,"2026-08-17","Culture de la gagne !"],[25,"2026-08-24","5-2 Méfie-te !"],
+[26,"2026-08-31","Sous l'eau !"],[27,"2026-09-07","Vertige !"],[28,"2026-09-14","Double face !"],[29,"2026-09-15","Toppmöller licencié !"],
+[30,"2026-09-21","Nouveau départ ?"],[31,"2026-09-28","Le mercato"],[32,"2026-10-11","Avec la niaque !"],[33,"2026-10-19","GOAT !"],[34,"2026-10-26","Lancés !"],
+[35,"2026-11-02","Le néant !"],[36,"2026-11-09","Bienvenue chez le psy !"],[37,"2026-11-12","Cahuzac débarqué"],[38,"2026-11-16","Digard nommé !"],
+[39,"2026-11-23","Casse les c******s !"],[40,"2026-11-30","High Five !"],[41,"2026-12-07","Clean Shit !"]];
+const X = [["ldc1","J1 · Slavia Prague","2026-09-11"],["ldc2","J2 · Sporting","2026-10-14"],["ldc3","J3 · Club Bruges","2026-10-22"],
+["ldc4","J4 · Como","2026-11-05"],["ldc5","J5 · RB Leipzig","2026-11-25"],["ldc6","J6 · Bodø/Glimt","2026-12-10"]];
+const IMG = '../../../racing-club/2026/img/';
+const EP = [...D.map(([n, date, pun]) => ({ id: 'ep' + String(n).padStart(2, '0'), pun, lab: `Épisode ${n}`, date })),
+  ...X.map(([id, t, date]) => ({ id, pun: t, lab: 'Ligue des champions', date }))].sort((a, b) => a.date.localeCompare(b.date));
+EP.forEach((e, i) => { e.i = i; e.m = +e.date.slice(5, 7); e.img = IMG + e.id + '.webp'; e.mini = IMG + 'p/' + e.id + '.webp'; });
+const N = EP.length;
+const MOIS = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+const COUL = [['#101010'],['#A71B1C'],['#161311'],['#F6D40C','#111'],['#A71B1C'],['#f7f1e6','#111'],['#101010'],['#A71B1C'],['#F6D40C','#111'],['#161311'],['#A71B1C'],['#101010']];
+const coul = m => ({ bg: COUL[m - 1][0], fg: COUL[m - 1][1] || '#f7f1e6', acc: COUL[m - 1][1] ? (COUL[m - 1][0] === '#F6D40C' ? '#A71B1C' : '#A71B1C') : '#F6D40C' });
+const jour = d => new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
+const deux = n => String(n).padStart(2, '0');
+const borne = v => Math.max(0, Math.min(N - 1, v));
+const $ = s => document.querySelector(s);
+const ec = $('#ecran'), stage = $('#stage'), capEl = $('#cap'), hintEl = $('#hint');
+const k = () => ec.getBoundingClientRect().width / ec.offsetWidth || 1;   // l'échelle du téléphone simulé
+const veutAnim = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur = 0;
+
+// ----- ce que toutes les pistes partagent -----
+function hud(i){ cur = i; $('#hm').textContent = MOIS[EP[i].m - 1]; $('#hn').textContent = `${deux(i + 1)} / ${N}`; }
+function hudMois(m){ $('#hm').textContent = MOIS[m - 1]; $('#hn').textContent = ''; }
+function cap(i, montre = true){
+  if (i >= 0) { const e = EP[i]; capEl.innerHTML = `<b class="disp">${e.pun}</b><small>${e.lab} · ${jour(e.date)}</small>`;
+    capEl.classList.remove('ar'); void capEl.offsetWidth; capEl.classList.add('ar'); }
+  capEl.classList.toggle('v', montre);
+}
+function fond(m){ const c = coul(m); stage.style.backgroundColor = c.bg; stage.style.color = c.fg; stage.style.setProperty('--acc', c.acc); }
+function hint(t, sig){
+  hintEl.textContent = t; hintEl.classList.add('v');
+  const off = () => hintEl.classList.remove('v');
+  ['pointerdown', 'wheel', 'keydown'].forEach(ev => addEventListener(ev, () => setTimeout(off, 900), { once: true, signal: sig }));
+}
+// Glisser (doigt ou souris) : debut(e, p), bouge(dx, dy, p), fin(dx, dy, p) ; p.m : a bougé ; p.vx, p.vy : vitesse ; p.cible.
+function glisser(el, sig, h){
+  let p = null;
+  el.addEventListener('pointerdown', e => { if (e.button > 0) return;
+    p = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, vx: 0, vy: 0, m: false, cible: e.target };
+    try { el.setPointerCapture(e.pointerId); } catch {} h.debut && h.debut(e, p); }, { signal: sig });
+  el.addEventListener('pointermove', e => { if (!p) return; const K = k(), dx = (e.clientX - p.x) / K, dy = (e.clientY - p.y) / K;
+    if (!p.m && Math.hypot(dx, dy) > 6) p.m = true;
+    p.vx = (e.clientX - p.lx) / K; p.vy = (e.clientY - p.ly) / K; p.lx = e.clientX; p.ly = e.clientY;
+    if (p.m && h.bouge) h.bouge(dx, dy, p); }, { signal: sig });
+  const up = e => { if (!p) return; const q = p; p = null; const K = k(); h.fin && h.fin((e.clientX - q.x) / K, (e.clientY - q.y) / K, q); };
+  el.addEventListener('pointerup', up, { signal: sig }); el.addEventListener('pointercancel', up, { signal: sig });
+}
+// Molette par crans (une action par geste)
+function crans(sig, attente, f){
+  let verrou = 0;
+  stage.addEventListener('wheel', e => { e.preventDefault(); const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+    if (Math.abs(d) < 4 || Date.now() < verrou) return; verrou = Date.now() + attente; f(d > 0 ? 1 : -1); }, { passive: false, signal: sig });
+}
+function touches(sig, f){
+  addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowDown: 1, PageDown: 1, ' ': 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1 }[e.key];
+    if (d) { e.preventDefault(); f(d); } }, { signal: sig });
+}
+// Défilement continu (tunnel, roue) : une position flottante qui rejoint sa cible, puis se cale sur une affiche
+function continu(sig, { pas, axe }){
+  const o = { pos: cur, tgt: cur, idle: 0 };
+  const cale = () => { clearTimeout(o.idle); o.idle = setTimeout(() => o.tgt = borne(Math.round(o.tgt)), 140); };
+  stage.addEventListener('wheel', e => { e.preventDefault(); o.tgt = Math.max(-.3, Math.min(N - .7, o.tgt + (e.deltaY + e.deltaX) / pas)); cale(); }, { passive: false, signal: sig });
+  touches(sig, d => o.tgt = borne(Math.round(o.tgt) + d));
+  return o;
+}
+
+// ===================================================================================================================
+const PISTES = {};
+
+// ----- Le mur : les 47 affiches sur une grande surface ; la caméra se promène, zoome, vole d'une affiche à l'autre -----
+PISTES.mur = {
+  note: 'Les 47 affiches rangées par mois sur un grand mur. Glisser pour explorer (molette sur PC, Ctrl + molette pour zoomer). Un clic sur une affiche : la caméra zoome dessus ; ← → la font voler d\'affiche en affiche, à travers le mur.',
+  monte({ W, H, sig, tel }){
+    const PW = 320, PH = 180, CW = 1160, CH = 1000, GX = 140, GY = 140, COLS = 4;
+    const WW = COLS * CW + (COLS - 1) * GX, WH = 3 * CH + 2 * GY;
+    const pos = [];   // centre de chaque affiche dans le mur
+    let html = '';
+    MOIS.forEach((nom, mi) => {
+      const x0 = (mi % COLS) * (CW + GX), y0 = Math.floor(mi / COLS) * (CH + GY), c = coul(mi + 1), eps = EP.filter(e => e.m === mi + 1);
+      const rangs = Math.ceil(eps.length / 3), oy = y0 + 250 + (CH - 290 - rangs * 250) / 2;
+      html += `<div class="mc" style="left:${x0}px;top:${y0}px;width:${CW}px;height:${CH}px;--bg:${c.bg};--fg:${c.fg}"><h3 class="disp">${nom}</h3><small>${eps.length ? eps.length + ' émission' + (eps.length > 1 ? 's' : '') : 'la trêve'}</small>${eps.length ? '' : '<div class="so">☀︎</div>'}</div>`;
+      eps.forEach((e, j) => { const n = Math.min(3, eps.length - Math.floor(j / 3) * 3), ox = x0 + (CW - n * PW - (n - 1) * 40) / 2;
+        const x = ox + (j % 3) * (PW + 40) + Math.sin(e.i * 3.1) * 14, y = oy + Math.floor(j / 3) * 250 + Math.cos(e.i * 2.3) * 12;
+        pos[e.i] = { x: x + PW / 2, y: y + PH / 2 };
+        html += `<figure class="mp" data-i="${e.i}" style="left:${x}px;top:${y}px;--r:${(Math.sin(e.i * 1.7) * 2.2).toFixed(2)}deg;--fg:${c.fg}"><img src="${e.img}" alt=""><figcaption>${e.pun}</figcaption></figure>`; });
+    });
+    stage.innerHTML = `<div class="mw">${html}</div><button class="btnp" id="ens" style="right:${tel ? 16 : 40}px;bottom:${tel ? 24 : 40}px">Tout voir</button>`;
+    stage.style.background = 'radial-gradient(#ffffff12 2px,transparent 2.5px) 0 0/34px 34px,#000'; stage.style.color = '';
+    const mw = stage.querySelector('.mw'), figs = [...mw.querySelectorAll('.mp')];
+    const sLibre = tel ? .42 : Math.min(W * .8 / CW, (H - 150) * .9 / CH), sZoom = tel ? W * .9 / PW : Math.min(W * .7 / PW, (H - 330) / PH), sTout = Math.min(W / WW, H / WH) * .92;
+    const mi0 = EP[cur].m - 1, cam = { x: (mi0 % COLS) * (CW + GX) + CW / 2, y: Math.floor(mi0 / COLS) * (CH + GY) + CH / 2, s: sLibre };
+    let zi = -1, anim = 0, glis = 0;
+    const applique = () => {
+      cam.x = Math.max(0, Math.min(WW, cam.x)); cam.y = Math.max(0, Math.min(WH, cam.y));
+      mw.style.transform = `translate(${W / 2 - cam.x * cam.s}px,${H / 2 - cam.y * cam.s}px) scale(${cam.s})`;
+      if (zi < 0) { const mi = Math.min(11, Math.max(0, Math.floor(cam.x / (CW + GX))) + COLS * Math.min(2, Math.max(0, Math.floor(cam.y / (CH + GY))))); hudMois(mi + 1); }
+    };
+    const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    function vole(to, ms){
+      cancelAnimationFrame(anim); cancelAnimationFrame(glis);
+      const de = { ...cam }, dist = Math.hypot(to.x - de.x, to.y - de.y), creux = Math.min(.55, dist / 2600), t0 = performance.now();
+      ms = ms || Math.min(1500, 650 + dist / 4);
+      if (!veutAnim) ms = 1;
+      const pas = now => { const t = Math.min(1, (now - t0) / ms), e = ease(t);
+        cam.x = de.x + (to.x - de.x) * e; cam.y = de.y + (to.y - de.y) * e; cam.s = (de.s + (to.s - de.s) * e) * (1 - creux * Math.sin(Math.PI * t));
+        applique(); if (t < 1) anim = requestAnimationFrame(pas); };
+      anim = requestAnimationFrame(pas);
+    }
+    function zoome(i){
+      i = borne(i); zi = i; mw.classList.add('zm'); figs.forEach(f => f.classList.toggle('on', +f.dataset.i === i));
+      vole({ x: pos[i].x, y: pos[i].y + (tel ? 20 : 0) - (tel ? 0 : 10 / sZoom), s: sZoom }); hud(i); cap(i);
+    }
+    function recule(){ if (zi < 0) return; zi = -1; mw.classList.remove('zm'); figs.forEach(f => f.classList.remove('on')); cap(-1, false); vole({ x: cam.x, y: cam.y, s: sLibre }, 800); }
+    glisser(stage, sig, {
+      debut(){ cancelAnimationFrame(glis); if (zi < 0) cancelAnimationFrame(anim); this.c0 = { ...cam }; },
+      bouge(dx, dy){ if (zi >= 0) return; cam.x = this.c0.x - dx / cam.s; cam.y = this.c0.y - dy / cam.s; applique(); },
+      fin(dx, dy, p){
+        if (p.cible.closest('#ens')) return;
+        if (!p.m) { const f = p.cible.closest('.mp'); if (f && +f.dataset.i !== zi) zoome(+f.dataset.i); else if (zi >= 0) recule(); return; }
+        if (zi >= 0) { if (Math.abs(dx) > 50 || Math.abs(dy) > 50) zoome(zi + ((Math.abs(dx) > Math.abs(dy) ? dx : dy) < 0 ? 1 : -1)); return; }
+        let vx = p.vx, vy = p.vy; const pas = () => { vx *= .93; vy *= .93; cam.x -= vx / cam.s; cam.y -= vy / cam.s; applique(); if (Math.hypot(vx, vy) > .3) glis = requestAnimationFrame(pas); };
+        glis = requestAnimationFrame(pas);
+      },
+    });
+    let verrou = 0;
+    stage.addEventListener('wheel', e => { e.preventDefault();
+      if (zi >= 0) { if (Date.now() < verrou || Math.abs(e.deltaY + e.deltaX) < 4) return; verrou = Date.now() + 900; zoome(zi + (e.deltaY + e.deltaX > 0 ? 1 : -1)); return; }
+      cancelAnimationFrame(anim); cancelAnimationFrame(glis);
+      if (e.ctrlKey) { const r = stage.getBoundingClientRect(), K = k(), mx = (e.clientX - r.left) / K - W / 2, my = (e.clientY - r.top) / K - H / 2;
+        const wx = cam.x + mx / cam.s, wy = cam.y + my / cam.s; cam.s = Math.max(sTout, Math.min(2.5, cam.s * Math.exp(-e.deltaY / 300)));
+        cam.x = wx - mx / cam.s; cam.y = wy - my / cam.s; }
+      else { cam.x += e.deltaX / cam.s; cam.y += e.deltaY / cam.s; }
+      applique(); }, { passive: false, signal: sig });
+    touches(sig, d => zoome(zi >= 0 ? zi + d : cur));
+    addEventListener('keydown', e => { if (e.key === 'Escape') recule(); }, { signal: sig });
+    stage.querySelector('#ens').onclick = () => { if (zi >= 0) { zi = -1; mw.classList.remove('zm'); figs.forEach(f => f.classList.remove('on')); cap(-1, false); }
+      vole(cam.s > sTout * 1.2 ? { x: WW / 2, y: WH / 2, s: sTout } : { x: pos[cur].x, y: pos[cur].y, s: sLibre }, 1100); };
+    applique(); cap(-1, false);
+    hint(tel ? 'Glisse pour explorer · touche une affiche' : 'Glisse ou molette pour explorer · clique une affiche', sig);
+    return () => { cancelAnimationFrame(anim); cancelAnimationFrame(glis); };
+  },
+};
+
+// ----- Le tunnel : on traverse les affiches, la suivante arrive du fond ; chaque mois est une station -----
+PISTES.tunnel = {
+  note: 'On traverse les affiches : celle de devant passe derrière la caméra, la suivante arrive du fond, les prochaines attendent en spirale. Le fond et le nom du mois changent à chaque mois, comme des stations. Molette, flèches, glisser ou clic.',
+  monte({ W, H, sig, tel }){
+    stage.innerHTML = '<div class="tn-m disp"></div><div class="tn"><div class="tw"></div></div>';
+    const tw = stage.querySelector('.tw'), lm = stage.querySelector('.tn-m');
+    const PW = tel ? W * .8 : Math.min(W * .5, H * .5 * 16 / 9), PH = PW * 9 / 16, GAP = tel ? 560 : 820;
+    const els = EP.map(e => { const im = new Image(); im.src = e.img; im.alt = ''; im.className = 'tp'; im.style.cssText = `width:${PW}px;height:${PH}px;margin:${-PH / 2}px 0 0 ${-PW / 2}px;display:none`; tw.append(im); return im; });
+    const o = continu(sig, { pas: 420 });
+    let raf, der = -1, mois = -1;
+    const rendu = () => {
+      o.pos += (o.tgt - o.pos) * (veutAnim ? .09 : 1);
+      els.forEach((el, i) => { const d = i - o.pos;
+        if (d < -.7 || d > 8) { el.style.display = 'none'; return; }
+        const f = Math.min(Math.max(d, 0), 1), x = Math.sin(i * 1.7) * W * (tel ? .32 : .42) * f, y = Math.cos(i * 1.3) * H * (tel ? .22 : .3) * f, r = Math.sin(i * 2.1) * 9 * f;
+        el.style.display = 'block'; el.style.opacity = d < 0 ? Math.max(0, 1 + d / .6) : d > 5 ? Math.max(0, 1 - (d - 5) / 3) : 1;
+        el.style.transform = `translate3d(${x}px,${y}px,${-d * GAP}px) rotate(${r}deg)`; });
+      const i = borne(Math.round(o.pos));
+      if (i !== der) { der = i; hud(i); cap(i); if (EP[i].m !== mois) { mois = EP[i].m; fond(mois); lm.textContent = MOIS[mois - 1]; lm.style.fontSize = `min(24cqw,${(W / (MOIS[mois - 1].length * .82)).toFixed(0)}px)`; lm.classList.remove('re'); void lm.offsetWidth; lm.classList.add('re'); } }
+      raf = requestAnimationFrame(rendu);
+    };
+    glisser(stage, sig, {
+      debut(){ this.t0 = o.tgt; },
+      bouge(dx, dy){ const d = Math.abs(dx) > Math.abs(dy) ? -dx : -dy; o.tgt = Math.max(-.3, Math.min(N - .7, this.t0 + d / (tel ? 160 : 220))); },
+      fin(dx, dy, p){ o.tgt = p.m ? borne(Math.round(o.tgt + Math.sign(o.tgt - this.t0) * .3)) : borne(Math.round(o.tgt) + 1); },
+    });
+    rendu();
+    hint(tel ? 'Glisse vers le haut pour avancer' : 'Molette ou clic pour avancer', sig);
+    return () => cancelAnimationFrame(raf);
+  },
+};
+
+// ----- Le paquet de cartes : on jette l'affiche du dessus ; un intercalaire annonce chaque mois -----
+PISTES.cartes = {
+  note: 'Les affiches en paquet, un intercalaire aux couleurs du mois avant chacun. On jette celle du dessus d\'un geste (elle s\'envole du côté où on la lance) ; ↶ ou ← la reprend. Molette et clic marchent aussi.',
+  monte({ W, H, sig, tel }){
+    const items = [];
+    MOIS.forEach((nom, mi) => { const eps = EP.filter(e => e.m === mi + 1); items.push({ m: mi + 1, nom, n: eps.length }); eps.forEach(e => items.push({ e, m: mi + 1 })); });
+    const CW = tel ? W * .84 : Math.min(W * .46, (H - 330) * 16 / 9), CH = CW * 9 / 16;
+    stage.innerHTML = `<div class="pk-m disp"></div><div class="pile"></div><div class="pk-fin"><b class="disp">Fin de saison</b><button class="btnp">Rebattre les cartes</button></div>
+      <button class="rond" id="rep" aria-label="Reprendre la carte" style="right:${tel ? 18 : 44}px;bottom:${tel ? 24 : 40}px">↶</button>`;
+    const pile = stage.querySelector('.pile'), lm = stage.querySelector('.pk-m'), finEl = stage.querySelector('.pk-fin');
+    items.forEach((it, i) => { const el = document.createElement('div'); el.className = 'ct' + (it.e ? '' : ' div');
+      el.style.cssText = `width:${CW}px;height:${CH}px;margin:${-CH / 2}px 0 0 ${-CW / 2}px;display:none`;
+      if (it.e) el.innerHTML = `<img src="${it.e.img}" alt="">`;
+      else { const c = coul(it.m); el.style.setProperty('--bg', c.bg); el.style.setProperty('--fg', c.fg);
+        el.innerHTML = `<span><span>${deux(it.m)} / 12</span><span>2026</span></span><b class="disp">${it.nom}</b><span><span>${it.n ? it.n + ' émission' + (it.n > 1 ? 's' : '') : 'la trêve'}</span><span>${it.n ? 'jette →' : '☀︎'}</span></span>`; }
+      pile.append(el); it.el = el; });
+    let top = items.findIndex(it => it.e && it.e.i === cur);
+    if (top > 0 && !items[top - 1].e) top--;   // premier du mois : on part de l'intercalaire
+    const hist = [];
+    const pose = (i, kk) => `translate(${kk * 5 * (i % 2 ? 1 : -1)}px,${kk * 13}px) rotate(${((i % 3) - 1) * kk * 2.4}deg) scale(${1 - kk * .045})`;
+    function rendu(){
+      items.forEach((it, i) => { const kk = i - top, el = it.el;
+        if (kk < 0) { if (!el.dataset.vole) el.style.display = 'none'; return; }
+        if (kk > 3) { el.style.display = 'none'; return; }
+        el.style.display = 'block'; el.style.zIndex = 50 - kk; el.style.opacity = 1;
+        el.style.transition = 'transform .45s cubic-bezier(.2,.9,.3,1.2),opacity .3s'; el.style.transform = pose(i, kk); });
+      finEl.classList.toggle('v', top >= items.length);
+      const it = items[Math.min(top, items.length - 1)];
+      fond(it.m); lm.textContent = MOIS[it.m - 1];
+      if (top >= items.length) { cap(-1, false); return; }
+      if (it.e) { hud(it.e.i); cap(it.e.i); } else { hudMois(it.m); cap(-1, false); }
+    }
+    function jette(dir, el = items[top] && items[top].el){
+      if (top >= items.length) return;
+      const r = (Math.random() - .5) * H * .4;
+      el.dataset.vole = 1; el.style.transition = 'transform .6s cubic-bezier(.3,.5,.4,1),opacity .6s';
+      el.style.transform = `translate(${dir * W * 1.05}px,${r - H * .12}px) rotate(${dir * (30 + Math.random() * 30)}deg)`; el.style.opacity = 0;
+      hist.push(dir); const i = top; top++;
+      setTimeout(() => { delete el.dataset.vole; if (i < top) el.style.display = 'none'; }, 620);
+      rendu();
+    }
+    function reprend(){
+      if (!top) return; top--; const el = items[top].el, dir = hist.pop() || -1;
+      el.style.transition = 'none'; el.style.display = 'block'; el.style.opacity = 0; el.style.zIndex = 60;
+      el.style.transform = `translate(${dir * W * 1.05}px,${-H * .12}px) rotate(${dir * 40}deg)`; void el.offsetWidth;
+      rendu();
+    }
+    let sens = 1;
+    glisser(stage, sig, {
+      debut(e, p){ this.el = items[top] && p.cible.closest('.ct') === items[top].el ? items[top].el : null; },
+      bouge(dx, dy){ if (!this.el) return; this.el.style.transition = 'none'; this.el.style.transform = `translate(${dx}px,${dy}px) rotate(${dx / 16}deg)`; },
+      fin(dx, dy, p){
+        if (p.cible.closest('button')) return;
+        if (!p.m) { jette(sens = -sens); return; }
+        if (!this.el) return;
+        if (Math.abs(dx) > W * .18 || Math.abs(p.vx) > 10) jette(Math.sign(dx || p.vx)); else rendu();
+      },
+    });
+    crans(sig, 420, d => d > 0 ? jette(sens = -sens) : reprend());
+    touches(sig, d => d > 0 ? jette(sens = -sens) : reprend());
+    stage.querySelector('#rep').onclick = reprend;
+    finEl.querySelector('button').onclick = () => { top = 0; hist.length = 0; rendu(); };
+    rendu();
+    hint(tel ? 'Lance l\'affiche d\'un coup de doigt' : 'Attrape l\'affiche et lance-la', sig);
+  },
+};
+
+// ----- La roue : un grand arc d'affiches qu'on fait tourner ; celle de devant grandit -----
+PISTES.roue = {
+  note: 'Les affiches sur une grande roue dont on ne voit qu\'un arc. On la fait tourner (molette, glisser, flèches) ; celle qui passe devant grandit et son titre s\'affiche. Les noms des mois sont gravés à l\'intérieur. Un clic sur une affiche l\'amène devant.',
+  monte({ W, H, sig, tel }){
+    const R = tel ? W * 1.1 : H * .8, PW = tel ? W * .4 : R * .32, PH = PW * 9 / 16, pas = PW * 1.08 / R;
+    const C = tel ? { x: W / 2, y: H * .44 + R } : { x: W * .3 - R, y: H / 2 }, b = tel ? -Math.PI / 2 : 0;
+    const debuts = MOIS.map((n, mi) => EP.findIndex(e => e.m === mi + 1));
+    const rr = R - PH * (tel ? 1.9 : 1.7), rj = R + PH * .95;   // les noms des mois sur la jante intérieure ; le bord extérieur
+    stage.innerHTML = `<div class="rc"></div><div class="rim" style="left:${C.x - rr * .97}px;top:${C.y - rr * .97}px;width:${rr * 1.94}px;height:${rr * 1.94}px"></div>
+      <div class="rim ext" style="left:${C.x - rj}px;top:${C.y - rj}px;width:${rj * 2}px;height:${rj * 2}px"></div>` + EP.map(e => `<img class="rp" data-i="${e.i}" src="${e.img}" alt="" style="width:${PW}px;height:${PH}px;margin:${-PH / 2}px 0 0 ${-PW / 2}px">`).join('')
+      + MOIS.map((n, mi) => debuts[mi] < 0 ? '' : `<span class="rm" data-m="${mi + 1}">${n}</span>`).join('');
+    const imgs = [...stage.querySelectorAll('.rp')], rms = [...stage.querySelectorAll('.rm')], rc = stage.querySelector('.rc'), rim = stage.querySelector('.rim');
+    const o = continu(sig, { pas: 300 });
+    let raf, der = -1;
+    const rendu = () => {
+      o.pos += (o.tgt - o.pos) * (veutAnim ? .1 : 1);
+      imgs.forEach((im, i) => { const a = (i - o.pos) * pas;
+        if (Math.abs(a) > 1.75) { im.style.display = 'none'; return; }
+        const s = 1 + .6 * Math.max(0, 1 - Math.abs(i - o.pos)), x = C.x + R * Math.cos(b + a), y = C.y + R * Math.sin(b + a);
+        im.style.display = 'block'; im.style.opacity = Math.max(0, Math.min(1, (1.75 - Math.abs(a)) / .5));
+        im.style.zIndex = 100 - Math.round(Math.abs(i - o.pos) * 4);
+        im.style.transform = `translate(${x}px,${y}px) rotate(${a}rad) scale(${s})`; });
+      rim.style.transform = `rotate(${-o.pos * pas}rad)`;
+      rms.forEach(el => { const i0 = debuts[el.dataset.m - 1], a = (i0 - .5 - o.pos) * pas;
+        if (Math.abs(a) > 1.6) { el.style.display = 'none'; return; }
+        el.style.display = 'block'; el.style.transform = `translate(${C.x + rr * Math.cos(b + a)}px,${C.y + rr * Math.sin(b + a)}px) translate(-50%,-50%) rotate(${a + (tel ? 0 : Math.PI / 2)}rad)`; });
+      const i = borne(Math.round(o.pos));
+      if (i !== der) { der = i; hud(i); fond(EP[i].m); const e = EP[i];
+        rms.forEach(el => el.classList.toggle('c', +el.dataset.m === e.m));
+        rc.innerHTML = `<small>${MOIS[e.m - 1]} · ${deux(i + 1)} / ${N}</small><b class="disp">${e.pun}</b><span>${e.lab} · ${jour(e.date)}</span><i>▶ Voir l'émission</i>`;
+        rc.classList.remove('re'); void rc.offsetWidth; rc.classList.add('re'); }
+      raf = requestAnimationFrame(rendu);
+    };
+    glisser(stage, sig, {
+      debut(){ this.t0 = o.tgt; },
+      bouge(dx, dy){ o.tgt = Math.max(-.3, Math.min(N - .7, this.t0 - (tel ? dx : dy) / (PW * 1.18))); },
+      fin(dx, dy, p){ if (!p.m) { const im = p.cible.closest('.rp'); o.tgt = im ? +im.dataset.i : borne(Math.round(o.tgt) + 1); }
+        else o.tgt = borne(Math.round(o.tgt - (tel ? p.vx : p.vy) / 25)); },
+    });
+    cap(-1, false); rendu();
+    hint(tel ? 'Fais tourner la roue du doigt' : 'Fais tourner la roue : molette ou glisser', sig);
+    return () => cancelAnimationFrame(raf);
+  },
+};
+
+// ----- Le tableau d'affichage : l'affiche se retourne en lamelles, les lettres tournent comme au stade -----
+PISTES.tableau = {
+  note: 'Le panneau d\'affichage du stade : l\'affiche se retourne lamelle par lamelle, le mois et le titre tournent lettre à lettre avant de s\'arrêter. Molette, flèches, glisser ; clic à droite pour avancer, à gauche pour reculer.',
+  monte({ W, H, sig, tel }){
+    const PW = tel ? W - 32 : Math.min(W * .62, (H - 360) * 16 / 9), PH = PW * 9 / 16, NL = 12;
+    stage.innerHTML = `<div class="tb"><div class="tb-l"></div><div class="tb-f" style="width:${PW}px;height:${PH}px;--pw:${PW}px;--ph:${PH}px"><div class="tb-b"></div></div><div class="tb-t"></div></div>`;
+    stage.style.backgroundColor = '#0c0b0a'; stage.style.color = '';
+    const f = stage.querySelector('.tb-f'), base = stage.querySelector('.tb-b'), ligne = stage.querySelector('.tb-l'), titre = stage.querySelector('.tb-t');
+    const ALPHA = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    let tic = 0, fini = 0;
+    function lettres(el, txt, t0){
+      el.innerHTML = txt.toUpperCase().split(' ').filter(Boolean).map(m => `<span class="mot">${[...m].map(c => `<i data-c="${c}">${c}</i>`).join('')}</span>`).join('');
+      [...el.querySelectorAll('i')].forEach((i, n) => { i.dataset.stop = t0 + 160 + n * 24 + Math.random() * 120; if (veutAnim) i.classList.add('tourne'); });
+    }
+    function tourne(){
+      const now = performance.now(); let reste = false;
+      stage.querySelectorAll('.mot i.tourne').forEach(i => { if (now >= +i.dataset.stop) { i.textContent = i.dataset.c; i.classList.remove('tourne'); } else { reste = true; i.textContent = ALPHA[Math.random() * ALPHA.length | 0]; } });
+      if (reste) tic = setTimeout(tourne, 45);
+    }
+    function montre(i, dir){
+      const e = EP[i], now = performance.now();
+      if (dir && veutAnim) {
+        clearTimeout(fini); f.querySelectorAll('.st').forEach(s => s.remove());
+        const h = PH / NL;
+        for (let n = 0; n < NL; n++) { const s = document.createElement('div'); s.className = 'st' + (dir < 0 ? ' ar' : '');
+          s.style.cssText = `top:${n * h}px;height:${h + .5}px;background-image:url(${e.img});background-position:0 ${-n * h}px;animation-delay:${(dir > 0 ? n : NL - 1 - n) * 38}ms`;
+          f.append(s); }
+        fini = setTimeout(() => { base.style.backgroundImage = `url(${e.img})`; f.querySelectorAll('.st').forEach(s => s.remove()); }, NL * 38 + 460);
+      } else base.style.backgroundImage = `url(${e.img})`;
+      lettres(ligne, `${MOIS[e.m - 1]} ${deux(i + 1)}/${N}`, now); lettres(titre, e.pun.replace(/[!?]/g, m => m), now);
+      clearTimeout(tic); tourne(); hud(i);
+      f.style.setProperty('--mc', coul(e.m).bg);
+    }
+    const va = d => { const j = borne(cur + d); if (j !== cur) montre(j, d); };
+    glisser(stage, sig, { fin(dx, dy, p){ if (!p.m) { const r = stage.getBoundingClientRect(); va(p.x - r.left < r.width / 2 ? -1 : 1); return; }
+      const d = Math.abs(dx) > Math.abs(dy) ? dx : dy; if (Math.abs(d) > 40) va(d < 0 ? 1 : -1); } });
+    crans(sig, 600, va); touches(sig, va);
+    cap(-1, false); montre(cur, 0);
+    hint(tel ? 'Glisse pour changer d\'affiche' : 'Molette ou clic pour changer d\'affiche', sig);
+    return () => { clearTimeout(tic); clearTimeout(fini); };
+  },
+};
+
+// ----- Les découpes : des bandes sang et or traversent l'écran et révèlent l'affiche suivante ; un rond s'ouvre au changement de mois -----
+PISTES.decoupes = {
+  note: 'Des bandes or, rouge et noir traversent l\'écran en biais et découpent l\'affiche suivante. Au changement de mois, c\'est un rond qui s\'ouvre sur la nouvelle couleur, et le nom du mois entre. Molette, flèches, glisser ; clic à droite ou à gauche.',
+  monte({ W, H, sig, tel }){
+    const PW = tel ? W - 40 : Math.min(W * .6, (H - 320) * 16 / 9);
+    stage.style.backgroundColor = ''; stage.innerHTML = '';
+    let enCours = 0;
+    const scene = i => { const e = EP[i], c = coul(e.m), s = document.createElement('div'); s.className = 'dc';
+      s.style.setProperty('--bg', c.bg); s.style.setProperty('--fg', c.fg);
+      s.innerHTML = `<div class="nm disp" style="font-size:min(26cqw,${(W / (MOIS[e.m - 1].length * .82)).toFixed(0)}px)">${MOIS[e.m - 1]}</div><img src="${e.img}" alt="" style="width:${PW}px"><div class="lg2"><b class="disp">${e.pun}</b><small>${e.lab} · ${jour(e.date)}</small></div>`;
+      return s; };
+    let actuelle = scene(cur); stage.append(actuelle); hud(cur);
+    const pente = Math.atan(.3 * W / H) * 180 / Math.PI;
+    function va(d){
+      const j = borne(cur + d); if (j === cur || Date.now() < enCours) return;
+      const neuve = scene(j), memeMois = EP[j].m === EP[cur].m, ms = veutAnim ? 750 : 1;
+      enCours = Date.now() + ms * .8;
+      if (memeMois) {
+        const [de, a] = d > 0 ? ['polygon(130% 0,130% 0,160% 100%,160% 100%)', 'polygon(-60% 0,130% 0,160% 100%,-30% 100%)']
+                              : ['polygon(-60% 0,-60% 0,-30% 100%,-30% 100%)', 'polygon(-60% 0,130% 0,160% 100%,-30% 100%)'];
+        neuve.style.clipPath = de; stage.append(neuve);
+        ['var(--gold)', 'var(--red)', '#101010'].forEach((col, n) => { const bd = document.createElement('div'); bd.className = 'bd';
+          const larg = W * (.09 - n * .02); bd.style.cssText = `width:${larg}px;background:${col};left:0;transform:translateX(${d > 0 ? W * 1.25 : -W * .45}px) skewX(${pente}deg)`;
+          stage.append(bd); bd.animate([{ transform: `translateX(${d > 0 ? W * 1.25 : -W * .45}px) skewX(${pente}deg)` }, { transform: `translateX(${d > 0 ? -W * .45 : W * 1.25}px) skewX(${pente}deg)` }],
+            { duration: ms, delay: n * 55, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'both' }).onfinish = () => bd.remove(); });
+        neuve.animate([{ clipPath: de }, { clipPath: a }], { duration: ms, delay: 90, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'both' }).onfinish = () => { neuve.style.clipPath = 'none'; actuelle.remove(); actuelle = neuve; };
+      } else {
+        neuve.classList.add('en'); stage.append(neuve);
+        neuve.animate([{ clipPath: 'circle(0% at 50% 50%)' }, { clipPath: 'circle(75% at 50% 50%)' }], { duration: ms * 1.2, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'both' })
+          .onfinish = () => { actuelle.remove(); actuelle = neuve; };
+        actuelle.querySelector('img').animate([{ transform: 'none' }, { transform: 'scale(.85)', opacity: .4 }], { duration: ms, fill: 'forwards' });
+      }
+      hud(j);
+    }
+    glisser(stage, sig, { fin(dx, dy, p){ if (!p.m) { const r = stage.getBoundingClientRect(); va(p.x - r.left < r.width / 2 ? -1 : 1); return; }
+      const d = Math.abs(dx) > Math.abs(dy) ? dx : dy; if (Math.abs(d) > 40) va(d < 0 ? 1 : -1); } });
+    crans(sig, 820, va); touches(sig, va);
+    cap(-1, false);
+    hint(tel ? 'Glisse pour changer d\'affiche' : 'Molette ou clic pour changer d\'affiche', sig);
+  },
+};
+
+// ===================================================================================================================
+// ----- la barre de la maquette, monter une piste -----
+const q = new URLSearchParams(location.search), petit = matchMedia('(max-width: 600px)').matches;
+let P = PISTES[q.get('p')] ? q.get('p') : 'mur', E = petit ? 'tel' : q.get('e') === 'tel' ? 'tel' : 'pc', demonte = null;
+document.body.classList.toggle('nu', petit);
+function monter(){
+  if (demonte) demonte();
+  const ac = new AbortController();
+  stage.innerHTML = ''; stage.removeAttribute('style'); hintEl.classList.remove('v');
+  const fin = PISTES[P].monte({ W: stage.clientWidth, H: stage.clientHeight, sig: ac.signal, tel: E === 'tel' });
+  demonte = () => { ac.abort(); fin && fin(); };
+}
+function regle(){
+  document.body.classList.toggle('pc', E === 'pc'); document.body.classList.toggle('tel', E === 'tel');
+  document.querySelectorAll('#gp button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === P));
+  document.querySelectorAll('#ge button').forEach(b => b.setAttribute('aria-pressed', b.dataset.e === E));
+  $('#note').textContent = PISTES[P].note;
+  history.replaceState(null, '', `?p=${P}&e=${E}`);
+  const z = $('#zone'); ec.style.setProperty('--z', Math.min(1, (z.clientHeight - 40) / 844, (z.clientWidth - 40) / 390));
+  monter();
+}
+$('#gp').onclick = e => { const b = e.target.closest('button'); if (b) { P = b.dataset.p; regle(); } };
+$('#ge').onclick = e => { const b = e.target.closest('button'); if (b) { E = b.dataset.e; regle(); } };
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(regle, 200); });
+regle();
+</script>
+</body>
+</html>
