@@ -83,8 +83,9 @@
       "model": "Opus 5.5",
       "difficulty": "Moyen",
       "captures": [],
-      "updated": "2026-12-12T20:00:22.521Z",
-      "builtSw": "2026-12-12T20:00:22.521Z"
+      "updated": "2026-12-15T08:23:06.782Z",
+      "builtSw": "2026-12-12T20:00:22.521Z",
+      "archived": "2026-12-15T08:23:06.782Z"
     },
     {
       "n": 6,
@@ -100,8 +101,9 @@
       "model": "Opus 5.5",
       "difficulty": "Facile",
       "captures": [],
-      "updated": "2026-12-12T20:00:22.521Z",
-      "builtSw": "2026-12-12T20:00:22.521Z"
+      "updated": "2026-12-15T08:23:06.782Z",
+      "builtSw": "2026-12-12T20:00:22.521Z",
+      "archived": "2026-12-15T08:23:06.782Z"
     },
     {
       "n": 7,
@@ -117,8 +119,9 @@
       "model": "Opus 5.5",
       "difficulty": "Moyen",
       "captures": [],
-      "updated": "2026-12-12T20:00:22.521Z",
-      "builtSw": "2026-12-12T20:00:22.521Z"
+      "updated": "2026-12-15T08:23:06.782Z",
+      "builtSw": "2026-12-12T20:00:22.521Z",
+      "archived": "2026-12-15T08:23:06.782Z"
     },
     {
       "n": 8,
@@ -134,8 +137,9 @@
       "model": "Opus 5.5",
       "difficulty": "Moyen",
       "captures": [],
-      "updated": "2026-12-12T20:00:22.521Z",
-      "builtSw": "2026-12-12T20:00:22.521Z"
+      "updated": "2026-12-15T08:23:06.782Z",
+      "builtSw": "2026-12-12T20:00:22.521Z",
+      "archived": "2026-12-15T08:23:06.782Z"
     },
     {
       "n": 9,
@@ -151,8 +155,9 @@
       "model": "Opus 5.5",
       "difficulty": "Moyen",
       "captures": [],
-      "updated": "2026-12-12T20:00:22.521Z",
-      "builtSw": "2026-12-12T20:00:22.521Z"
+      "updated": "2026-12-15T08:23:06.782Z",
+      "builtSw": "2026-12-12T20:00:22.521Z",
+      "archived": "2026-12-15T08:23:06.782Z"
     },
     {
       "n": 10,
@@ -168,8 +173,9 @@
       "model": "Opus 5.5",
       "difficulty": "Moyen",
       "captures": [],
-      "updated": "2026-12-12T20:00:22.521Z",
-      "builtSw": "2026-12-12T20:00:22.521Z"
+      "updated": "2026-12-15T08:23:06.782Z",
+      "builtSw": "2026-12-12T20:00:22.521Z",
+      "archived": "2026-12-15T08:23:06.782Z"
     },
     {
       "n": 11,
@@ -182,11 +188,12 @@
       "prio": "P2",
       "stat": "Fait",
       "captures": [],
-      "updated": "2026-12-12T20:00:22.521Z",
+      "updated": "2026-12-15T08:23:06.782Z",
       "codedWith": "Claude Code",
       "model": "Opus 5.5",
       "difficulty": "Difficile",
-      "builtSw": "2026-12-12T20:00:22.521Z"
+      "builtSw": "2026-12-12T20:00:22.521Z",
+      "archived": "2026-12-15T08:23:06.782Z"
     },
     {
       "n": 12,
@@ -199,11 +206,12 @@
       "prio": "P2",
       "stat": "Fait",
       "captures": [],
-      "updated": "2026-12-12T20:00:22.521Z",
+      "updated": "2026-12-15T08:23:06.782Z",
       "codedWith": "Claude Code",
       "model": "Opus 5.5",
       "difficulty": "Moyen",
-      "builtSw": "2026-12-12T20:00:22.521Z"
+      "builtSw": "2026-12-12T20:00:22.521Z",
+      "archived": "2026-12-15T08:23:06.782Z"
     },
     {
       "n": 13,
@@ -216,10 +224,11 @@
       "prio": "P2",
       "stat": "Fait",
       "captures": [],
-      "updated": "2026-12-12T20:30:00.000Z",
+      "updated": "2026-12-15T08:23:08.903Z",
       "codedWith": "Claude Code",
       "model": "Opus 5.5",
-      "difficulty": "Facile"
+      "difficulty": "Facile",
+      "archived": "2026-12-15T08:23:08.903Z"
     },
     {
       "n": 14,
@@ -513,7 +522,8 @@
         "tente": "Lire la liste de la chaîne par youtubei/v1/browse depuis Claude : refusé par le mode auto, même après l'accord de Guillaume ; il l'a lancée lui-même dans son terminal."
       },
       "builtSw": "2026-12-12T20:00:22.521Z",
-      "merged": "2026-12-12"
+      "merged": "2026-12-12",
+      "archived": "2026-12-15T08:23:06.782Z"
     },
     {
       "id": "L-racing-club-mobile",
@@ -541,7 +551,8 @@
           "txt": "Fenêtre d'un prix : plus de bouton « Voir les autres », toutes les miniatures montrées d'office, deux colonnes sur téléphone. En tête, celles que l'auditeur a choisies dans un duel (un match nul ne compte pas), gardées par le navigateur d'une visite à l'autre (clé racing-club-choisies)."
         }
       ],
-      "merged": "2026-12-12"
+      "merged": "2026-12-12",
+      "archived": "2026-12-15T08:23:08.903Z"
     },
     {
       "id": "L-racing-club-duel-epure",
@@ -1066,5 +1077,5 @@
     },
     "extensions": []
   },
-  "savedAt": "2026-12-14T23:33:08.456Z"
+  "savedAt": "2026-12-15T08:23:09.313Z"
 }
