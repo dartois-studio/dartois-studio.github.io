@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 15/12/2026 15:20:31 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 15/12/2026 16:15:40 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -168,10 +168,11 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Pro
 _Objectif : Casser la redondance de la navigation de la rétro (racing-club/) avec une navigation plus attrayante, dans l'esprit des sites primés Awwwards, sans détourner des affiches. Ce lot produit des maquettes à comparer ; le lot se clôt quand Guillaume a choisi (le portage sur le vrai site sera un autre lot)._
 _statut : En cours_
 Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé (PR) → Intégré (merge) → Déployé (déploiement) → Terminé
-> ↩ **Reprise** 2026-12-15 — arrêt : Lot ouvert le 15/12/2026, rien de codé : analyse de la navigation actuelle et des sept sites de référence faite, ticket DS-022 inscrit. · reste : Dans une séance neuve sous Opus 5.5 : faire plusieurs maquettes jetables (3 ou 4 variantes de navigation, par exemple menu plein écran à vignettes, compteur seul, survol d'affiche) dans maquettes/racing-club/nav/, les servir sur un serveur d'essai, ouvrir les sept sites de référence dans Chrome si utile pour voir le rendu, puis donner à Guillaume le lien cliquable. Il choisit ; le portage sur racing-club/ sera un lot à part.
+> ↩ **Reprise** 2026-12-15 — arrêt : DS-022 en cours, rangé sur lot/racing-club-nav (rien d'envoyé) : maquettes/racing-club/nav/ (menus A-D) et maquettes/racing-club/passages/ (six pistes), essayées PC et téléphone simulé. Guillaume garde les cartes et la roue. · reste : Dans maquettes/racing-club/passages/ : (1) cartes, variante où la carte glissée se range sur les côtés, à gauche et à droite, au lieu de s'envoler ; (2) roue avec des affiches nettement plus grandes ; (3) roue, variante qui regroupe les affiches par mois. Retirer tableau et découpes. Servir le dépôt sur http://localhost:8080, essayer PC et téléphone, donner le lien à Guillaume.
 > 📌 2026-12-15 — Demande de Guillaume du 15/12/2026 : navigation plus attrayante et moins redondante, style Awwwards, sans trop en mettre ni perturber le visiteur, en restant centré sur les affiches. Références : era-residence.com, santionispirits.com, quang.studio, lamalama.com, sondaven.com/en, mindmarket.com, landonorris.com. Lecture de leur code (pas de rendu visuel) : menu plein écran avec vignettes (Lando Norris, ERA, Sondaven), compteur de position « 03/14 », apparitions au scroll, visuel qui change au survol, indice « Drag » affiché une fois. Santioni illisible sans navigateur.
 > 📌 2026-12-15 — Redondance relevée dans racing-club/index.html : frise de mois (.frise), flèches (#prev, #next), barre de progression (#prog), rail (#rail), logo et « S'abonner » : cinq façons d'aller plus loin, visibles ensemble. Piste de départ : un bouton Menu plein écran à vignettes d'affiches, un compteur discret, un seul effet sur les affiches. Exclus : préloader, curseur personnalisé, scroll épinglé.
 > 📌 2026-12-15 — Guillaume veut PLUSIEURS maquettes à comparer, pas une seule, faites dans une séance neuve sous Opus 5.5. Elles vont dans maquettes/racing-club/, jamais dans racing-club/ (rétro en ligne et validée sur téléphone), comme les maquettes jetables du lot précédent.
+> 📌 2026-12-15 — Les menus seuls (maquettes/racing-club/nav/, A à D) ne suffisent pas : « encore très linéaire ». Ce qui compte, c'est le passage d'une affiche à l'autre (maquettes/racing-club/passages/). Écartés par Guillaume : le tableau d'affichage et les découpes. Préférés : les cartes et la roue (affiches trop petites) ; le mur et le tunnel n'ont pas été commentés.
 - DS-022 · P2 · **À faire** · _UI & UX_ — Maquettes d'une navigation plus attrayante pour la rétro Racing Club
 
 ## Détail par statut

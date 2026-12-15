@@ -864,12 +864,16 @@
         {
           "date": "2026-12-15",
           "txt": "Guillaume veut PLUSIEURS maquettes à comparer, pas une seule, faites dans une séance neuve sous Opus 5.5. Elles vont dans maquettes/racing-club/, jamais dans racing-club/ (rétro en ligne et validée sur téléphone), comme les maquettes jetables du lot précédent."
+        },
+        {
+          "date": "2026-12-15",
+          "txt": "Les menus seuls (maquettes/racing-club/nav/, A à D) ne suffisent pas : « encore très linéaire ». Ce qui compte, c'est le passage d'une affiche à l'autre (maquettes/racing-club/passages/). Écartés par Guillaume : le tableau d'affichage et les découpes. Préférés : les cartes et la roue (affiches trop petites) ; le mur et le tunnel n'ont pas été commentés."
         }
       ],
       "reprise": {
         "date": "2026-12-15",
-        "arret": "Lot ouvert le 15/12/2026, rien de codé : analyse de la navigation actuelle et des sept sites de référence faite, ticket DS-022 inscrit.",
-        "reste": "Dans une séance neuve sous Opus 5.5 : faire plusieurs maquettes jetables (3 ou 4 variantes de navigation, par exemple menu plein écran à vignettes, compteur seul, survol d'affiche) dans maquettes/racing-club/nav/, les servir sur un serveur d'essai, ouvrir les sept sites de référence dans Chrome si utile pour voir le rendu, puis donner à Guillaume le lien cliquable. Il choisit ; le portage sur racing-club/ sera un lot à part."
+        "arret": "DS-022 en cours, rangé sur lot/racing-club-nav (rien d'envoyé) : maquettes/racing-club/nav/ (menus A-D) et maquettes/racing-club/passages/ (six pistes), essayées PC et téléphone simulé. Guillaume garde les cartes et la roue.",
+        "reste": "Dans maquettes/racing-club/passages/ : (1) cartes, variante où la carte glissée se range sur les côtés, à gauche et à droite, au lieu de s'envoler ; (2) roue avec des affiches nettement plus grandes ; (3) roue, variante qui regroupe les affiches par mois. Retirer tableau et découpes. Servir le dépôt sur http://localhost:8080, essayer PC et téléphone, donner le lien à Guillaume."
       }
     }
   ],
