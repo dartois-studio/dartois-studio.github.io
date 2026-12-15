@@ -1,17 +1,21 @@
 # dartois-studio — suivi actif
 
-_Sommaire dérivé de `suivi.json` le 14/12/2026 13:51. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
+_Sommaire dérivé de `suivi.json` le 15/12/2026 15:20. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
 
-**Résumé** — 0 ouverts · 0 lots non clos · en cours : — · branche : —
-**Avancement** — 100 % (38 points faits sur 38, pondéré par la difficulté)
+**Résumé** — 1 ouverts · 1 lots non clos · en cours : L-racing-club-nav · branche : —
+**Avancement** — 95 % (38 points faits sur 40, pondéré par la difficulté ; 1 ticket(s) sans difficulté, comptés Moyen)
 
-## Lots non clos (0)
+## Reprise
 
-_Aucun._
+- **L-racing-club-nav** (2026-12-15) — Lot ouvert le 15/12/2026, rien de codé : analyse de la navigation actuelle et des sept sites de référence faite, ticket DS-022 inscrit. → `.claude/lots/L-racing-club-nav.md`
 
-## Tickets ouverts (0)
+## Lots non clos (1)
 
-_Aucun._
+- **L-racing-club-nav** · Racing Club — maquettes d'une navigation plus attrayante · En cours · au travail · 1 ticket(s) ouvert(s) · reprise du 2026-12-15
+
+## Tickets ouverts (1)
+
+_+ 1 ticket(s) de L-racing-club-nav — dans sa page._
 
 ## Gains mesurés (0 sur 0)
 

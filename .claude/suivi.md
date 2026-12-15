@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 14/12/2026 13:51:37 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 15/12/2026 15:20:31 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -8,13 +8,13 @@ _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticke
 
 | Statut | P0 | P1 | P2 | P3 | Total |
 |---|---:|---:|---:|---:|---:|
-| À faire | 0 | 0 | 0 | 0 | 0 |
+| À faire | 0 | 0 | 1 | 0 | 1 |
 | En cours | 0 | 0 | 0 | 0 | 0 |
 | En PR | 0 | 0 | 0 | 0 | 0 |
 | Fait | 0 | 1 | 18 | 0 | 19 |
 | Parké | 0 | 0 | 0 | 0 | 0 |
 | Abandonné | 0 | 0 | 0 | 0 | 0 |
-| **Total** | 0 | 1 | 18 | 0 | **19** |
+| **Total** | 0 | 1 | 19 | 0 | **20** |
 
 ## Par lot
 
@@ -164,7 +164,26 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Pro
 > 📌 2026-12-14 — Placement choisi par Guillaume (les quatre options recommandées) : le compteur « N ♥ » est retiré (le nombre est déjà sous « Ton vote est compté ») ; « Ranger » se pose au bord des stickers — PC, en haut à droite de leur zone, en bas de l'écran ; téléphone, en bas à droite de la zone, juste au-dessus des boutons — et n'apparaît que lorsqu'un sticker a été déplacé, puis se cache une fois tout rangé. Écartés : le coin bas-droit de l'écran et la ligne « Ton vote est compté » sur PC ; la ligne du profil et le bas gauche sur téléphone ; « Ranger » toujours visible.
 - DS-021 · P2 · **Fait** · _Feature_ — Racing Club : montrer toutes ses affiches likées sur « Ton vote est compté » (#elue) · Codé avec **Claude Code** · Modèle **Opus 5.5** · Difficulté **Moyen** · Conseillé **Sonnet 5.5**
 
+### Racing Club — maquettes d'une navigation plus attrayante — 1
+_Objectif : Casser la redondance de la navigation de la rétro (racing-club/) avec une navigation plus attrayante, dans l'esprit des sites primés Awwwards, sans détourner des affiches. Ce lot produit des maquettes à comparer ; le lot se clôt quand Guillaume a choisi (le portage sur le vrai site sera un autre lot)._
+_statut : En cours_
+Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé (PR) → Intégré (merge) → Déployé (déploiement) → Terminé
+> ↩ **Reprise** 2026-12-15 — arrêt : Lot ouvert le 15/12/2026, rien de codé : analyse de la navigation actuelle et des sept sites de référence faite, ticket DS-022 inscrit. · reste : Dans une séance neuve sous Opus 5.5 : faire plusieurs maquettes jetables (3 ou 4 variantes de navigation, par exemple menu plein écran à vignettes, compteur seul, survol d'affiche) dans maquettes/racing-club/nav/, les servir sur un serveur d'essai, ouvrir les sept sites de référence dans Chrome si utile pour voir le rendu, puis donner à Guillaume le lien cliquable. Il choisit ; le portage sur racing-club/ sera un lot à part.
+> 📌 2026-12-15 — Demande de Guillaume du 15/12/2026 : navigation plus attrayante et moins redondante, style Awwwards, sans trop en mettre ni perturber le visiteur, en restant centré sur les affiches. Références : era-residence.com, santionispirits.com, quang.studio, lamalama.com, sondaven.com/en, mindmarket.com, landonorris.com. Lecture de leur code (pas de rendu visuel) : menu plein écran avec vignettes (Lando Norris, ERA, Sondaven), compteur de position « 03/14 », apparitions au scroll, visuel qui change au survol, indice « Drag » affiché une fois. Santioni illisible sans navigateur.
+> 📌 2026-12-15 — Redondance relevée dans racing-club/index.html : frise de mois (.frise), flèches (#prev, #next), barre de progression (#prog), rail (#rail), logo et « S'abonner » : cinq façons d'aller plus loin, visibles ensemble. Piste de départ : un bouton Menu plein écran à vignettes d'affiches, un compteur discret, un seul effet sur les affiches. Exclus : préloader, curseur personnalisé, scroll épinglé.
+> 📌 2026-12-15 — Guillaume veut PLUSIEURS maquettes à comparer, pas une seule, faites dans une séance neuve sous Opus 5.5. Elles vont dans maquettes/racing-club/, jamais dans racing-club/ (rétro en ligne et validée sur téléphone), comme les maquettes jetables du lot précédent.
+- DS-022 · P2 · **À faire** · _UI & UX_ — Maquettes d'une navigation plus attrayante pour la rétro Racing Club
+
 ## Détail par statut
+
+### À faire (1)
+
+#### DS-022 · UI & UX · P2 · 
+**Maquettes d'une navigation plus attrayante pour la rétro Racing Club**
+
+Plusieurs maquettes jetables (maquettes/racing-club/nav/) d'une navigation plus attrayante, style Awwwards, qui remplacent la redondance actuelle (frise, flèches, rail, barre de progression) par peu de gestes, sans quitter les affiches. Aucune modification de racing-club/ à ce stade.
+
+<sub>créé le 2026-12-15T14:20:11.227Z</sub>
 
 ### Fait (19)
 
@@ -178,7 +197,7 @@ BACK-OFFICE — 20) onglet Votants refait pour les votants des ♥ (cœurs par v
 Vérifications : npm run essai, admin:essai, retro:essai, connexion:essai mis à jour ; page vue sur PC, à 375 px et sur un vrai téléphone.
 Modèle recommandé : Opus 5.5 (changement du programme des votes).
 
-<sub>créé le 2026-12-14T00:38:32.962Z · maj 2026-12-14T12:00:00.000Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Difficile · Conseillé Opus 5.5</sub>
+<sub>créé le 2026-12-14T00:38:32.962Z · maj 2026-12-14T16:02:19.583Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Difficile · Conseillé Opus 5.5</sub>
 
 #### DS-001 · Idée · P2 · Maquettes
 **Repenser les catégories de trophées**
@@ -213,70 +232,70 @@ Avant de refaire la maquette publique en vote « à la Oscars », Guillaume veut
 
 Le site est statique (GitHub Pages) : il ne peut pas garder les votes de tous les auditeurs. Comparer les solutions possibles (service de base de données hébergé, petite fonction en ligne…), coût, limites gratuites, protection contre les abus ; Guillaume choisit. Puis brancher la page racing-club-podcast/ dessus. Ce choix conditionne tous les autres tickets du lot, y compris le back-office. Choisi le 11/12 : Cloudflare (Workers + D1), voir décisions. Écrit le 11/12, dossier worker/ : base (tables miniatures, scores, votants, duels, choix, palmares ; les 36 miniatures de la maquette), programme à trois adresses — GET /api/etat (miniatures, championnat, Racing Awards), POST /api/duel, POST /api/prix — avec les règles de la maquette (victoire 3, nul 1, exploit +1 à 5 places d'écart, seulement entre miniatures à 12 matchs ou plus) ; classement et awards tenus dans des compteurs, pas recomptés à chaque visite. Contre les abus : votes acceptés seulement depuis dartois.studio, jamais deux fois le même duel par votant, par heure 20 nouveaux votants et 300 duels par adresse, 100 duels par votant, votant bloqué refusé ; adresse jamais gardée en clair (empreinte avec un secret). Vérifié en local (wrangler dev) par worker/test/essai.mjs : 50 vérifications réussies. Mis en ligne le 11/12 sur le compte Cloudflare de Guillaume : base D1 racing-club-votes (région Europe de l'Ouest, identifiant dans wrangler.toml, tables et 36 miniatures posées), secret SEL tiré au sort et gardé chez Cloudflare seulement, programme à l'adresse https://racing-club-votes.plaisantguillaume.workers.dev. Le domaine dartois.studio a ses serveurs de noms chez Cloudflare mais le site va en direct vers GitHub, sans le relais Cloudflare : pas d'adresse dartois.studio/api/… sans changer ce réglage, d'où l'adresse workers.dev. Vérifié en ligne sans écrire de vote : GET /api/etat répond 200 avec les 36 miniatures, vote venu d'un autre site refusé (403), demande mal formée refusée (400), autorisation du navigateur (CORS) accordée à dartois.studio, adresse inconnue 404. Page branchée le 11/12 : au chargement, racing-club-podcast/index.html lit GET /api/etat sur https://racing-club-votes.plaisantguillaume.workers.dev et en tire la liste des miniatures (la dernière ajoutée est la « Nouvelle ») et le championnat de tous les auditeurs ; les résultats factices du classement sont retirés. Si le programme ne répond pas, la page le dit et propose « Réessayer ». Une fonction api() est prête pour POST /api/duel et /api/prix (DS-006, DS-007). Vérifié sur un serveur d'essai (localhost:8080) : 36 miniatures reçues, toutes à 0 match, programme injoignable → message puis reprise. Restent hors DS-005 : les votes ne partent pas encore (DS-007), les Racing Awards du public sont encore factices (DS-008).
 
-<sub>créé le 2026-12-11T20:17:31.516Z · maj 2026-12-12T20:00:22.521Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Moyen · Conseillé Sonnet 5.5 · déployé le 2026-12-12T20:00:22.521Z</sub>
+<sub>créé le 2026-12-11T20:17:31.516Z · maj 2026-12-14T16:02:09.901Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Moyen · Conseillé Sonnet 5.5 · déployé le 2026-12-12T20:00:22.521Z</sub>
 
 #### DS-006 · Feature · P2 · 
 **Demander un nom avant de voter, sans inscription**
 
 Demandé par Guillaume le 11/12 : un nom avant de voter, sans inscription (pas de compte, pas de mot de passe, pas d'e-mail). Principe : au premier vote, la page demande un pseudo ; le navigateur garde ce pseudo et un identifiant tiré au sort, pour ne plus le redemander ; chaque vote part avec les deux. Limites assumées : rien ne prouve qui est la personne, un autre navigateur ou une fenêtre privée donne un nouvel identifiant — le back-office sert à nettoyer ces cas. Fait le 11/12 : au premier clic de vote, une fenêtre « Ton pseudo » s'ouvre (2 à 24 caractères, espaces resserrés, mêmes règles que le programme des votes) ; le vote attendu compte dès que le pseudo est validé, rien n'est compté si on ferme la fenêtre. Le navigateur garde le pseudo et un identifiant tiré au sort (localStorage, clé racing-club-votant) ; le pseudo est rappelé sous le compteur des duels, avec « changer » (même identifiant, nouveau pseudo). Vérifié sur le serveur d'essai : pseudo trop court refusé, vote compté après validation, pas de nouvelle demande après rechargement, changement de pseudo, fermeture sans vote. Le pseudo et l'identifiant partiront avec les votes à DS-007.
 
-<sub>créé le 2026-12-11T20:17:31.785Z · maj 2026-12-12T20:00:22.521Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Facile · Conseillé Haiku 4.5 · déployé le 2026-12-12T20:00:22.521Z</sub>
+<sub>créé le 2026-12-11T20:17:31.785Z · maj 2026-12-14T16:02:09.901Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Facile · Conseillé Haiku 4.5 · déployé le 2026-12-12T20:00:22.521Z</sub>
 
 #### DS-007 · Feature · P2 · 
 **Enregistrer les votes : duels, podium, prix**
 
 Les duels de la journée, le podium 🥇🥈🥉 et les 5 prix facultatifs, tels que la maquette retenue les présente, partent vers le stockage choisi, avec le pseudo et l'identifiant du votant. Chaque vote compte tout de suite, comme dans la maquette. Fait le 11/12 : chaque duel part vers POST /api/duel dès le clic (affiché tout de suite, retiré du classement avec un message si le programme le refuse ou ne répond pas, marqué « non compté » dans le bilan) ; l'exploit suit la règle du programme (les deux miniatures à 12 matchs ou plus), et la réponse du programme a le dernier mot. Chaque changement du podium ou d'un prix envoie TOUS les choix à POST /api/prix, un envoi après l'autre. Le navigateur garde les duels joués et les choix d'une visite à l'autre (localStorage) : un duel déjà joué n'est plus proposé, et le podium d'une visite précédente n'est pas effacé. Pour les essais, ?api=http://127.0.0.1:8787 (seulement sur localhost) fait parler la page au programme lancé sur l'ordinateur : rien n'a été écrit dans la vraie base. Vérifié ainsi : deux journées de 18 duels, classement de la page identique à celui du programme, quatre changements rapides du podium enregistrés dans le bon état final, duels et choix retrouvés après rechargement sans aucun duel rejoué, duel déjà joué (409) et réseau coupé retirés avec un message.
 
-<sub>créé le 2026-12-11T20:17:32.051Z · maj 2026-12-12T20:00:22.521Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Moyen · Conseillé Sonnet 5.5 · déployé le 2026-12-12T20:00:22.521Z</sub>
+<sub>créé le 2026-12-11T20:17:32.051Z · maj 2026-12-14T16:02:09.901Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Moyen · Conseillé Sonnet 5.5 · déployé le 2026-12-12T20:00:22.521Z</sub>
 
 #### DS-008 · Feature · P2 · 
 **Calculer et afficher le vrai classement et les vrais Racing Awards**
 
 Remplacer les résultats factices de la maquette : classement du championnat (J, V, N, D, %, Pts ; victoire 3, nul 1, exploit +1), leader puis GOAT en fin de saison, Racing Awards (prix de tous les auditeurs additionnés), tout calculé sur les vrais votes, sans compter ceux supprimés dans le back-office. Fait le 11/12 : les Racing Awards du public viennent de /api/etat (awards), plus de gagnants factices (TRI et PUBLIC retirés, ainsi que les étiquettes « résultats factices » et « votes factices » des deux sections) ; un prix sans vote reste « À prendre », à égalité de voix la première par épisode est montrée et les autres nommées, un changement de choix compte tout de suite à l'écran. Lisible avec peu de votes : une miniature sans match n'a pas de rang (« — », en bas), à égalité parfaite (points, %, matchs) même rang, le podium garde ses marches vides « À prendre », « N leaders à égalité » au lieu d'un leader tiré par numéro d'épisode, « Pas encore de leader » avant le premier duel, nombre de duels comptés en tête du classement, « entre 3e » pour une miniature qui joue son premier match. Même règle de rang dans le programme (worker/src/index.js) : deux miniatures à égalité ne font plus d'exploit — à remettre en ligne avec le reste du programme. Les votes supprimés au back-office sortiront des compteurs quand DS-009 les recalculera. Corrigé au passage : npm run essai visait l'ancien nom de la base d'essai depuis la mise en ligne et vidait une base à côté ; il lit maintenant l'identifiant dans wrangler.toml. Vérifié : 51 vérifications du programme réussies (dont l'égalité sans exploit), page essayée contre le programme local à vide, après un puis deux duels (égalité en tête), bilan, prix choisi puis retrouvé après rechargement.
 
-<sub>créé le 2026-12-11T20:17:32.328Z · maj 2026-12-12T20:00:22.521Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Moyen · Conseillé Sonnet 5.5 · déployé le 2026-12-12T20:00:22.521Z</sub>
+<sub>créé le 2026-12-11T20:17:32.328Z · maj 2026-12-14T16:02:09.901Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Moyen · Conseillé Sonnet 5.5 · déployé le 2026-12-12T20:00:22.521Z</sub>
 
 #### DS-009 · Feature · P2 · 
 **Back-office : voir qui a voté, supprimer spams et doublons**
 
 Demandé par Guillaume le 11/12 : une page réservée (Guillaume seul y accède) pour voir qui a voté — pseudo, date, votes — et supprimer les spams et les doublons. Une suppression retire ces votes du classement et des Racing Awards. Fait le 11/12 : programme à part worker/src/admin.js (wrangler.admin.toml, même base), qui sert sa page (src/admin.html). La page montre le résumé (votants, duels, podiums, bloqués), chaque votant avec pseudo, premier et dernier vote, nombre de duels et de choix, et une lettre commune aux votants venus de la même adresse internet (l'empreinte elle-même ne sort pas du programme) ; recherche par pseudo, filtres « adresses partagées » et « bloqués », fiche d'un votant (ses duels et son podium). Supprimer retire tous les duels et choix des votants cochés (jusqu'à 100 à la fois), au choix en les bloquant, après confirmation ; le classement et les Racing Awards sont recalculés depuis les votes restants dans le même lot d'écriture (src/compteurs.js), l'exploit de chaque duel gardé tel qu'au vote. Débloquer rend le vote possible. Accès : voir la décision du 11/12 (programme à part derrière Cloudflare Access, jeton vérifié par le programme). Reste à faire en ligne, avec Guillaume : déployer, activer Access sur son adresse, recopier les deux réglages (étapes dans wrangler.admin.toml). Vérifié : 32 vérifications du back-office (npm run admin:essai, contre les deux programmes lancés sur l'ordinateur), 11 sur le jeton Access (node test/acces.mjs), programme sans réglage Access qui refuse tout (503), page essayée : pseudo piégé affiché en texte, suppression de trois votants avec blocage, fiche, déblocage.
 
-<sub>créé le 2026-12-11T20:17:32.595Z · maj 2026-12-12T20:00:22.521Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Moyen · Conseillé Sonnet 5.5 · déployé le 2026-12-12T20:00:22.521Z</sub>
+<sub>créé le 2026-12-11T20:17:32.595Z · maj 2026-12-14T16:02:09.901Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Moyen · Conseillé Sonnet 5.5 · déployé le 2026-12-12T20:00:22.521Z</sub>
 
 #### DS-010 · Feature · P2 · 
 **Back-office : gérer les miniatures et les liens d'épisodes du site**
 
 Demandé par Guillaume le 11/12 : dans le back-office, choisir les miniatures incluses dans le site, ajouter celle de la semaine, avec son numéro d'épisode et le lien vers l'épisode, en retirer une. Remplace la liste écrite en dur dans la maquette. Images allégées (WebP), comme décidé au lot Miniatures Racing Club.
 
-<sub>créé le 2026-12-11T20:17:32.862Z · maj 2026-12-12T20:00:22.521Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Moyen · Conseillé Sonnet 5.5 · déployé le 2026-12-12T20:00:22.521Z</sub>
+<sub>créé le 2026-12-11T20:17:32.862Z · maj 2026-12-14T16:02:09.901Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Moyen · Conseillé Sonnet 5.5 · déployé le 2026-12-12T20:00:22.521Z</sub>
 
 #### DS-011 · UI & UX · P2 · 
 **Finitions : retirer les mentions de maquette, limiter les votes abusifs**
 
 Retirer de la page les mentions de maquette (« résultats factices », « votes factices », « maquette v3 »), limiter les votes abusifs côté stockage (nombre de votes par identifiant et par période), vérifier la page en ligne sur ordinateur et téléphone. Fait le 11/12 : plus aucune mention de maquette dans la page (titre, pied de page, commentaire, toasts « Maquette : ») ; liens réels vers le portfolio et la chaîne YouTube ; « Partager mon podium » fabrique la vraie image (story, post Instagram, post X), la télécharge, la partage depuis le téléphone, ouvre X avec texte et lien, copie le lien ; page racing-club/ qui renvoie à la page du podcast ; images /img servies avec Access-Control-Allow-Origin « * » (programme des votes à redéployer). Corrigé après l'essai de Guillaume le 11/12 : un navigateur qui gardait les images d'avant l'autorisation refusait de fabriquer l'image (elles sont redemandées avec « ?partage ») ; les messages passent au-dessus du flou de la fenêtre ouverte ; sur ordinateur, « Publier sur X » met l'image dans le presse-papiers avant d'ouvrir X (à coller), sur téléphone il passe par le menu de partage. Ajouté le 12/12, choisi par Guillaume : un bandeau « Dernier épisode » sous l'en-tête (miniature au plus grand numéro, titre, « ▶ Regarder »), tout entier en lien vers l'épisode, ou vers les vidéos de la chaîne tant que le back-office n'a pas son lien ; sur téléphone, le bouton devient un ▶ rond. Limites des votes, le 12/12 : les duels étaient déjà limités depuis DS-007 (100 par heure par votant, 300 par heure et 20 nouveaux votants par heure par adresse) ; ajoutés un plafond de 1 000 duels par jour par adresse (quota d'écritures gratuit) et une limite des envois du podium et des prix, 60 par heure par votant et 300 par adresse (table envois_prix, migration 0004, à appliquer en ligne avec les autres). Essais verts : votes 63, back-office 72, accès 11. Adresses locales sorties de ORIGINES, le 12/12 : worker/wrangler.toml ne garde que dartois.studio et www.dartois.studio, les adresses localhost passent par worker/.dev.vars (ignoré par git, lu seulement par « wrangler dev » ; la ligne à y recopier est en commentaire dans wrangler.toml) ; essais verts (63, 72, 11), essai à blanc du déploiement sans adresse locale. Mise en ligne, le 12/12 : migrations 0003 et 0004 appliquées à la base en ligne, programme des votes redéployé (seuls dartois.studio et www.dartois.studio acceptés, un vote venu de localhost refusé en 403), back-office déployé sur racing-club-admin.plaisantguillaume.workers.dev, fermé (503) tant qu'Access n'est pas réglé. Access abandonné le jour même (carte bancaire exigée, voir les décisions) : le back-office se réserve par mot de passe (src/connexion.js, migration 0005 appliquée en ligne, back-office redéployé, toujours fermé en 503 tant que le secret MOT_DE_PASSE n'est pas posé) ; Cloudflare Access retiré du code (src/acces.js, test/acces.mjs). Essais verts : votes 63, back-office 86 (dont 14 sur la connexion), connexion 21 ; connexion essayée dans un navigateur, en local. Le 12/12 : mot de passe posé par Guillaume (back-office en ligne en 200, données sans connexion refusées en 401) ; 36 images importées par Guillaume depuis le back-office (36 réponses 200 sur /img, toutes au format YouTube 1270×720) ; PNG d'origine des maquettes rangés à part, dans maquettes/racing-club/miniatures-png/ (ignorés par git), pour que l'import ne propose que des WebP ; branche envoyée, PR #2 ouverte en brouillon. Clos le 12/12 avec le dernier commit de la PR #2, feu vert de Guillaume. Reste après l'intégration : essai de la page sur téléphone, en ligne.
 
-<sub>créé le 2026-12-11T20:17:33.120Z · maj 2026-12-12T20:00:22.521Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Difficile · Conseillé Opus 5.5 · déployé le 2026-12-12T20:00:22.521Z</sub>
+<sub>créé le 2026-12-11T20:17:33.120Z · maj 2026-12-14T16:02:09.901Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Difficile · Conseillé Opus 5.5 · déployé le 2026-12-12T20:00:22.521Z</sub>
 
 #### DS-012 · UI & UX · P2 · 
 **Back-office : supprimer un votant, podium en miniatures, tri, liens YouTube**
 
 Retouches demandées par Guillaume le 12/12 après son essai du back-office en ligne. Votants : « Supprimer » efface le votant entier (sa fiche, ses duels, son podium, ses prix, ses envois), depuis sa ligne, la sélection ou sa fiche ; s'il revient voter, il repart de zéro. « Supprimer leurs votes et les bloquer » garde la fiche, marquée bloquée. La fiche « Voir » montre le podium et les prix en cartes avec la miniature de chaque épisode. Miniatures : le formulaire d'ajout s'ouvre par un bouton « ＋ Ajouter une nouvelle miniature ». Les colonnes des deux tableaux se trient d'un clic (un second clic inverse). Liens d'épisodes : le back-office lit le flux public de la chaîne YouTube (src/youtube.js, /api/youtube : dernières vidéos, Shorts écartés). À l'ouverture du formulaire d'ajout, le lien est pré-rempli avec la dernière vidéo pas encore reliée. Dans « Modifier », les vignettes des vidéos sont cliquables. Essais verts : back-office 95, votes 63, connexion 21 ; page vérifiée dans le navigateur, en local. Back-office redéployé en ligne le 12/12 (version 3fbc1fbd). Les 36 miniatures reliées à leur vidéo le 12/12 : liste des 49 vidéos de l'onglet « Vidéos » lue par youtubei/v1/browse, avec l'accord de Guillaume, lancée par lui dans son terminal (le mode auto refusait la commande) ; vignettes comparées aux miniatures par ressemblance (sharp, 32×18 niveaux de gris : écart de 2 à 13 pour la bonne vidéo, plus de 20 pour la suivante, aucune paire douteuse) ; paires validées par Guillaume, puis 36 liens écrits dans la base en ligne là où lien était vide (wrangler d1 execute --remote) et relus : 36 sur 36 conformes. Cinq anciennes vidéos sans miniature (sans doute les épisodes 1, 2, 3, 5 et 12), laissées de côté.
 
-<sub>créé le 2026-12-12T14:05:08.960Z · maj 2026-12-12T20:00:22.521Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Moyen · Conseillé Sonnet 5.5 · déployé le 2026-12-12T20:00:22.521Z</sub>
+<sub>créé le 2026-12-12T14:05:08.960Z · maj 2026-12-14T16:02:09.901Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Moyen · Conseillé Sonnet 5.5 · déployé le 2026-12-12T20:00:22.521Z</sub>
 
 #### DS-013 · Bug · P2 · 
 **Page de vote sur téléphone : duel entier à l'écran, liste d'un prix dépliée, choix des duels en tête**
 
 Relevé par Guillaume le 12/12/2026 sur son téléphone, page en ligne. (1) Duel : la seconde miniature sortait de l'écran — le bandeau « Dernier épisode » l'avait poussée. (2) Fenêtre d'un prix : le bouton « Voir les 32 autres miniatures » fait perdre du temps, tout montrer d'office. (3) Mettre en premier les miniatures choisies dans un duel. Fait : largeur des miniatures du duel calculée sur la hauteur d'écran restante, bandeau aminci, liste entière en deux colonnes, choix des duels en tête (gardés d'une visite à l'autre). Essayé en 360 × 603 sur la base locale.
 
-<sub>créé le 2026-12-12T20:08:51.708Z · maj 2026-12-12T20:30:00.000Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Facile · Conseillé Haiku 4.5</sub>
+<sub>créé le 2026-12-12T20:08:51.708Z · maj 2026-12-14T16:02:11.859Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Facile · Conseillé Haiku 4.5</sub>
 
 #### DS-014 · Feature · P2 · 
 **Écran du duel épuré sur téléphone (piste A)**
 
 Appliquer la piste A · Épuré (maquettes/racing-club/duel-mobile.html, choisie par Guillaume le 12/12/2026) à racing-club-podcast/index.html, sur téléphone (≤ 760 px). Retirer la retouche de largeur de DS-013 (ajusterDuel, --hors-duel, .pic à 62 %) : les miniatures reprennent toute la largeur. Garder le reste de DS-013 (fenêtre d'un prix). Essayer en 360 × 603 (zone visible du téléphone de Guillaume) : la seconde miniature et le lien « Impossible de choisir » visibles sans défiler. Sur ordinateur : à demander à Guillaume s'il veut aussi l'épurer. Fait, à toutes les tailles (Guillaume a retenu l'épuré aussi sur ordinateur) : en-tête réduit au logo, aux liens et à S'abonner (disque Dartois Studio et sous-titre retirés) ; question courte avec « Duel 1 / 18 » à droite ; fil de 18 segments ; miniatures en cartes arrondies sans bordure, côte à côte sur ordinateur (jusqu'à 1400 px de large), l'une sous l'autre en 328 px sur téléphone ; « VS », titres et rappel du clavier retirés (les touches ← → ↓ se lisent au survol) ; « Impossible de choisir » en bouton contour (pilule à bord fin, bord doré au survol). Titre en Bowlby One, capitales, « la meilleure » en doré (20 px sur téléphone, jusqu'à 38 px). Sous le duel, une ligne de texte sans pastilles pour le dernier vote (« Ép. 41 ▼ 1 », estompée au duel suivant), puis une ligne « pseudo · changer de pseudo · Arrêter là » ; bandeau « Dernier épisode » déplacé après la section Jouer. ajusterDuel et --hors-duel retirés. Essayé sur la base locale : en 360 × 603, seconde miniature finie à 509 px, bouton « Impossible de choisir » à 560 px ; en 1280 × 800, miniatures de 572 px, tout le duel et le bandeau dans l'écran ; le match nul passe au duel suivant ; rien ne déborde, console sans erreur.
 
-<sub>créé le 2026-12-12T20:21:59.397Z · maj 2026-12-12T22:30:00.000Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Moyen · Conseillé Sonnet 5.5</sub>
+<sub>créé le 2026-12-12T20:21:59.397Z · maj 2026-12-14T16:02:14.100Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Moyen · Conseillé Sonnet 5.5</sub>
 
 #### DS-015 · Feature · P2 · 
 **Rétrospective 2026 : affiches en grand par mois et vote des coups de cœur**
@@ -288,7 +307,7 @@ Restent à fournir par Guillaume : le mot des animateurs, la vidéo du concours,
 Modèle recommandé : Opus 5.5 (conception à trancher).
 Fait (PR #5) : page racing-club/2026/index.html, 47 émissions (41 épisodes, 6 débriefs de Ligue des champions) mois par mois. Téléphone : glisser d'un mois à l'autre, défilé vertical des affiches du mois. PC (≥ 1024 px, souris) : frise horizontale à la molette, affiche en grand au clic (‹ ›, flèches), pointeur maison, plein écran (touche F). Vote par cœurs (un par personne et par affiche, ♡ qui battent et compteur « ♥ N tes cœurs »), puis révélation de l'affiche n° 1 et du coup de cœur de chaque mois, déclenchée depuis le back-office (onglet « Rétro 2026 »). Écrans Merci (mot des animateurs, émissions et vues), La saison continue (deux dernières vidéos longues de la chaîne), Duels (haut du classement en direct) ; menu « Rétro · Duels · Classement » dans l'en-tête. Programme des votes : /api/retro, /api/coeur, /api/videos, migration 0006_retro.sql, essai npm run retro:essai. Mise en ligne avant le merge : migration distante, puis déploiement des deux programmes (ordre écrit en tête de worker/wrangler.toml).
 
-<sub>créé le 2026-12-13T14:21:11.949Z · maj 2026-12-13T23:00:00.000Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Difficile · Conseillé Opus 5.5</sub>
+<sub>créé le 2026-12-13T14:21:11.949Z · maj 2026-12-14T16:02:15.991Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Difficile · Conseillé Opus 5.5</sub>
 
 #### DS-016 · Feature · P2 · 
 **Racing Club : regrouper rétro, duels et classement en un seul site**
@@ -297,7 +316,7 @@ Idée de Guillaume du 13/12/2026, retenue mais sortie du lot L-racing-club-retro
 Cadré avec Guillaume le 13/12/2026 (décisions du lot L-racing-club-site-unique) : un seul site à dartois.studio/racing-club/, un en-tête commun « Rétro · Duels · Classement », la frise de la rétro devient son sommaire complet, l'onglet Classement montre le championnat des duels. La simplification des duels part dans un second lot (DS-017).
 Modèle recommandé : Opus 5.5 (conception à trancher).
 
-<sub>créé le 2026-12-13T21:44:10.827Z · maj 2026-12-13T23:50:00.000Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Difficile · Conseillé Opus 5.5</sub>
+<sub>créé le 2026-12-13T21:44:10.827Z · maj 2026-12-14T16:02:17.790Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Difficile · Conseillé Opus 5.5</sub>
 
 #### DS-020 · Feature · P2 · 
 **Racing Club : outil de visuels à poster dans le back-office (candidates, Top 3, 5, 10)**
@@ -307,7 +326,7 @@ Dans le back-office, un outil qui fabrique les visuels à poster à partir des t
 Le cadre et la mise en page viennent de Guillaume (maquette ou consignes) ; si cet outil retarde l'ouverture du vote, il sort dans un lot à part (décision du lot).
 Modèle recommandé : Opus 5.5.
 
-<sub>créé le 2026-12-14T00:38:33.062Z · maj 2026-12-14T12:00:00.000Z · Codé avec Claude Code · Modèle Mixte · Difficulté Moyen · Conseillé Sonnet 5.5</sub>
+<sub>créé le 2026-12-14T00:38:33.062Z · maj 2026-12-14T16:02:19.583Z · Codé avec Claude Code · Modèle Mixte · Difficulté Moyen · Conseillé Sonnet 5.5</sub>
 
 #### DS-021 · Feature · P2 · 
 **Racing Club : montrer toutes ses affiches likées sur « Ton vote est compté » (#elue)**

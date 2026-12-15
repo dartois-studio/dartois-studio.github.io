@@ -1,5 +1,5 @@
 {
-  "nextId": 22,
+  "nextId": 23,
   "entries": [
     {
       "n": 1,
@@ -83,8 +83,9 @@
       "model": "Opus 5.5",
       "difficulty": "Moyen",
       "captures": [],
-      "updated": "2026-12-12T20:00:22.521Z",
-      "builtSw": "2026-12-12T20:00:22.521Z"
+      "updated": "2026-12-14T16:02:09.901Z",
+      "builtSw": "2026-12-12T20:00:22.521Z",
+      "archived": "2026-12-14T16:02:09.901Z"
     },
     {
       "n": 6,
@@ -100,8 +101,9 @@
       "model": "Opus 5.5",
       "difficulty": "Facile",
       "captures": [],
-      "updated": "2026-12-12T20:00:22.521Z",
-      "builtSw": "2026-12-12T20:00:22.521Z"
+      "updated": "2026-12-14T16:02:09.901Z",
+      "builtSw": "2026-12-12T20:00:22.521Z",
+      "archived": "2026-12-14T16:02:09.901Z"
     },
     {
       "n": 7,
@@ -117,8 +119,9 @@
       "model": "Opus 5.5",
       "difficulty": "Moyen",
       "captures": [],
-      "updated": "2026-12-12T20:00:22.521Z",
-      "builtSw": "2026-12-12T20:00:22.521Z"
+      "updated": "2026-12-14T16:02:09.901Z",
+      "builtSw": "2026-12-12T20:00:22.521Z",
+      "archived": "2026-12-14T16:02:09.901Z"
     },
     {
       "n": 8,
@@ -134,8 +137,9 @@
       "model": "Opus 5.5",
       "difficulty": "Moyen",
       "captures": [],
-      "updated": "2026-12-12T20:00:22.521Z",
-      "builtSw": "2026-12-12T20:00:22.521Z"
+      "updated": "2026-12-14T16:02:09.901Z",
+      "builtSw": "2026-12-12T20:00:22.521Z",
+      "archived": "2026-12-14T16:02:09.901Z"
     },
     {
       "n": 9,
@@ -151,8 +155,9 @@
       "model": "Opus 5.5",
       "difficulty": "Moyen",
       "captures": [],
-      "updated": "2026-12-12T20:00:22.521Z",
-      "builtSw": "2026-12-12T20:00:22.521Z"
+      "updated": "2026-12-14T16:02:09.901Z",
+      "builtSw": "2026-12-12T20:00:22.521Z",
+      "archived": "2026-12-14T16:02:09.901Z"
     },
     {
       "n": 10,
@@ -168,8 +173,9 @@
       "model": "Opus 5.5",
       "difficulty": "Moyen",
       "captures": [],
-      "updated": "2026-12-12T20:00:22.521Z",
-      "builtSw": "2026-12-12T20:00:22.521Z"
+      "updated": "2026-12-14T16:02:09.901Z",
+      "builtSw": "2026-12-12T20:00:22.521Z",
+      "archived": "2026-12-14T16:02:09.901Z"
     },
     {
       "n": 11,
@@ -182,11 +188,12 @@
       "prio": "P2",
       "stat": "Fait",
       "captures": [],
-      "updated": "2026-12-12T20:00:22.521Z",
+      "updated": "2026-12-14T16:02:09.901Z",
       "codedWith": "Claude Code",
       "model": "Opus 5.5",
       "difficulty": "Difficile",
-      "builtSw": "2026-12-12T20:00:22.521Z"
+      "builtSw": "2026-12-12T20:00:22.521Z",
+      "archived": "2026-12-14T16:02:09.901Z"
     },
     {
       "n": 12,
@@ -199,11 +206,12 @@
       "prio": "P2",
       "stat": "Fait",
       "captures": [],
-      "updated": "2026-12-12T20:00:22.521Z",
+      "updated": "2026-12-14T16:02:09.901Z",
       "codedWith": "Claude Code",
       "model": "Opus 5.5",
       "difficulty": "Moyen",
-      "builtSw": "2026-12-12T20:00:22.521Z"
+      "builtSw": "2026-12-12T20:00:22.521Z",
+      "archived": "2026-12-14T16:02:09.901Z"
     },
     {
       "n": 13,
@@ -216,10 +224,11 @@
       "prio": "P2",
       "stat": "Fait",
       "captures": [],
-      "updated": "2026-12-12T20:30:00.000Z",
+      "updated": "2026-12-14T16:02:11.859Z",
       "codedWith": "Claude Code",
       "model": "Opus 5.5",
-      "difficulty": "Facile"
+      "difficulty": "Facile",
+      "archived": "2026-12-14T16:02:11.859Z"
     },
     {
       "n": 14,
@@ -232,10 +241,11 @@
       "prio": "P2",
       "stat": "Fait",
       "captures": [],
-      "updated": "2026-12-12T22:30:00.000Z",
+      "updated": "2026-12-14T16:02:14.100Z",
       "codedWith": "Claude Code",
       "model": "Opus 5.5",
-      "difficulty": "Moyen"
+      "difficulty": "Moyen",
+      "archived": "2026-12-14T16:02:14.100Z"
     },
     {
       "n": 15,
@@ -248,10 +258,11 @@
       "prio": "P2",
       "stat": "Fait",
       "captures": [],
-      "updated": "2026-12-13T23:00:00.000Z",
+      "updated": "2026-12-14T16:02:15.991Z",
       "codedWith": "Claude Code",
       "model": "Opus 5.5",
-      "difficulty": "Difficile"
+      "difficulty": "Difficile",
+      "archived": "2026-12-14T16:02:15.991Z"
     },
     {
       "n": 16,
@@ -267,7 +278,8 @@
       "model": "Opus 5.5",
       "difficulty": "Difficile",
       "captures": [],
-      "updated": "2026-12-13T23:50:00.000Z"
+      "updated": "2026-12-14T16:02:17.790Z",
+      "archived": "2026-12-14T16:02:17.790Z"
     },
     {
       "n": 19,
@@ -283,7 +295,8 @@
       "model": "Opus 5.5",
       "difficulty": "Difficile",
       "captures": [],
-      "updated": "2026-12-14T12:00:00.000Z"
+      "updated": "2026-12-14T16:02:19.583Z",
+      "archived": "2026-12-14T16:02:19.583Z"
     },
     {
       "n": 20,
@@ -299,7 +312,8 @@
       "model": "Mixte",
       "difficulty": "Moyen",
       "captures": [],
-      "updated": "2026-12-14T12:00:00.000Z"
+      "updated": "2026-12-14T16:02:19.583Z",
+      "archived": "2026-12-14T16:02:19.583Z"
     },
     {
       "n": 21,
@@ -316,6 +330,19 @@
       "difficulty": "Moyen",
       "captures": [],
       "updated": "2026-12-14T18:00:00.000Z"
+    },
+    {
+      "n": 22,
+      "created": "2026-12-15T14:20:11.227Z",
+      "title": "Maquettes d'une navigation plus attrayante pour la rétro Racing Club",
+      "desc": "Plusieurs maquettes jetables (maquettes/racing-club/nav/) d'une navigation plus attrayante, style Awwwards, qui remplacent la redondance actuelle (frise, flèches, rail, barre de progression) par peu de gestes, sans quitter les affiches. Aucune modification de racing-club/ à ce stade.",
+      "type": "UI & UX",
+      "dom": "",
+      "lot": "L-racing-club-nav",
+      "prio": "P2",
+      "stat": "À faire",
+      "captures": [],
+      "updated": "2026-12-15T14:20:11.227Z"
     }
   ],
   "categories": [
@@ -465,7 +492,8 @@
         "tente": "Lire la liste de la chaîne par youtubei/v1/browse depuis Claude : refusé par le mode auto, même après l'accord de Guillaume ; il l'a lancée lui-même dans son terminal."
       },
       "builtSw": "2026-12-12T20:00:22.521Z",
-      "merged": "2026-12-12"
+      "merged": "2026-12-12",
+      "archived": "2026-12-14T16:02:09.900Z"
     },
     {
       "id": "L-racing-club-mobile",
@@ -493,7 +521,8 @@
           "txt": "Fenêtre d'un prix : plus de bouton « Voir les autres », toutes les miniatures montrées d'office, deux colonnes sur téléphone. En tête, celles que l'auditeur a choisies dans un duel (un match nul ne compte pas), gardées par le navigateur d'une visite à l'autre (clé racing-club-choisies)."
         }
       ],
-      "merged": "2026-12-12"
+      "merged": "2026-12-12",
+      "archived": "2026-12-14T16:02:11.859Z"
     },
     {
       "id": "L-racing-club-duel-epure",
@@ -529,7 +558,8 @@
         "arret": "Lot déployé : PR #4 intégrée le 12/12/2026 (titre en Bowlby One, « Impossible de choisir » en bouton contour), page validée par Guillaume sur son téléphone. L-racing-club-mobile aussi passé à Déployé. Ces deux passages sont rangés en local sur main (577c32d, b730ecb), pas envoyés.",
         "reste": "Rien sur ce lot. Le prochain lot part de la main locale pour emporter les deux commits du suivi dans sa PR."
       },
-      "merged": "2026-12-12"
+      "merged": "2026-12-12",
+      "archived": "2026-12-14T16:02:14.100Z"
     },
     {
       "id": "L-racing-club-retro-2026",
@@ -629,7 +659,8 @@
         "arret": "Lot déployé : PR #5 intégrée le 13/12/2026, page dartois.studio/racing-club/2026/ vérifiée en ligne (téléphone et PC, programme des votes joint, 95 images en 200, console sans erreur) ; passage à Déployé rangé en local sur main, pas envoyé.",
         "reste": "Rien sur ce lot. LOT À PART, à cadrer avec Guillaume : regrouper rétro, duels et classement en un seul site (duels simplifiés). Le prochain lot part de la main locale pour emporter le commit du suivi dans sa PR."
       },
-      "merged": "2026-12-13"
+      "merged": "2026-12-13",
+      "archived": "2026-12-14T16:02:15.991Z"
     },
     {
       "id": "L-racing-club-site-unique",
@@ -693,7 +724,8 @@
         "arret": "Lot déployé : PR #6 intégrée le 13/12/2026 (fusion 43e7c21), GitHub Pages publié (built). dartois.studio/racing-club/ vérifié en ligne le 14/12/2026 : pages identiques au dépôt, onglets Rétro/Duels/Classement, retour navigateur, survol de l'onglet actif lisible, renvois racing-club-podcast/ (→ #duels, #classement, #awards) et racing-club/2026/ (→ #2026), en 360 px, 1024 px et 1440 px. Passage à Déployé écrit dans suivi.json, rangé (8673735) et envoyé sur GitHub.",
         "reste": "Rien d'obligatoire sur ce lot. Seul le bloc « Le site s'ouvre sur la rétro » du back-office en ligne (bouton de bascule de l'écran d'arrivée) reste à confirmer par Guillaume, seul à avoir le mot de passe. Non vérifiés en ligne : un vote réel, le défilement de #awards, le plein écran. LOT SUIVANT, à part : L-racing-club-duels-simples (DS-017), à lancer depuis la main locale."
       },
-      "merged": "2026-12-13"
+      "merged": "2026-12-13",
+      "archived": "2026-12-14T16:02:17.790Z"
     },
     {
       "id": "L-racing-club-vote-coeurs",
@@ -757,7 +789,8 @@
         "reste": "Rien : lot clos. Reste hors lot : poster les visuels du back-office (onglet Visuels) et ouvrir le vote dans une émission."
       },
       "prState": "merged",
-      "merged": "2026-12-14"
+      "merged": "2026-12-14",
+      "archived": "2026-12-14T16:02:19.583Z"
     },
     {
       "id": "L-racing-club-manege",
@@ -807,6 +840,36 @@
         "date": "2026-12-14",
         "arret": "Lot déployé le 14/12/2026 : PR n°8 intégrée (9a4229f), dartois.studio/racing-club/ sert le nouveau « Ranger ». Essai sur téléphone de #elue par Guillaume : « ça me va ». Passage à Déployé écrit dans suivi.json, sans PR de solde.",
         "reste": "Rien : lot clos."
+      }
+    },
+    {
+      "id": "L-racing-club-nav",
+      "name": "Racing Club — maquettes d'une navigation plus attrayante",
+      "goal": "Casser la redondance de la navigation de la rétro (racing-club/) avec une navigation plus attrayante, dans l'esprit des sites primés Awwwards, sans détourner des affiches. Ce lot produit des maquettes à comparer ; le lot se clôt quand Guillaume a choisi (le portage sur le vrai site sera un autre lot).",
+      "order": 10,
+      "status": "En cours",
+      "difficulty": "Moyen",
+      "branch": "",
+      "pr": null,
+      "prUrl": "",
+      "decisions": [
+        {
+          "date": "2026-12-15",
+          "txt": "Demande de Guillaume du 15/12/2026 : navigation plus attrayante et moins redondante, style Awwwards, sans trop en mettre ni perturber le visiteur, en restant centré sur les affiches. Références : era-residence.com, santionispirits.com, quang.studio, lamalama.com, sondaven.com/en, mindmarket.com, landonorris.com. Lecture de leur code (pas de rendu visuel) : menu plein écran avec vignettes (Lando Norris, ERA, Sondaven), compteur de position « 03/14 », apparitions au scroll, visuel qui change au survol, indice « Drag » affiché une fois. Santioni illisible sans navigateur."
+        },
+        {
+          "date": "2026-12-15",
+          "txt": "Redondance relevée dans racing-club/index.html : frise de mois (.frise), flèches (#prev, #next), barre de progression (#prog), rail (#rail), logo et « S'abonner » : cinq façons d'aller plus loin, visibles ensemble. Piste de départ : un bouton Menu plein écran à vignettes d'affiches, un compteur discret, un seul effet sur les affiches. Exclus : préloader, curseur personnalisé, scroll épinglé."
+        },
+        {
+          "date": "2026-12-15",
+          "txt": "Guillaume veut PLUSIEURS maquettes à comparer, pas une seule, faites dans une séance neuve sous Opus 5.5. Elles vont dans maquettes/racing-club/, jamais dans racing-club/ (rétro en ligne et validée sur téléphone), comme les maquettes jetables du lot précédent."
+        }
+      ],
+      "reprise": {
+        "date": "2026-12-15",
+        "arret": "Lot ouvert le 15/12/2026, rien de codé : analyse de la navigation actuelle et des sept sites de référence faite, ticket DS-022 inscrit.",
+        "reste": "Dans une séance neuve sous Opus 5.5 : faire plusieurs maquettes jetables (3 ou 4 variantes de navigation, par exemple menu plein écran à vignettes, compteur seul, survol d'affiche) dans maquettes/racing-club/nav/, les servir sur un serveur d'essai, ouvrir les sept sites de référence dans Chrome si utile pour voir le rendu, puis donner à Guillaume le lien cliquable. Il choisit ; le portage sur racing-club/ sera un lot à part."
       }
     }
   ],
@@ -938,5 +1001,5 @@
     },
     "extensions": []
   },
-  "savedAt": "2026-12-14T00:38:32.860Z"
+  "savedAt": "2026-12-14T16:02:19.986Z"
 }
