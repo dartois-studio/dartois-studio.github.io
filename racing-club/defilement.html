@@ -117,7 +117,7 @@ figcaption svg{width:.75em;height:.75em;flex:none;fill:currentColor}
 @keyframes hint{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
 
 /* Janvier monte pendant que l'ouverture s'efface : jamais d'écran vide entre les deux */
-:root:not(.plat) .mw:nth-child(2){margin-top:-95svh;z-index:1}
+:root:not(.plat,.tel) .mw:nth-child(2){margin-top:-95svh;z-index:1}
 :root:not(.plat) .mw:first-child{z-index:0}
 /* Janvier : la pile s'ouvre en éventail */
 [data-scene=pile] .cards{display:flex;align-items:center;justify-content:center;gap:2.4vw}
@@ -300,28 +300,34 @@ button.btn:not(.or){background:none}
   .cc{padding:0 12px}
   [data-scene=pile] .cards{flex-direction:column;gap:12px}
   [data-scene=pile] .card{width:min(60vw,(33.3cqh - 36px) * 16 / 9)}
-  [data-scene=galerie] .cards{margin:0 -18px}
-  [data-scene=galerie] .card{width:min(80vw,(100cqh - 40px) * 16 / 9)}
-  .track{padding:0 18px;gap:16px}
-  [data-scene=cartes] .card{width:86vw;padding:8px 8px 12px;border-radius:14px}
+  /* Un mois = un écran : deux colonnes, et l'affiche seule d'un mois impair en grand sur sa ligne. Tailles réglées sur la
+     hauteur qui reste sous le titre (cqh). */
+  .track,.cols,.cols2,.s1,[data-scene=cartes] .cards{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;align-content:center;justify-items:center}
+  .cols2,.strips{position:relative;inset:auto;flex:1;min-height:0;container-type:size;padding:0}
+  .track,.s1{position:static;width:100%;height:100%;padding:0;translate:none}
+  :is(.track,.cols,.cols2,.s1,[data-scene=cartes] .cards) .card:nth-child(n){margin:0;width:min(100%,(33cqh - 44px) * 16 / 9)}
+  :is(.cols,.s1,[data-scene=cartes] .cards) .card:first-child{grid-column:1/-1;width:min(100%,max(44vw,(100cqh - 2 * (25vw + 36px) - 60px) * 16 / 9))}
+  :is(.track,.cols,.cols2,.s1,[data-scene=cartes]) figcaption a{max-width:100%}
+  :is(.track,.cols,.cols2,.s1,[data-scene=cartes]) figcaption{font-size:11px;letter-spacing:-.01em}
+  :is(.track,.cols,.cols2,.s1,[data-scene=cartes]) figcaption span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  [data-scene=galerie] .cards{margin:0}
+  .track{align-content:space-evenly}
+  .track .card:nth-child(n){width:min(100%,(42cqh - 44px) * 16 / 9)}
+  .track .card:nth-child(2n){translate:0 9cqh}
+  [data-scene=cartes] .card{position:static;translate:none;padding:5px 5px 7px;border-radius:12px}
   [data-scene=plan] .cards{left:18px;right:18px;bottom:82px;gap:8px}
   [data-scene=plan] .card{width:30vw}
   [data-scene=plan] figcaption{font-size:10.5px}
   .phrase{font-size:11vw}
-  .cols{grid-template-columns:1fr 1fr;gap:14px;padding:2vh 18px 30vh}
-  .cols .card:nth-child(n){margin-top:0}
-  .cols .card:nth-child(2n){margin-top:16vh}
+  .cols{height:100svh;container-type:size;padding:76px 18px 82px}
   [data-scene=face] .cards{flex-direction:column;gap:18px}
   [data-scene=face] .card{width:min(76vw,(50cqh - 36px) * 16 / 9)}
   .calm{font-size:8.6vw}
   .grid4{width:min(100%,(100cqh - 84px) * 16 / 9);gap:10px}
-  [data-scene=colonnes].m.auto{display:block;padding:76px 18px 24vh}
+  [data-scene=colonnes].m.auto{display:flex;height:100svh;overflow:hidden;padding:76px 18px 82px}
   [data-scene=colonnes] .mh{position:static}
   [data-scene=colonnes] .mt{font-size:min(calc(104vw / var(--n)),19svh)}
-  .cols2{gap:12px;padding-top:6vh}
-  .strip{gap:12px;padding:0 12px}
-  .strip .card{width:58vw}
-  .s1{top:48%}.s2{top:76%}
+  .s1{rotate:-2deg}.s2{display:none}
   [data-scene=chaos] .cards{grid-template-columns:1fr 1fr;gap:10px}
   [data-scene=chaos] .card{width:min(100%,(25cqh - 40px) * 16 / 9)}
   [data-scene=chaos] figcaption{font-size:11px}
@@ -349,7 +355,25 @@ button.btn:not(.or){background:none}
   .meta{margin-bottom:4px}
   [data-scene=plan] .cards{bottom:18px}
   .grid4{grid-template-columns:repeat(4,1fr);width:calc(100% - 48px);justify-self:start;gap:1.8vw}
+  .tel :is(.track,.cols,.s1,[data-scene=cartes] .cards){display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr;gap:1.6vw;align-items:center;align-content:center;width:100%;padding:0}
+  .tel :is(.track,.cols,.cols2,.s1,[data-scene=cartes] .cards) .card:nth-child(n){position:static;translate:none;margin:0;width:100%}
+  .tel :is(.cols,.cols2,.s1,.track,[data-scene=cartes]) figcaption span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tel [data-scene=galerie] .cards{margin:0}
+  .tel [data-scene=cartes] .card{padding:5px 5px 7px;border-radius:10px}
+  .tel .cols{height:100svh;padding:54px 7vw 18px 6vw}
+  .tel .strips{position:relative;inset:auto;flex:1;min-height:0;display:grid}
+  .tel .s1{position:static;translate:none;rotate:-2deg}.tel .s2{display:none}
+  .tel [data-scene=colonnes].m.auto{height:100svh;overflow:hidden;padding:54px 7vw 18px 6vw}
+  .tel [data-scene=colonnes] .mh{position:static}
+  .tel .cols2{grid-template-columns:repeat(3,1fr);gap:8px 1.6vw;padding:0;align-content:center}
 }
+
+/* Le téléphone : un geste = un écran. Le navigateur s'arrête de lui-même sur chaque écran (scroll-snap) et l'animation
+   se joue seule en arrivant. Un écran plus haut que le téléphone (Ton vote, Merci, La suite) se lit en défilant dedans. */
+.tel{scroll-snap-type:y mandatory}
+.tel :is(.m:not([data-scene=histoire]),.phr,.cols,.n1w){scroll-snap-align:start;scroll-snap-stop:always}
+.tel:has(dialog[open]){overflow:hidden}
+.tel .n1w{height:100svh}
 
 /* L'affiche en grand : titre, match, scores, ♥, émission, et ‹ › pour passer aux autres */
 .zoom{--w:min(94vw,(100svh - 230px) * 16 / 9,1400px);border:0;padding:0;margin:auto;width:var(--w);max-width:none;max-height:none;overflow:visible;background:none;color:var(--cream)}
@@ -873,13 +897,16 @@ function poser(y){
 // ferait passer l'adresse demandée (#merci) à celle du mois affiché.
 let pret = false;
 const tenir = () => { if (!pret) return; mesurer(); if (ancre) poser(hauteurDe(ancre)); suivre(); };
-for (const g of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(g, () => { if (!fige) ancre = null; }, { passive: true, capture: true });
+for (const g of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(g, () => { if (!fige) ancre = cible = null; }, { passive: true, capture: true });
+let cible = null;   // l'écran demandé, tant qu'on n'y est pas arrivé
 function aller(k){
-  charger(k); ancre = null;
+  charger(k);
+  if (fige) { ancre = { k }; return; }   // la page change de taille : elle se posera sur cet écran une fois remesurée
+  ancre = null; cible = k;
   const y = hauteurDe({ k });
-  if (!lenis) { poser(y); return; }
+  if (!lenis) { poser(y); cible = null; return; }
   lenis.start(); lenis.resize();
-  lenis.scrollTo(y, { duration: Math.min(2.6, 1 + Math.abs(y - scrollY) / innerHeight * .12), easing: t => 1 - Math.pow(1 - t, 4) });
+  lenis.scrollTo(y, { duration: Math.min(2.6, 1 + Math.abs(y - scrollY) / innerHeight * .12), easing: t => 1 - Math.pow(1 - t, 4), onComplete: () => { cible = null; } });
 }
 // Au clavier (Tab), une affiche d'une scène épinglée est amenée à l'écran : sa place y dépend du défilement.
 $('#page').addEventListener('focusin', ev => {
@@ -921,7 +948,8 @@ let redim = 0;
 addEventListener('resize', () => {
   if (innerWidth === largeur && matchMedia('(pointer: coarse)').matches) return;
   if (!HAUTS.length) { largeur = innerWidth; return; }
-  if (!ancre) ancre = { ...lieu };
+  if (!ancre) ancre = cible === null ? { ...lieu } : { k: cible };
+  cible = null;
   fige = true;
   clearTimeout(redim);
   redim = setTimeout(() => {
@@ -945,16 +973,42 @@ if (PLAT) document.documentElement.classList.add('plat');
 else {
   gsap.registerPlugin(ScrollTrigger, SplitText);
   ScrollTrigger.config({ ignoreMobileResize: true });
-  lenis = new Lenis({ lerp: .085, wheelMultiplier: .9 });
-  lenis.on('scroll', ScrollTrigger.update);
   // les scènes allongent la page : Lenis doit la remesurer, sinon il bloque avant la fin
-  ScrollTrigger.addEventListener('refresh', () => { lenis.resize(); tenir(); });
-  gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+  ScrollTrigger.addEventListener('refresh', () => { if (lenis) lenis.resize(); tenir(); });
+  gsap.ticker.add(t => { if (lenis) lenis.raf(t * 1000); });
+}
+
+// Deux façons de défiler. Ordinateur : le défilement (adouci par Lenis) fait avancer l'animation. Téléphone, debout ou
+// couché : un geste = un écran, l'animation se joue seule et dure autant pour chaque mois (demande de Guillaume, 22/12/2026).
+let TEL = false;
+const DUREE = 1.6, TELEPHONE = '(max-width: 767px), (max-height: 480px) and (pointer: coarse)';
+if (!PLAT && matchMedia(TELEPHONE).matches) document.documentElement.classList.add('tel');   // sans attendre la mise en scène
+function moteur(tel){
+  TEL = tel; document.documentElement.classList.toggle('tel', tel);
+  gsap.ticker.lagSmoothing(tel ? 500 : 0, 33);
+  if (tel) { if (lenis) lenis.destroy(); lenis = null; }
+  else if (!lenis) { lenis = new Lenis({ lerp: .085, wheelMultiplier: .9 }); lenis.on('scroll', ScrollTrigger.update); }
+}
+// Les animations en attente, par écran : jouées une fois, quand l'écran passe au milieu du téléphone.
+const JEUX = new Map(), vus = new Set();
+const guetteur = new IntersectionObserver(l => l.forEach(({ target, isIntersecting }) => {
+  if (!isIntersecting) return;
+  guetteur.unobserve(target);
+  const j = JEUX.get(target); JEUX.delete(target);
+  if (j) for (const [cle, tl] of j) { vus.add(cle); if (cle.startsWith('scene')) tl.timeScale(tl.duration() / DUREE); tl.play(); }
+}), { rootMargin: '-45% 0px -45% 0px' });
+// cle : une scène déjà vue ne se rejoue pas quand on tourne le téléphone.
+function jouer(el, cle, tl){
+  tl.pause();
+  if (vus.has(cle)) { gsap.delayedCall(0, () => tl.progress(1)); return tl; }
+  if (!JEUX.has(el)) JEUX.set(el, new Map());
+  JEUX.get(el).set(cle, tl); guetteur.observe(el); return tl;
 }
 
 const R = (i, k) => { const s = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return (s - Math.floor(s)) * 2 - 1; };
 const W = () => innerWidth, H = () => innerHeight;
 const pin = (sec, i, len, scrub = .7) => {
+  if (TEL) return jouer(sec, 'scene' + i, gsap.timeline({ paused: true, defaults: { ease: 'none' } }));
   const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: sec, start: 'top top', end: typeof len === 'function' ? len : '+=' + len, pin: true, scrub, anticipatePin: 1, invalidateOnRefresh: true } });
   PINS.set(i, tl.scrollTrigger); return tl;
 };
@@ -981,7 +1035,8 @@ function titre(sec, kind){
     balai: { yPercent: 40, skewX: -30, opacity: 0, stagger: .04 },
   };
   if (kind === 'bascule') gsap.set(el, { perspective: 700 });
-  const tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top 90%', end: 'top 12%', scrub: .6 } });
+  const tl = TEL ? jouer($('.phr', sec) || sec, 'titre' + sec.dataset.i, gsap.timeline({ paused: true }))
+    : gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top 90%', end: 'top 12%', scrub: .6 } });
   tl.from(ch, { duration: .6, ease: 'power3.out', ...F[kind] }, 0);
   if (meta) tl.from(meta, { opacity: 0, y: 16, duration: .3 }, .25);
 }
@@ -990,7 +1045,7 @@ function titre(sec, kind){
 // (autoAlpha), donc intouchable. Ailleurs il est là dès que l'affiche se voit.
 const COIN = { autoAlpha: 0, scale: .3 };
 const MISE = {
-  pile(sec, i, ph){
+  pile(sec, i){
     const box = $('.cards', sec), cards = $$('.card', sec);
     pin(sec, i, '140%')
       .from(cards, { ...versCentre(box), rotation: k => [-14, 5, 16][k % 3], scale: .82, duration: 1, ease: 'power2.inOut', stagger: .04 }, 0)
@@ -1016,10 +1071,10 @@ const MISE = {
     });
     tl.to({}, { duration: .4 });
   },
-  plan(sec, i, ph){
+  plan(sec, i){
     const hero = $('.hero', sec), cards = $$('.card', sec);
     pin(sec, i, '200%')
-      .fromTo(hero, { clipPath: ph ? 'inset(34% 10% 34% 10% round 16px)' : 'inset(28% 31% 28% 31% round 18px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1, ease: 'power2.inOut' }, 0)
+      .fromTo(hero, { clipPath: H() > W() ? 'inset(34% 10% 34% 10% round 16px)' : 'inset(28% 31% 28% 31% round 18px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1, ease: 'power2.inOut' }, 0)
       .fromTo($('img', hero), { scale: 1.4 }, { scale: 1, duration: 1, ease: 'power2.inOut' }, 0)
       .to($('.mh', sec), { color: '#ffffff', duration: .25 }, .45)
       .to($('.veil', sec), { opacity: .62, duration: .5 }, 1)
@@ -1039,10 +1094,10 @@ const MISE = {
       gsap.fromTo($('img', c), { scale: 1.25 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: c, start: 'top bottom', end: 'center center', scrub: .5 } });
     });
   },
-  face(sec, i, ph){
+  face(sec, i){
     const cards = $$('.card', sec);
     pin(sec, i, '110%')
-      .from(cards, { x: k => (k ? 1 : -1) * W() * .75, y: k => (k ? 1 : -1) * H() * (ph ? .2 : .1), rotation: k => k ? 28 : -28, duration: 1, ease: 'power3.out' }, 0)
+      .from(cards, { x: k => (k ? 1 : -1) * W() * .75, y: k => (k ? 1 : -1) * H() * (TEL ? .2 : .1), rotation: k => k ? 28 : -28, duration: 1, ease: 'power3.out' }, 0)
       .to(cards, { rotation: k => k ? 3 : -3, duration: .4, ease: 'power1.inOut' }, 1)
       .to({}, { duration: .2 });
   },
@@ -1089,7 +1144,48 @@ const MISE = {
   },
 };
 
-function ouverture(ph){
+// Au téléphone, les mois qui défilaient en long se posent sur un seul écran : une entrée à eux, jouée d'un coup.
+const MISE_TEL = {
+  galerie(sec, i){
+    pin(sec, i)
+      .from($$('.card', sec), { x: k => (k % 2 ? 1 : -1) * W() * .9, rotation: k => k % 2 ? 10 : -10, duration: .8, stagger: .14, ease: 'power3.out' }, 0)
+      .fromTo($('.ghost', sec), { xPercent: 6 }, { xPercent: -20, duration: 1.4, ease: 'power2.out' }, 0)
+      .from($$('.hb', sec), { ...COIN, duration: .25, stagger: .1 }, .8);
+  },
+  cartes(sec, i){
+    const cards = $$('.card', sec);
+    gsap.set(cards, { rotation: k => [-1.2, 1.4, -1.6, 1.8, -1][k % 5] });
+    pin(sec, i)
+      .from(cards, { y: () => H() * .9, rotation: k => k % 2 ? 26 : -26, scale: 1.25, duration: .7, stagger: .18, ease: 'power3.out' }, 0)
+      .from($$('.hb', sec), { ...COIN, duration: .25, stagger: .12 }, .8);
+  },
+  histoire(sec, i){
+    const phr = $('.phr', sec), cols = $('.cols', sec), cards = $$('.card', cols);
+    const words = SplitText.create($('.phrase', sec), { type: 'words', wordsClass: 'w' }).words;
+    jouer(phr, 'scene' + i, gsap.timeline({ paused: true }))
+      .to(words, { color: (k, el) => el.closest('.q') ? '#F6D40C' : fg(i), stagger: .14, duration: .3, ease: 'none' }, .3)
+      .from(words, { yPercent: 30, stagger: .14, duration: .3, ease: 'power2.out' }, .3);
+    jouer(cols, 'scene' + i + 'b', gsap.timeline({ paused: true }))
+      .from(cards, { y: k => 90 + 50 * (k % 3), opacity: 0, scale: .8, duration: .8, stagger: .12, ease: 'power3.out' }, 0)
+      .from(cards.map(c => $('img', c)), { scale: 1.3, duration: 1, stagger: .12, ease: 'power2.out' }, 0)
+      .from($$('.hb', cols), { ...COIN, duration: .25, stagger: .1 }, .8);
+  },
+  colonnes(sec, i){
+    pin(sec, i)
+      .fromTo($$('.ph', sec), { clipPath: k => k % 2 ? 'inset(0% 0% 100% 0%)' : 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: .7, stagger: .12, ease: 'power2.out' }, 0)
+      .from($$('.ph img', sec), { scale: 1.35, duration: .7, stagger: .12, ease: 'power2.out' }, 0)
+      .from($$('figcaption', sec), { opacity: 0, y: 12, duration: .3, stagger: .12 }, .45)
+      .from($$('.hb', sec), { ...COIN, duration: .25, stagger: .12 }, .5);
+  },
+  bandes(sec, i){
+    const rang = k => (k + 1) >> 1;   // la grande affiche, puis les deux rangs de deux
+    pin(sec, i)
+      .from($$('.s1 .card', sec), { x: k => (rang(k) % 2 ? 1 : -1) * W() * 1.2, duration: 1, stagger: .1, ease: 'expo.out' }, 0)
+      .from($$('.s1 .hb', sec), { ...COIN, duration: .25, stagger: .08 }, .9);
+  },
+};
+
+function ouverture(){
   const sec = $('#intro'), ch = SplitText.create($('.big', sec), { type: 'chars' }).chars, fl = $$('.fl', sec);
   // L'arrivée et le défilement ne touchent jamais la même propriété du même élément : sinon le défilement retient la
   // transparence du début de l'arrivée, et l'ouverture disparaît au premier coup de molette (vu par Guillaume, 22/12/2026).
@@ -1099,6 +1195,7 @@ function ouverture(ph){
   gsap.from([$('.sous', sec), $('.meta', sec)], { clipPath: 'inset(0% 0% 100% 0%)', yPercent: 60, duration: 1, stagger: .1, delay: .6, ease: 'power3.out' });
   // à l'arrêt, les affiches flottent doucement
   fl.forEach((f, k) => gsap.to($('img', f), { y: 10 + R(k, 9) * 8, rotation: R(k, 8) * 3, duration: 3 + R(k, 1), ease: 'sine.inOut', yoyo: true, repeat: -1 }));
+  if (TEL) return;
   gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: sec, start: 'top top', end: '+=110%', pin: true, scrub: .7 } })
     .to(ch, { x: k => (k - 1.5) * W() * .14, opacity: 0, duration: .26, stagger: { each: .02, from: 'center' } }, 0)
     .to(fl, { x: (k, el) => (el.offsetLeft - W() / 2) * 1.5, y: (k, el) => (el.offsetTop - H() / 2) * 1.5, scale: (k, el) => 1 + +el.dataset.z * 1.6, opacity: 0 }, 0)
@@ -1106,6 +1203,14 @@ function ouverture(ph){
 }
 // Les écrans de fin montent en entrant ; rien n'y est épinglé.
 function sortie(){
+  if (TEL) {
+    $$('.libre:not(.rv)').forEach((sec, k) => jouer(sec, 'sortie' + k, gsap.timeline({ paused: true }))
+      .from($('.ga', sec) ? $$('.ga>*,.gb>*', sec) : [...sec.children], { opacity: 0, y: 40, duration: .7, stagger: .1, ease: 'power3.out' }, 0));
+    const fin = jouer($('#mer'), 'merci', gsap.timeline({ paused: true }))
+      .from(SplitText.create('#mer em', { type: 'chars' }).chars, { yPercent: 90, rotation: k => k % 2 ? 14 : -14, duration: .8, stagger: .06, ease: 'back.out(2)' }, 0);
+    $$('#mer [data-n]').forEach(b => { const o = { v: 0 }; fin.to(o, { v: +b.dataset.n, duration: 1.4, ease: 'power2.out', onUpdate: () => { b.textContent = fmt(Math.round(o.v)); } }, .3); });
+    return;
+  }
   const entre = { trigger: null, start: 'top 80%', end: 'top 25%', scrub: .6 };
   $$('.libre:not(.rv)').forEach(sec => gsap.from($('.ga', sec) ? $$('.ga>*,.gb>*', sec) : [...sec.children], { opacity: 0, y: 40, stagger: .12, ease: 'power3.out', scrollTrigger: { ...entre, trigger: sec } }));
   gsap.from(SplitText.create('#mer em', { type: 'chars' }).chars, { yPercent: 90, rotation: k => k % 2 ? 14 : -14, stagger: .06, ease: 'back.out(2)', scrollTrigger: { ...entre, trigger: '#mer' } });
@@ -1114,20 +1219,26 @@ function sortie(){
 // Ses affiches tombent sur la table quand elle arrive à l'écran. L'image seule bouge : la place du sticker reste la sienne.
 let jet = null, ctxElue = null;
 function jeter(){
-  if (jet) { jet.scrollTrigger.kill(); jet.kill(); jet = null; }
+  if (jet) { if (jet.scrollTrigger) jet.scrollTrigger.kill(); jet.kill(); jet = null; }
   const im = $$('.pst .pi', WR[13]); if (!im.length) return;
-  jet = gsap.from(im, { y: k => -160 - 50 * (k % 3), x: k => R(k, 4) * 240, rotation: k => R(k, 5) * 90, scale: 1.7, opacity: 0, stagger: .12, duration: 1, ease: 'power2.in', scrollTrigger: { trigger: WR[13], start: 'top 55%', end: 'top 4%', scrub: .5 } });
+  const chute = { y: k => -160 - 50 * (k % 3), x: k => R(k, 4) * 240, rotation: k => R(k, 5) * 90, scale: 1.7, opacity: 0, stagger: .12, duration: 1, ease: 'power2.in' };
+  if (TEL) { vus.delete('jet'); jet = jouer($('section', WR[13]), 'jet', gsap.timeline({ paused: true })).from(im, { ...chute, duration: .55, stagger: { amount: Math.min(1, im.length * .1) } }, .3); return; }
+  jet = gsap.from(im, { ...chute, scrollTrigger: { trigger: WR[13], start: 'top 55%', end: 'top 4%', scrub: .5 } });
 }
 function animerElue(){
   if (ctxElue) ctxElue.revert();
   const sec = $('section', WR[13]);
   ctxElue = gsap.context(() => {
-    gsap.from(MODE === 'v' ? $$('.ra>*,.mes', sec) : $$('.big2,.txt', sec), { opacity: 0, y: 40, stagger: .12, ease: 'power3.out', scrollTrigger: { trigger: sec, start: 'top 80%', end: 'top 25%', scrub: .6 } });
-    $$('.t10 .p', sec).forEach((p, k) => gsap.from(p, { y: 120, rotation: k % 2 ? 7 : -7, scale: .7, opacity: 0, ease: 'back.out(1.4)', scrollTrigger: { trigger: p, start: 'top 100%', end: 'top 68%', scrub: .5 } }));
+    const textes = MODE === 'v' ? $$('.ra>*,.mes', sec) : $$('.big2,.txt', sec), monte = { opacity: 0, y: 40, stagger: .12, ease: 'power3.out' };
+    if (TEL) jouer(sec, 'elue' + MODE, gsap.timeline({ paused: true })).from(textes, { ...monte, duration: .7 });
+    else gsap.from(textes, { ...monte, scrollTrigger: { trigger: sec, start: 'top 80%', end: 'top 25%', scrub: .6 } });
+    $$('.t10 .p', sec).forEach((p, k) => gsap.from(p, { y: 120, rotation: k % 2 ? 7 : -7, scale: .7, opacity: 0, ease: 'back.out(1.4)',
+      scrollTrigger: TEL ? { trigger: p, start: 'top 105%', once: true } : { trigger: p, start: 'top 100%', end: 'top 68%', scrub: .5 } }));
     const n1 = $('.n1w', sec); if (!n1) return;
     // La première : un point qui s'ouvre, l'affiche entière, puis les confettis. L'écran tient par position: sticky.
     const conf = $$('.conf i', n1); conf.forEach((c, k) => { c.style.background = ['#F6D40C', '#d3202b', '#f7f1e6'][k % 3]; });
-    gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: n1, start: 'top 40%', end: 'bottom bottom', scrub: .6, invalidateOnRefresh: true } })
+    (TEL ? jouer(n1, 'scene-elue', gsap.timeline({ paused: true, defaults: { ease: 'none' } }))
+      : gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: n1, start: 'top 40%', end: 'bottom bottom', scrub: .6, invalidateOnRefresh: true } }))
       .fromTo($$('.n1 .gr', n1), { clipPath: 'circle(0% at 50% 50%)', scale: 1.25 }, { clipPath: 'circle(75% at 50% 50%)', scale: 1, duration: .5, ease: 'power2.inOut' }, .12)
       .from($$('.nom1>*', n1), { opacity: 0, y: 40, duration: .15, stagger: .06, ease: 'power3.out' }, .56)
       .fromTo(conf, { x: 0, y: 0, rotation: 0 }, { x: k => R(k, 1) * W() * .55, y: k => R(k, 2) * H() * .6 + H() * .1, rotation: k => R(k, 3) * 720, duration: .4, ease: 'power3.out' }, .58)
@@ -1152,11 +1263,12 @@ const polices = Promise.all(['400 40px "Bowlby One"', '400 16px "Plus Jakarta Sa
 Promise.race([Promise.all([polices, Promise.race([etat, new Promise(ok => setTimeout(ok, 1500))])]), new Promise(ok => setTimeout(ok, 2500))]).then(() => {
   pret = true; ancre = { k: depuis(location.hash) }; charger(ancre.k);
   if (!PLAT) {
-    gsap.matchMedia().add({ ph: '(max-width: 767px)', pc: '(min-width: 768px)' }, ctx => {
-      const ph = ctx.conditions.ph;
-      PINS.clear();
-      ouverture(ph);
-      $$('[data-scene]').forEach(sec => { const i = +sec.dataset.i; titre(sec, TITRES[i]); MISE[SCENES[i]](sec, i, ph); });
+    // tel : le téléphone, debout ou couché. debout : la mise en page change, on remet en scène. tout : toujours vrai.
+    gsap.matchMedia().add({ tel: TELEPHONE, debout: '(max-width: 767px)', tout: 'all' }, ctx => {
+      moteur(ctx.conditions.tel);
+      PINS.clear(); JEUX.clear(); guetteur.disconnect();
+      ouverture();
+      $$('[data-scene]').forEach(sec => { const i = +sec.dataset.i, s = SCENES[i]; titre(sec, TITRES[i]); (TEL && MISE_TEL[s] || MISE[s])(sec, i); });
       sortie(); couleurs(); animerElue(); animer = true;
     });
     ScrollTrigger.refresh();
