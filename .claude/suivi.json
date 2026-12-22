@@ -415,12 +415,12 @@
       "dom": "",
       "lot": "L-racing-club-defilement",
       "prio": "P2",
-      "stat": "À faire",
-      "codedWith": "",
-      "model": "",
-      "difficulty": "",
+      "stat": "En cours",
+      "codedWith": "Claude Code",
+      "model": "Opus 5.6",
+      "difficulty": "Difficile",
       "captures": [],
-      "updated": "2026-12-22T18:17:28.238Z"
+      "updated": "2026-12-22T20:48:03.083Z"
     },
     {
       "n": 28,
@@ -1067,6 +1067,10 @@
         {
           "date": "2026-12-22",
           "txt": "Les données de la rétro sont copiées dans racing-club/2026/donnees.js pour la nouvelle page, le site en ligne gardant les siennes jusqu'à DS-030. Une émission ajoutée au site entre-temps (Ép. 43, Top 5 : DS-025) s'ajoute donc aussi dans ce fichier."
+        },
+        {
+          "date": "2026-12-22",
+          "txt": "Le ♥ est un rond dans le coin de l'affiche et voyage avec elle. Dans les mois où les affiches se rangent ou s'ouvrent (janvier, août, septembre, novembre), il n'apparaît qu'une fois l'affiche en place ; ailleurs il est actif dès qu'on la voit. Une touche ouvre l'affiche en grand, deux donnent un ♥, la légende mène à l'émission. À confirmer par Guillaume au téléphone (DS-029)."
         }
       ],
       "reprise": {

@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 22/12/2026 20:03:11 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 22/12/2026 21:48:03 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -8,8 +8,8 @@ _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticke
 
 | Statut | P0 | P1 | P2 | P3 | Total |
 |---|---:|---:|---:|---:|---:|
-| À faire | 0 | 1 | 4 | 0 | 5 |
-| En cours | 0 | 0 | 1 | 0 | 1 |
+| À faire | 0 | 1 | 3 | 0 | 4 |
+| En cours | 0 | 0 | 2 | 0 | 2 |
 | En PR | 0 | 0 | 0 | 0 | 0 |
 | Fait | 0 | 1 | 21 | 0 | 22 |
 | Parké | 0 | 0 | 0 | 0 | 0 |
@@ -199,8 +199,9 @@ Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé 
 > 📌 2026-12-22 — La monotonie venait de la même mise en page chaque mois, pas du passage de l'un à l'autre. Refusés par Guillaume : les transitions entre diapos (rideau, nom en fenêtre), qui cassent la fluidité ; le circuit, hors sujet (un club de foot, pas de voitures) ; la vitesse, illisible.
 > 📌 2026-12-22 — L'Ép. 43 et le Top 5 passent hors du lot (DS-025) : ils vont sur le site actuel tout de suite, avec leur propre PR.
 > 📌 2026-12-22 — Les données de la rétro sont copiées dans racing-club/2026/donnees.js pour la nouvelle page, le site en ligne gardant les siennes jusqu'à DS-030. Une émission ajoutée au site entre-temps (Ép. 43, Top 5 : DS-025) s'ajoute donc aussi dans ce fichier.
+> 📌 2026-12-22 — Le ♥ est un rond dans le coin de l'affiche et voyage avec elle. Dans les mois où les affiches se rangent ou s'ouvrent (janvier, août, septembre, novembre), il n'apparaît qu'une fois l'affiche en place ; ailleurs il est actif dès qu'on la voit. Une touche ouvre l'affiche en grand, deux donnent un ♥, la légende mène à l'émission. À confirmer par Guillaume au téléphone (DS-029).
 - DS-026 · P2 · **En cours** · _Feature_ — Racing Club défilement : le socle sur les vraies données · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Difficile** · Conseillé **Opus 5.5**
-- DS-027 · P2 · **À faire** · _Feature_ — Racing Club défilement : ♥, zoom et liens YouTube sur les affiches en mouvement
+- DS-027 · P2 · **En cours** · _Feature_ — Racing Club défilement : ♥, zoom et liens YouTube sur les affiches en mouvement · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Difficile** · Conseillé **Opus 5.5**
 - DS-028 · P2 · **À faire** · _Feature_ — Racing Club défilement : « Ton vote », l'élue, Merci et la suite
 - DS-029 · P2 · **À faire** · _UI & UX_ — Racing Club défilement : essai sur téléphone et réglage des mouvements, mois par mois
 - DS-030 · P2 · **À faire** · _Feature_ — Racing Club défilement : remplacer le site en ligne
@@ -210,19 +211,12 @@ Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé 
 
 ## Détail par statut
 
-### À faire (5)
+### À faire (4)
 
 #### DS-025 · Feature · P1 · 
 **Racing Club : ajouter l'émission 43 (Reipertswiller, « Sans éclat ! ») et le Top 5 au site en ligne**
 
 Sur le site actuel, sans attendre la nouvelle version : personne ne peut encore donner de ♥ à l'Ép. 43. Ép. 43 : « Débrief RC Lens - US Reipertswiller (2-0) + Bilan de Noël : Sans éclat ! », vidéo SL6v2QtTKEA ; images déjà fabriquées depuis l'affiche de Guillaume (racing-club/2026/img/ep43.webp et p/ep43.webp, pas encore commitées). Date de sortie et vues à relever. Top 5 : affiche et lien attendus de Guillaume, annoncés pour le 23/12/2026 ; émission hors numérotation, donc un identifiant à choisir. Toucher la page (D, X, MATCHS, nombre d'émissions des métas), AFFICHES de worker/src/retro.js et la mosaïque du back-office. Déployer dans cet ordre, comme pour l'Ép. 42 : programme des votes, back-office, puis la page.
-
-<sub>créé le 2026-12-22T18:17:28.238Z</sub>
-
-#### DS-027 · Feature · P2 · 
-**Racing Club défilement : ♥, zoom et liens YouTube sur les affiches en mouvement**
-
-Donner et retirer un ♥ (bouton et double appui), compteur de ♥ toujours visible, zoom sur l'affiche, lien vers l'épisode. À trancher à l'essai : où placer le ♥ sur une affiche qui bouge, et quand il devient actif (pile de janvier, cartes de mars, bandes d'octobre). Mêmes clés de navigateur que le site actuel (racing-club-retro-coeurs, racing-club-retro-votant), pour retrouver les ♥ déjà donnés.
 
 <sub>créé le 2026-12-22T18:17:28.238Z</sub>
 
@@ -247,7 +241,7 @@ Seulement après la validation de Guillaume : la nouvelle version prend la place
 
 <sub>créé le 2026-12-22T18:17:28.238Z</sub>
 
-### En cours (1)
+### En cours (2)
 
 #### DS-026 · Feature · P2 · 
 **Racing Club défilement : le socle sur les vraies données**
@@ -255,6 +249,13 @@ Seulement après la validation de Guillaume : la nouvelle version prend la place
 Construire la nouvelle version dans une page à part, à côté de racing-club/index.html qui ne change pas, à partir de maquettes/racing-club/defilement.html (retour de Guillaume le 22/12/2026 : « on s'approche de ce que je recherche »). Une mise en scène par mois, le défilement pilote tout. Reprendre les données de la rétro, les adresses (#2026, #janvier… #decembre, #elue, #merci, #la-suite), l'en-tête (S'abonner) et la liste des mois. Servir GSAP et Lenis depuis le dépôt plutôt que jsDelivr. Garder la version sans mouvement (animations réduites). Fait le 22/12/2026, à essayer par Guillaume : racing-club/defilement.html, données dans racing-club/2026/donnees.js, bibliothèques dans racing-club/lib/ ; une adresse par écran, tenue à l'ouverture et à la rotation. Corrigé par rapport à la maquette : la carte de mars qui devenait noire et tombait hors de l'écran, la seconde rangée d'août coupée, les affiches sur le titre des écrans peu hauts. L'élue et la suite sont provisoires (DS-028). Fluidité non mesurée (DS-029).
 
 <sub>créé le 2026-12-22T18:17:28.238Z · maj 2026-12-22T19:03:10.588Z · Codé avec Claude Code · Modèle Opus 5.6 · Difficulté Difficile · Conseillé Opus 5.5</sub>
+
+#### DS-027 · Feature · P2 · 
+**Racing Club défilement : ♥, zoom et liens YouTube sur les affiches en mouvement**
+
+Donner et retirer un ♥ (bouton et double appui), compteur de ♥ toujours visible, zoom sur l'affiche, lien vers l'épisode. À trancher à l'essai : où placer le ♥ sur une affiche qui bouge, et quand il devient actif (pile de janvier, cartes de mars, bandes d'octobre). Mêmes clés de navigateur que le site actuel (racing-club-retro-coeurs, racing-club-retro-votant), pour retrouver les ♥ déjà donnés.
+
+<sub>créé le 2026-12-22T18:17:28.238Z · maj 2026-12-22T20:48:03.083Z · Codé avec Claude Code · Modèle Opus 5.6 · Difficulté Difficile · Conseillé Opus 5.5</sub>
 
 ### Fait (22)
 

@@ -1,8 +1,8 @@
 # L-racing-club-defilement · Racing Club — la rétro en défilement continu
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 22/12/2026 20:03. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 22/12/2026 21:48. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
-_En cours · Difficile · branche `lot/racing-club-defilement` · 5 ticket(s) ouvert(s) · 0 % fait (0/11 points)_
+_En cours · Difficile · branche `lot/racing-club-defilement` · 5 ticket(s) ouvert(s) · 0 % fait (0/12 points)_
 
 Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé (PR) → Intégré (merge) → Déployé (déploiement) → Terminé
 
@@ -21,7 +21,7 @@ Remplacer les écrans qui se ressemblent par une seule descente dans l'année, o
 
   Construire la nouvelle version dans une page à part, à côté de racing-club/index.html qui ne change pas, à partir de maquettes/racing-club/defilement.html (retour de Guillaume le 22/12/2026 : « on s'approche de ce que je recherche »). Une mise en scène par mois, le défilement pilote tout. Reprendre les données de la rétro, les adresses (#2026, #janvier… #decembre, #elue, #merci, #la-suite), l'en-tête (S'abonner) et la liste des mois. Servir GSAP et Lenis depuis le dépôt plutôt que jsDelivr. Garder la version sans mouvement (animations réduites). Fait le 22/12/2026, à essayer par Guillaume : racing-club/defilement.html, données dans racing-club/2026/donnees.js, bibliothèques dans racing-club/lib/ ; une adresse par écran, tenue à l'ouverture et à la rotation. Corrigé par rapport à la maquette : la carte de mars qui devenait noire et tombait hors de l'écran, la seconde rangée d'août coupée, les affiches sur le titre des écrans peu hauts. L'élue et la suite sont provisoires (DS-028). Fluidité non mesurée (DS-029).
 
-- DS-027 · P2 · À faire · L-racing-club-defilement — Racing Club défilement : ♥, zoom et liens YouTube sur les affiches en mouvement
+- DS-027 · P2 · En cours · L-racing-club-defilement · Difficile (conseillé : Opus 5.5) — Racing Club défilement : ♥, zoom et liens YouTube sur les affiches en mouvement
 
   Donner et retirer un ♥ (bouton et double appui), compteur de ♥ toujours visible, zoom sur l'affiche, lien vers l'épisode. À trancher à l'essai : où placer le ♥ sur une affiche qui bouge, et quand il devient actif (pile de janvier, cartes de mars, bandes d'octobre). Mêmes clés de navigateur que le site actuel (racing-club-retro-coeurs, racing-club-retro-votant), pour retrouver les ♥ déjà donnés.
 
@@ -38,9 +38,10 @@ Remplacer les écrans qui se ressemblent par une seule descente dans l'année, o
   Seulement après la validation de Guillaume : la nouvelle version prend la place de racing-club/index.html. Les ♥ déjà donnés et les votants sont conservés, les anciennes adresses mènent toujours au bon endroit. Retirer la page d'essai et mettre à jour CLAUDE.md.
 
 
-## Décisions (4)
+## Décisions (5)
 
 - 📌 2026-12-22 — Découpage validé par Guillaume : nouvelle version construite à part, essai sur téléphone, puis remplacement du site. Le site en ligne et ses votes ne bougent pas avant la validation.
 - 📌 2026-12-22 — La monotonie venait de la même mise en page chaque mois, pas du passage de l'un à l'autre. Refusés par Guillaume : les transitions entre diapos (rideau, nom en fenêtre), qui cassent la fluidité ; le circuit, hors sujet (un club de foot, pas de voitures) ; la vitesse, illisible.
 - 📌 2026-12-22 — L'Ép. 43 et le Top 5 passent hors du lot (DS-025) : ils vont sur le site actuel tout de suite, avec leur propre PR.
 - 📌 2026-12-22 — Les données de la rétro sont copiées dans racing-club/2026/donnees.js pour la nouvelle page, le site en ligne gardant les siennes jusqu'à DS-030. Une émission ajoutée au site entre-temps (Ép. 43, Top 5 : DS-025) s'ajoute donc aussi dans ce fichier.
+- 📌 2026-12-22 — Le ♥ est un rond dans le coin de l'affiche et voyage avec elle. Dans les mois où les affiches se rangent ou s'ouvrent (janvier, août, septembre, novembre), il n'apparaît qu'une fois l'affiche en place ; ailleurs il est actif dès qu'on la voit. Une touche ouvre l'affiche en grand, deux donnent un ♥, la légende mène à l'émission. À confirmer par Guillaume au téléphone (DS-029).

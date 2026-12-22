@@ -25,6 +25,7 @@ html.lenis,html.lenis body{height:auto}
 button{font:inherit;color:inherit}
 img{display:block}
 .disp{font-family:"Bowlby One",sans-serif;font-weight:400;text-transform:uppercase;line-height:.9}
+.mt{pointer-events:none}   /* ses lettres grandissent en s'effaçant : invisibles, elles couvraient des ♥ */
 
 /* En-tête : le logo (retour à l'ouverture) et S'abonner. Le fond change de couleur sous eux : S'abonner porte le sien. */
 .top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;pointer-events:none}
@@ -32,6 +33,12 @@ img{display:block}
 .lg{display:block;padding:4px 6px;margin:-4px -6px}
 .lg img{height:36px}
 .sub{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:#101010eb;color:var(--cream);text-decoration:none;font:800 15px "Plus Jakarta Sans"}
+/* Le compteur de ♥, toujours sous les yeux ; il mène à « Ton vote » */
+.cc{margin-left:auto;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border-radius:999px;background:#101010eb;color:var(--cream);text-decoration:none;font:800 16px "Plus Jakarta Sans"}
+.cc[hidden]{display:none}
+.cc .co{width:18px;height:18px;fill:#e5484d;stroke:#e5484d}
+.cc.bump{animation:bump .45s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes bump{40%{scale:1.2}}
 .sub svg,.btn svg{width:13px;height:13px;fill:#ff3b30;flex:none}
 /* Le rail des écrans (ordinateur), la pastille et sa feuille (téléphone) */
 .rail{position:fixed;right:20px;top:50%;translate:0 -50%;z-index:20;display:flex;flex-direction:column;gap:2px;padding-left:12px}
@@ -67,10 +74,32 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 .card{margin:0}
 /* Écran peu haut : les affiches se règlent sur la place qui reste sous le titre (cqh : la hauteur de .cards) */
 :is([data-scene=pile],[data-scene=galerie],[data-scene=cartes],[data-scene=face],[data-scene=chaos]) .cards{container-type:size}
-.ph{overflow:hidden;border-radius:12px;aspect-ratio:16/9;box-shadow:0 16px 40px #0008;background:#0003}
+.cad{position:relative}
+.ph{display:block;width:100%;padding:0;border:0;cursor:zoom-in;touch-action:manipulation;-webkit-tap-highlight-color:transparent;overflow:hidden;border-radius:12px;aspect-ratio:16/9;box-shadow:0 16px 40px #0008;background:#0003}
 .ph img{width:100%;height:100%;object-fit:cover}
 .card img,.fl img,.hero img{color:transparent}   /* le texte de l'affiche ne se montre pas pendant qu'elle charge */
-figcaption{font:800 14px/1.25 "Plus Jakarta Sans";margin-top:9px}
+figcaption{font:800 14px/1.25 "Plus Jakarta Sans"}
+/* La légende est le lien vers l'émission ; sa marge se touche aussi */
+figcaption a{display:inline-flex;align-items:baseline;gap:6px;padding:9px 8px 8px 0;color:inherit;text-decoration:none}
+figcaption a:hover{text-decoration:underline;text-underline-offset:3px}
+figcaption svg{width:.75em;height:.75em;flex:none;fill:currentColor}
+/* Le ♥ voyage avec son affiche, dans son coin. Le rond fait 36 px, le doigt en touche 46 (::before). Fond sombre propre :
+   il se lit sur toutes les affiches. */
+.hb{position:absolute;right:7px;bottom:7px;z-index:2;width:36px;height:36px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:#101010e0;color:var(--cream);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:0 3px 10px #0007;transition:background .2s}
+.hb::before{content:"";position:absolute;inset:-5px}
+.co{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;transition:scale .2s}
+.hb:hover .co{scale:1.15}
+[aria-pressed=true]>.co{fill:#d3202b;stroke:#d3202b}
+.hb[aria-pressed=true]{background:var(--cream)}
+.hb.bat .co{animation:bat 1.15s ease-in-out var(--d,0s) 2}
+@keyframes bat{0%,60%,100%{scale:1}14%{scale:1.4;stroke:#ff5a62}28%{scale:1}42%{scale:1.22;stroke:#ff5a62}}
+/* Résultat révélé : le rond devient le nombre de cœurs, sans clic */
+.hb.tot{width:auto;padding:0 10px;grid-auto-flow:column;gap:5px;border-radius:999px;font:800 13px "Plus Jakarta Sans";cursor:default}
+.hb.tot .co{width:15px;height:15px;scale:1}
+.burst{position:absolute;inset:0;margin:auto;width:38%;height:auto;fill:#fff;filter:drop-shadow(0 6px 18px #000a);opacity:0;pointer-events:none}
+.burst.go{animation:burst .7s ease-out}
+@keyframes burst{0%{opacity:0;scale:.4}30%{opacity:1;scale:1.1}100%{opacity:0;scale:1}}
+.vol{position:fixed;left:-17px;top:-17px;z-index:30;width:34px;height:34px;fill:#d3202b;stroke:#fff;stroke-width:1.5;pointer-events:none}
 
 /* Ouverture */
 #intro{align-items:center;justify-content:center;text-align:center}
@@ -79,6 +108,9 @@ figcaption{font:800 14px/1.25 "Plus Jakarta Sans";margin-top:9px}
 .ic{position:relative;z-index:2}
 .big{font-size:min(27vw,42svh);white-space:nowrap;text-shadow:0 10px 60px #0006}
 .sous{font-weight:800;font-size:clamp(16px,2vw,22px);margin-top:12px}
+.sous span{display:block;max-width:34ch;margin:8px auto 0;font-weight:600;font-size:.88em}
+.sous span b{color:var(--gold)}
+.sous [hidden]{display:none}
 .hint{position:absolute;left:50%;bottom:28px;translate:-50% 0;z-index:2;font:800 12px "Plus Jakarta Sans";letter-spacing:.12em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:8px}
 .hint::after{content:"";width:2px;height:34px;background:currentColor;animation:hint 1.6s ease-in-out infinite;transform-origin:top}
 @keyframes hint{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
@@ -135,11 +167,11 @@ figcaption{font:800 14px/1.25 "Plus Jakarta Sans";margin-top:9px}
 .strip{position:absolute;left:0;display:flex;gap:2vw;width:max-content;padding:0 4vw;translate:0 -50%}
 .s1{top:50%;rotate:-5deg}
 .s2{top:78%;rotate:3.5deg}
-.strip .card{width:27vw}
+.strip .card{width:27vw;pointer-events:auto}
 /* Novembre : du chaos à l'ordre */
 [data-scene=chaos] .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6vw 1.8vw;align-content:center}
 [data-scene=chaos] .card{width:min(100%,(50cqh - 44px) * 16 / 9);justify-self:center}
-[data-scene=chaos] figcaption{font-size:13px}
+[data-scene=chaos] figcaption{font-size:13px;width:max-content;white-space:nowrap}   /* sur une ligne, quitte à dépasser une affiche réduite */
 /* Décembre : la dernière ligne se lève */
 /* La rangée s'adapte : quatre affiches aujourd'hui, deux rangs dès la cinquième (le Top 5 à venir) */
 [data-scene=fin] .cards{display:flex;align-items:center;justify-content:center;align-content:center;gap:2.4vh 2vw;perspective:1400px}
@@ -174,7 +206,11 @@ figcaption{font:800 14px/1.25 "Plus Jakarta Sans";margin-top:9px}
   .pill i{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--gold);transform-origin:left;transform:scaleX(0)}
   .m,.phr{padding:76px 18px 82px}
   .mt{font-size:min(calc(104vw / var(--n)),19svh)}
-  figcaption{font-size:12px;margin-top:6px}
+  figcaption{font-size:12px}
+  figcaption a{padding:7px 6px 8px 0;gap:5px}
+  .hb{width:32px;height:32px;right:5px;bottom:5px}.hb::before{inset:-6px}
+  .co{width:18px;height:18px}
+  .cc{padding:0 12px}
   [data-scene=pile] .cards{flex-direction:column;gap:12px}
   [data-scene=pile] .card{width:min(60vw,(33.3cqh - 36px) * 16 / 9)}
   [data-scene=galerie] .cards{margin:0 -18px}
@@ -200,11 +236,12 @@ figcaption{font:800 14px/1.25 "Plus Jakarta Sans";margin-top:9px}
   .strip .card{width:58vw}
   .s1{top:48%}.s2{top:76%}
   [data-scene=chaos] .cards{grid-template-columns:1fr 1fr;gap:10px}
-  [data-scene=chaos] .card{width:min(100%,(25cqh - 32px) * 16 / 9)}
+  [data-scene=chaos] .card{width:min(100%,(25cqh - 40px) * 16 / 9)}
   [data-scene=chaos] figcaption{font-size:11px}
   [data-scene=fin] .cards{flex-wrap:wrap;gap:14px 10px}
   [data-scene=fin] .card:nth-child(n){width:calc(50% - 5px)}
   .fl{width:calc(var(--w) * 1.9vw)}
+  .fl:nth-child(6),.fl:nth-child(7),.fl:nth-child(11){display:none}   /* elles passaient derrière la phrase */
   .big2{font-size:13vw}
 }
 
@@ -214,13 +251,48 @@ figcaption{font:800 14px/1.25 "Plus Jakarta Sans";margin-top:9px}
   .mt{font-size:min(calc(88vw / var(--n)),17svh)}
   .meta{margin-bottom:4px}
   [data-scene=plan] .cards{bottom:18px}
+  .grid4{grid-template-columns:repeat(4,1fr);width:calc(100% - 48px);justify-self:start;gap:1.8vw}
 }
+
+/* L'affiche en grand : titre, match, scores, ♥, émission, et ‹ › pour passer aux autres */
+.zoom{--w:min(94vw,(100svh - 230px) * 16 / 9,1400px);border:0;padding:0;margin:auto;width:var(--w);max-width:none;max-height:none;overflow:visible;background:none;color:var(--cream)}
+.zoom::backdrop{background:#000e}
+.zoom[open]{animation:zin .25s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes zin{from{opacity:0;scale:.94}}
+.zoom .im{position:relative}
+.zoom .im img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;box-shadow:0 24px 80px #000;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.zoom button{color:inherit}
+.rd{display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:#fff;color:#111!important;cursor:pointer}
+.rd svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.zoom .fx{position:absolute;right:0;top:-58px}
+.zoom .zp,.zoom .zs{position:absolute;top:50%;translate:0 -50%;box-shadow:0 4px 14px #0008}
+.zoom .zp{left:8px}.zoom .zs{right:8px}
+@media(min-width:900px){.zoom{--w:min(100vw - 200px,(100svh - 210px) * 16 / 9,1400px)}.zoom .zp{left:-70px}.zoom .zs{right:-70px}}
+.zt{position:relative;display:grid;gap:14px;padding-top:14px}
+.zt h2{font-size:clamp(20px,2.4vw,30px);line-height:1.05}
+.zt p{font-size:14px;color:#cfc6bc;margin-top:6px}
+.zt .sc{display:flex;gap:8px;align-items:baseline;color:var(--cream);font-weight:600}
+.zt .sc i{flex:none;width:18px;height:18px;border-radius:4px;border:1px solid;text-align:center;font:800 11px/16px "Plus Jakarta Sans"}
+.zt .sc .V{background:var(--cream);color:#111;border-color:var(--cream)}
+.za{display:flex;gap:10px}
+.za>*{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 18px;border-radius:999px;font:800 16px "Plus Jakarta Sans";white-space:nowrap;text-decoration:none;cursor:pointer}
+.zh{background:none;border:2px solid var(--cream)}
+.zh[aria-pressed=true]{background:var(--cream);color:#111!important}
+.zh:disabled{cursor:default}
+.zv{background:#d3202b;color:#fff}
+.zv svg{width:13px;height:13px;fill:#fff}
+@media(max-width:380px){.za>*{padding:0 10px;font-size:14px}}
+@media(min-width:700px){.zt{grid-template-columns:1fr auto;align-items:center}}
+@media(max-height:480px){.zoom{--w:min(100vw - 200px,(100svh - 130px) * 16 / 9)}.zoom .fx{top:0;right:-70px}.zoom .zp{left:-70px}.zoom .zs{right:-70px}.zt .sc{display:none}}
+#toast{position:fixed;left:50%;bottom:80px;translate:-50% 0;z-index:50;width:max-content;max-width:90vw;background:#fff;color:#111;padding:12px 16px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s}
+#toast.v{opacity:1}
+@media(prefers-reduced-motion:reduce){.hb .co,.burst,.cc,.zoom{animation:none!important}}
 
 /* Animations réduites : une page simple, chaque mois sur son fond, sans mouvement */
 .plat .mw{background:var(--sbg);color:var(--sfg)}
 .plat .m{height:auto!important;min-height:0;overflow:visible;padding-bottom:60px}
 .plat .cards,.plat .track,.plat .grid4,.plat .cols,.plat .cols2,.plat .strips{display:grid!important;container-type:normal!important;grid-template-columns:repeat(auto-fill,minmax(clamp(150px,20vw,280px),1fr));gap:14px;position:static!important;flex:none;margin:20px 0 0!important;padding:0!important;width:auto!important}
-.plat .card{position:static!important;width:auto!important;translate:none!important;margin:0!important;background:none!important;padding:0!important;box-shadow:none!important}
+.plat .card{position:static!important;rotate:none!important;width:auto!important;translate:none!important;margin:0!important;background:none!important;padding:0!important;box-shadow:none!important}
 .plat .m.libre{min-height:100svh}
 .plat .rail{background:#101010eb;color:var(--cream);border-radius:14px;padding:8px 10px 8px 20px;right:12px}
 .plat .rail::before,.plat .rail i{left:10px;top:12px;bottom:12px}
@@ -233,11 +305,18 @@ figcaption{font:800 14px/1.25 "Plus Jakarta Sans";margin-top:9px}
 </head>
 <body>
 <header class="top"><a class="lg" href="#2026"><img src="2026/logo.svg" alt="Le Racing Club : retour à l'ouverture"></a>
+  <a class="cc" href="#elue"><svg class="co" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.6 2.8 12.4 2.8 8.8A4.9 4.9 0 0 1 12 6.4a4.9 4.9 0 0 1 9.2 2.4c0 3.6-2.7 6.8-9.2 11.7z"/></svg><span class="n">0</span></a>
   <a class="sub" href="https://www.youtube.com/@LeRacingClubPodcast?sub_confirmation=1">S'abonner <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 .8L11.2 6 2 11.2z"/></svg></a></header>
 <nav class="rail" aria-label="Les écrans de la rétro 2026"><i></i></nav>
 <main id="page"></main>
 <button class="pill" type="button" aria-haspopup="dialog"><span class="lab"><span>2026</span></span><i></i></button>
 <dialog class="sheet" aria-label="Aller à un mois" data-lenis-prevent><p>Aller à…</p><div class="g"></div><button class="x" type="button">Fermer</button></dialog>
+<dialog class="zoom" aria-labelledby="zt" data-lenis-prevent>
+  <button class="rd fx" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <div class="im"><img alt="" draggable="false"><button class="rd zp" type="button" aria-label="Affiche précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="rd zs" type="button" aria-label="Affiche suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="zt"><div><h2 class="disp" id="zt"></h2><p class="zm"></p><div class="zsc"></div></div><div class="za"><button class="zh" type="button"></button><a class="zv" href="#">Voir l'émission</a></div></div>
+</dialog>
+<div id="toast" role="status"></div>
 
 <script src="2026/donnees.js"></script>
 <script src="lib/gsap.min.js"></script>
@@ -259,6 +338,8 @@ const EP = [
   ...D.map(([n, date, vues, match, pun, v]) => ({ ...affiche('ep' + pad(n)), t: `Ép. ${n} · ${pun}`, leg: pun, date, vues, match, url: YT + v })),
   ...X.map(([id, t, date, vues, match, v]) => ({ ...affiche(id), t, leg: t, date, vues, match, url: YT + v })),
 ].sort((a, b) => a.date.localeCompare(b.date));
+// Les matchs joués depuis l'émission précédente
+EP.forEach((e, i) => { const avant = i ? EP[i - 1].date : ''; e.matchs = MATCHS.filter(m => m[0] > avant && m[0] <= e.date); });
 const PAR_MOIS = MOIS.map((_, i) => EP.filter(e => +e.date.slice(5, 7) === i + 1));
 const fg = i => COUL[i][1] || '#f7f1e6';
 const nbTxt = i => { const n = PAR_MOIS[i].length; return n ? `${n} émission${n > 1 ? 's' : ''}` : 'La trêve'; };
@@ -277,8 +358,12 @@ const TITRES = ['monte','vague','chute','ecart','zoom','eclate','doux','bascule'
 
 // ——— La page ———
 // Les images attendent dans data-src : charger() les demande quand on approche de leur écran.
-const photo = (e, alt) => `<img data-src="${e.img}" alt="${alt ? esc('Affiche : ' + e.t) : ''}" decoding="async">`;
-const card = (e, x = '') => `<figure class="card" data-c="${e.id}"${x}><div class="ph">${photo(e, true)}</div><figcaption>${esc(e.leg)}</figcaption></figure>`;
+const photo = e => `<img data-src="${e.img}" alt="" decoding="async">`;
+const PLAY = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 .8L11.2 6 2 11.2z"/></svg>';
+const TRACE = $('.cc path').getAttribute('d');
+const COEUR = `<svg class="co" viewBox="0 0 24 24" aria-hidden="true"><path d="${TRACE}"/></svg>`;
+// L'affiche ouvre le zoom (deux touches : un ♥), le rond donne ou retire le ♥, la légende mène à l'émission.
+const card = (e, x = '') => `<figure class="card" data-c="${e.id}"${x}><div class="cad"><button class="ph" type="button" aria-label="Agrandir l'affiche : ${esc(e.t)}">${photo(e)}</button><button class="hb" type="button">${COEUR}</button><svg class="burst" viewBox="0 0 24 24" aria-hidden="true"><path d="${TRACE}"/></svg></div><figcaption><a href="${e.url}" aria-label="Voir l'émission : ${esc(e.t)}">${PLAY}<span>${esc(e.leg)}</span></a></figcaption></figure>`;
 const tete = i => `<div class="mh"><p class="meta"><span>${pad(i + 1)}</span><span>${nbTxt(i)}</span></p><h2 class="mt disp${/[éûÉ]/.test(MOIS[i]) ? ' acc' : ''}" style="--n:${MOIS[i].length}">${MOIS[i]}</h2></div>`;
 const FL = [[13,24,16,.7],[84,20,14,1],[22,80,15,.8],[72,82,17,.6],[50,13,11,1.3],[87,55,12,.9],[8,56,12,1.1],[40,90,10,1.2],[64,32,9,1.5],[31,38,8,1.6],[77,60,9,1.4]];
 const premieres = PAR_MOIS.filter(p => p.length).map(p => p[0]);
@@ -293,14 +378,13 @@ function scene(i){
     case 'treve': return ouvre() + tete(i) + `<div class="pz"><p class="calm">Pas d'émission en juillet : c'est la trêve. La saison reprend en août.</p></div></section>`;
     case 'mosaique': return ouvre() + tete(i) + `<div class="cards"><div class="grid4">${cs}</div></div></section>`;
     case 'colonnes': return ouvre('m auto') + tete(i) + `<div class="cols2">${cs}</div></section>`;
-    case 'bandes': return ouvre() + tete(i) + `<div class="strips"><div class="strip s1">${cs}</div><div class="strip s2" aria-hidden="true">${e.slice().reverse().map(x => card(x)).join('')}</div></div></section>`;
+    case 'bandes': return ouvre() + tete(i) + `<div class="strips"><div class="strip s1">${cs}</div><div class="strip s2" aria-hidden="true">${e.slice().reverse().map(x => card(x).replace(/<(button|a) /g, '<$1 tabindex="-1" ')).join('')}</div></div></section>`;
     default: return ouvre() + tete(i) + `<div class="cards">${cs}</div></section>`;
   }
 }
-const PLAY = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 .8L11.2 6 2 11.2z"/></svg>';
 const CORPS = [
   `<section class="m" id="intro"><div class="fls" aria-hidden="true">${FL.map(([x, y, w, z], k) => `<div class="fl" style="left:${x}%;top:${y}%;--w:${w}" data-z="${z}"><img src="${premieres[k].mini}" srcset="${premieres[k].mini} 320w, ${premieres[k].img} 960w" sizes="(max-width:767px) ${Math.round(w * 1.9)}vw, ${w}vw" alt=""></div>`).join('')}</div>
-    <div class="ic"><p class="meta" style="justify-content:center">Le Racing Club Podcast</p><h1 class="big disp">2026</h1><p class="sous">Une saison, ${EP.length} émissions, leurs affiches.</p></div><p class="hint">Fais défiler</p></section>`,
+    <div class="ic"><p class="meta" style="justify-content:center">Le Racing Club Podcast</p><h1 class="big disp">2026</h1><p class="sous">Une saison, ${EP.length} émissions, leurs affiches.<span class="but">Mets un ♥ à tes préférées : <b>vous élisez l'affiche de l'année.</b></span></p></div><p class="hint">Fais défiler</p></section>`,
   ...MOIS.map((_, i) => scene(i)),
   `<section class="m libre"><h2 class="big2 disp">Votre <em>affiche</em><br>de l'année&nbsp;?</h2>
     <p class="txt">C'est vous qui l'élisez, à coups de cœur. <b>Le résultat sera révélé dans une prochaine émission.</b></p></section>`,
@@ -317,6 +401,139 @@ $('#page').innerHTML = ECRANS.map((e, k) => `<div class="mw" style="--sbg:${e.bg
 const WR = $$('.mw');
 
 const charger = k => { for (const j of [k, k + 1, k - 1]) if (WR[j]) $$('img[data-src]', WR[j]).forEach(im => { im.src = im.dataset.src; im.removeAttribute('data-src'); }); };
+
+// ——— Les ♥ : le vote ———
+// Le même vote que le site en ligne : mêmes clés de navigateur (les ♥ déjà donnés se retrouvent ici), même programme.
+// En ligne, ou sur l'ordinateur pour un essai (?api=http://127.0.0.1:8787, lu seulement sur localhost).
+const API = (['localhost', '127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).get('api'))
+  || 'https://racing-club-votes.plaisantguillaume.workers.dev';
+async function appel(chemin, corps){
+  const r = await fetch(API + chemin, corps === undefined ? { cache: 'no-store' }
+    : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error(d.erreur || `erreur ${r.status}`); e.status = r.status; throw e; }
+  return d;
+}
+const CLE = 'racing-club-retro-coeurs';
+const mine = new Set((() => { try { return JSON.parse(localStorage.getItem(CLE)) || []; } catch { return []; } })()
+  .filter(x => EP.some(e => e.id === x)));
+const garder = () => { try { localStorage.setItem(CLE, JSON.stringify([...mine])); } catch {} };
+// Le votant : celui de la rétro s'il existe ; sinon celui des anciens duels (même navigateur), sinon un tiré au sort.
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+const VOTANT = (() => {
+  try { const r = localStorage.getItem('racing-club-retro-votant'); if (UUID.test(r)) return r; } catch {}
+  let id = null;
+  try { const v = JSON.parse(localStorage.getItem('racing-club-votant')); if (v && UUID.test(v.id)) id = v.id; } catch {}
+  if (!id && crypto.randomUUID) id = crypto.randomUUID();
+  if (!id) { const b = crypto.getRandomValues(new Uint8Array(16)); b[6] = b[6] & 0x0f | 0x40; b[8] = b[8] & 0x3f | 0x80;
+    const h = [...b].map(x => x.toString(16).padStart(2, '0')).join('');
+    id = `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`; }
+  try { localStorage.setItem('racing-club-retro-votant', id); } catch {}
+  return id;
+})();
+// « v » pendant le vote, « r » une fois le résultat révélé (back-office) : les totaux remplacent alors les ronds.
+let MODE = 'v', TOTAUX = {};
+const nbCoeurs = n => `${fmt(n)} cœur${n > 1 ? 's' : ''}`;
+const ep = id => EP.find(e => e.id === id);
+const cc = $('.cc');
+function toast(t){ const el = $('#toast'); (zoom.open ? zoom : document.body).append(el); el.textContent = t; void el.offsetWidth; el.classList.add('v');
+  clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('v'), 2600); }
+function compter(){ $('.n', cc).textContent = mine.size; cc.hidden = MODE === 'r'; cc.setAttribute('aria-label', `Tes cœurs : ${mine.size}. Voir mon vote`); }
+// Remet à jour les ronds d'une affiche (octobre la montre deux fois), ou de toutes.
+function peindre(id){
+  $$(id ? `.card[data-c="${id}"]` : '.card').forEach(c => { const e = ep(c.dataset.c), b = $('.hb', c), r = MODE === 'r', n = TOTAUX[e.id] || 0;
+    b.setAttribute('aria-pressed', mine.has(e.id)); b.classList.toggle('tot', r); b.setAttribute('aria-disabled', r);
+    b.setAttribute('aria-label', r ? `${nbCoeurs(n)} : ${e.t}` : `J'aime : ${e.t}`);
+    if (r) b.innerHTML = COEUR + fmt(n); });
+  if (zoom.open && (!id || id === zoom.dataset.id)) peindreZoom();
+  $('.but').hidden = MODE === 'r'; compter();
+}
+const sursaut = () => { cc.classList.remove('bump'); void cc.offsetWidth; cc.classList.add('bump'); };
+// Le ♥ donné s'envole de l'affiche jusqu'au compteur.
+function envol(cad){
+  if (PLAT || zoom.open || !cad) { sursaut(); return; }
+  const a = cad.getBoundingClientRect(), b = $('.co', cc).getBoundingClientRect(), v = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  v.setAttribute('viewBox', '0 0 24 24'); v.setAttribute('class', 'vol'); v.innerHTML = `<path d="${TRACE}"/>`; document.body.append(v);
+  const x0 = a.left + a.width / 2, y0 = a.top + a.height / 2, x1 = b.left + b.width / 2, y1 = b.top + b.height / 2;
+  v.animate([{ transform: `translate(${x0}px,${y0}px) scale(1.6)` }, { transform: `translate(${(x0 + x1) / 2}px,${Math.max(20, Math.min(y0, y1) - 40)}px) scale(1.2)`, offset: .45 },
+    { transform: `translate(${x1}px,${y1}px) scale(.5)` }], { duration: 700, easing: 'cubic-bezier(.5,0,.6,1)' }).onfinish = () => { v.remove(); sursaut(); };
+}
+// Une file par affiche : chaque envoi dit l'état du moment, si bien que des touches rapides finissent toujours sur le
+// bon état. Le ♥ s'affiche tout de suite ; refusé ou perdu, il est retiré et un message le dit.
+const files = {};
+function coeur(id, cad, seulementAjouter){
+  if (MODE === 'r') { toast('Le vote est clos : voici le résultat.'); return; }
+  const ajoute = !mine.has(id);
+  if ((ajoute || seulementAjouter) && cad) { const b = $('.burst', cad); b.classList.remove('go'); void b.getBoundingClientRect(); b.classList.add('go'); }
+  if (!ajoute && seulementAjouter) return;   // déjà aimée : on rejoue seulement l'animation
+  if (ajoute) { mine.add(id); inviter = false; envol(cad); } else mine.delete(id);
+  garder(); peindre(id);
+  files[id] = (files[id] || Promise.resolve()).then(async () => {
+    const voulu = mine.has(id);
+    try { await appel('/api/coeur', { votant: VOTANT, affiche: id, coeur: voulu }); }
+    catch (err) {
+      if (mine.has(id) === voulu) { if (voulu) mine.delete(id); else mine.add(id); garder(); peindre(id); }
+      toast(err.status === 409 ? 'Le vote est clos : recharge la page pour voir le résultat.'
+        : err.status ? `Cœur pas enregistré : ${err.message}.` : 'Pas de connexion : ton cœur n\'est pas parti, réessaie.');
+    }
+  });
+}
+// Tant qu'aucun ♥ n'est donné, ceux du mois battent une fois en vague, quand on s'y arrête.
+let inviter = mine.size === 0, repos = 0;
+const invites = new Set();
+addEventListener('scroll', () => { clearTimeout(repos); repos = setTimeout(() => {
+  if (!inviter || MODE === 'r' || cur < 1 || cur > 12 || invites.has(cur)) return;
+  const vus = $$('.hb', WR[cur]).filter(b => { const q = b.getBoundingClientRect(); return getComputedStyle(b).visibility === 'visible' && q.top > 0 && q.bottom < innerHeight && q.left > 0 && q.right < innerWidth; });
+  if (!vus.length) return;
+  invites.add(cur);
+  vus.forEach((b, i) => { b.style.setProperty('--d', i * .16 + 's'); b.classList.add('bat'); setTimeout(() => b.classList.remove('bat'), 2400 + i * 160); });
+}, 450); }, { passive: true });
+
+// Sur une affiche, une touche ouvre le zoom et deux donnent un ♥ : on attend un instant pour les distinguer.
+let attente = 0, touchee = null;
+$('#page').addEventListener('click', ev => {
+  const c = ev.target.closest('.card'); if (!c) return;
+  const id = c.dataset.c, cad = $('.cad', c);
+  if (ev.target.closest('.hb')) { coeur(id, cad); return; }
+  if (!ev.target.closest('.ph')) return;
+  clearTimeout(attente);
+  if (!ev.detail) { ouvrirZoom(id); return; }   // au clavier
+  if (touchee === c) { touchee = null; coeur(id, cad, true); return; }
+  touchee = c; attente = setTimeout(() => { touchee = null; ouvrirZoom(id); }, 280);
+});
+
+// ——— L'affiche en grand ———
+const zoom = $('.zoom');
+const issue = ([, , dom, score, , tab]) => { const [a, b] = (tab || score).split('-').map(Number), d = dom === 'Lens' ? a - b : b - a; return d > 0 ? 'V' : d < 0 ? 'D' : 'N'; };
+const ISSUE = { V: 'Victoire', N: 'Match nul', D: 'Défaite' };
+const dateFr = s => new Date(s + 'T12:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
+function peindreZoom(){
+  const e = ep(zoom.dataset.id), h = $('.zh', zoom), r = MODE === 'r', a = mine.has(e.id);
+  h.setAttribute('aria-pressed', a); h.disabled = r;
+  h.innerHTML = COEUR + (r ? nbCoeurs(TOTAUX[e.id] || 0) : a ? 'Dans tes cœurs' : 'J\'aime');
+}
+function montrerZoom(id){
+  const e = ep(id), im = $('.im img', zoom); zoom.dataset.id = id;
+  im.src = e.img; im.alt = 'Affiche : ' + e.t;
+  $('#zt').textContent = e.t; $('.zm', zoom).textContent = `${e.match} · ${dateFr(e.date)}`;
+  $('.zsc', zoom).innerHTML = e.matchs.map(m => { const q = issue(m); return `<p class="sc"><i class="${q}" title="${ISSUE[q]}" role="img" aria-label="${ISSUE[q]}">${q}</i><span>${COMP[m[1]]} · ${m[2]} ${m[3]} ${m[4]}${m[5] ? ` (${m[5]} aux t.a.b.)` : ''}</span></p>`; }).join('');
+  $('.zv', zoom).href = e.url; $('.zv', zoom).innerHTML = PLAY + 'Voir l\'émission';
+  peindreZoom();
+}
+function ouvrirZoom(id){ montrerZoom(id); zoom.showModal(); if (lenis) lenis.stop(); }
+const pasZoom = s => montrerZoom(EP[(EP.findIndex(e => e.id === zoom.dataset.id) + s + EP.length) % EP.length].id);   // en boucle, dans l'ordre de l'année
+$('.fx', zoom).addEventListener('click', () => zoom.close());
+$('.zp', zoom).addEventListener('click', () => pasZoom(-1));
+$('.zs', zoom).addEventListener('click', () => pasZoom(1));
+$('.zh', zoom).addEventListener('click', () => coeur(zoom.dataset.id));
+zoom.addEventListener('click', ev => { if (ev.target === zoom) zoom.close(); });
+zoom.addEventListener('close', () => { if (lenis) lenis.start(); });
+zoom.addEventListener('keydown', ev => { const s = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0; if (s) { ev.preventDefault(); pasZoom(s); } });
+let glisse = null;
+$('.im img', zoom).addEventListener('pointerdown', ev => { glisse = [ev.clientX, ev.clientY]; });
+$('.im img', zoom).addEventListener('pointercancel', () => { glisse = null; });
+$('.im img', zoom).addEventListener('pointerup', ev => { if (!glisse) return; const dx = ev.clientX - glisse[0], dy = ev.clientY - glisse[1]; glisse = null;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > 1.5 * Math.abs(dy)) pasZoom(dx < 0 ? 1 : -1); });
 
 // ——— Où l'on est : le rail, la pastille, l'adresse ———
 const rail = $('.rail'), pill = $('.pill'), sheet = $('.sheet');
@@ -388,6 +605,14 @@ function aller(k){
   lenis.start(); lenis.resize();
   lenis.scrollTo(y, { duration: Math.min(2.6, 1 + Math.abs(y - scrollY) / innerHeight * .12), easing: t => 1 - Math.pow(1 - t, 4) });
 }
+// Au clavier (Tab), une affiche d'une scène épinglée est amenée à l'écran : sa place y dépend du défilement.
+$('#page').addEventListener('focusin', ev => {
+  const c = ev.target.closest('.card'); if (!lenis || !c || !ev.target.matches(':focus-visible')) return;
+  const k = WR.indexOf(c.closest('.mw')), sc = SCENES[k - 1], st = PINS.get(k - 1); if (!st || sc === 'histoire') return;
+  const n = c.parentNode.children.length, j = [...c.parentNode.children].indexOf(c), mil = c.offsetLeft + c.offsetWidth / 2 - innerWidth / 2, lg = c.parentNode.offsetWidth - innerWidth;
+  const part = sc === 'cartes' ? (j + .08) / (n - .6) : sc === 'galerie' ? mil / lg : sc === 'bandes' ? (mil + innerWidth * .3) / (lg + innerWidth * .4) : .96;
+  poser(st.start + (st.end - st.start) * Math.min(.99, Math.max(.02, part)));
+});
 // L'adresse nue, une adresse inconnue ou mal formée et les anciennes adresses (#duels, #classement, #awards) : l'ouverture.
 function depuis(h){
   try { h = decodeURIComponent(h.replace(/^#/, '')).toLowerCase(); } catch { h = ''; }
@@ -409,7 +634,7 @@ pill.addEventListener('click', () => {
 $('.x', sheet).addEventListener('click', () => sheet.close());
 sheet.addEventListener('close', () => { if (lenis) lenis.start(); });
 addEventListener('keydown', ev => {
-  if (sheet.open || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+  if (sheet.open || zoom.open || ev.ctrlKey || ev.metaKey || ev.altKey) return;
   const s = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0;
   if (s && ECRANS[cur + s]) { ev.preventDefault(); aller(cur + s); }
 });
@@ -429,6 +654,10 @@ addEventListener('resize', () => {
     fige = false; tenir();
   }, 350);
 });
+
+peindre();
+// L'état du vote : sans réponse, la page reste en version vote.
+appel('/api/retro').then(t => { if (t && t.revelation) { MODE = 'r'; TOTAUX = t.coeurs || {}; peindre(); } }).catch(() => {});
 
 // ——— Mouvement ———
 if (PLAT) document.documentElement.classList.add('plat');
@@ -476,12 +705,16 @@ function titre(sec, kind){
   if (meta) tl.from(meta, { opacity: 0, y: 16, duration: .3 }, .25);
 }
 
+// Là où les affiches s'ouvrent ou se rangent, le ♥ entre avec la légende, une fois l'affiche à sa place ; caché avant
+// (autoAlpha), donc intouchable. Ailleurs il est là dès que l'affiche se voit.
+const COIN = { autoAlpha: 0, scale: .3 };
 const MISE = {
   pile(sec, i, ph){
     const box = $('.cards', sec), cards = $$('.card', sec);
     pin(sec, i, '140%')
       .from(cards, { ...versCentre(box), rotation: k => [-14, 5, 16][k % 3], scale: .82, duration: 1, ease: 'power2.inOut', stagger: .04 }, 0)
       .from($$('figcaption', sec), { opacity: 0, y: 10, stagger: .08, duration: .3 }, .85)
+      .from($$('.hb', sec), { ...COIN, stagger: .08, duration: .3 }, .85)
       .to({}, { duration: .3 });
   },
   galerie(sec, i){
@@ -542,6 +775,7 @@ const MISE = {
       .from(g, { scale: 2.3, transformOrigin: () => `${c0.offsetLeft + c0.offsetWidth / 2}px ${c0.offsetTop + c0.offsetHeight / 2}px`, duration: 1, ease: 'power2.inOut' }, 0)
       .from($$('.card', g).slice(1), { opacity: 0, duration: .5, stagger: .1 }, .2)
       .from($$('figcaption', g), { opacity: 0, y: 8, duration: .3, stagger: .06 }, .85)
+      .from($$('.hb', g), { ...COIN, duration: .3, stagger: .06 }, .85)
       .to({}, { duration: .25 });
   },
   colonnes(sec){
@@ -549,7 +783,7 @@ const MISE = {
       const tl = gsap.timeline({ scrollTrigger: { trigger: c, start: 'top 95%', end: 'top 45%', scrub: .6 } });
       tl.fromTo($('.ph', c), { clipPath: k % 2 ? 'inset(0% 0% 100% 0%)' : 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.out' }, 0)
         .fromTo($('img', c), { scale: 1.35 }, { scale: 1, ease: 'power2.out' }, 0)
-        .from($('figcaption', c), { opacity: 0, y: 12 }, .5);
+        .from($('figcaption', c), { opacity: 0, y: 12 }, .5).from($('.hb', c), COIN, .5);
     });
   },
   bandes(sec, i){
@@ -563,6 +797,7 @@ const MISE = {
     pin(sec, i, '160%')
       .from(cards, { x: k => R(k, 4) * W() * .55, y: k => R(k, 5) * H() * .5, rotation: k => R(k, 6) * 40, scale: k => 1 + R(k, 7) * .35, duration: 1, ease: 'power3.inOut', stagger: .03 }, 0)
       .from($$('figcaption', sec), { opacity: 0, duration: .3, stagger: .03 }, .9)
+      .from($$('.hb', sec), { ...COIN, duration: .3, stagger: .03 }, .9)
       .to({}, { duration: .25 });
   },
   fin(sec, i){
