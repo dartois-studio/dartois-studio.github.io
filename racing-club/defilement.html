@@ -96,6 +96,7 @@ figcaption svg{width:.75em;height:.75em;flex:none;fill:currentColor}
 /* Résultat révélé : le rond devient le nombre de cœurs, sans clic */
 .hb.tot{width:auto;padding:0 10px;grid-auto-flow:column;gap:5px;border-radius:999px;font:800 13px "Plus Jakarta Sans";cursor:default}
 .hb.tot .co{width:15px;height:15px;scale:1}
+.hb.tot[aria-pressed=true]{color:#111}
 .burst{position:absolute;inset:0;margin:auto;width:38%;height:auto;fill:#fff;filter:drop-shadow(0 6px 18px #000a);opacity:0;pointer-events:none}
 .burst.go{animation:burst .7s ease-out}
 @keyframes burst{0%{opacity:0;scale:.4}30%{opacity:1;scale:1.1}100%{opacity:0;scale:1}}
@@ -178,7 +179,7 @@ figcaption svg{width:.75em;height:.75em;flex:none;fill:currentColor}
 [data-scene=fin] .card{width:19.5vw}
 [data-scene=fin] .cards:has(.card:nth-child(5)){flex-wrap:wrap}
 [data-scene=fin] .card:first-child:nth-last-child(n+5),[data-scene=fin] .card:first-child:nth-last-child(n+5)~.card{width:min(24vw,36svh)}
-/* Les écrans de fin : hauteur libre, le texte passe avant l'effet. Leur contenu complet vient avec DS-028. */
+/* Les écrans de fin : hauteur libre, le texte passe avant l'effet. */
 .m.libre{height:auto;min-height:100svh;overflow:visible;justify-content:center;align-items:flex-start}
 .big2{font-size:min(9vw,17svh);line-height:1.12}   /* la place de l'accent d'« année » sous la ligne du dessus */
 .big2 em{font-style:normal;color:var(--gold)}
@@ -193,6 +194,92 @@ figcaption svg{width:.75em;height:.75em;flex:none;fill:currentColor}
 .btn{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 20px;border-radius:999px;border:2px solid var(--cream);color:var(--cream);text-decoration:none;font:800 16px "Plus Jakarta Sans"}
 .btn.or{background:var(--gold);border-color:var(--gold);color:#111}
 .btn.or svg{fill:var(--red)}
+button.btn{cursor:pointer}
+button.btn:not(.or){background:none}
+.btn[hidden]{display:none}
+.big2{overflow-wrap:break-word}
+.gb{margin-top:8px}
+@media(min-width:900px){.libre.duo{display:grid;grid-template-columns:1.25fr 1fr;gap:0 5vw;align-items:center;align-content:center}}
+
+/* ——— « Ton vote » : le texte, le profil du votant, puis ses affiches jetées en vrac ——— */
+.mes .ok{font-weight:800;color:var(--gold)}
+.mes .ok small,.etq small{display:block;color:#cfc6bc;font-weight:600;font-size:14px}
+.etq{margin-top:14px}
+.etq span{font:800 12px "Plus Jakarta Sans";letter-spacing:.1em;text-transform:uppercase;color:#cfc6bc}
+.etq b{display:block;font-size:clamp(26px,3.4vw,46px);line-height:1;margin:4px 0 6px}
+.etq small{font-size:16px}
+.rv .mes{margin-top:22px}
+.rv .liens{position:relative;z-index:2;margin-top:22px}
+.pile{position:relative;align-self:stretch;height:44svh;min-height:260px;margin-top:26px}
+.pile[hidden],.ranger[hidden]{display:none}
+@media(min-width:900px){.vote{display:grid!important;grid-template:"a b" auto "a l" auto "p p" auto / 1fr 1fr;gap:0 5vw;align-content:center}
+  .vote .ra{grid-area:a}.vote .mes{grid-area:b;margin-top:0;align-self:end}.vote .liens{grid-area:l;align-self:start}.vote .pile{grid-area:p}.vote .big2{font-size:min(4.9vw,13svh)}
+  .fins .big2{font-size:min(6vw,15svh);white-space:nowrap}}
+/* La table couvre tout l'écran, sous les boutons : les stickers partent de .pile et se glissent partout.
+   --x, --y : le centre du sticker, en px ; --w sa largeur ; --a son angle. Au doigt, un geste vertical fait défiler la
+   page (pan-y) : une grande pile ne retient pas le visiteur ; un geste de côté emporte le sticker. */
+.table{position:absolute;inset:0;z-index:1;pointer-events:none}
+.pst{position:absolute;left:0;top:0;width:var(--w);aspect-ratio:16/9;padding:0;border:0;background:none;pointer-events:auto;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;
+  transform:translate(calc(var(--x) - 50%),calc(var(--y) - 50%)) rotate(var(--a));transition:transform .3s cubic-bezier(.2,.9,.3,1.3)}
+.pst .pi{display:block;width:100%;height:100%}
+.pst img{width:100%;height:100%;object-fit:cover;border-radius:9px;background:#222;box-shadow:0 8px 22px #000b,0 2px 0 #0006;pointer-events:none;-webkit-user-drag:none}
+@media(hover:hover){.pst:hover{transform:translate(calc(var(--x) - 50%),calc(var(--y) - 50% - 12px)) rotate(calc(var(--a) * .4)) scale(1.06)}}
+.pst.tient,.pst.tient:hover{transition:none;cursor:grabbing;transform:translate(calc(var(--x) - 50%),calc(var(--y) - 50%)) rotate(calc(var(--a) * .5)) scale(1.08)}
+.table.vole .pst{transition:transform .6s cubic-bezier(.25,1.35,.4,1) calc(var(--k) * 45ms)}
+.ag{position:absolute;right:-10px;top:-10px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#111;cursor:zoom-in;box-shadow:0 3px 8px #000a;opacity:0;scale:.3;pointer-events:none;transition:opacity .2s,scale .25s cubic-bezier(.2,.9,.3,1.6)}
+.ag svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.pst.devant .ag{opacity:1;scale:1;pointer-events:auto}
+.table.vole .ag,.pst.tient .ag{opacity:0;pointer-events:none}
+.ranger{position:absolute;left:var(--rx);top:var(--ry);translate:-100% -50%;z-index:3;min-height:44px;padding:0 16px;border:1.5px solid var(--cream);border-radius:999px;background:#101010e6;color:var(--cream);font:800 13px "Plus Jakarta Sans";cursor:pointer;white-space:nowrap}
+/* Au-delà de 20 ♥ : des bandes qui défilent */
+.bdes{position:absolute;left:-20vw;right:-20vw;top:50%;translate:0 -50%;display:grid;gap:12px;rotate:-4deg;pointer-events:none}
+.bdes div{display:flex;gap:12px;width:max-content;animation:mq var(--t,60s) linear infinite}
+.bdes div:nth-child(2){animation-direction:reverse}
+.bdes img{height:var(--mh,70px);aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex:none}
+@keyframes mq{to{transform:translateX(-50%)}}
+.plat .bdes div{animation:none}
+
+/* ——— Le résultat révélé : on descend du 10e au 2e, puis l'affiche de l'année ——— */
+.res{display:block!important}
+.t10{display:grid;grid-template-columns:repeat(3,1fr);gap:46px 3vw;margin-top:54px;padding-bottom:6vh}
+.t10 .p{position:relative}
+.gr{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.gr img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;box-shadow:0 16px 40px #0009;background:#222}
+.t10 .rg{position:absolute;left:-10px;top:-30px;z-index:1;font:400 clamp(44px,5.4vw,84px)/1 "Bowlby One";color:var(--gold);-webkit-text-stroke:8px #161311;paint-order:stroke fill;pointer-events:none}
+.t10 .rg sup{font-size:.4em;vertical-align:.9em}
+.t10 b,.t10 small{display:block}
+.t10 b{margin-top:10px;font-size:16px;line-height:1.25}
+.t10 small{color:#cfc6bc;font-size:14px}
+.n1w{height:220svh;margin:0 -7vw 0 -6vw}
+.n1s{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:76px 5vw 40px;text-align:center}
+.n1{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;width:100%}
+.n1 .gr{width:min(100%,(100svh - 300px) * 16 / 9)}
+.n1.x2 .gr{width:min(40vw,(100svh - 300px) * 16 / 9)}
+.n1.xn .gr{width:min(27vw,(50svh - 170px) * 16 / 9)}
+.n1 .gr img{border:4px solid var(--gold);border-radius:16px}
+.nom1 h3{font-size:clamp(24px,4vw,56px);line-height:1}
+.nom1 p{margin-top:10px;font-weight:800;font-size:clamp(15px,1.5vw,20px)}
+.nom1 .t{color:var(--gold)}
+.conf{position:absolute;left:50%;top:45%;z-index:4;pointer-events:none}
+.conf i{position:absolute;width:10px;height:16px;opacity:0}
+.plat .conf{display:none}
+@media(max-height:480px){.n1s{padding:54px 5vw 12px;gap:10px}.n1 .gr,.n1.x2 .gr{width:min(40vw,(100svh - 150px) * 16 / 9)}.nom1 h3{font-size:22px}.nom1 p{margin-top:4px}}
+.plat .n1w{height:auto}.plat .n1s{position:static;height:auto;padding-top:20px}
+/* La couronne du mois */
+.cr{position:absolute;left:7px;top:7px;z-index:2;display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;background:var(--gold);color:#111;font:800 12px/1.1 "Plus Jakarta Sans";box-shadow:0 3px 10px #0007;pointer-events:none}
+.cr svg{width:14px;height:14px;fill:currentColor;flex:none}
+
+/* ——— La suite : les dernières vidéos ——— */
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3vw;margin-top:30px;width:min(100%,1180px,(100svh - 380px) * 3.7);min-width:min(100%,560px)}
+.vid{color:inherit;text-decoration:none}
+.vid .im{position:relative;display:block;overflow:hidden;border-radius:14px}
+.vid img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#222;transition:scale .4s}
+.vid:hover img{scale:1.04}
+.vid .im>svg{position:absolute;left:50%;top:50%;translate:-50% -50%;width:56px;height:56px;padding:18px 16px 18px 20px;border-radius:50%;background:#d3202b;fill:#fff}
+.vid b,.vid small{display:block}
+.vid b{margin-top:10px;font-size:clamp(15px,1.4vw,20px);line-height:1.25;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.vid small{margin-top:4px;color:#cfc6bc;font-size:14px}
+.nw{position:absolute;left:10px;top:10px;padding:4px 10px;border-radius:999px;background:var(--gold);color:#111;font:800 12px "Plus Jakarta Sans"}
 
 @media(max-width:767px){
   .rail{display:none}
@@ -242,7 +329,17 @@ figcaption svg{width:.75em;height:.75em;flex:none;fill:currentColor}
   [data-scene=fin] .card:nth-child(n){width:calc(50% - 5px)}
   .fl{width:calc(var(--w) * 1.9vw)}
   .fl:nth-child(6),.fl:nth-child(7),.fl:nth-child(11){display:none}   /* elles passaient derrière la phrase */
-  .big2{font-size:13vw}
+  .big2{font-size:12.4vw}
+  .pile{height:40svh}
+  .rv .liens .btn,.fins .liens .btn{flex:1 1 100%;justify-content:center}
+  .fins .liens .btn.demi{flex:1 1 40%}
+  .t10{grid-template-columns:1fr 1fr;gap:34px 14px;margin-top:44px}
+  .t10 .rg{left:-6px;top:-24px;-webkit-text-stroke-width:6px}
+  .t10 b{font-size:14px}
+  .n1.x2 .gr{width:min(100%,(50svh - 160px) * 16 / 9)}
+  .n1.xn .gr{width:min(42vw,(33svh - 110px) * 16 / 9)}
+  .cr{left:5px;top:5px;padding:4px 7px;font-size:11px}
+  .vids{grid-template-columns:1fr;gap:22px;width:100%}
 }
 
 /* Téléphone couché : le titre et les marges laissent la hauteur aux affiches */
@@ -262,6 +359,7 @@ figcaption svg{width:.75em;height:.75em;flex:none;fill:currentColor}
 .zoom .im{position:relative}
 .zoom .im img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;box-shadow:0 24px 80px #000;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .zoom button{color:inherit}
+.zoom [hidden]{display:none}
 .rd{display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:#fff;color:#111!important;cursor:pointer}
 .rd svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .zoom .fx{position:absolute;right:0;top:-58px}
@@ -335,8 +433,8 @@ const YT = 'https://www.youtube.com/watch?v=';
 const affiche = id => ({ id, img: `2026/img/${id}.webp`, mini: `2026/img/p/${id}.webp` });
 // leg : la légende sous l'affiche, le titre seul (le numéro d'épisode reste dans le texte de l'image)
 const EP = [
-  ...D.map(([n, date, vues, match, pun, v]) => ({ ...affiche('ep' + pad(n)), t: `Ép. ${n} · ${pun}`, leg: pun, date, vues, match, url: YT + v })),
-  ...X.map(([id, t, date, vues, match, v]) => ({ ...affiche(id), t, leg: t, date, vues, match, url: YT + v })),
+  ...D.map(([n, date, vues, match, pun, v]) => ({ ...affiche('ep' + pad(n)), t: `Ép. ${n} · ${pun}`, leg: pun, date, vues, match, v, url: YT + v })),
+  ...X.map(([id, t, date, vues, match, v]) => ({ ...affiche(id), t, leg: t, date, vues, match, v, url: YT + v })),
 ].sort((a, b) => a.date.localeCompare(b.date));
 // Les matchs joués depuis l'émission précédente
 EP.forEach((e, i) => { const avant = i ? EP[i - 1].date : ''; e.matchs = MATCHS.filter(m => m[0] > avant && m[0] <= e.date); });
@@ -382,21 +480,30 @@ function scene(i){
     default: return ouvre() + tete(i) + `<div class="cards">${cs}</div></section>`;
   }
 }
+// « La saison continue » : les deux dernières vidéos de la chaîne (/api/videos) ; en attendant, ou sans réponse, les deux
+// dernières émissions de la rétro. Une vidéo qui a son affiche ici la montre ; sinon, la vignette de YouTube.
+const VUES = EP.reduce((s, e) => s + e.vues, 0);
+let VIDEOS = EP.slice(-2).reverse().map(e => ({ id: e.v, titre: `${e.match} : ${e.leg}`, publiee: Date.parse(e.date + 'T18:00') / 1000, lien: e.url }));
+const vidsHtml = () => VIDEOS.map((x, i) => {
+  const e = EP.find(a => a.v === x.id), neuve = i === 0 && x.publiee && Date.now() / 1000 - x.publiee < 8 * 86400;
+  return `<a class="vid" href="${esc(x.lien)}"><span class="im"><img data-src="${esc(e ? e.img : x.vignette)}" alt="">${neuve ? '<span class="nw">Nouveau</span>' : ''}${PLAY}</span><b>${esc(x.titre)}</b><small>${x.publiee ? new Date(x.publiee * 1000).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) : ''}</small></a>`;
+}).join('');
+const SABONNER = 'https://www.youtube.com/@LeRacingClubPodcast?sub_confirmation=1';
 const CORPS = [
   `<section class="m" id="intro"><div class="fls" aria-hidden="true">${FL.map(([x, y, w, z], k) => `<div class="fl" style="left:${x}%;top:${y}%;--w:${w}" data-z="${z}"><img src="${premieres[k].mini}" srcset="${premieres[k].mini} 320w, ${premieres[k].img} 960w" sizes="(max-width:767px) ${Math.round(w * 1.9)}vw, ${w}vw" alt=""></div>`).join('')}</div>
     <div class="ic"><p class="meta" style="justify-content:center">Le Racing Club Podcast</p><h1 class="big disp">2026</h1><p class="sous">Une saison, ${EP.length} émissions, leurs affiches.<span class="but">Mets un ♥ à tes préférées : <b>vous élisez l'affiche de l'année.</b></span></p></div><p class="hint">Fais défiler</p></section>`,
   ...MOIS.map((_, i) => scene(i)),
-  `<section class="m libre"><h2 class="big2 disp">Votre <em>affiche</em><br>de l'année&nbsp;?</h2>
-    <p class="txt">C'est vous qui l'élisez, à coups de cœur. <b>Le résultat sera révélé dans une prochaine émission.</b></p></section>`,
-  `<section class="m libre"><h2 class="big2 disp"><em>Merci.</em></h2>
+  '',   // l'élue : posée par elue(), qui dépend de l'état du vote
+  `<section class="m libre duo" id="mer"><div class="ga"><h2 class="big2 disp"><em>Merci.</em></h2>
     <p class="txt">Pour la plupart d’entre nous, ça fait dix ans qu’on se connaît. En janvier, on a lancé ce podcast pour se faire plaisir et partager un bon moment avec vous. <b>Sérieusement, sans se prendre au sérieux.</b></p>
     <p class="txt">Et quelle année&nbsp;! <b>Une Coupe de France soulevée</b>, la Ligue des champions, des entraîneurs qui arrivent, d’autres qui repartent…</p>
     <p class="txt">Chaque semaine, <b>vous étiez là</b>, à écouter, commenter, partager. Merci de faire vivre ce rendez-vous avec nous.</p>
-    <p class="txt">En 2027, on remet ça. <b>Allez Lens, et son Racing Club&nbsp;!</b></p>
-    <div class="stats"><div><b>${EP.length}</b><span>émissions</span></div><div><b>${fmt(EP.reduce((s, e) => s + e.vues, 0))}</b><span>vues</span></div></div>
-    <p class="sig">L’équipe du Racing Club<small>Antoine, Guiche, Rémi, Val, Lucas, Guigui</small></p></section>`,
-  `<section class="m libre"><h2 class="big2 disp">La saison<br>continue</h2>
-    <div class="liens"><a class="btn or" href="https://www.youtube.com/@LeRacingClubPodcast?sub_confirmation=1">${PLAY}S'abonner à la chaîne</a><a class="btn" href="https://x.com/racingclub_pod">Suivre sur 𝕏</a><a class="btn" href="https://www.instagram.com/leracingclubpodcast/">Instagram</a><a class="btn" href="#2026">Revoir l'année ↑</a></div></section>`];
+    <p class="txt">En 2027, on remet ça. <b>Allez Lens, et son Racing Club&nbsp;!</b></p></div><div class="gb">
+    <div class="stats"><div><b data-n="${EP.length}">${EP.length}</b><span>émissions</span></div><div><b data-n="${VUES}">${fmt(VUES)}</b><span>vues</span></div></div>
+    <p class="sig">L’équipe du Racing Club<small>Antoine, Guiche, Rémi, Val, Lucas, Guigui</small></p></div></section>`,
+  `<section class="m libre fins"><h2 class="big2 disp">La saison continue</h2>
+    <div class="vids">${vidsHtml()}</div>
+    <div class="liens"><a class="btn or" href="${SABONNER}">${PLAY}S'abonner à la chaîne</a><a class="btn demi" href="https://x.com/racingclub_pod">Suivre sur 𝕏</a><a class="btn demi" href="https://www.instagram.com/leracingclubpodcast/">Instagram</a><button class="btn" type="button" data-part="retro">Partager la rétro</button><a class="btn" href="#2026">Revoir l'année ↑</a></div></section>`];
 $('#page').innerHTML = ECRANS.map((e, k) => `<div class="mw" style="--sbg:${e.bg};--sfg:${e.fg}">${CORPS[k]}</div>`).join('');
 const WR = $$('.mw');
 
@@ -446,7 +553,20 @@ function peindre(id){
     b.setAttribute('aria-label', r ? `${nbCoeurs(n)} : ${e.t}` : `J'aime : ${e.t}`);
     if (r) b.innerHTML = COEUR + fmt(n); });
   if (zoom.open && (!id || id === zoom.dataset.id)) peindreZoom();
-  $('.but').hidden = MODE === 'r'; compter();
+  if (MODE === 'r' && !id) { $('.but').innerHTML = 'Le vote est clos : <b>l\'affiche de l\'année est élue.</b>'; couronner(); }
+  compter(); elue();
+}
+// Une fois révélé : le rang est 1 + le nombre d'affiches qui ont plus de cœurs ; à égalité, même rang (ex aequo), l'ordre
+// de l'année ne fait que ranger. Le coup de cœur d'un mois : toutes ses affiches qui ont le plus de cœurs (au moins un) ;
+// un mois d'une seule affiche la couronne « affiche du mois », même sans cœur.
+const coeurs = e => TOTAUX[e.id] || 0;
+const rang = e => 1 + EP.filter(x => coeurs(x) > coeurs(e)).length;
+const favoris = l => { if (l.length === 1) return l; const max = Math.max(0, ...l.map(coeurs)); return max ? l.filter(e => coeurs(e) === max) : []; };
+const COURONNE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18l1.5-12-6 4.5L12 4l-4.500 7.500L1.500 7z"/></svg>';
+function couronner(){
+  $$('.cr').forEach(x => x.remove());
+  PAR_MOIS.forEach(l => favoris(l).forEach(e => $$(`.card[data-c="${e.id}"] .cad`).forEach(c =>
+    c.insertAdjacentHTML('beforeend', `<span class="cr">${COURONNE}${l.length === 1 ? 'L\'affiche du mois' : 'Coup de cœur'}</span>`))));
 }
 const sursaut = () => { cc.classList.remove('bump'); void cc.offsetWidth; cc.classList.add('bump'); };
 // Le ♥ donné s'envole de l'affiche jusqu'au compteur.
@@ -520,8 +640,11 @@ function montrerZoom(id){
   $('.zv', zoom).href = e.url; $('.zv', zoom).innerHTML = PLAY + 'Voir l\'émission';
   peindreZoom();
 }
-function ouvrirZoom(id){ montrerZoom(id); zoom.showModal(); if (lenis) lenis.stop(); }
-const pasZoom = s => montrerZoom(EP[(EP.findIndex(e => e.id === zoom.dataset.id) + s + EP.length) % EP.length].id);   // en boucle, dans l'ordre de l'année
+// ‹ › passent aux affiches du même endroit : toute l'année depuis un mois, ses ♥ depuis « Ton vote », le classement
+// depuis le Top 10.
+let suite = [];
+function ouvrirZoom(id, liste = EP.map(e => e.id)){ suite = liste; montrerZoom(id); $('.zp', zoom).hidden = $('.zs', zoom).hidden = suite.length < 2; zoom.showModal(); if (lenis) lenis.stop(); }
+const pasZoom = s => montrerZoom(suite[(suite.indexOf(zoom.dataset.id) + s + suite.length) % suite.length]);   // en boucle
 $('.fx', zoom).addEventListener('click', () => zoom.close());
 $('.zp', zoom).addEventListener('click', () => pasZoom(-1));
 $('.zs', zoom).addEventListener('click', () => pasZoom(1));
@@ -534,6 +657,156 @@ $('.im img', zoom).addEventListener('pointerdown', ev => { glisse = [ev.clientX,
 $('.im img', zoom).addEventListener('pointercancel', () => { glisse = null; });
 $('.im img', zoom).addEventListener('pointerup', ev => { if (!glisse) return; const dx = ev.clientX - glisse[0], dy = ev.clientY - glisse[1]; glisse = null;
   if (Math.abs(dx) > 40 && Math.abs(dx) > 1.5 * Math.abs(dy)) pasZoom(dx < 0 ? 1 : -1); });
+
+// ——— « Ton vote », puis l'élue ———
+// L'étiquette du votant selon son nombre de ♥ (textes arrêtés avec Guillaume le 14/12/2026, DS-019) : elle s'affiche
+// sur l'écran de fin et part dans le message de « Faire voter mes potes ». [de, à, étiquette, phrase ; {n} = ses ♥]
+const ETIQUETTES = [
+  [1, 1, 'Le Sniper', `Une seule affiche sur ${EP.length}. Un tir, pas de gaspillage.`],
+  [2, 2, 'Le Binôme', 'Deux cœurs, inséparables comme une charnière centrale.'],
+  [3, 3, 'Le Trident', 'Trois affiches, ton trio d\'attaque.'],
+  [4, 4, 'Le Carré magique', 'Quatre affiches, comme le milieu des Bleus de 1984.'],
+  [5, 5, 'Le Cinq majeur', 'Cinq choix, une équipe de basket. Mauvais sport, mais on valide.'],
+  [6, 6, 'Le Mercato', 'Six recrues d\'un coup. Tu n\'as pas peur de dépenser.'],
+  [7, 7, 'Le Numéro 7', 'Sept cœurs, le numéro des ailiers qui font le spectacle.'],
+  [8, 8, 'Les Quarts', 'Huit affiches, de quoi jouer des quarts de finale.'],
+  [9, 9, 'Le Renard des surfaces', 'Neuf cœurs, le numéro de l\'avant-centre. Tu sens les bons coups.'],
+  [10, 10, 'Le Meneur', 'Dix cœurs, le numéro du meneur de jeu. Tu distribues.'],
+  [11, 11, 'Le Onze de départ', 'Onze cœurs, une équipe entière. Personne sur le banc.'],
+  [12, 15, 'Le Recruteur', 'Plus de onze : tu remplis déjà le banc des remplaçants.'],
+  [16, 20, 'Le Directeur sportif', '{n} cœurs. Tu veux tout le monde dans l\'effectif.'],
+  [21, 30, 'Le Président', '{n} cœurs, la moitié de la saison, payée avec l\'argent du club.'],
+  [31, 40, 'Le Kop', `{n} cœurs sur ${EP.length}. Comme la tribune qui chante 90 minutes, tu encourages presque tout le monde.`],
+  [41, EP.length - 1, 'Le Sans-filtre', `{n} sur ${EP.length}. Tu as liké presque toute la saison. Le principe du vote t'a échappé.`],
+  [EP.length, EP.length, 'Le Grand chelem', `Les ${EP.length}. Tu as tout aimé, on ne va pas te contredire.`],
+];
+const etiquette = n => { const t = ETIQUETTES.find(([a, b]) => n >= a && n <= b) || ETIQUETTES[ETIQUETTES.length - 1];
+  return { nom: t[2], phrase: t[3].replace('{n}', n) }; };
+
+// Un hasard rejouable : la même graine donne le même vrac, celui que « Ranger » remet.
+const tirage = g => () => { g = (g + 0x6D2B79F5) | 0; let t = Math.imul(g ^ (g >>> 15), 1 | g); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const PILE_MAX = 20;   // au-delà, des bandes
+const AGRANDIR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>';
+const mesAffiches = () => EP.filter(e => mine.has(e.id));
+const voteHtml = () => `<section class="m libre rv vote"><div class="ra"><h2 class="big2 disp">Votre <em>affiche</em> de l'année&nbsp;?</h2>
+    <p class="txt">C'est vous qui l'élisez, à coups de cœur. <b>Le résultat sera révélé dans une prochaine émission.</b></p></div>
+    <div class="mes"></div><div class="pile" hidden></div>
+    <div class="liens"><a class="btn or voir" href="#janvier">Voir les affiches</a><button class="btn or pote" type="button" data-part="vote">Faire voter mes potes</button><a class="btn" href="${SABONNER}">${PLAY}S'abonner pour ne pas la rater</a></div>
+    <div class="table"></div><button class="ranger" type="button" hidden>↺ Ranger</button></section>`;
+function mesHtml(l){
+  if (!l.length) return `<p class="ok">Tu n'as encore mis aucun cœur.<small>Remonte dans l'année et touche le ♥ des affiches que tu préfères, ou touche-les deux fois.</small></p>`;
+  const t = etiquette(l.length);
+  return `<p class="ok">✓ Ton vote est compté<small>${l.length} affiche${l.length > 1 ? 's' : ''} dans tes cœurs, modifiable jusqu'à la révélation</small></p>
+    <div class="etq"><span>Ton profil de votant</span><b class="disp">${t.nom}</b><small>${t.phrase}</small></div>`;
+}
+// Le résultat : les affiches classées 10e ou mieux, ex aequo comprises (il peut y en avoir plus de dix), de la dernière à
+// la deuxième, puis la ou les premières en grand.
+function resultatHtml(){
+  const top = EP.filter(e => coeurs(e) > 0 && rang(e) <= 10).sort((a, b) => coeurs(b) - coeurs(a) || a.date.localeCompare(b.date));
+  const un = top.filter(e => rang(e) === 1), reste = top.filter(e => rang(e) > 1).reverse();
+  const h = `<h2 class="big2 disp">Votre <em>affiche</em> de l'année</h2>`;
+  if (!un.length) return `<section class="m libre rv res">${h}<p class="txt">Aucun cœur n'a été donné : pas d'affiche élue.</p></section>`;
+  const grand = e => `<button class="gr" type="button" data-g="${e.id}" aria-label="Agrandir l'affiche : ${esc(e.t)}">${photo(e)}</button>`;
+  return `<section class="m libre rv res">${h}${reste.length ? `<p class="txt">Le Top 10, en remontant jusqu'à la première.</p><div class="t10">${reste.map(e => { const n = rang(e), ex = top.filter(x => rang(x) === n).length > 1;
+    return `<div class="p"><span class="rg">${n}<sup>e</sup></span>${grand(e)}<b>${esc(e.t)}</b><small>${nbCoeurs(coeurs(e))}${ex ? ' · ex aequo' : ''}</small></div>`; }).join('')}</div>` : ''}
+    <div class="n1w"><div class="n1s"><div class="conf" aria-hidden="true">${'<i></i>'.repeat(60)}</div><div class="n1${un.length > 2 ? ' xn' : un.length > 1 ? ' x2' : ''}">${un.map(grand).join('')}</div>
+    <div class="nom1"><h3 class="disp">${un.length > 4 ? `${un.length} affiches ex aequo` : un.map(e => esc(e.leg)).join(' <em>&amp;</em> ')}</h3><p><span class="t">${un.length > 1 ? 'Élues par vous, ex aequo' : 'Élue par vous'}</span> · ${nbCoeurs(coeurs(un[0]))}${un.length > 1 ? ' chacune' : ''}</p></div></div></div></section>`;
+}
+// Assez d'affiches pour remplir chaque bande, puis doublées pour la boucle.
+function bandesHtml(l){
+  return `<div class="bdes">${[0, 1, 2].map(q => { const p = l.filter((_, i) => i % 3 === q); let b = []; while (b.length < 16) b = b.concat(p);
+    return `<div style="--t:${b.length * 5 + q * 12}s">${[...b, ...b].map(e => `<img data-src="${e.mini}" alt="">`).join('')}</div>`; }).join('')}</div>`;
+}
+// Appelée à chaque ♥ et au changement d'état du vote. Les stickers ne sont refaits que si les ♥ ont changé.
+let animer = false;   // vrai une fois la page mise en scène
+const suivrePile = new ResizeObserver(() => placer());
+function elue(){
+  const w = WR[13];
+  if (w.dataset.mode !== MODE) {
+    w.dataset.mode = MODE; w.dataset.ids = '-'; suivrePile.disconnect();
+    w.innerHTML = MODE === 'r' ? resultatHtml() : voteHtml();
+    observer($('section', w));
+    if (MODE === 'v') suivrePile.observe($('.pile', w));
+    if (animer) animerElue();
+  }
+  if (MODE === 'v') {
+    const l = mesAffiches(), ids = l.map(e => e.id).join(), T = $('.table', w), P = $('.pile', w);
+    if (w.dataset.ids !== ids) {
+      w.dataset.ids = ids; $('.mes', w).innerHTML = mesHtml(l);
+      P.hidden = !l.length; $('.voir', w).hidden = !!l.length; $('.pote', w).hidden = !l.length;
+      P.innerHTML = l.length > PILE_MAX ? bandesHtml(l) : '';
+      T.innerHTML = l.length > PILE_MAX ? '' : l.map((e, k) => `<button class="pst" type="button" data-s="${e.id}" style="--k:${k}" aria-label="Agrandir l'affiche : ${esc(e.t)}"><span class="pi"><img data-src="${e.img}" alt="" draggable="false"></span><span class="ag" aria-hidden="true">${AGRANDIR}</span></button>`).join('');
+      placer(); if (animer) jeter();
+    }
+  }
+  if (Math.abs(cur - 13) < 2) charger(13);
+}
+// Le vrac : une grille invisible, chaque sticker dans une case tirée au sort, bougé et penché au hasard. La taille vient
+// de la place disponible.
+function placer(){
+  const w = WR[13], P = $('.pile', w), T = $('.table', w); if (!P || P.hidden) return;
+  const X0 = P.offsetLeft, Y0 = P.offsetTop, L = P.offsetWidth, A = P.offsetHeight, els = $$('.pst', T), n = els.length;
+  P.style.setProperty('--mh', Math.round((A - 60) / 3) + 'px');
+  if (!n || !L) return;
+  const ph = L < 700, hz = tirage(1000 + n), j = a => (hz() - .5) * a, r = 9 / 16;
+  const l = Math.min(Math.sqrt((ph ? 1.7 : .95) * L * A / (n * r)), L * (ph ? .62 : .34), A / r * .8), h = l * r;
+  const cols = Math.max(1, Math.min(n, Math.round(Math.sqrt(n * L / A * r) * (ph ? 1 : 1.25)) || 1)), rows = Math.ceil(n / cols);
+  const cw = cols > 1 ? (L - l) / (cols - 1) : 0, ch = rows > 1 ? (A - h) / (rows - 1) : 0;
+  const cases = [...Array(cols * rows).keys()].sort(() => hz() - .5).slice(0, n), ordre = [...Array(n).keys()].sort(() => hz() - .5);
+  els.forEach((el, i) => { const c = cases[i], q = (v, m, M) => Math.max(m, Math.min(M, v));
+    const x = X0 + q((cols > 1 ? l / 2 + (c % cols) * cw : L / 2) + j(cw * .6 || l * .3), l / 2, L - l / 2), y = Y0 + q((rows > 1 ? h / 2 + Math.floor(c / cols) * ch : A / 2) + j(ch * .5 || h * .3), h / 2, A - h / 2);
+    for (const [k, v] of [['--w', l.toFixed(0) + 'px'], ['--x', x.toFixed(0) + 'px'], ['--y', y.toFixed(0) + 'px'], ['--a', j(26).toFixed(1) + 'deg']]) el.style.setProperty(k, v);
+    el.style.zIndex = ordre.indexOf(i) + 1; });
+  devant(els[ordre[n - 1]]);
+  const b = $('.ranger', w); b.style.setProperty('--rx', X0 + L + 'px'); b.style.setProperty('--ry', Y0 + A + 'px'); b.hidden = true;
+}
+// Glisser un sticker : il suit le doigt ou la souris partout sur l'écran. Sans glisser, un toucher le ramène devant ; celui
+// de devant porte le rond jaune, qui l'ouvre en grand. « Ranger » les ramène tous à leur place de départ.
+let zHaut = 200, prise = null, minuteur = 0;
+function devant(x){ $$('.pst.devant').forEach(y => y.classList.remove('devant')); if (x) x.classList.add('devant'); }
+const page = $('#page');
+page.addEventListener('pointerdown', ev => {
+  const x = ev.target.closest('.pst'); if (!x || ev.button > 0) return;
+  x.setPointerCapture(ev.pointerId); x.style.zIndex = ++zHaut;
+  prise = { x, ag: !!ev.target.closest('.ag'), px: ev.clientX, py: ev.clientY, x0: parseFloat(x.style.getPropertyValue('--x')), y0: parseFloat(x.style.getPropertyValue('--y')), bouge: false };
+  devant(x);
+});
+page.addEventListener('pointermove', ev => {
+  if (!prise) return;
+  const dx = ev.clientX - prise.px, dy = ev.clientY - prise.py, { x } = prise, T = x.parentNode, l = x.offsetWidth / 2, h = x.offsetHeight / 2;
+  if (!prise.bouge && Math.hypot(dx, dy) < 6) return;
+  prise.bouge = true; x.classList.add('tient');
+  x.style.setProperty('--x', Math.max(l, Math.min(T.offsetWidth - l, prise.x0 + dx)) + 'px');
+  x.style.setProperty('--y', Math.max(h, Math.min(T.offsetHeight - h, prise.y0 + dy)) + 'px');
+});
+const lacher = ev => { if (!prise) return; const { x, bouge, ag } = prise; prise = null; x.classList.remove('tient');
+  if (bouge) $('.ranger').hidden = false; else if (ev.type === 'pointerup' && ag) ouvrirZoom(x.dataset.s, mesAffiches().map(e => e.id)); };
+page.addEventListener('pointerup', lacher); page.addEventListener('pointercancel', lacher);
+page.addEventListener('click', ev => {
+  const x = ev.target.closest('.pst'), g = ev.target.closest('.gr');
+  if (x && !ev.detail) ouvrirZoom(x.dataset.s, mesAffiches().map(e => e.id));   // au clavier
+  if (g) ouvrirZoom(g.dataset.g, $$('.gr').map(b => b.dataset.g).reverse());
+  if (ev.target.closest('.ranger')) { const T = $('.table'); clearTimeout(minuteur); T.classList.add('vole'); placer(); minuteur = setTimeout(() => T.classList.remove('vole'), 700 + T.children.length * 45); }
+  const p = ev.target.closest('[data-part]'); if (p) partager(p.dataset.part === 'vote');
+});
+// Partager : le menu du téléphone ; avec une souris, ou sans ce menu, le message est copié. L'invitation à voter porte
+// l'étiquette du votant.
+const ADRESSE = 'https://dartois.studio/racing-club/#2026';
+async function partager(vote){
+  const q = vote && MODE === 'v' && mine.size ? etiquette(mine.size) : null;
+  const text = q ? `Je suis ${q.nom} au vote des affiches du Racing Club. Et toi ?` : MODE === 'v' ? 'Vote pour l\'affiche de l\'année du Racing Club ♥' : 'L\'affiche de l\'année du Racing Club est élue !';
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title: document.title, text, url: ADRESSE }); } catch {} return; }
+  try { await navigator.clipboard.writeText(q ? `${text} ${ADRESSE}` : ADRESSE); toast(q ? 'Message copié, à coller à tes potes' : 'Lien copié : ' + ADRESSE.replace('https://', '')); }
+  catch { toast('Le lien : ' + ADRESSE.replace('https://', '')); }
+}
+
+// Un écran de fin qui change de hauteur (premier ♥, révélation, vidéos) décale la suite : on remesure, une fois le
+// défilement arrêté. Sans mouvement, la page entière est déjà suivie.
+const hauteurs = new WeakMap();
+const suivreHauteur = new ResizeObserver(l => { let c = false;
+  for (const { target: t } of l) { const h = t.offsetHeight; c = c || hauteurs.has(t) && hauteurs.get(t) !== h; hauteurs.set(t, h); }
+  if (c && animer && !fige) ScrollTrigger.refresh(true); });
+const observer = sec => { if (!PLAT) suivreHauteur.observe(sec); };
 
 // ——— Où l'on est : le rail, la pastille, l'adresse ———
 const rail = $('.rail'), pill = $('.pill'), sheet = $('.sheet');
@@ -596,7 +869,10 @@ function poser(y){
   if (!lenis) { scrollTo({ top: y, behavior: 'instant' }); return; }
   lenis.resize(); lenis.scrollTo(y, { immediate: true, force: true });
 }
-const tenir = () => { mesurer(); if (ancre) poser(hauteurDe(ancre)); suivre(); };
+// Rien avant la mise en scène : ScrollTrigger se remesure de lui-même à la fin du chargement, et la page encore courte
+// ferait passer l'adresse demandée (#merci) à celle du mois affiché.
+let pret = false;
+const tenir = () => { if (!pret) return; mesurer(); if (ancre) poser(hauteurDe(ancre)); suivre(); };
 for (const g of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(g, () => { if (!fige) ancre = null; }, { passive: true, capture: true });
 function aller(k){
   charger(k); ancre = null;
@@ -655,9 +931,14 @@ addEventListener('resize', () => {
   }, 350);
 });
 
-peindre();
-// L'état du vote : sans réponse, la page reste en version vote.
-appel('/api/retro').then(t => { if (t && t.revelation) { MODE = 'r'; TOTAUX = t.coeurs || {}; peindre(); } }).catch(() => {});
+peindre(); $$('.libre').forEach(observer);
+// L'état du vote : sans réponse, la page reste en version vote. La mise en scène l'attend 1,5 s au plus ; arrivé plus tard,
+// le résultat remplace « Ton vote » dans la page.
+const etat = appel('/api/retro').then(t => { if (t && t.revelation) { MODE = 'r'; TOTAUX = t.coeurs || {}; peindre(); } }).catch(() => {});
+// Seulement des liens et des vignettes en https : une réponse inattendue ne glisse pas de javascript: ici.
+appel('/api/videos').then(v => { const https = u => typeof u === 'string' && /^https:\/\//.test(u);
+  const l = v && Array.isArray(v.videos) ? v.videos.filter(x => x && https(x.lien) && https(x.vignette) && typeof x.titre === 'string') : [];
+  if (l.length) { VIDEOS = l; $('.vids').innerHTML = vidsHtml(); if (cur > 13) charger(15); } }).catch(() => {});
 
 // ——— Mouvement ———
 if (PLAT) document.documentElement.classList.add('plat');
@@ -825,7 +1106,35 @@ function ouverture(ph){
 }
 // Les écrans de fin montent en entrant ; rien n'y est épinglé.
 function sortie(){
-  $$('.libre').forEach(sec => gsap.from([...sec.children], { opacity: 0, y: 40, stagger: .12, ease: 'power3.out', scrollTrigger: { trigger: sec, start: 'top 80%', end: 'top 25%', scrub: .6 } }));
+  const entre = { trigger: null, start: 'top 80%', end: 'top 25%', scrub: .6 };
+  $$('.libre:not(.rv)').forEach(sec => gsap.from($('.ga', sec) ? $$('.ga>*,.gb>*', sec) : [...sec.children], { opacity: 0, y: 40, stagger: .12, ease: 'power3.out', scrollTrigger: { ...entre, trigger: sec } }));
+  gsap.from(SplitText.create('#mer em', { type: 'chars' }).chars, { yPercent: 90, rotation: k => k % 2 ? 14 : -14, stagger: .06, ease: 'back.out(2)', scrollTrigger: { ...entre, trigger: '#mer' } });
+  $$('#mer [data-n]').forEach(b => { const o = { v: 0 }, n = +b.dataset.n; gsap.to(o, { v: n, ease: 'power2.out', onUpdate: () => { b.textContent = fmt(Math.round(o.v)); }, scrollTrigger: { ...entre, trigger: '#mer', end: 'top 8%' } }); });
+}
+// Ses affiches tombent sur la table quand elle arrive à l'écran. L'image seule bouge : la place du sticker reste la sienne.
+let jet = null, ctxElue = null;
+function jeter(){
+  if (jet) { jet.scrollTrigger.kill(); jet.kill(); jet = null; }
+  const im = $$('.pst .pi', WR[13]); if (!im.length) return;
+  jet = gsap.from(im, { y: k => -160 - 50 * (k % 3), x: k => R(k, 4) * 240, rotation: k => R(k, 5) * 90, scale: 1.7, opacity: 0, stagger: .12, duration: 1, ease: 'power2.in', scrollTrigger: { trigger: WR[13], start: 'top 55%', end: 'top 4%', scrub: .5 } });
+}
+function animerElue(){
+  if (ctxElue) ctxElue.revert();
+  const sec = $('section', WR[13]);
+  ctxElue = gsap.context(() => {
+    gsap.from(MODE === 'v' ? $$('.ra>*,.mes', sec) : $$('.big2,.txt', sec), { opacity: 0, y: 40, stagger: .12, ease: 'power3.out', scrollTrigger: { trigger: sec, start: 'top 80%', end: 'top 25%', scrub: .6 } });
+    $$('.t10 .p', sec).forEach((p, k) => gsap.from(p, { y: 120, rotation: k % 2 ? 7 : -7, scale: .7, opacity: 0, ease: 'back.out(1.4)', scrollTrigger: { trigger: p, start: 'top 100%', end: 'top 68%', scrub: .5 } }));
+    const n1 = $('.n1w', sec); if (!n1) return;
+    // La première : un point qui s'ouvre, l'affiche entière, puis les confettis. L'écran tient par position: sticky.
+    const conf = $$('.conf i', n1); conf.forEach((c, k) => { c.style.background = ['#F6D40C', '#d3202b', '#f7f1e6'][k % 3]; });
+    gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: n1, start: 'top 40%', end: 'bottom bottom', scrub: .6, invalidateOnRefresh: true } })
+      .fromTo($$('.n1 .gr', n1), { clipPath: 'circle(0% at 50% 50%)', scale: 1.25 }, { clipPath: 'circle(75% at 50% 50%)', scale: 1, duration: .5, ease: 'power2.inOut' }, .12)
+      .from($$('.nom1>*', n1), { opacity: 0, y: 40, duration: .15, stagger: .06, ease: 'power3.out' }, .56)
+      .fromTo(conf, { x: 0, y: 0, rotation: 0 }, { x: k => R(k, 1) * W() * .55, y: k => R(k, 2) * H() * .6 + H() * .1, rotation: k => R(k, 3) * 720, duration: .4, ease: 'power3.out' }, .58)
+      .to(conf, { opacity: 1, duration: .02 }, .59)
+      .to({}, { duration: .1 });
+  });
+  jeter();
 }
 // Le fond passe d'une couleur à l'autre au fil du défilement, sans coupure.
 function couleurs(){
@@ -840,15 +1149,15 @@ function couleurs(){
 // Les titres sont découpés lettre à lettre à la bonne largeur : on attend les polices, 2,5 s au plus.
 const polices = Promise.all(['400 40px "Bowlby One"', '400 16px "Plus Jakarta Sans"', '800 16px "Plus Jakarta Sans"'].map(p => document.fonts.load(p)))
   .then(() => document.fonts.ready).catch(() => {});
-Promise.race([polices, new Promise(ok => setTimeout(ok, 2500))]).then(() => {
-  ancre = { k: depuis(location.hash) }; charger(ancre.k);
+Promise.race([Promise.all([polices, Promise.race([etat, new Promise(ok => setTimeout(ok, 1500))])]), new Promise(ok => setTimeout(ok, 2500))]).then(() => {
+  pret = true; ancre = { k: depuis(location.hash) }; charger(ancre.k);
   if (!PLAT) {
     gsap.matchMedia().add({ ph: '(max-width: 767px)', pc: '(min-width: 768px)' }, ctx => {
       const ph = ctx.conditions.ph;
       PINS.clear();
       ouverture(ph);
       $$('[data-scene]').forEach(sec => { const i = +sec.dataset.i; titre(sec, TITRES[i]); MISE[SCENES[i]](sec, i, ph); });
-      sortie(); couleurs();
+      sortie(); couleurs(); animerElue(); animer = true;
     });
     ScrollTrigger.refresh();
   } else new ResizeObserver(tenir).observe($('#page'));

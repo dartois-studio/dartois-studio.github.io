@@ -1,8 +1,8 @@
 # L-racing-club-defilement · Racing Club — la rétro en défilement continu
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 22/12/2026 21:48. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 22/12/2026 22:00. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
-_En cours · Difficile · branche `lot/racing-club-defilement` · 5 ticket(s) ouvert(s) · 0 % fait (0/12 points)_
+_En cours · Difficile · branche `lot/racing-club-defilement` · 5 ticket(s) ouvert(s) · 0 % fait (0/13 points)_
 
 Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé (PR) → Intégré (merge) → Déployé (déploiement) → Terminé
 
@@ -25,7 +25,7 @@ Remplacer les écrans qui se ressemblent par une seule descente dans l'année, o
 
   Donner et retirer un ♥ (bouton et double appui), compteur de ♥ toujours visible, zoom sur l'affiche, lien vers l'épisode. À trancher à l'essai : où placer le ♥ sur une affiche qui bouge, et quand il devient actif (pile de janvier, cartes de mars, bandes d'octobre). Mêmes clés de navigateur que le site actuel (racing-club-retro-coeurs, racing-club-retro-votant), pour retrouver les ♥ déjà donnés.
 
-- DS-028 · P2 · À faire · L-racing-club-defilement — Racing Club défilement : « Ton vote », l'élue, Merci et la suite
+- DS-028 · P2 · En cours · L-racing-club-defilement · Difficile (conseillé : Opus 5.5) — Racing Club défilement : « Ton vote », l'élue, Merci et la suite
 
   Porter les écrans de fin dans le défilement : « Ton vote » et sa table d'affiches, l'affiche de l'année avant et après la révélation (Top 10, couronnes, ex aequo), Merci, la suite avec les dernières vidéos. Vérifier la révélation et le retour au vote avec le back-office local.
 
@@ -38,10 +38,11 @@ Remplacer les écrans qui se ressemblent par une seule descente dans l'année, o
   Seulement après la validation de Guillaume : la nouvelle version prend la place de racing-club/index.html. Les ♥ déjà donnés et les votants sont conservés, les anciennes adresses mènent toujours au bon endroit. Retirer la page d'essai et mettre à jour CLAUDE.md.
 
 
-## Décisions (5)
+## Décisions (6)
 
 - 📌 2026-12-22 — Découpage validé par Guillaume : nouvelle version construite à part, essai sur téléphone, puis remplacement du site. Le site en ligne et ses votes ne bougent pas avant la validation.
 - 📌 2026-12-22 — La monotonie venait de la même mise en page chaque mois, pas du passage de l'un à l'autre. Refusés par Guillaume : les transitions entre diapos (rideau, nom en fenêtre), qui cassent la fluidité ; le circuit, hors sujet (un club de foot, pas de voitures) ; la vitesse, illisible.
 - 📌 2026-12-22 — L'Ép. 43 et le Top 5 passent hors du lot (DS-025) : ils vont sur le site actuel tout de suite, avec leur propre PR.
 - 📌 2026-12-22 — Les données de la rétro sont copiées dans racing-club/2026/donnees.js pour la nouvelle page, le site en ligne gardant les siennes jusqu'à DS-030. Une émission ajoutée au site entre-temps (Ép. 43, Top 5 : DS-025) s'ajoute donc aussi dans ce fichier.
 - 📌 2026-12-22 — Le ♥ est un rond dans le coin de l'affiche et voyage avec elle. Dans les mois où les affiches se rangent ou s'ouvrent (janvier, août, septembre, novembre), il n'apparaît qu'une fois l'affiche en place ; ailleurs il est actif dès qu'on la voit. Une touche ouvre l'affiche en grand, deux donnent un ♥, la légende mène à l'émission. À confirmer par Guillaume au téléphone (DS-029).
+- 📌 2026-12-22 — Une fois le vote révélé, l'élue se découvre en descendant : le Top 10 de la dernière à la deuxième, puis l'affiche de l'année en grand (le site actuel montre la première d'abord sur téléphone). À égalité en tête, les gagnantes ont la même taille, au lieu d'une seule en grand. Sur « Ton vote », un geste vertical sur un sticker fait défiler la page, un geste de côté l'emporte. À confirmer par Guillaume au téléphone (DS-029).

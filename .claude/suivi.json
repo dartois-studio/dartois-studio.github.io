@@ -431,12 +431,12 @@
       "dom": "",
       "lot": "L-racing-club-defilement",
       "prio": "P2",
-      "stat": "À faire",
-      "codedWith": "",
-      "model": "",
-      "difficulty": "",
+      "stat": "En cours",
+      "codedWith": "Claude Code",
+      "model": "Opus 5.6",
+      "difficulty": "Difficile",
       "captures": [],
-      "updated": "2026-12-22T18:17:28.238Z"
+      "updated": "2026-12-22T21:00:22.686Z"
     },
     {
       "n": 29,
@@ -1071,6 +1071,10 @@
         {
           "date": "2026-12-22",
           "txt": "Le ♥ est un rond dans le coin de l'affiche et voyage avec elle. Dans les mois où les affiches se rangent ou s'ouvrent (janvier, août, septembre, novembre), il n'apparaît qu'une fois l'affiche en place ; ailleurs il est actif dès qu'on la voit. Une touche ouvre l'affiche en grand, deux donnent un ♥, la légende mène à l'émission. À confirmer par Guillaume au téléphone (DS-029)."
+        },
+        {
+          "date": "2026-12-22",
+          "txt": "Une fois le vote révélé, l'élue se découvre en descendant : le Top 10 de la dernière à la deuxième, puis l'affiche de l'année en grand (le site actuel montre la première d'abord sur téléphone). À égalité en tête, les gagnantes ont la même taille, au lieu d'une seule en grand. Sur « Ton vote », un geste vertical sur un sticker fait défiler la page, un geste de côté l'emporte. À confirmer par Guillaume au téléphone (DS-029)."
         }
       ],
       "reprise": {
