@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Le Racing Club · rétro 2026</title>
 <!-- Le site du Racing Club : la rétro 2026 en défilement continu (lot L-racing-club-defilement, DS-026 à DS-030), née de
-     maquettes/racing-club/defilement.html. Chaque écran a son adresse (#2026, #janvier… #decembre, #elue, #merci,
+     maquettes/racing-club/defilement.html. Chaque écran a son adresse (#2026, #janvier… #decembre, #galerie, #elue, #merci,
      #la-suite) ; les anciennes (#duels, #classement, #awards, racing-club-podcast/, racing-club/2026/) mènent à l'ouverture.
      Ordinateur : on descend dans l'année d'un seul tenant, le défilement pilote chaque animation, dans les deux sens.
      Téléphone : un geste = un écran, l'animation se joue seule en arrivant (.tel, MISE_TEL). Chaque mois a sa propre mise
@@ -40,13 +40,18 @@ img{display:block}
 
 /* En-tête : le logo (retour à l'ouverture) et S'abonner. Le fond change de couleur sous eux : S'abonner porte le sien. */
 .top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;pointer-events:none}
-.top a{pointer-events:auto}
+.top a,.top button{pointer-events:auto}
 .lg{display:block;padding:4px 6px;margin:-4px -6px}
 .lg img{height:36px}
 .sub{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:#101010eb;color:var(--cream);text-decoration:none;font:800 15px "Plus Jakarta Sans"}
 /* Le compteur de ♥, toujours sous les yeux ; il mène à « Ton vote » */
 .cc{margin-left:auto;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border-radius:999px;background:#101010eb;color:var(--cream);text-decoration:none;font:800 16px "Plus Jakarta Sans"}
 .cc[hidden]{display:none}
+/* La galerie s'ouvre de partout, sur ordinateur seulement (.bur) */
+.og{margin-left:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:#101010eb;color:var(--cream);font:800 15px "Plus Jakarta Sans";cursor:pointer}
+.og svg{width:15px;height:15px;fill:currentColor}
+.og+.cc{margin-left:0}
+@media(max-width:767px),(max-height:480px) and (pointer:coarse){.bur{display:none!important}.og+.cc{margin-left:auto}}
 .cc .co{width:18px;height:18px;fill:#e5484d;stroke:#e5484d}
 .cc.bump{animation:bump .45s cubic-bezier(.2,.9,.3,1.4)}
 @keyframes bump{40%{scale:1.2}}
@@ -89,6 +94,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 .cad{position:relative}
 .ph{display:block;width:100%;padding:0;border:0;cursor:zoom-in;touch-action:manipulation;-webkit-tap-highlight-color:transparent;overflow:hidden;border-radius:12px;aspect-ratio:16/9;box-shadow:0 16px 40px #0008;background:#0003}
 .ph img{width:100%;height:100%;object-fit:cover}
+/* La loupe au survol. --inv : ce qui garde le ♥, la loupe et les coins à leur taille quand une scène agrandit l'affiche */
+@media(hover:hover){.ph::after{content:"";position:absolute;right:7px;top:7px;width:36px;height:36px;border-radius:50%;background:#101010e0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f7f1e6' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7'/%3E%3C/svg%3E") center/18px no-repeat;scale:var(--inv,1);transform-origin:100% 0;opacity:0;transition:opacity .2s;pointer-events:none}
+  .ph:hover::after,.ph:focus-visible::after{opacity:1}}
 .card img,.fl img,.hero img{color:transparent}   /* le texte de l'affiche ne se montre pas pendant qu'elle charge */
 figcaption{font:800 14px/1.25 "Plus Jakarta Sans"}
 /* La légende est le lien vers l'émission ; sa marge se touche aussi */
@@ -151,6 +159,15 @@ figcaption svg{width:.75em;height:.75em;flex:none;fill:currentColor}
 [data-scene=plan] .cards{position:absolute;left:6vw;right:7vw;bottom:72px;z-index:2;display:flex;justify-content:center;gap:2vw;flex:none}
 [data-scene=plan] .card{width:21vw}
 [data-scene=plan] figcaption{color:#fff}
+.amb{display:none}
+:root:not(.tel,.plat) .mh.blanc{color:#fff}
+:is([data-scene=plan],[data-scene=mosaique],[data-scene=fin]) .hb{scale:var(--inv,1);transform-origin:100% 100%}
+:is([data-scene=plan],[data-scene=mosaique],[data-scene=fin]) .ph{border-radius:calc(12px * var(--inv,1))}
+/* Ordinateur : chaque affiche passe en grand et entière, sur un fond flou à ses couleurs, avant de prendre sa place */
+:root:not(.tel,.plat) .hero>img,:root:not(.tel,.plat) .veil{display:none}
+:root:not(.tel,.plat) .amb{display:block;position:absolute;inset:0;overflow:hidden;opacity:0}
+.hero .amb img{position:absolute;inset:-6%;width:112%;height:112%;filter:blur(26px) brightness(.42)}
+:root:not(.tel,.plat) [data-scene=plan] .card{width:min(27.5vw,(79svh - 240px) * 16 / 9)}
 /* Mai : la phrase, puis les affiches en profondeur */
 .m.auto{height:auto;overflow:visible;display:block;padding:0}
 .phr{height:100svh;display:flex;flex-direction:column;padding:84px 7vw 72px 6vw}
@@ -169,6 +186,9 @@ figcaption svg{width:.75em;height:.75em;flex:none;fill:currentColor}
 /* Août : la mosaïque s'ouvre */
 [data-scene=mosaique] .cards{display:grid;place-items:center;container-type:size}
 .grid4{display:grid;grid-template-columns:1fr 1fr;gap:1.6vw;width:min(62vw,(100cqh - 84px) * 16 / 9)}   /* deux rangs et leurs légendes dans la place qui reste sous le titre */
+/* Écran large : la mosaïque se range à droite du titre et prend toute la hauteur */
+@media(min-aspect-ratio:3/2){:root:not(.tel,.plat) [data-scene=mosaique] .cards{position:absolute;right:7vw;top:84px;bottom:60px;width:calc(87vw - 70svh)}
+  :root:not(.tel,.plat) .grid4{width:min(100%,(100cqh - 100px) * 16 / 9)}}
 /* Septembre : le titre reste, les affiches se dévoilent */
 [data-scene=colonnes].m.auto{display:grid;grid-template-columns:36% 1fr;gap:5vw;padding:84px 7vw 26vh 6vw}
 [data-scene=colonnes] .mh{position:sticky;top:110px;align-self:start}
@@ -191,6 +211,19 @@ figcaption svg{width:.75em;height:.75em;flex:none;fill:currentColor}
 [data-scene=fin] .card{width:19.5vw}
 [data-scene=fin] .cards:has(.card:nth-child(5)){flex-wrap:wrap}
 @media(min-width:768px){[data-scene=fin] .card:first-child:nth-last-child(n+5),[data-scene=fin] .card:first-child:nth-last-child(n+5)~.card{width:min(24vw,36svh)}}
+/* Février : l'affiche entière dans son cadre */
+:root:not(.tel) [data-scene=galerie] .ph img{width:100%;margin:0}
+/* Mai et septembre, ordinateur : une affiche à la fois, en grand ; toutes ont la même place, le défilement les fait passer */
+:root:not(.tel,.plat) .cols{display:grid;grid-template:1fr/1fr;gap:0;align-items:center;height:100svh;padding:72px 8vw 36px 6vw;overflow:clip}
+:root:not(.tel,.plat) .cols .card{grid-area:1/1;margin:0!important;width:min(58vw,(100svh - 170px) * 16 / 9)}
+:root:not(.tel,.plat) .cols .card:nth-child(2n){justify-self:end}
+:root:not(.tel,.plat) [data-scene=colonnes].m.auto{display:block;height:100svh;overflow:clip}
+:root:not(.tel,.plat) [data-scene=colonnes] .mh{position:static}
+:root:not(.tel,.plat) .cols2{position:absolute;left:35vw;right:8vw;top:72px;bottom:36px;display:grid;grid-template:1fr/1fr;gap:0;place-items:center;padding:0}
+:root:not(.tel,.plat) .cols2 .card{grid-area:1/1;margin:0!important;width:min(100%,(100svh - 170px) * 16 / 9)}
+/* Décembre, ordinateur : trois affiches puis deux, sous un titre qui revient plus petit */
+@media(min-height:481px){:root:not(.tel,.plat) [data-scene=fin] .cards{--w:min(25vw,(42.5svh - 131px) * 16 / 9);position:absolute;left:6vw;right:7vw;top:calc(118px + 15svh);bottom:56px;padding:0 calc(50% - 8.5vw - 1.5 * var(--w) - 1px)}
+  :root:not(.tel,.plat) [data-scene=fin] .card{width:var(--w)!important}}
 /* Les écrans de fin : hauteur libre, le texte passe avant l'effet. */
 .m.libre{height:auto;min-height:100svh;overflow:visible;justify-content:center;align-items:flex-start}
 .big2{font-size:min(9vw,17svh);line-height:1.12}   /* la place de l'accent d'« année » sous la ligne du dessus */
@@ -212,6 +245,43 @@ button.btn:not(.or){background:none}
 .big2{overflow-wrap:break-word}
 .gb{margin-top:8px}
 @media(min-width:900px){.libre.duo{display:grid;grid-template-columns:1.25fr 1fr;gap:0 5vw;align-items:center;align-content:center}}
+
+/* ——— La galerie : son écran, après décembre, puis le mur en plein écran ——— */
+#gal{overflow:clip}
+#gal .ga{position:relative;z-index:2;max-width:44vw}
+#gal .big2{font-size:min(5.4vw,13svh)}
+#gal em{display:block;white-space:nowrap}
+.apercu{position:absolute;left:52%;top:50%;width:62vw;padding:0;border:0;background:none;cursor:pointer;translate:0 -50%;rotate:-7deg;display:grid;grid-template-columns:repeat(5,1fr);gap:.9vw}
+.apercu img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;box-shadow:0 8px 20px #0007;background:#0003}
+.mur{border:0;margin:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:#141110;color:var(--cream);overflow:hidden}
+.mur[open]{display:flex;flex-direction:column}
+.mur::backdrop{background:#141110}
+.mb{flex:none;display:flex;align-items:center;gap:14px;padding:12px 16px}
+.fi{flex:1;display:flex;flex-wrap:wrap;gap:6px}
+.mb button{min-height:40px;border:0;border-radius:999px;background:#ffffff17;color:var(--cream);font:800 14px "Plus Jakarta Sans";cursor:pointer}
+.fi button{display:inline-flex;align-items:center;gap:6px;padding:0 13px}
+.mb button:hover{background:#ffffff2b}
+.fi button[aria-pressed=true]{background:var(--gold);color:#111}
+.fi .co{width:16px;height:16px;fill:#e5484d;stroke:#e5484d}
+.fi [aria-pressed=true] .co{fill:#b3141f;stroke:#b3141f}
+.fi .bump{animation:bump .45s cubic-bezier(.2,.9,.3,1.4)}
+.lo{display:flex;gap:6px}
+.lo button{width:40px;font-size:20px;line-height:1}
+.lo button:disabled{opacity:.35;cursor:default}
+.mb .fm{display:grid;place-items:center;width:44px;height:44px;background:#fff;color:#111}
+.fm svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+.toile{flex:1;min-height:0;display:grid;overflow:auto;scrollbar-width:thin;scrollbar-color:#fff4 transparent;overscroll-behavior:contain;cursor:grab;user-select:none;-webkit-user-select:none}
+.toile.tient,.toile.tient *{cursor:grabbing!important}
+.grille{margin:auto;padding:calc(12px + var(--my,0px)) calc(28px + var(--mx,0px)) calc(28px + var(--my,0px));width:max-content;display:grid;grid-template-columns:repeat(var(--c,8),var(--w,160px));gap:14px}
+.grille .ph{background-size:cover;box-shadow:0 6px 18px #0009}
+.grille figcaption{display:none;height:34px;overflow:hidden;white-space:nowrap}
+.legs .grille figcaption{display:block}
+/* Vue d'ensemble : seuls les ♥ donnés restent sur les affiches, les autres viennent au survol */
+.mur:not(.legs) .hb:not(.tot){width:28px;height:28px;right:5px;bottom:5px}.mur:not(.legs) .hb:not(.tot) .co{width:16px;height:16px}
+@media(hover:hover){.mur:not(.legs) .ph::after{display:none}.mur:not(.legs) .card:not(:hover,:focus-within) .hb[aria-pressed=false]:not(.tot){opacity:0}}
+.vide{margin:auto;grid-area:1/1;font-weight:800;font-size:18px;text-align:center;padding:20px}
+.vide[hidden],.grille [hidden]{display:none}
+.aide{flex:none;padding:8px 16px 12px;text-align:center;font-size:13px;color:#cfc6bc}
 
 /* ——— « Ton vote » : le texte, le profil du votant, puis ses affiches jetées en vrac ——— */
 .mes .ok{font-weight:800;color:var(--gold)}
@@ -426,7 +496,7 @@ figcaption a:not([href]):hover{text-decoration:none}
 @media(max-height:480px){.zoom{--w:min(100vw - 200px,(100svh - 130px) * 16 / 9)}.zoom .fx{top:0;right:-70px}.zoom .zp{left:-70px}.zoom .zs{right:-70px}.zt .sc{display:none}}
 #toast{position:fixed;left:50%;bottom:80px;translate:-50% 0;z-index:50;width:max-content;max-width:90vw;background:#fff;color:#111;padding:12px 16px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s}
 #toast.v{opacity:1}
-@media(prefers-reduced-motion:reduce){.hb .co,.burst,.cc,.zoom{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.hb .co,.burst,.cc,.fi .bump,.zoom{animation:none!important}}
 
 /* Animations réduites : une page simple, chaque mois sur son fond, sans mouvement */
 .plat .mw{background:var(--sbg);color:var(--sfg)}
@@ -443,12 +513,20 @@ figcaption a:not([href]):hover{text-decoration:none}
 </head>
 <body>
 <header class="top"><a class="lg" href="#2026"><img src="2026/logo.svg" alt="Le Racing Club : retour à l'ouverture"></a>
+  <button class="og bur" type="button" data-mur aria-haspopup="dialog"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 2h6v5H1zM9 2h6v5H9zM1 9h6v5H1zM9 9h6v5H9z"/></svg>Galerie</button>
   <a class="cc" href="#elue"><svg class="co" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.6 2.8 12.4 2.8 8.8A4.9 4.9 0 0 1 12 6.4a4.9 4.9 0 0 1 9.2 2.4c0 3.6-2.7 6.8-9.2 11.7z"/></svg><span class="n">0</span></a>
   <a class="sub" href="https://www.youtube.com/@LeRacingClubPodcast?sub_confirmation=1">S'abonner <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 .8L11.2 6 2 11.2z"/></svg></a></header>
 <nav class="rail" aria-label="Les écrans de la rétro 2026"><i></i></nav>
 <main id="page"></main>
 <button class="pill" type="button" aria-haspopup="dialog"><span class="lab"><span>2026</span></span><i></i></button>
 <dialog class="sheet" aria-label="Aller à un mois" data-lenis-prevent><p>Aller à…</p><div class="g"></div><button class="x" type="button">Fermer</button></dialog>
+<dialog class="mur" aria-label="La galerie : toutes les affiches" data-lenis-prevent>
+  <div class="mb"><div class="fi" role="group" aria-label="Filtrer les affiches"></div>
+    <div class="lo"><button type="button" data-l="-1" aria-label="Réduire les affiches">−</button><button type="button" data-l="1" aria-label="Agrandir les affiches">+</button></div>
+    <button class="fm" type="button" aria-label="Fermer la galerie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <div class="toile"><div class="grille"></div><p class="vide" hidden>Aucun cœur pour l'instant.<br>Touche le ♥ d'une affiche pour la retrouver ici.</p></div>
+  <p class="aide">Glisse pour te balader · molette pour zoomer · clique sur une affiche pour la voir en grand</p>
+</dialog>
 <dialog class="zoom" aria-labelledby="zt" data-lenis-prevent>
   <button class="rd fx" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   <div class="im"><img alt="" draggable="false"><button class="rd zp" type="button" aria-label="Affiche précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="rd zs" type="button" aria-label="Affiche suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
@@ -483,12 +561,14 @@ const fg = i => COUL[i][1] || '#f7f1e6';
 const nbTxt = i => { const n = PAR_MOIS[i].length; return n ? `${n} émission${n > 1 ? 's' : ''}` : 'La trêve'; };
 
 // Les écrans, dans l'ordre de la page, avec leurs adresses. Le numéro d'un écran est sa place
-// ici : 0 l'ouverture, 1 à 12 les mois, puis l'élue, Merci et la suite.
+// ici : 0 l'ouverture, 1 à 12 les mois, puis la galerie (cachée au téléphone, .bur), l'élue, Merci et la suite.
 const ECRANS = [{ id: '2026', nom: '2026', court: '2026', bg: '#A71B1C', fg: '#f7f1e6' },
   ...MOIS.map((nom, i) => ({ id: IDS_MOIS[i], nom, court: MOIS_COURTS[i], bg: COUL[i][0], fg: fg(i) })),
+  { id: 'galerie', nom: 'La galerie', court: 'Galerie', bg: '#A71B1C', fg: '#f7f1e6' },
   { id: 'elue', nom: "L'élue", court: "L'élue", bg: '#161311', fg: '#f7f1e6' },
   { id: 'merci', nom: 'Merci', court: 'Merci', bg: '#A71B1C', fg: '#f7f1e6' },
   { id: 'la-suite', nom: 'La suite', court: 'La suite', bg: '#101010', fg: '#f7f1e6' }];
+const GAL = 13, ELUE = 14, SUITE = 16;
 
 // Une mise en scène et une entrée de titre différentes pour chaque mois.
 const SCENES = ['pile','galerie','cartes','plan','histoire','face','treve','mosaique','colonnes','bandes','chaos','fin'];
@@ -511,7 +591,7 @@ function scene(i){
   const ouvre = (cls = 'm') => `<section class="${cls}" data-scene="${s}" data-i="${i}">`;
   switch (s) {
     case 'galerie': return ouvre() + tete(i) + `<div class="ghost disp" aria-hidden="true">${MOIS[i]}</div><div class="cards"><div class="track">${cs}</div></div></section>`;
-    case 'plan': return ouvre() + `<div class="hero">${photo(e[1])}<i class="veil"></i></div>` + tete(i) + `<div class="cards">${cs}</div></section>`;
+    case 'plan': return ouvre() + `<div class="hero">${photo(e[1])}<i class="veil"></i>${e.map(x => `<div class="amb"><img data-src="${x.mini}" alt=""></div>`).join('')}</div>` + tete(i) + `<div class="cards">${cs}</div></section>`;
     case 'histoire': return ouvre('m auto') + `<div class="phr">${tete(i)}<div class="pz"><p class="phrase disp">De <span class="q">«\u00a0Objectif Ligue des champions\u00a0»</span> à <span class="q">«\u00a0Pour l'Histoire\u00a0»</span>.</p></div></div><div class="cols">${e.map((x, k) => card(x, ` data-s="${[.5, 1.2, .8, 1.4, .6][k % 5]}"`)).join('')}</div></section>`;
     case 'treve': return ouvre() + tete(i) + `<div class="pz"><p class="calm">Pas d'émission en juillet : c'est la trêve. La saison reprend en août.</p></div></section>`;
     case 'mosaique': return ouvre() + tete(i) + `<div class="cards"><div class="grid4">${cs}</div></div></section>`;
@@ -533,6 +613,10 @@ const CORPS = [
   `<section class="m" id="intro"><div class="fls" aria-hidden="true">${FL.map(([x, y, w, z], k) => `<div class="fl" style="left:${x}%;top:${y}%;--w:${w}" data-z="${z}"><img src="${premieres[k].mini}" srcset="${premieres[k].mini} 320w, ${premieres[k].img} 960w" sizes="(max-width:767px) ${Math.round(w * 1.9)}vw, ${w}vw" alt=""></div>`).join('')}</div>
     <div class="ic"><p class="meta" style="justify-content:center">Le Racing Club Podcast</p><h1 class="big disp">2026</h1><p class="sous">Une saison, ${EP.length} émissions, leurs affiches.<span class="but">Mets un ♥ à tes préférées : <b>vous élisez l'affiche de l'année.</b></span></p></div><p class="hint">Fais défiler</p></section>`,
   ...MOIS.map((_, i) => scene(i)),
+  `<section class="m libre" id="gal"><div class="ga"><h2 class="big2 disp">Toute l'année <em>d'un coup</em></h2>
+    <p class="txt">Les ${EP.length} affiches côte à côte. Balade-toi, approche-toi, compare, et mets un ♥ à tes préférées.</p>
+    <div class="liens"><button class="btn or" type="button" data-mur>Ouvrir la galerie</button></div></div>
+    <button class="apercu" type="button" data-mur tabindex="-1" aria-hidden="true">${EP.map((_, k) => EP[k * 17 % EP.length]).map(e => `<img data-src="${e.mini}" alt="">`).join('')}</button></section>`,
   '',   // l'élue : posée par elue(), qui dépend de l'état du vote
   `<section class="m libre duo" id="mer"><div class="ga"><h2 class="big2 disp"><em>Merci.</em></h2>
     <p class="txt">Pour la plupart d’entre nous, ça fait dix ans qu’on se connaît. En janvier, on a lancé ce podcast pour se faire plaisir et partager un bon moment avec vous. <b>Sérieusement, sans se prendre au sérieux.</b></p>
@@ -544,7 +628,7 @@ const CORPS = [
   `<section class="m libre fins"><h2 class="big2 disp">La saison continue</h2>
     <div class="vids">${vidsHtml()}</div>
     <div class="liens"><a class="btn or" href="${SABONNER}">${PLAY}S'abonner à la chaîne</a><a class="btn demi" href="https://x.com/racingclub_pod">Suivre sur 𝕏</a><a class="btn demi" href="https://www.instagram.com/leracingclubpodcast/">Instagram</a><button class="btn" type="button" data-part="retro">Partager la rétro</button><a class="btn" href="#2026">Revoir l'année ↑</a></div></section>`];
-$('#page').innerHTML = ECRANS.map((e, k) => `<div class="mw" style="--sbg:${e.bg};--sfg:${e.fg}">${CORPS[k]}</div>`).join('');
+$('#page').innerHTML = ECRANS.map((e, k) => `<div class="mw${k === GAL ? ' bur' : ''}" style="--sbg:${e.bg};--sfg:${e.fg}">${CORPS[k]}</div>`).join('');
 const WR = $$('.mw');
 
 const charger = k => { for (const j of [k, k + 1, k - 1]) if (WR[j]) $$('img[data-src]', WR[j]).forEach(im => { im.src = im.dataset.src; im.removeAttribute('data-src'); }); };
@@ -583,9 +667,9 @@ let MODE = 'v', TOTAUX = {};
 const nbCoeurs = n => `${fmt(n)} cœur${n > 1 ? 's' : ''}`;
 const ep = id => EP.find(e => e.id === id);
 const cc = $('.cc');
-function toast(t){ const el = $('#toast'); (zoom.open ? zoom : document.body).append(el); el.textContent = t; void el.offsetWidth; el.classList.add('v');
+function toast(t){ const el = $('#toast'); (zoom.open ? zoom : mur.open ? mur : document.body).append(el); el.textContent = t; void el.offsetWidth; el.classList.add('v');
   clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('v'), 2600); }
-function compter(){ $('.n', cc).textContent = mine.size; cc.hidden = MODE === 'r'; cc.setAttribute('aria-label', `Tes cœurs : ${mine.size}. Voir mon vote`); }
+function compter(){ $$('.cc .n,.fi .n').forEach(n => { n.textContent = mine.size; }); cc.hidden = MODE === 'r'; cc.setAttribute('aria-label', `Tes cœurs : ${mine.size}. Voir mon vote`); }
 // Remet à jour les ronds d'une affiche (octobre la montre deux fois), ou de toutes.
 function peindre(id){
   $$(id ? `.card[data-c="${id}"]` : '.card').forEach(c => { const e = ep(c.dataset.c), b = $('.hb', c), r = MODE === 'r', n = TOTAUX[e.id] || 0;
@@ -608,12 +692,13 @@ function couronner(){
   PAR_MOIS.forEach(l => favoris(l).forEach(e => $$(`.card[data-c="${e.id}"] .cad`).forEach(c =>
     c.insertAdjacentHTML('beforeend', `<span class="cr">${COURONNE}${l.length === 1 ? 'L\'affiche du mois' : 'Coup de cœur'}</span>`))));
 }
-const sursaut = () => { cc.classList.remove('bump'); void cc.offsetWidth; cc.classList.add('bump'); };
+const compteur = () => mur.open ? $('.fi [data-f=coeurs]', mur) : cc;
+const sursaut = () => { const c = compteur(); c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); };
 // Le ♥ donné s'envole de l'affiche jusqu'au compteur.
 function envol(cad){
   if (PLAT || zoom.open || !cad) { sursaut(); return; }
-  const a = cad.getBoundingClientRect(), b = $('.co', cc).getBoundingClientRect(), v = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  v.setAttribute('viewBox', '0 0 24 24'); v.setAttribute('class', 'vol'); v.innerHTML = `<path d="${TRACE}"/>`; document.body.append(v);
+  const a = cad.getBoundingClientRect(), b = $('.co', compteur()).getBoundingClientRect(), v = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  v.setAttribute('viewBox', '0 0 24 24'); v.setAttribute('class', 'vol'); v.innerHTML = `<path d="${TRACE}"/>`; (mur.open ? mur : document.body).append(v);
   const x0 = a.left + a.width / 2, y0 = a.top + a.height / 2, x1 = b.left + b.width / 2, y1 = b.top + b.height / 2;
   v.animate([{ transform: `translate(${x0}px,${y0}px) scale(1.6)` }, { transform: `translate(${(x0 + x1) / 2}px,${Math.max(20, Math.min(y0, y1) - 40)}px) scale(1.2)`, offset: .45 },
     { transform: `translate(${x1}px,${y1}px) scale(.5)` }], { duration: 700, easing: 'cubic-bezier(.5,0,.6,1)' }).onfinish = () => { v.remove(); sursaut(); };
@@ -651,19 +736,20 @@ addEventListener('scroll', () => { clearTimeout(repos); repos = setTimeout(() =>
 
 // Sur une affiche, une touche ouvre le zoom et deux donnent un ♥ : on attend un instant pour les distinguer.
 let attente = 0, touchee = null;
-$('#page').addEventListener('click', ev => {
+function toucher(ev, liste){
   const c = ev.target.closest('.card'); if (!c) return;
   const id = c.dataset.c, cad = $('.cad', c);
   if (ev.target.closest('.hb')) { coeur(id, cad); return; }
   if (!ev.target.closest('.ph')) return;
   clearTimeout(attente);
-  if (!ev.detail) { ouvrirZoom(id); return; }   // au clavier
+  if (!ev.detail) { ouvrirZoom(id, liste); return; }   // au clavier
   if (touchee === c) { touchee = null; coeur(id, cad, true); return; }
-  touchee = c; attente = setTimeout(() => { touchee = null; ouvrirZoom(id); }, 280);
-});
+  touchee = c; attente = setTimeout(() => { touchee = null; ouvrirZoom(id, liste); }, 280);
+}
+$('#page').addEventListener('click', ev => toucher(ev));
 
 // ——— L'affiche en grand ———
-const zoom = $('.zoom');
+const zoom = $('.zoom'), mur = $('.mur');
 const issue = ([, , dom, score, , tab]) => { const [a, b] = (tab || score).split('-').map(Number), d = dom === 'Lens' ? a - b : b - a; return d > 0 ? 'V' : d < 0 ? 'D' : 'N'; };
 const ISSUE = { V: 'Victoire', N: 'Match nul', D: 'Défaite' };
 const dateFr = s => new Date(s + 'T12:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
@@ -691,13 +777,96 @@ $('.zp', zoom).addEventListener('click', () => pasZoom(-1));
 $('.zs', zoom).addEventListener('click', () => pasZoom(1));
 $('.zh', zoom).addEventListener('click', () => coeur(zoom.dataset.id));
 zoom.addEventListener('click', ev => { if (ev.target === zoom) zoom.close(); });
-zoom.addEventListener('close', () => { if (lenis) lenis.start(); });
+zoom.addEventListener('close', () => { if (lenis && !mur.open) lenis.start(); });
 zoom.addEventListener('keydown', ev => { const s = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0; if (s) { ev.preventDefault(); pasZoom(s); } });
 let glisse = null;
 $('.im img', zoom).addEventListener('pointerdown', ev => { glisse = [ev.clientX, ev.clientY]; });
 $('.im img', zoom).addEventListener('pointercancel', () => { glisse = null; });
 $('.im img', zoom).addEventListener('pointerup', ev => { if (!glisse) return; const dx = ev.clientX - glisse[0], dy = ev.clientY - glisse[1]; glisse = null;
   if (Math.abs(dx) > 40 && Math.abs(dx) > 1.5 * Math.abs(dy)) pasZoom(dx < 0 ? 1 : -1); });
+
+// ——— La galerie ———
+// Toutes les affiches sur un mur qui déborde de l'écran : on le tire à la souris, la molette règle la taille des affiches
+// (--w) autour du pointeur. C'est un vrai défilement : le clavier et le doigt s'y déplacent aussi.
+const toile = $('.toile', mur), grille = $('.grille', mur);
+let filtre = 'tout', taille = 0, but = 0, ajustee = 0, visee = null, pas = 0, elan = 0;
+$('.fi', mur).innerHTML = `<button type="button" data-f="tout">Tout</button><button type="button" data-f="coeurs">${COEUR}Mes cœurs <span class="n">${mine.size}</span></button>`
+  + PAR_MOIS.map((l, i) => l.length ? `<button type="button" data-f="${i}" aria-label="${MOIS[i]}">${MOIS_COURTS[i]}</button>` : '').join('');
+const montrees = () => $$('.card:not([hidden])', grille);
+// La plus grande taille où toutes les affiches choisies tiennent à l'écran, et son nombre de colonnes.
+function ajuster(){
+  const n = montrees().length || 1, L = toile.clientWidth - 60, H = toile.clientHeight - 44, g = 14;
+  const essai = leg => { let m = [0, 1]; for (let c = 1; c <= n; c++) { const r = Math.ceil(n / c), w = Math.min((L - g * (c - 1)) / c, ((H - g * (r - 1)) / r - leg) * 16 / 9); if (w > m[0]) m = [w, c]; } return m; };
+  let m = essai(0); if (m[0] >= 220) { const a = essai(34); m = a[0] >= 220 ? a : [219, m[1]]; }
+  ajustee = Math.max(90, Math.floor(m[0])); grille.style.setProperty('--c', m[1]);
+}
+const plafond = () => Math.max(ajustee, Math.min(1100, toile.clientWidth * .9));
+function poserTaille(){
+  const { x, y } = visee, loin = r => Math.hypot(Math.max(r.left - x, 0, x - r.right), Math.max(r.top - y, 0, y - r.bottom));
+  const c = montrees().map(el => [loin(el.getBoundingClientRect()), el]).sort((a, b) => a[0] - b[0])[0], im = c && $('.ph', c[1]), a = im && im.getBoundingClientRect();
+  // de près, une large marge entoure le mur : une affiche du bord peut venir vers le milieu de l'écran
+  const pres = Math.min(1, (taille / ajustee - 1) / .8);
+  grille.style.setProperty('--mx', toile.clientWidth * .3 * pres + 'px'); grille.style.setProperty('--my', toile.clientHeight * .3 * pres + 'px');
+  grille.style.setProperty('--w', taille + 'px'); mur.classList.toggle('legs', taille >= 220);
+  if (a) { const b = im.getBoundingClientRect(); toile.scrollLeft += b.left + (x - a.left) / a.width * b.width - x; toile.scrollTop += b.top + (y - a.top) / a.height * b.height - y; }
+  if (taille * devicePixelRatio > 320) $$('img[data-src]', grille).forEach(im => { im.loading = 'lazy'; im.src = im.dataset.src; im.removeAttribute('data-src'); });
+  $('[data-l="-1"]', mur).disabled = but <= ajustee; $('[data-l="1"]', mur).disabled = but >= plafond();
+}
+function agrandir(facteur, x, y){
+  const r = toile.getBoundingClientRect(); visee = { x: x ?? r.left + r.width / 2, y: y ?? r.top + r.height / 2 };
+  cancelAnimationFrame(elan); but = Math.max(ajustee, Math.min(plafond(), but * facteur));
+  const avance = () => { const d = but - taille; taille = PLAT || Math.abs(d) < .6 ? but : taille + d * .2; poserTaille(); pas = taille === but ? 0 : requestAnimationFrame(avance); };
+  if (!pas) avance();
+}
+function cadrer(){ cancelAnimationFrame(pas); cancelAnimationFrame(elan); pas = 0; ajuster(); taille = but = ajustee; visee = { x: 0, y: 0 }; poserTaille(); }
+// Un ♥ retiré dans « Mes cœurs » laisse l'affiche en place jusqu'au prochain filtre : une erreur se rattrape.
+function filtrer(f){
+  filtre = f; $$('.fi button', mur).forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
+  $$('.card', grille).forEach(c => { c.hidden = !(f === 'tout' || (f === 'coeurs' ? mine.has(c.dataset.c) : PAR_MOIS[f].some(e => e.id === c.dataset.c))); });
+  $('.vide', mur).hidden = montrees().length > 0; cadrer(); toile.scrollTo(0, 0);
+  if (!PLAT) montrees().forEach((c, k) => c.animate([{ opacity: 0, transform: 'scale(.85)' }, { opacity: 1, transform: 'none' }], { duration: 320, delay: k * 8, easing: 'cubic-bezier(.2,.9,.3,1)', fill: 'backwards' }));
+}
+function ouvrirMur(){
+  if (!grille.children.length) {
+    grille.innerHTML = EP.map(e => card(e)).join('');
+    $$('.card', grille).forEach(c => { $('.ph', c).style.backgroundImage = `url("${ep(c.dataset.c).mini}")`; });
+    peindre();
+  }
+  mur.showModal(); if (lenis) lenis.stop(); filtrer(filtre);
+}
+document.addEventListener('click', ev => { if (ev.target.closest('[data-mur]')) ouvrirMur(); });
+$('.fm', mur).addEventListener('click', () => mur.close());
+mur.addEventListener('close', () => { cancelAnimationFrame(pas); cancelAnimationFrame(elan); pas = 0; if (lenis) lenis.start(); });
+$('.fi', mur).addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) filtrer(b.dataset.f); });
+$('.lo', mur).addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) agrandir(b.dataset.l > 0 ? 1.4 : 1 / 1.4); });
+mur.addEventListener('keydown', ev => { if (ev.ctrlKey || ev.metaKey) return; if (ev.key === '+' || ev.key === '=') agrandir(1.4); else if (ev.key === '-') agrandir(1 / 1.4); });
+toile.addEventListener('wheel', ev => {
+  if (ev.shiftKey || Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) return;   // de côté : le mur défile
+  ev.preventDefault();
+  agrandir(Math.exp(-ev.deltaY * (ev.deltaMode ? 16 : 1) * (ev.ctrlKey ? .01 : .0018)), ev.clientX, ev.clientY);
+}, { passive: false });
+// Tirer le mur à la souris ; il glisse encore un peu une fois lâché. Au doigt, le défilement du navigateur suffit.
+let tire = null, aTire = false;
+toile.addEventListener('dragstart', ev => ev.preventDefault());
+toile.addEventListener('pointerdown', ev => { aTire = false; cancelAnimationFrame(elan); if (ev.pointerType !== 'touch' && !ev.button) tire = { x: ev.clientX, y: ev.clientY, t: ev.timeStamp, vx: 0, vy: 0, d: 0 }; });
+addEventListener('pointermove', ev => {
+  if (!tire) return;
+  const dx = ev.clientX - tire.x, dy = ev.clientY - tire.y, dt = Math.max(1, ev.timeStamp - tire.t);
+  if (!aTire && Math.hypot(dx, dy) < 6) return;
+  if (!aTire) { aTire = true; toile.classList.add('tient'); }
+  toile.scrollLeft -= dx; toile.scrollTop -= dy;
+  Object.assign(tire, { x: ev.clientX, y: ev.clientY, t: ev.timeStamp, vx: dx / dt * 16, vy: dy / dt * 16 });
+});
+const lacherMur = ev => {
+  if (!tire) return; let { vx, vy, t } = tire; tire = null; toile.classList.remove('tient');
+  if (!aTire || PLAT || ev.timeStamp - t > 60) return;
+  const v = Math.hypot(vx, vy), frein = Math.min(1, 40 / v); vx *= frein; vy *= frein;   // un geste vif ne traverse pas tout le mur
+  const file = () => { vx *= .9; vy *= .9; toile.scrollLeft -= vx; toile.scrollTop -= vy; if (Math.hypot(vx, vy) > .5) elan = requestAnimationFrame(file); }; file();
+};
+addEventListener('pointerup', lacherMur); addEventListener('pointercancel', lacherMur);
+toile.addEventListener('click', ev => { if (aTire && ev.detail) { ev.preventDefault(); ev.stopPropagation(); } }, true);   // tirer n'est pas cliquer
+toile.addEventListener('click', ev => toucher(ev, montrees().map(c => c.dataset.c)));
+addEventListener('resize', () => { if (!mur.open) return; const entier = but <= ajustee; ajuster(); if (entier || but < ajustee) cadrer(); });
 
 // ——— « Ton vote », puis l'élue ———
 // L'étiquette du votant selon son nombre de ♥ (textes arrêtés avec Guillaume le 14/12/2026, DS-019) : elle s'affiche
@@ -762,7 +931,7 @@ function bandesHtml(l){
 let animer = false;   // vrai une fois la page mise en scène
 const suivrePile = new ResizeObserver(() => placer());
 function elue(){
-  const w = WR[13];
+  const w = WR[ELUE];
   if (w.dataset.mode !== MODE) {
     w.dataset.mode = MODE; w.dataset.ids = '-'; suivrePile.disconnect();
     w.innerHTML = MODE === 'r' ? resultatHtml() : voteHtml();
@@ -780,12 +949,12 @@ function elue(){
       placer(); if (animer) jeter();
     }
   }
-  if (Math.abs(cur - 13) < 2) charger(13);
+  if (Math.abs(cur - ELUE) < 2) charger(ELUE);
 }
 // Le vrac : une grille invisible, chaque sticker dans une case tirée au sort, bougé et penché au hasard. La taille vient
 // de la place disponible.
 function placer(){
-  const w = WR[13], P = $('.pile', w), T = $('.table', w); if (!P || P.hidden) return;
+  const w = WR[ELUE], P = $('.pile', w), T = $('.table', w); if (!P || P.hidden) return;
   const X0 = P.offsetLeft, Y0 = P.offsetTop, L = P.offsetWidth, A = P.offsetHeight, els = $$('.pst', T), n = els.length;
   P.style.setProperty('--mh', Math.round((A - 60) / 3) + 'px');
   if (!n || !L) return;
@@ -851,7 +1020,7 @@ const observer = sec => { if (!PLAT) suivreHauteur.observe(sec); };
 
 // ——— Où l'on est : le rail, la pastille, l'adresse ———
 const rail = $('.rail'), pill = $('.pill'), sheet = $('.sheet');
-const groupe = k => k === 1 || k === 13 ? ' class="sep"' : '';
+const groupe = k => k === 1 ? ' class="sep"' : k === GAL ? ' class="sep bur"' : '';
 rail.insertAdjacentHTML('beforeend', ECRANS.map((e, k) => `<a href="#${e.id}"${groupe(k)} aria-label="${e.nom}">${e.court}</a>`).join(''));
 $('.g', sheet).innerHTML = ECRANS.map((e, k) => `<a href="#${e.id}"${groupe(k)} style="--b:${e.bg};--f:${e.fg}">${e.nom}</a>`).join('');
 
@@ -885,7 +1054,9 @@ function actif(k){
 // lieu : l'écran courant et la part parcourue. ancre : l'endroit à retrouver quand la page change de longueur (polices,
 // rotation) ; elle tient jusqu'au premier geste du visiteur. fige : pendant une rotation, on ne relève plus rien.
 let HAUTS = [], fin = 1, lieu = { k: 0, part: 0 }, ancre = null, fige = false, largeur = innerWidth;
-function mesurer(){ HAUTS = WR.map(w => w.getBoundingClientRect().top + scrollY); fin = Math.max(1, document.documentElement.scrollHeight - innerHeight); }
+// un écran caché (la galerie, au téléphone) prend la place du suivant : on ne s'y arrête jamais
+const cache = k => !!WR[k] && !WR[k].offsetHeight;
+function mesurer(){ HAUTS = WR.map((w, k) => WR[cache(k) ? k + 1 : k].getBoundingClientRect().top + scrollY); fin = Math.max(1, document.documentElement.scrollHeight - innerHeight); }
 function suivre(){
   if (!HAUTS.length || fige) return;
   const seuil = scrollY + innerHeight * (PLAT ? .15 : .5);   // sans mouvement, plusieurs mois tiennent à l'écran : celui du haut compte
@@ -900,7 +1071,9 @@ addEventListener('scroll', suivre, { passive: true });
 // ——— Aller à un écran ———
 const PINS = new Map();   // par numéro de mois (0 à 11) : la scène épinglée
 // Où l'on se pose dans une scène épinglée : à la fin, affiches en place ; là où elles passent l'une après l'autre, au début.
-const POSE = { galerie: .02, cartes: .02, bandes: .5 };
+const POSE = { galerie: .02, cartes: .02, bandes: .5, plan: .01, mosaique: .01, colonnes: .02, fin: .01 };
+const ARRETS = new Map();   // là où les affiches passent une à une : le défilement qui montre la k-ième
+const arrets = (i, tl, t) => ARRETS.set(i, k => { const st = tl.scrollTrigger; return st.start + (st.end - st.start) * t(k) / tl.duration(); });
 function hauteurDe({ k, part }){
   if (part !== undefined) return Math.max(0, HAUTS[k] + part * ((HAUTS[k + 1] ?? fin) - HAUTS[k]));
   const st = PINS.get(k - 1);
@@ -928,7 +1101,9 @@ function aller(k){
 // Au clavier (Tab), une affiche d'une scène épinglée est amenée à l'écran : sa place y dépend du défilement.
 $('#page').addEventListener('focusin', ev => {
   const c = ev.target.closest('.card'); if (!lenis || !c || !ev.target.matches(':focus-visible')) return;
-  const k = WR.indexOf(c.closest('.mw')), sc = SCENES[k - 1], st = PINS.get(k - 1); if (!st || sc === 'histoire') return;
+  const k = WR.indexOf(c.closest('.mw')), sc = SCENES[k - 1], st = PINS.get(k - 1); if (!st) return;
+  if (ARRETS.has(k - 1)) { poser(ARRETS.get(k - 1)([...c.parentNode.children].indexOf(c))); return; }
+  if (sc === 'histoire') return;
   const n = c.parentNode.children.length, j = [...c.parentNode.children].indexOf(c), mil = c.offsetLeft + c.offsetWidth / 2 - innerWidth / 2, lg = c.parentNode.offsetWidth - innerWidth;
   const part = sc === 'cartes' ? (j + .08) / (n - .6) : sc === 'galerie' ? mil / lg : sc === 'bandes' ? (mil + innerWidth * .3) / (lg + innerWidth * .4) : .96;
   poser(st.start + (st.end - st.start) * Math.min(.99, Math.max(.02, part)));
@@ -954,8 +1129,9 @@ pill.addEventListener('click', () => {
 $('.x', sheet).addEventListener('click', () => sheet.close());
 sheet.addEventListener('close', () => { if (lenis) lenis.start(); });
 addEventListener('keydown', ev => {
-  if (sheet.open || zoom.open || ev.ctrlKey || ev.metaKey || ev.altKey) return;
-  const s = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0;
+  if (sheet.open || zoom.open || mur.open || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+  let s = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0;
+  if (cache(cur + s)) s *= 2;
   if (s && ECRANS[cur + s]) { ev.preventDefault(); aller(cur + s); }
 });
 
@@ -983,7 +1159,7 @@ const etat = appel('/api/retro').then(t => { if (t && t.revelation) { MODE = 'r'
 // Seulement des liens et des vignettes en https : une réponse inattendue ne glisse pas de javascript: ici.
 appel('/api/videos').then(v => { const https = u => typeof u === 'string' && /^https:\/\//.test(u);
   const l = v && Array.isArray(v.videos) ? v.videos.filter(x => x && https(x.lien) && https(x.vignette) && typeof x.titre === 'string') : [];
-  if (l.length) { VIDEOS = l; $('.vids').innerHTML = vidsHtml(); if (cur > 13) charger(15); } }).catch(() => {});
+  if (l.length) { VIDEOS = l; $('.vids').innerHTML = vidsHtml(); if (cur > ELUE) charger(SUITE); } }).catch(() => {});
 
 // ——— Mouvement ———
 if (PLAT) document.documentElement.classList.add('plat');
@@ -1032,6 +1208,16 @@ const pin = (sec, i, len, scrub = .7) => {
 // où est le centre d'une boîte, vu de l'intérieur de son parent positionné
 const versCentre = box => ({ x: (k, el) => box.clientWidth / 2 - (el.offsetLeft + el.offsetWidth / 2), y: (k, el) => box.clientHeight / 2 - (el.offsetTop + el.offsetHeight / 2) });
 
+// La place d'un élément dans sa section, sans les transformations en cours.
+const lieuDans = (el, sec) => { let x = 0, y = 0; for (let e = el; e && e !== sec; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; } return { x, y }; };
+// Une affiche aussi grande que l'écran le permet sans la couper, entre l'en-tête et le bas, sans passer sous le rail :
+// s l'échelle, x et y le déplacement ; cx, cy le centre visé ; px, py le centre de sa place.
+function enGrand(sec, c){
+  const o = lieuDans(c, sec), cad = $('.cad', c), l = cad.offsetWidth, haut = 72, bas = 36, h = H() - haut - bas;
+  const cx = sec.clientWidth / 2, cy = haut + h / 2, px = o.x + l / 2, py = o.y + cad.offsetHeight / 2;
+  return { s: Math.min(sec.clientWidth - 220, h * 16 / 9) / l, x: cx - px, y: cy - py, cx, cy, px, py };
+}
+
 function titre(sec, kind){
   const el = $('.mt', sec), meta = $('.meta', sec);
   const masque = ['monte', 'chute', 'glisse'].includes(kind);
@@ -1047,7 +1233,7 @@ function titre(sec, kind){
     doux: { opacity: 0, y: 24, stagger: .07 },
     bascule: { rotationX: -100, transformOrigin: '50% 100%', opacity: 0, stagger: .05 },
     machine: { opacity: 0, duration: .02, stagger: .09 },
-    chaos: { x: k => R(k, 1) * 220, y: k => R(k, 2) * 170, rotation: k => R(k, 3) * 100, opacity: 0, stagger: .03 },
+    chaos: { x: k => R(k, 1) * 220, y: k => TEL ? R(k, 2) * 170 : Math.abs(R(k, 2)) * 170, rotation: k => R(k, 3) * 100, opacity: 0, stagger: .03 },
     zoom: { scale: 3.2, opacity: 0, stagger: { each: .05, from: 'edges' } },
     balai: { yPercent: 40, skewX: -30, opacity: 0, stagger: .04 },
   };
@@ -1074,8 +1260,7 @@ const MISE = {
     const track = $('.track', sec), dist = () => track.offsetWidth - W();
     pin(sec, i, () => '+=' + dist() * 1.15)
       .to(track, { x: () => -dist(), duration: 1 }, 0)
-      .fromTo($('.ghost', sec), { xPercent: 6 }, { xPercent: -36, duration: 1 }, 0)
-      .fromTo($$('.ph img', sec), { xPercent: -7 }, { xPercent: 7, duration: 1 }, 0);
+      .fromTo($('.ghost', sec), { xPercent: 6 }, { xPercent: -36, duration: 1 }, 0);
   },
   cartes(sec, i){
     const cards = $$('.card', sec);   // centrées en CSS (translate -50 % -50 %) : -56 les remonte de 6 %
@@ -1088,15 +1273,27 @@ const MISE = {
     });
     tl.to({}, { duration: .4 });
   },
+  // Avril : la première affiche s'ouvre, les suivantes la recouvrent, puis les trois se distribuent côte à côte.
   plan(sec, i){
-    const hero = $('.hero', sec), cards = $$('.card', sec);
-    pin(sec, i, '200%')
-      .fromTo(hero, { clipPath: H() > W() ? 'inset(34% 10% 34% 10% round 16px)' : 'inset(28% 31% 28% 31% round 18px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1, ease: 'power2.inOut' }, 0)
-      .fromTo($('img', hero), { scale: 1.4 }, { scale: 1, duration: 1, ease: 'power2.inOut' }, 0)
-      .to($('.mh', sec), { color: '#ffffff', duration: .25 }, .45)
-      .to($('.veil', sec), { opacity: .62, duration: .5 }, 1)
-      .from(cards, { yPercent: 160, opacity: 0, rotation: k => (k - 1) * 8, stagger: .12, duration: .6, ease: 'power3.out' }, 1.1)
-      .to({}, { duration: .25 });
+    const mh = $('.mh', sec), amb = $$('.amb', sec), cards = $$('.card', sec), n = cards.length;
+    const G = { x: (k, el) => enGrand(sec, el).x, y: (k, el) => enGrand(sec, el).y, scale: (k, el) => enGrand(sec, el).s };
+    gsap.set(cards, { transformOrigin: (k, el) => `50% ${$('.cad', el).offsetHeight / 2}px` });
+    const tl = pin(sec, i, '400%'), pas = 1.3, bout = 1.6 + (n - 1) * pas;
+    tl.eventCallback('onUpdate', () => mh.classList.toggle('blanc', tl.time() > 1));   // une classe : GSAP figerait la couleur du mois d'avant
+    tl.fromTo(sec, { '--inv': () => 2 * 1.3 / enGrand(sec, cards[0]).s }, { '--inv': () => 1.3 / enGrand(sec, cards[0]).s, duration: 1, ease: 'power2.inOut' }, 0)
+      .fromTo(cards[0], { ...G, y: (k, el) => enGrand(sec, el).y + H() * .2, scale: (k, el) => enGrand(sec, el).s * .5 }, { ...G, duration: 1, ease: 'power2.inOut' }, 0)
+      .fromTo(mh, { autoAlpha: 1 }, { autoAlpha: 0, duration: .35 }, .1)
+      .fromTo(amb[0], { opacity: 0 }, { opacity: 1, duration: .7 }, .2);
+    cards.slice(1).forEach((c, k) => {
+      const t = 1.6 + k * pas;
+      tl.fromTo(c, { ...G, clipPath: 'inset(-20% -20% -20% 121%)' }, { ...G, clipPath: 'inset(-20% -20% -20% -20%)', duration: .8, ease: 'power2.inOut' }, t)
+        .fromTo(amb[k + 1], { opacity: 0 }, { opacity: 1, duration: .8 }, t);
+    });
+    tl.fromTo(cards, G, { x: 0, y: 0, scale: 1, duration: 1, ease: 'power2.inOut', stagger: { each: .06, from: 'end' }, immediateRender: false }, bout)
+      .fromTo(sec, { '--inv': () => 1.3 / enGrand(sec, cards[0]).s }, { '--inv': 1, duration: 1, ease: 'power2.inOut', immediateRender: false }, bout)
+      .fromTo(mh, { autoAlpha: 0 }, { autoAlpha: 1, duration: .4, immediateRender: false }, bout + .65)
+      .from($$('figcaption', sec), { autoAlpha: 0, duration: .3 }, bout + .9)
+      .to({}, { duration: .4 });
   },
   histoire(sec, i){
     const phr = $('.phr', sec), words = SplitText.create($('.phrase', sec), { type: 'words', wordsClass: 'w' }).words;
@@ -1105,11 +1302,16 @@ const MISE = {
     tl.to(words, { color: (k, el) => el.closest('.q') ? '#F6D40C' : fg(i), stagger: .14, duration: .3, ease: 'none' })
       .from(words, { yPercent: 30, stagger: .14, duration: .3, ease: 'power2.out' }, 0)
       .to({}, { duration: .3 });
-    $$('.cols .card', sec).forEach(c => {
-      const s = +c.dataset.s;
-      gsap.fromTo(c, { y: s * 140 }, { y: -s * 140, ease: 'none', scrollTrigger: { trigger: c, start: 'top bottom', end: 'bottom top', scrub: .5 } });
-      gsap.fromTo($('img', c), { scale: 1.25 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: c, start: 'top bottom', end: 'center center', scrub: .5 } });
+    // une affiche à la fois, à gauche puis à droite : l'une sort par le haut pendant que l'autre arrive, puis l'arrêt
+    const cols = $('.cols', sec), cards = $$('.card', cols), pas = 1.3, n = cards.length;
+    const defile = gsap.timeline({ defaults: { ease: 'power2.inOut', duration: .8 }, scrollTrigger: { trigger: cols, start: 'top top', end: '+=' + n * 90 + '%', pin: true, scrub: .7, anticipatePin: 1, invalidateOnRefresh: true } });
+    cards.slice(1).forEach((c, k) => {
+      const t = .5 + k * pas;
+      defile.fromTo(cards[k], { y: 0 }, { y: () => -H(), immediateRender: false }, t).fromTo(c, { y: () => H() }, { y: 0 }, t)
+        .fromTo($('img', c), { scale: 1.2 }, { scale: 1 }, t);
     });
+    defile.to({}, { duration: .5 });
+    arrets(i, defile, k => k ? .5 + (k - 1) * pas + 1.05 : .2);
   },
   face(sec, i){
     const cards = $$('.card', sec);
@@ -1122,22 +1324,43 @@ const MISE = {
     const w = SplitText.create($('.calm', sec), { type: 'words' }).words;
     pin(sec, i, '110%').fromTo(w, { opacity: .12 }, { opacity: 1, stagger: .1, duration: .3 }).to({}, { duration: .3 });
   },
+  // Août : la caméra se pose sur chaque affiche, puis recule et découvre la mosaïque.
   mosaique(sec, i){
-    const g = $('.grid4', sec), c0 = $('.card', g);
-    pin(sec, i, '140%')
-      .from(g, { scale: 2.3, transformOrigin: () => `${c0.offsetLeft + c0.offsetWidth / 2}px ${c0.offsetTop + c0.offsetHeight / 2}px`, duration: 1, ease: 'power2.inOut' }, 0)
-      .from($$('.card', g).slice(1), { opacity: 0, duration: .5, stagger: .1 }, .2)
-      .from($$('figcaption', g), { opacity: 0, y: 8, duration: .3, stagger: .06 }, .85)
-      .from($$('.hb', g), { ...COIN, duration: .3, stagger: .06 }, .85)
-      .to({}, { duration: .25 });
-  },
-  colonnes(sec){
-    $$('.cols2 .card', sec).forEach((c, k) => {
-      const tl = gsap.timeline({ scrollTrigger: { trigger: c, start: 'top 95%', end: 'top 45%', scrub: .6 } });
-      tl.fromTo($('.ph', c), { clipPath: k % 2 ? 'inset(0% 0% 100% 0%)' : 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.out' }, 0)
-        .fromTo($('img', c), { scale: 1.35 }, { scale: 1, ease: 'power2.out' }, 0)
-        .from($('figcaption', c), { opacity: 0, y: 12 }, .5).from($('.hb', c), COIN, .5);
+    const g = $('.grid4', sec), mh = $('.mh', sec), cards = $$('.card', g), cads = $$('.cad', g);
+    gsap.set(g, { transformOrigin: '0 0' });
+    const vue = (k, bas = 0) => ({
+      x: () => { const v = enGrand(sec, cards[k]), o = lieuDans(g, sec); return v.cx - o.x - v.s * (v.px - o.x); },
+      y: () => { const v = enGrand(sec, cards[k]), o = lieuDans(g, sec); return v.cy - o.y - v.s * (v.py - o.y) + bas * H(); },
+      scale: () => enGrand(sec, cards[k]).s });
+    const inv = () => 1.3 / enGrand(sec, cards[0]).s, tl = pin(sec, i, '460%'), pas = 1.3, bout = 1.5 + (cards.length - 1) * pas;
+    tl.fromTo(g, vue(0, .52), { ...vue(0), duration: 1, ease: 'power2.out' }, 0)
+      .fromTo(mh, { autoAlpha: 1 }, { autoAlpha: 0, duration: .35 }, .1)
+      .fromTo(sec, { '--inv': inv }, { '--inv': 1, duration: 1, ease: 'power2.inOut' }, bout);
+    cards.slice(1).forEach((c, k) => {
+      const t = 1.5 + k * pas;
+      tl.fromTo(g, vue(k), { ...vue(k + 1), duration: .8, ease: 'power2.inOut', immediateRender: false }, t)
+        .fromTo(cads[k], { opacity: 1 }, { opacity: .3, duration: .8, immediateRender: false }, t)
+        .fromTo(cads[k + 1], { opacity: .3 }, { opacity: 1, duration: .8 }, t);
     });
+    tl.fromTo(g, vue(cards.length - 1), { x: 0, y: 0, scale: 1, duration: 1, ease: 'power2.inOut', immediateRender: false }, bout)
+      .fromTo(cads.slice(0, -1), { opacity: .3 }, { opacity: 1, duration: .7, immediateRender: false }, bout)
+      .fromTo(mh, { autoAlpha: 0 }, { autoAlpha: 1, duration: .4, immediateRender: false }, bout + .65)
+      .from($$('figcaption', g), { autoAlpha: 0, duration: .3 }, bout + .9)
+      .to({}, { duration: .4 });
+  },
+  // Septembre : le titre reste, chaque affiche se dévoile en grand par-dessus la précédente.
+  colonnes(sec, i){
+    const cards = $$('.card', sec), pas = 1.3, tl = pin(sec, i, cards.length * 90 + '%');
+    cards.slice(1).forEach((c, k) => {
+      const t = .5 + k * pas, av = cards[k];
+      tl.fromTo($('.cad', c), { clipPath: k % 2 ? 'inset(-20% -20% 121% -20%)' : 'inset(121% -20% -20% -20%)' }, { clipPath: 'inset(-20% -20% -20% -20%)', duration: .8, ease: 'power2.inOut' }, t)
+        .fromTo($('img', c), { scale: 1.3 }, { scale: 1, duration: .8, ease: 'power2.out' }, t)
+        .fromTo($('figcaption', av), { autoAlpha: 1 }, { autoAlpha: 0, duration: .25, immediateRender: false }, t)
+        .fromTo($('figcaption', c), { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: .3 }, t + .5)
+        .fromTo($('.cad', av), { autoAlpha: 1 }, { autoAlpha: 0, duration: .01, immediateRender: false }, t + .8);
+    });
+    tl.to({}, { duration: .5 });
+    arrets(i, tl, k => k ? .5 + (k - 1) * pas + 1.05 : .2);
   },
   bandes(sec, i){
     const [a, b] = $$('.strip', sec), d = el => el.offsetWidth - W();
@@ -1145,6 +1368,45 @@ const MISE = {
       .fromTo(a, { x: W() * .3 }, { x: () => -d(a) - W() * .1, duration: 1 }, 0)
       .fromTo(b, { x: () => -d(b) - W() * .3 }, { x: W() * .1, duration: 1 }, 0);
   },
+  // Novembre : le désordre de départ tient dans l'écran, aucune affiche n'est coupée par le bord.
+  chaos(sec, i){
+    const cards = $$('.card', sec), rot = k => R(k, 6) * 40, ech = k => 1 + R(k, 7) * .35, entre = (v, m, M) => M < m ? (m + M) / 2 : Math.max(m, Math.min(M, v));
+    const dep = (k, el) => {
+      const o = lieuDans(el, sec), l = el.offsetWidth, h = el.offsetHeight, a = Math.abs(rot(k)) * Math.PI / 180, x = o.x + l / 2, y = o.y + h / 2;
+      const dl = (l * Math.cos(a) + h * Math.sin(a)) / 2 * ech(k) + 16, dh = (l * Math.sin(a) + h * Math.cos(a)) / 2 * ech(k) + 16;
+      return { x: entre(x + R(k, 4) * W() * .55, dl, sec.clientWidth - dl) - x, y: entre(y + R(k, 5) * H() * .5, dh, H() - dh) - y };
+    };
+    pin(sec, i, '160%')
+      .from(cards, { x: (k, el) => dep(k, el).x, y: (k, el) => dep(k, el).y, rotation: rot, scale: ech, duration: 1, ease: 'power3.inOut', stagger: .03 }, 0)
+      .from($$('figcaption', sec), { opacity: 0, duration: .3, stagger: .03 }, .9)
+      .from($$('.hb', sec), { ...COIN, duration: .3, stagger: .03 }, .9)
+      .to({}, { duration: .25 });
+  },
+  // Décembre : chaque affiche se lève en grand, puis rejoint la rangée.
+  fin(sec, i){
+    const mh = $('.mh', sec), mt = $('.mt', sec), cards = $$('.card', sec), n = cards.length, pas = 1.5, bout = (n - 1) * pas + 1.3;
+    const G = { x: (k, el) => enGrand(sec, el).x, y: (k, el) => enGrand(sec, el).y, scale: (k, el) => enGrand(sec, el).s, rotationX: 0 };
+    const inv = (k, el) => 1.3 / enGrand(sec, el).s, corps = () => parseFloat(getComputedStyle(mt).fontSize), petit = () => H() > 480 ? Math.min(1, H() * .12 / corps()) : 1;
+    gsap.set(cards, { transformOrigin: (k, el) => `50% ${$('.cad', el).offsetHeight / 2}px` });
+    const tl = pin(sec, i, n * 105 + '%');
+    tl.fromTo(mh, { autoAlpha: 1 }, { autoAlpha: 0, duration: .3 }, .1);
+    cards.forEach((c, k) => {
+      const t = k * pas;
+      tl.fromTo(c, { ...G, y: (j, el) => enGrand(sec, el).y + H() * (k ? 1 : .52), rotationX: k ? -50 : -20 }, { ...G, duration: .7, ease: 'power3.out' }, t)
+        .fromTo(c, G, { x: 0, y: 0, scale: 1, rotationX: 0, duration: .7, ease: 'power2.inOut', immediateRender: false }, t + 1.15)
+        .fromTo(c, { '--inv': inv }, { '--inv': 1, duration: .7, ease: 'power2.inOut' }, t + 1.15);
+      if (k < n - 1) tl.fromTo($('.cad', c), { opacity: 1 }, { opacity: .25, duration: .4, immediateRender: false }, t + pas + .35)
+        .fromTo($('.cad', c), { opacity: .25 }, { opacity: 1, duration: .4, immediateRender: false }, bout + .1);
+    });
+    tl.fromTo(mt, { scale: 1, y: 0, transformOrigin: '0 0' }, { scale: petit, y: () => -.34 * corps() * (1 - petit()), duration: .01, immediateRender: false }, bout - .5)
+      .fromTo(mh, { autoAlpha: 0 }, { autoAlpha: 1, duration: .4, immediateRender: false }, bout + .2)
+      .from($$('figcaption', sec), { autoAlpha: 0, duration: .3 }, bout + .4)
+      .to({}, { duration: .4 });
+  },
+};
+
+// Au téléphone, les mois qui défilaient en long se posent sur un seul écran : une entrée à eux, jouée d'un coup.
+const MISE_TEL = {
   chaos(sec, i){
     const cards = $$('.card', sec);
     pin(sec, i, '160%')
@@ -1159,10 +1421,25 @@ const MISE = {
       .from(cards, { rotationX: -80, yPercent: 60, opacity: 0, transformOrigin: '50% 100%', duration: 1, stagger: .22, ease: 'power3.out' }, 0)
       .to({}, { duration: .3 });
   },
-};
-
-// Au téléphone, les mois qui défilaient en long se posent sur un seul écran : une entrée à eux, jouée d'un coup.
-const MISE_TEL = {
+  plan(sec, i){
+    const hero = $('.hero', sec), cards = $$('.card', sec);
+    pin(sec, i, '200%')
+      .fromTo(hero, { clipPath: H() > W() ? 'inset(34% 10% 34% 10% round 16px)' : 'inset(28% 31% 28% 31% round 18px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1, ease: 'power2.inOut' }, 0)
+      .fromTo($('img', hero), { scale: 1.4 }, { scale: 1, duration: 1, ease: 'power2.inOut' }, 0)
+      .to($('.mh', sec), { color: '#ffffff', duration: .25 }, .45)
+      .to($('.veil', sec), { opacity: .62, duration: .5 }, 1)
+      .from(cards, { yPercent: 160, opacity: 0, rotation: k => (k - 1) * 8, stagger: .12, duration: .6, ease: 'power3.out' }, 1.1)
+      .to({}, { duration: .25 });
+  },
+  mosaique(sec, i){
+    const g = $('.grid4', sec), c0 = $('.card', g);
+    pin(sec, i, '140%')
+      .from(g, { scale: 2.3, transformOrigin: () => `${c0.offsetLeft + c0.offsetWidth / 2}px ${c0.offsetTop + c0.offsetHeight / 2}px`, duration: 1, ease: 'power2.inOut' }, 0)
+      .from($$('.card', g).slice(1), { opacity: 0, duration: .5, stagger: .1 }, .2)
+      .from($$('figcaption', g), { opacity: 0, y: 8, duration: .3, stagger: .06 }, .85)
+      .from($$('.hb', g), { ...COIN, duration: .3, stagger: .06 }, .85)
+      .to({}, { duration: .25 });
+  },
   galerie(sec, i){
     pin(sec, i)
       .from($$('.card', sec), { x: k => (k % 2 ? 1 : -1) * W() * .9, rotation: k => k % 2 ? 10 : -10, duration: .8, stagger: .14, ease: 'power3.out' }, 0)
@@ -1229,6 +1506,7 @@ function sortie(){
     return;
   }
   const entre = { trigger: null, start: 'top 80%', end: 'top 25%', scrub: .6 };
+  gsap.fromTo('.apercu', { y: () => H() * .22 }, { y: () => -H() * .22, ease: 'none', scrollTrigger: { trigger: '#gal', start: 'top bottom', end: 'bottom top', scrub: .5, invalidateOnRefresh: true } });
   $$('.libre:not(.rv)').forEach(sec => gsap.from($('.ga', sec) ? $$('.ga>*,.gb>*', sec) : [...sec.children], { opacity: 0, y: 40, stagger: .12, ease: 'power3.out', scrollTrigger: { ...entre, trigger: sec } }));
   gsap.from(SplitText.create('#mer em', { type: 'chars' }).chars, { yPercent: 90, rotation: k => k % 2 ? 14 : -14, stagger: .06, ease: 'back.out(2)', scrollTrigger: { ...entre, trigger: '#mer' } });
   $$('#mer [data-n]').forEach(b => { const o = { v: 0 }, n = +b.dataset.n; gsap.to(o, { v: n, ease: 'power2.out', onUpdate: () => { b.textContent = fmt(Math.round(o.v)); }, scrollTrigger: { ...entre, trigger: '#mer', end: 'top 8%' } }); });
@@ -1237,16 +1515,16 @@ function sortie(){
 let jet = null, ctxElue = null;
 function jeter(){
   if (jet) { if (jet.scrollTrigger) jet.scrollTrigger.kill(); jet.kill(); jet = null; }
-  const im = $$('.pst .pi', WR[13]), T = $('.table', WR[13]); if (!im.length) return;
+  const im = $$('.pst .pi', WR[ELUE]), T = $('.table', WR[ELUE]); if (!im.length) return;
   T.classList.remove('vole');
   const chute = { y: k => -160 - 50 * (k % 3), x: k => R(k, 4) * 240, rotation: k => R(k, 5) * 90, scale: 1.7, opacity: 0, stagger: .12, duration: 1, ease: 'power2.in' };
   if (TEL) { vus.delete('jet'); T.classList.add('vole');   // le rond jaune attend que les affiches soient tombées
-    jet = jouer($('section', WR[13]), 'jet', gsap.timeline({ paused: true, onComplete: () => T.classList.remove('vole') })).from(im, { ...chute, duration: .55, stagger: { amount: Math.min(1, im.length * .1) } }, .3); return; }
-  jet = gsap.from(im, { ...chute, scrollTrigger: { trigger: WR[13], start: 'top 55%', end: 'top 4%', scrub: .5 } });
+    jet = jouer($('section', WR[ELUE]), 'jet', gsap.timeline({ paused: true, onComplete: () => T.classList.remove('vole') })).from(im, { ...chute, duration: .55, stagger: { amount: Math.min(1, im.length * .1) } }, .3); return; }
+  jet = gsap.from(im, { ...chute, scrollTrigger: { trigger: WR[ELUE], start: 'top 55%', end: 'top 4%', scrub: .5 } });
 }
 function animerElue(){
   if (ctxElue) ctxElue.revert();
-  const sec = $('section', WR[13]);
+  const sec = $('section', WR[ELUE]);
   ctxElue = gsap.context(() => {
     const textes = MODE === 'v' ? $$('.ra>*,.mes', sec) : $$('.big2,.txt', sec), monte = { opacity: 0, y: 40, stagger: .12, ease: 'power3.out' };
     if (TEL) jouer(sec, 'elue' + MODE, gsap.timeline({ paused: true })).from(textes, { ...monte, duration: .7 });
@@ -1269,8 +1547,8 @@ function animerElue(){
 // Le fond passe d'une couleur à l'autre au fil du défilement, sans coupure.
 function couleurs(){
   WR.forEach((w, k) => {
-    if (!k) return;
-    const a = ECRANS[k - 1], b = ECRANS[k];
+    if (!k || cache(k)) return;
+    const a = ECRANS[cache(k - 1) ? k - 2 : k - 1], b = ECRANS[k];
     gsap.fromTo(document.documentElement, { '--bg': a.bg, '--fg': a.fg }, { '--bg': b.bg, '--fg': b.fg, ease: 'none', immediateRender: false,
       scrollTrigger: { trigger: w, start: 'top 85%', end: 'top 30%', scrub: true } });
   });
@@ -1285,7 +1563,7 @@ Promise.race([Promise.all([polices, Promise.race([etat, new Promise(ok => setTim
     // tel : le téléphone, debout ou couché. debout : la mise en page change, on remet en scène. tout : toujours vrai.
     gsap.matchMedia().add({ tel: TELEPHONE, debout: '(max-width: 767px)', tout: 'all' }, ctx => {
       moteur(ctx.conditions.tel);
-      PINS.clear(); JEUX.clear(); guetteur.disconnect();
+      PINS.clear(); ARRETS.clear(); JEUX.clear(); guetteur.disconnect();
       ouverture();
       $$('[data-scene]').forEach(sec => { const i = +sec.dataset.i, s = SCENES[i]; titre(sec, TITRES[i]); (TEL && MISE_TEL[s] || MISE[s])(sec, i); });
       sortie(); couleurs(); animerElue(); animer = true;
