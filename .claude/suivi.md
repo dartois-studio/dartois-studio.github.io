@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 23/12/2026 10:42:19 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 23/12/2026 12:34:13 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -9,9 +9,9 @@ _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticke
 | Statut | P0 | P1 | P2 | P3 | Total |
 |---|---:|---:|---:|---:|---:|
 | À faire | 0 | 1 | 0 | 0 | 1 |
-| En cours | 0 | 0 | 5 | 0 | 5 |
+| En cours | 0 | 0 | 0 | 0 | 0 |
 | En PR | 0 | 0 | 0 | 0 | 0 |
-| Fait | 0 | 1 | 21 | 0 | 22 |
+| Fait | 0 | 1 | 26 | 0 | 27 |
 | Parké | 0 | 0 | 0 | 0 | 0 |
 | Abandonné | 0 | 0 | 0 | 0 | 0 |
 | **Total** | 0 | 2 | 26 | 0 | **28** |
@@ -192,8 +192,8 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Pro
 
 ### Racing Club — la rétro en défilement continu — 5
 _Objectif : Remplacer les écrans qui se ressemblent par une seule descente dans l'année, où le défilement pilote les animations et où chaque mois a sa propre mise en scène, avec toutes les fonctions du site actuel (♥, zoom, vidéos, « Ton vote », révélation). Le lot se clôt quand la nouvelle version, validée par Guillaume sur son téléphone, remplace le site en ligne sans perdre un ♥._
-_statut : En cours · branche `lot/racing-club-defilement`_
-Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé (PR) → Intégré (merge) → Déployé (déploiement) → Terminé
+_statut : Mergé — à déployer · PR #13 (ouverte) · branche `lot/racing-club-defilement`_
+Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → **[ Intégré (merge) ]** → Déployé (déploiement) → Terminé
 > ↩ **Reprise** 2026-12-22 — arrêt : Lot ouvert, rien de codé sur le site. La maquette maquettes/racing-club/defilement.html est prête, pas encore commitée : elle part avec la première branche du lot. · reste : Commencer par DS-026 (le socle). À confirmer avec Guillaume : l'essai sur téléphone par le Wi-Fi, sur les programmes de l'ordinateur, plutôt qu'en ligne ; cela garde une seule PR et n'écrit aucun vote réel.
 > 📌 2026-12-22 — Découpage validé par Guillaume : nouvelle version construite à part, essai sur téléphone, puis remplacement du site. Le site en ligne et ses votes ne bougent pas avant la validation.
 > 📌 2026-12-22 — La monotonie venait de la même mise en page chaque mois, pas du passage de l'un à l'autre. Refusés par Guillaume : les transitions entre diapos (rideau, nom en fenêtre), qui cassent la fluidité ; le circuit, hors sujet (un club de foot, pas de voitures) ; la vitesse, illisible.
@@ -203,11 +203,11 @@ Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé 
 > 📌 2026-12-22 — Une fois le vote révélé, l'élue se découvre en descendant : le Top 10 de la dernière à la deuxième, puis l'affiche de l'année en grand (le site actuel montre la première d'abord sur téléphone). À égalité en tête, les gagnantes ont la même taille, au lieu d'une seule en grand. Sur « Ton vote », un geste vertical sur un sticker fait défiler la page, un geste de côté l'emporte. À confirmer par Guillaume au téléphone (DS-029).
 > 📌 2026-12-22 — Téléphone (retour de Guillaume après essai) : on ne reprend pas le défilement de l'ordinateur. Un geste = un écran, l'animation de révélation se joue seule en arrivant, et dure autant pour chaque mois. Chaque mois tient sur un écran, sauf mai (la phrase, puis les affiches). Une animation vue ne se rejoue pas en remontant. L'ordinateur garde l'animation au fil du défilement. Validé par Guillaume sur son téléphone, mai en deux gestes compris.
 > 📌 2026-12-23 — Guillaume a validé l'essai sur téléphone : la nouvelle version prend la place de racing-club/index.html, la page d'essai est retirée. Vérifié sur la base d'essai : les ♥ donnés sur l'ancienne page et leur votant se retrouvent dans la nouvelle, et les anciennes adresses mènent à l'ouverture.
-- DS-026 · P2 · **En cours** · _Feature_ — Racing Club défilement : le socle sur les vraies données · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Difficile** · Conseillé **Opus 5.5**
-- DS-027 · P2 · **En cours** · _Feature_ — Racing Club défilement : ♥, zoom et liens YouTube sur les affiches en mouvement · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Difficile** · Conseillé **Opus 5.5**
-- DS-028 · P2 · **En cours** · _Feature_ — Racing Club défilement : « Ton vote », l'élue, Merci et la suite · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Difficile** · Conseillé **Opus 5.5**
-- DS-029 · P2 · **En cours** · _UI & UX_ — Racing Club défilement : essai sur téléphone et réglage des mouvements, mois par mois · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Difficile** · Conseillé **Opus 5.5**
-- DS-030 · P2 · **En cours** · _Feature_ — Racing Club défilement : remplacer le site en ligne · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Moyen** · Conseillé **Sonnet 5.5**
+- DS-026 · P2 · **Fait** · _Feature_ — Racing Club défilement : le socle sur les vraies données · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Difficile** · Conseillé **Opus 5.5**
+- DS-027 · P2 · **Fait** · _Feature_ — Racing Club défilement : ♥, zoom et liens YouTube sur les affiches en mouvement · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Difficile** · Conseillé **Opus 5.5**
+- DS-028 · P2 · **Fait** · _Feature_ — Racing Club défilement : « Ton vote », l'élue, Merci et la suite · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Difficile** · Conseillé **Opus 5.5**
+- DS-029 · P2 · **Fait** · _UI & UX_ — Racing Club défilement : essai sur téléphone et réglage des mouvements, mois par mois · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Difficile** · Conseillé **Opus 5.5**
+- DS-030 · P2 · **Fait** · _Feature_ — Racing Club défilement : remplacer le site en ligne · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Moyen** · Conseillé **Sonnet 5.5**
 
 ### Sans lot (backlog non planifié) — 1
 - DS-025 · P1 · **À faire** · _Feature_ — Racing Club : ajouter l'émission 43 (Reipertswiller, « Sans éclat ! ») et le Top 5 au site en ligne
@@ -223,44 +223,7 @@ Sur le site actuel, sans attendre la nouvelle version : personne ne peut encore 
 
 <sub>créé le 2026-12-22T18:17:28.238Z</sub>
 
-### En cours (5)
-
-#### DS-026 · Feature · P2 · 
-**Racing Club défilement : le socle sur les vraies données**
-
-Construire la nouvelle version dans une page à part, à côté de racing-club/index.html qui ne change pas, à partir de maquettes/racing-club/defilement.html (retour de Guillaume le 22/12/2026 : « on s'approche de ce que je recherche »). Une mise en scène par mois, le défilement pilote tout. Reprendre les données de la rétro, les adresses (#2026, #janvier… #decembre, #elue, #merci, #la-suite), l'en-tête (S'abonner) et la liste des mois. Servir GSAP et Lenis depuis le dépôt plutôt que jsDelivr. Garder la version sans mouvement (animations réduites). Fait le 22/12/2026, à essayer par Guillaume : racing-club/defilement.html, données dans racing-club/2026/donnees.js, bibliothèques dans racing-club/lib/ ; une adresse par écran, tenue à l'ouverture et à la rotation. Corrigé par rapport à la maquette : la carte de mars qui devenait noire et tombait hors de l'écran, la seconde rangée d'août coupée, les affiches sur le titre des écrans peu hauts. L'élue et la suite sont provisoires (DS-028). Fluidité non mesurée (DS-029).
-
-<sub>créé le 2026-12-22T18:17:28.238Z · maj 2026-12-22T19:03:10.588Z · Codé avec Claude Code · Modèle Opus 5.6 · Difficulté Difficile · Conseillé Opus 5.5</sub>
-
-#### DS-027 · Feature · P2 · 
-**Racing Club défilement : ♥, zoom et liens YouTube sur les affiches en mouvement**
-
-Donner et retirer un ♥ (bouton et double appui), compteur de ♥ toujours visible, zoom sur l'affiche, lien vers l'épisode. À trancher à l'essai : où placer le ♥ sur une affiche qui bouge, et quand il devient actif (pile de janvier, cartes de mars, bandes d'octobre). Mêmes clés de navigateur que le site actuel (racing-club-retro-coeurs, racing-club-retro-votant), pour retrouver les ♥ déjà donnés.
-
-<sub>créé le 2026-12-22T18:17:28.238Z · maj 2026-12-22T20:48:03.083Z · Codé avec Claude Code · Modèle Opus 5.6 · Difficulté Difficile · Conseillé Opus 5.5</sub>
-
-#### DS-028 · Feature · P2 · 
-**Racing Club défilement : « Ton vote », l'élue, Merci et la suite**
-
-Porter les écrans de fin dans le défilement : « Ton vote » et sa table d'affiches, l'affiche de l'année avant et après la révélation (Top 10, couronnes, ex aequo), Merci, la suite avec les dernières vidéos. Vérifier la révélation et le retour au vote avec le back-office local.
-
-<sub>créé le 2026-12-22T18:17:28.238Z · maj 2026-12-22T21:00:22.686Z · Codé avec Claude Code · Modèle Opus 5.6 · Difficulté Difficile · Conseillé Opus 5.5</sub>
-
-#### DS-029 · UI & UX · P2 · 
-**Racing Club défilement : essai sur téléphone et réglage des mouvements, mois par mois**
-
-Faire essayer Guillaume sur son téléphone, puis régler vitesse, lisibilité et fluidité de chaque mois. Surveiller le poids des images et la fluidité sur un téléphone ordinaire. Vérifier aussi la rotation, le retour en arrière et l'ouverture directe d'un mois par son adresse.
-
-<sub>créé le 2026-12-22T18:17:28.238Z · maj 2026-12-23T09:42:18.292Z · Codé avec Claude Code · Modèle Opus 5.6 · Difficulté Difficile · Conseillé Opus 5.5</sub>
-
-#### DS-030 · Feature · P2 · 
-**Racing Club défilement : remplacer le site en ligne**
-
-Seulement après la validation de Guillaume : la nouvelle version prend la place de racing-club/index.html. Les ♥ déjà donnés et les votants sont conservés, les anciennes adresses mènent toujours au bon endroit. Retirer la page d'essai et mettre à jour CLAUDE.md.
-
-<sub>créé le 2026-12-22T18:17:28.238Z · maj 2026-12-23T09:42:18.292Z · Codé avec Claude Code · Modèle Opus 5.6 · Difficulté Moyen · Conseillé Sonnet 5.5</sub>
-
-### Fait (22)
+### Fait (27)
 
 #### DS-019 · Feature · P1 · 
 **Racing Club : le site prêt à ouvrir le vote des cœurs (duels retirés, écran de fin qui récompense, Top 10, votants des ♥ blocables)**
@@ -431,3 +394,38 @@ Nouvelle émission du 14/12/2026 : Ép. 42, « Débrief OGC Nice - RC Lens (1-2)
 Remarques de Guillaume du 15/12/2026 sur capture téléphone. Flèches précédent/suivant : dessin SVG identique des deux côtés (le caractère ← s'affichait de travers). Écran Merci : texte resserré sur téléphone peu haut, la signature ne passe plus derrière les flèches. Écran « Affiche de l'année » : détail du vote masqué sur téléphone, stickers plus grands (zone sans plafond de hauteur, jusqu'à 70 % de la largeur). Non vu à l'écran en séance (aperçu local refusé) : tailles estimées, à essayer sur téléphone.
 
 <sub>créé le 2026-12-15T10:00:00.000Z · Codé avec Claude Code · Modèle Sonnet 5.5 · Difficulté Facile · Conseillé Haiku 4.5</sub>
+
+#### DS-026 · Feature · P2 · 
+**Racing Club défilement : le socle sur les vraies données**
+
+Construire la nouvelle version dans une page à part, à côté de racing-club/index.html qui ne change pas, à partir de maquettes/racing-club/defilement.html (retour de Guillaume le 22/12/2026 : « on s'approche de ce que je recherche »). Une mise en scène par mois, le défilement pilote tout. Reprendre les données de la rétro, les adresses (#2026, #janvier… #decembre, #elue, #merci, #la-suite), l'en-tête (S'abonner) et la liste des mois. Servir GSAP et Lenis depuis le dépôt plutôt que jsDelivr. Garder la version sans mouvement (animations réduites). Fait le 22/12/2026, à essayer par Guillaume : racing-club/defilement.html, données dans racing-club/2026/donnees.js, bibliothèques dans racing-club/lib/ ; une adresse par écran, tenue à l'ouverture et à la rotation. Corrigé par rapport à la maquette : la carte de mars qui devenait noire et tombait hors de l'écran, la seconde rangée d'août coupée, les affiches sur le titre des écrans peu hauts. L'élue et la suite sont provisoires (DS-028). Fluidité non mesurée (DS-029).
+
+<sub>créé le 2026-12-22T18:17:28.238Z · maj 2026-12-23T11:34:10.778Z · Codé avec Claude Code · Modèle Opus 5.6 · Difficulté Difficile · Conseillé Opus 5.5</sub>
+
+#### DS-027 · Feature · P2 · 
+**Racing Club défilement : ♥, zoom et liens YouTube sur les affiches en mouvement**
+
+Donner et retirer un ♥ (bouton et double appui), compteur de ♥ toujours visible, zoom sur l'affiche, lien vers l'épisode. À trancher à l'essai : où placer le ♥ sur une affiche qui bouge, et quand il devient actif (pile de janvier, cartes de mars, bandes d'octobre). Mêmes clés de navigateur que le site actuel (racing-club-retro-coeurs, racing-club-retro-votant), pour retrouver les ♥ déjà donnés.
+
+<sub>créé le 2026-12-22T18:17:28.238Z · maj 2026-12-23T11:34:10.778Z · Codé avec Claude Code · Modèle Opus 5.6 · Difficulté Difficile · Conseillé Opus 5.5</sub>
+
+#### DS-028 · Feature · P2 · 
+**Racing Club défilement : « Ton vote », l'élue, Merci et la suite**
+
+Porter les écrans de fin dans le défilement : « Ton vote » et sa table d'affiches, l'affiche de l'année avant et après la révélation (Top 10, couronnes, ex aequo), Merci, la suite avec les dernières vidéos. Vérifier la révélation et le retour au vote avec le back-office local.
+
+<sub>créé le 2026-12-22T18:17:28.238Z · maj 2026-12-23T11:34:10.778Z · Codé avec Claude Code · Modèle Opus 5.6 · Difficulté Difficile · Conseillé Opus 5.5</sub>
+
+#### DS-029 · UI & UX · P2 · 
+**Racing Club défilement : essai sur téléphone et réglage des mouvements, mois par mois**
+
+Faire essayer Guillaume sur son téléphone, puis régler vitesse, lisibilité et fluidité de chaque mois. Surveiller le poids des images et la fluidité sur un téléphone ordinaire. Vérifier aussi la rotation, le retour en arrière et l'ouverture directe d'un mois par son adresse.
+
+<sub>créé le 2026-12-22T18:17:28.238Z · maj 2026-12-23T11:34:10.778Z · Codé avec Claude Code · Modèle Opus 5.6 · Difficulté Difficile · Conseillé Opus 5.5</sub>
+
+#### DS-030 · Feature · P2 · 
+**Racing Club défilement : remplacer le site en ligne**
+
+Seulement après la validation de Guillaume : la nouvelle version prend la place de racing-club/index.html. Les ♥ déjà donnés et les votants sont conservés, les anciennes adresses mènent toujours au bon endroit. Retirer la page d'essai et mettre à jour CLAUDE.md.
+
+<sub>créé le 2026-12-22T18:17:28.238Z · maj 2026-12-23T11:34:10.778Z · Codé avec Claude Code · Modèle Opus 5.6 · Difficulté Moyen · Conseillé Sonnet 5.5</sub>

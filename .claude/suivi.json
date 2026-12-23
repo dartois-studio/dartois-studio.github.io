@@ -399,12 +399,12 @@
       "dom": "",
       "lot": "L-racing-club-defilement",
       "prio": "P2",
-      "stat": "En cours",
+      "stat": "Fait",
       "codedWith": "Claude Code",
       "model": "Opus 5.6",
       "difficulty": "Difficile",
       "captures": [],
-      "updated": "2026-12-22T19:03:10.588Z"
+      "updated": "2026-12-23T11:34:10.778Z"
     },
     {
       "n": 27,
@@ -415,12 +415,12 @@
       "dom": "",
       "lot": "L-racing-club-defilement",
       "prio": "P2",
-      "stat": "En cours",
+      "stat": "Fait",
       "codedWith": "Claude Code",
       "model": "Opus 5.6",
       "difficulty": "Difficile",
       "captures": [],
-      "updated": "2026-12-22T20:48:03.083Z"
+      "updated": "2026-12-23T11:34:10.778Z"
     },
     {
       "n": 28,
@@ -431,12 +431,12 @@
       "dom": "",
       "lot": "L-racing-club-defilement",
       "prio": "P2",
-      "stat": "En cours",
+      "stat": "Fait",
       "codedWith": "Claude Code",
       "model": "Opus 5.6",
       "difficulty": "Difficile",
       "captures": [],
-      "updated": "2026-12-22T21:00:22.686Z"
+      "updated": "2026-12-23T11:34:10.778Z"
     },
     {
       "n": 29,
@@ -447,12 +447,12 @@
       "dom": "",
       "lot": "L-racing-club-defilement",
       "prio": "P2",
-      "stat": "En cours",
+      "stat": "Fait",
       "codedWith": "Claude Code",
       "model": "Opus 5.6",
       "difficulty": "Difficile",
       "captures": [],
-      "updated": "2026-12-23T09:42:18.292Z"
+      "updated": "2026-12-23T11:34:10.778Z"
     },
     {
       "n": 30,
@@ -463,12 +463,12 @@
       "dom": "",
       "lot": "L-racing-club-defilement",
       "prio": "P2",
-      "stat": "En cours",
+      "stat": "Fait",
       "codedWith": "Claude Code",
       "model": "Opus 5.6",
       "difficulty": "Moyen",
       "captures": [],
-      "updated": "2026-12-23T09:42:18.292Z"
+      "updated": "2026-12-23T11:34:10.778Z"
     }
   ],
   "categories": [
@@ -1049,7 +1049,7 @@
       "name": "Racing Club — la rétro en défilement continu",
       "goal": "Remplacer les écrans qui se ressemblent par une seule descente dans l'année, où le défilement pilote les animations et où chaque mois a sa propre mise en scène, avec toutes les fonctions du site actuel (♥, zoom, vidéos, « Ton vote », révélation). Le lot se clôt quand la nouvelle version, validée par Guillaume sur son téléphone, remplace le site en ligne sans perdre un ♥.",
       "order": 13,
-      "status": "En cours",
+      "status": "Mergé — à déployer",
       "difficulty": "Difficile",
       "decisions": [
         {
@@ -1090,7 +1090,10 @@
         "arret": "Lot ouvert, rien de codé sur le site. La maquette maquettes/racing-club/defilement.html est prête, pas encore commitée : elle part avec la première branche du lot.",
         "reste": "Commencer par DS-026 (le socle). À confirmer avec Guillaume : l'essai sur téléphone par le Wi-Fi, sur les programmes de l'ordinateur, plutôt qu'en ligne ; cela garde une seule PR et n'écrit aucun vote réel."
       },
-      "branch": "lot/racing-club-defilement"
+      "branch": "lot/racing-club-defilement",
+      "pr": 13,
+      "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/13",
+      "prState": "open"
     }
   ],
   "defaults": {
