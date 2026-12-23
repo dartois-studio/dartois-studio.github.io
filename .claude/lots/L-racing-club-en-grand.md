@@ -1,8 +1,8 @@
 # L-racing-club-en-grand · Racing Club — les affiches en grand
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 23/12/2026 15:34. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 23/12/2026 15:38. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
-_Mergé — à déployer · Difficile · branche `lot/racing-club-en-grand` · 0 ticket(s) ouvert(s) · 100 % fait (8/8 points)_
+_Mergé — à déployer · Difficile · branche `lot/racing-club-en-grand` · PR #14 (ouverte) · 0 ticket(s) ouvert(s) · 100 % fait (8/8 points)_
 
 Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → **[ Intégré (merge) ]** → Déployé (déploiement) → Terminé
 

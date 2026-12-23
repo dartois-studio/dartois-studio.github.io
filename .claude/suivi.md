@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 23/12/2026 15:34:55 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 23/12/2026 15:38:55 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -213,7 +213,7 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Pro
 
 ### Racing Club — les affiches en grand — 3
 _Objectif : Sur ordinateur, voir chaque affiche en grand et entière au fil des mois, et pouvoir les comparer toutes pour choisir ses ♥. Le lot se clôt quand Guillaume a validé les mois et la galerie, et que la page est en ligne._
-_statut : Mergé — à déployer · branche `lot/racing-club-en-grand`_
+_statut : Mergé — à déployer · PR #14 (ouverte) · branche `lot/racing-club-en-grand`_
 Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → **[ Intégré (merge) ]** → Déployé (déploiement) → Terminé
 > 📌 2026-12-23 — Validé par Guillaume : les deux idées, les mois en grand et une galerie complète avant l'élue. On commence par avril, août et la galerie ; les autres mois suivent si le principe « en grand, puis rangé » lui plaît. Le téléphone ne change pas pour l'instant.
 > 📌 2026-12-23 — Guillaume valide avril, août et la galerie après essai : le principe « en grand, puis rangé » s'étend à février, mai, septembre, novembre et décembre. Dans la galerie, plus de marge autour des affiches quand on zoome.

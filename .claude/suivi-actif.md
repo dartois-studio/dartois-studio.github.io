@@ -1,6 +1,6 @@
 # dartois-studio — suivi actif
 
-_Sommaire dérivé de `suivi.json` le 23/12/2026 15:34. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
+_Sommaire dérivé de `suivi.json` le 23/12/2026 15:38. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
 
 **Résumé** — 2 ouverts · 2 lots non clos · en cours : L-racing-club-defilement · branche : lot/racing-club-defilement
 **Avancement** — 94 % (65 points faits sur 69, pondéré par la difficulté ; 2 ticket(s) sans difficulté, comptés Moyen)
