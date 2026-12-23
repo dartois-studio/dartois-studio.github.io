@@ -19,7 +19,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dartois.studio/racing-club/">
 <meta property="og:title" content="Le Racing Club · 2026 en affiches">
-<meta property="og:description" content="Une saison, 48 émissions, leurs affiches. Mets un cœur à tes préférées : vous élisez l'affiche de l'année.">
+<meta property="og:description" content="Une saison, 50 émissions, leurs affiches. Mets un cœur à tes préférées : vous élisez l'affiche de l'année.">
 <meta property="og:image" content="https://dartois.studio/racing-club/2026/img/ep33.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../maquettes/racing-club/logos/fav_blason_colors_round.svg" type="image/svg+xml">
@@ -186,11 +186,11 @@ figcaption svg{width:.75em;height:.75em;flex:none;fill:currentColor}
 [data-scene=chaos] .card{width:min(100%,(50cqh - 44px) * 16 / 9);justify-self:center}
 [data-scene=chaos] figcaption{font-size:13px;width:max-content;white-space:nowrap}   /* sur une ligne, quitte à dépasser une affiche réduite */
 /* Décembre : la dernière ligne se lève */
-/* La rangée s'adapte : quatre affiches aujourd'hui, deux rangs dès la cinquième (le Top 5 à venir) */
+/* La rangée s'adapte : deux rangs dès la cinquième affiche (le Top 5) */
 [data-scene=fin] .cards{display:flex;align-items:center;justify-content:center;align-content:center;gap:2.4vh 2vw;perspective:1400px}
 [data-scene=fin] .card{width:19.5vw}
 [data-scene=fin] .cards:has(.card:nth-child(5)){flex-wrap:wrap}
-[data-scene=fin] .card:first-child:nth-last-child(n+5),[data-scene=fin] .card:first-child:nth-last-child(n+5)~.card{width:min(24vw,36svh)}
+@media(min-width:768px){[data-scene=fin] .card:first-child:nth-last-child(n+5),[data-scene=fin] .card:first-child:nth-last-child(n+5)~.card{width:min(24vw,36svh)}}
 /* Les écrans de fin : hauteur libre, le texte passe avant l'effet. */
 .m.libre{height:auto;min-height:100svh;overflow:visible;justify-content:center;align-items:flex-start}
 .big2{font-size:min(9vw,17svh);line-height:1.12}   /* la place de l'accent d'« année » sous la ligne du dessus */
@@ -344,7 +344,9 @@ button.btn:not(.or){background:none}
   [data-scene=chaos] .card{width:min(100%,(25cqh - 40px) * 16 / 9)}
   [data-scene=chaos] figcaption{font-size:11px}
   [data-scene=fin] .cards{flex-wrap:wrap;gap:14px 10px}
-  [data-scene=fin] .card:nth-child(n){width:calc(50% - 5px)}
+  [data-scene=fin] .card:nth-child(n){width:min(50% - 5px,((100svh - 262px) / 3 - 34px) * 16 / 9)}
+  [data-scene=fin] figcaption{font-size:11px;letter-spacing:-.01em;white-space:nowrap}
+  [data-scene=fin] .card:nth-child(5):last-child{width:clamp(50% - 5px,(100svh - 365px - 50.6vw) * 16 / 9,100%)}   /* le Top 5 conclut en grand, si la hauteur le permet */
   .fl{width:calc(var(--w) * 1.9vw)}
   .fl:nth-child(6),.fl:nth-child(7),.fl:nth-child(11){display:none}   /* elles passaient derrière la phrase */
   .big2{font-size:12.4vw}
@@ -366,6 +368,8 @@ button.btn:not(.or){background:none}
   .mt{font-size:min(calc(88vw / var(--n)),17svh)}
   .meta{margin-bottom:4px}
   [data-scene=plan] .cards{bottom:18px}
+  [data-scene=fin] .cards:has(.card:nth-child(5)){flex-wrap:nowrap;gap:1.6vw}
+  [data-scene=fin] .card:first-child:nth-last-child(n+5),[data-scene=fin] .card:first-child:nth-last-child(n+5)~.card{width:14.2vw}
   .grid4{grid-template-columns:repeat(4,1fr);width:calc(100% - 48px);justify-self:start;gap:1.8vw}
   .tel :is(.track,.cols,.s1,[data-scene=cartes] .cards){display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr;gap:1.6vw;align-items:center;align-content:center;width:100%;padding:0}
   .tel :is(.track,.cols,.cols2,.s1,[data-scene=cartes] .cards) .card:nth-child(n){position:static;translate:none;margin:0;width:100%}
@@ -415,6 +419,8 @@ button.btn:not(.or){background:none}
 .zh:disabled{cursor:default}
 .zv{background:#d3202b;color:#fff}
 .zv svg{width:13px;height:13px;fill:#fff}
+.zv[data-bientot]{background:#ffffff1f;cursor:default}
+figcaption a:not([href]):hover{text-decoration:none}
 @media(max-width:380px){.za>*{padding:0 10px;font-size:14px}}
 @media(min-width:700px){.zt{grid-template-columns:1fr auto;align-items:center}}
 @media(max-height:480px){.zoom{--w:min(100vw - 200px,(100svh - 130px) * 16 / 9)}.zoom .fx{top:0;right:-70px}.zoom .zp{left:-70px}.zoom .zs{right:-70px}.zt .sc{display:none}}
@@ -468,7 +474,7 @@ const affiche = id => ({ id, img: `2026/img/${id}.webp`, mini: `2026/img/p/${id}
 // leg : la légende sous l'affiche, le titre seul (le numéro d'épisode reste dans le texte de l'image)
 const EP = [
   ...D.map(([n, date, vues, match, pun, v]) => ({ ...affiche('ep' + pad(n)), t: `Ép. ${n} · ${pun}`, leg: pun, date, vues, match, v, url: YT + v })),
-  ...X.map(([id, t, date, vues, match, v]) => ({ ...affiche(id), t, leg: t, date, vues, match, v, url: YT + v })),
+  ...X.map(([id, t, date, vues, match, v]) => ({ ...affiche(id), t, leg: t, date, vues, match, v, url: v && YT + v })),   // sans vidéo : pas encore en ligne
 ].sort((a, b) => a.date.localeCompare(b.date));
 // Les matchs joués depuis l'émission précédente
 EP.forEach((e, i) => { const avant = i ? EP[i - 1].date : ''; e.matchs = MATCHS.filter(m => m[0] > avant && m[0] <= e.date); });
@@ -495,7 +501,7 @@ const PLAY = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 .8L11.2 6 
 const TRACE = $('.cc path').getAttribute('d');
 const COEUR = `<svg class="co" viewBox="0 0 24 24" aria-hidden="true"><path d="${TRACE}"/></svg>`;
 // L'affiche ouvre le zoom (deux touches : un ♥), le rond donne ou retire le ♥, la légende mène à l'émission.
-const card = (e, x = '') => `<figure class="card" data-c="${e.id}"${x}><div class="cad"><button class="ph" type="button" aria-label="Agrandir l'affiche : ${esc(e.t)}">${photo(e)}</button><button class="hb" type="button">${COEUR}</button><svg class="burst" viewBox="0 0 24 24" aria-hidden="true"><path d="${TRACE}"/></svg></div><figcaption><a href="${e.url}" aria-label="Voir l'émission : ${esc(e.t)}">${PLAY}<span>${esc(e.leg)}</span></a></figcaption></figure>`;
+const card = (e, x = '') => `<figure class="card" data-c="${e.id}"${x}><div class="cad"><button class="ph" type="button" aria-label="Agrandir l'affiche : ${esc(e.t)}">${photo(e)}</button><button class="hb" type="button">${COEUR}</button><svg class="burst" viewBox="0 0 24 24" aria-hidden="true"><path d="${TRACE}"/></svg></div><figcaption>${e.url ? `<a href="${e.url}" aria-label="Voir l'émission : ${esc(e.t)}">${PLAY}<span>${esc(e.leg)}</span></a>` : `<a><span>${esc(e.leg)}</span></a>`}</figcaption></figure>`;
 const tete = i => `<div class="mh"><p class="meta"><span>${pad(i + 1)}</span><span>${nbTxt(i)}</span></p><h2 class="mt disp${/[éûÉ]/.test(MOIS[i]) ? ' acc' : ''}" style="--n:${MOIS[i].length}">${MOIS[i]}</h2></div>`;
 const FL = [[13,24,16,.7],[84,20,14,1],[22,80,15,.8],[72,82,17,.6],[50,13,11,1.3],[87,55,12,.9],[8,56,12,1.1],[40,90,10,1.2],[64,32,9,1.5],[31,38,8,1.6],[77,60,9,1.4]];
 const premieres = PAR_MOIS.filter(p => p.length).map(p => p[0]);
@@ -517,7 +523,7 @@ function scene(i){
 // « La saison continue » : les deux dernières vidéos de la chaîne (/api/videos) ; en attendant, ou sans réponse, les deux
 // dernières émissions de la rétro. Une vidéo qui a son affiche ici la montre ; sinon, la vignette de YouTube.
 const VUES = EP.reduce((s, e) => s + e.vues, 0);
-let VIDEOS = EP.slice(-2).reverse().map(e => ({ id: e.v, titre: `${e.match} : ${e.leg}`, publiee: Date.parse(e.date + 'T18:00') / 1000, lien: e.url }));
+let VIDEOS = EP.filter(e => e.url).slice(-2).reverse().map(e => ({ id: e.v, titre: `${e.match} : ${e.leg}`, publiee: Date.parse(e.date + 'T18:00') / 1000, lien: e.url }));
 const vidsHtml = () => VIDEOS.map((x, i) => {
   const e = EP.find(a => a.v === x.id), neuve = i === 0 && x.publiee && Date.now() / 1000 - x.publiee < 8 * 86400;
   return `<a class="vid" href="${esc(x.lien)}"><span class="im"><img data-src="${esc(e ? e.img : x.vignette)}" alt="">${neuve ? '<span class="nw">Nouveau</span>' : ''}${PLAY}</span><b>${esc(x.titre)}</b><small>${x.publiee ? new Date(x.publiee * 1000).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) : ''}</small></a>`;
@@ -671,7 +677,8 @@ function montrerZoom(id){
   im.src = e.img; im.alt = 'Affiche : ' + e.t;
   $('#zt').textContent = e.t; $('.zm', zoom).textContent = `${e.match} · ${dateFr(e.date)}`;
   $('.zsc', zoom).innerHTML = e.matchs.map(m => { const q = issue(m); return `<p class="sc"><i class="${q}" title="${ISSUE[q]}" role="img" aria-label="${ISSUE[q]}">${q}</i><span>${COMP[m[1]]} · ${m[2]} ${m[3]} ${m[4]}${m[5] ? ` (${m[5]} aux t.a.b.)` : ''}</span></p>`; }).join('');
-  $('.zv', zoom).href = e.url; $('.zv', zoom).innerHTML = PLAY + 'Voir l\'émission';
+  const v = $('.zv', zoom); v.toggleAttribute('data-bientot', !e.url);
+  if (e.url) { v.href = e.url; v.innerHTML = PLAY + 'Voir l\'émission'; } else { v.removeAttribute('href'); v.textContent = 'Bientôt sur YouTube'; }
   peindreZoom();
 }
 // ‹ › passent aux affiches du même endroit : toute l'année depuis un mois, ses ♥ depuis « Ton vote », le classement

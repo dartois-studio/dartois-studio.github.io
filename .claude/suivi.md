@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 23/12/2026 12:34:13 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 23/12/2026 13:12:42 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -11,10 +11,10 @@ _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticke
 | À faire | 0 | 1 | 0 | 0 | 1 |
 | En cours | 0 | 0 | 0 | 0 | 0 |
 | En PR | 0 | 0 | 0 | 0 | 0 |
-| Fait | 0 | 1 | 26 | 0 | 27 |
+| Fait | 0 | 2 | 26 | 0 | 28 |
 | Parké | 0 | 0 | 0 | 0 | 0 |
 | Abandonné | 0 | 0 | 0 | 0 | 0 |
-| **Total** | 0 | 2 | 26 | 0 | **28** |
+| **Total** | 0 | 3 | 26 | 0 | **29** |
 
 ## Par lot
 
@@ -190,7 +190,7 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Pro
 > 📌 2026-12-15 — Sur téléphone, le détail du vote (« 14 affiches dans tes cœurs… ») est masqué sur l'écran Affiche de l'année ; seul « Ton vote est compté » reste.
 - DS-024 · P2 · **Fait** · _Bug_ — Racing Club : retouches téléphone (flèches, Merci, affiche de l'année) · Codé avec **Claude Code** · Modèle **Sonnet 5.5** · Difficulté **Facile** · Conseillé **Haiku 4.5**
 
-### Racing Club — la rétro en défilement continu — 5
+### Racing Club — la rétro en défilement continu — 6
 _Objectif : Remplacer les écrans qui se ressemblent par une seule descente dans l'année, où le défilement pilote les animations et où chaque mois a sa propre mise en scène, avec toutes les fonctions du site actuel (♥, zoom, vidéos, « Ton vote », révélation). Le lot se clôt quand la nouvelle version, validée par Guillaume sur son téléphone, remplace le site en ligne sans perdre un ♥._
 _statut : Mergé — à déployer · PR #13 (ouverte) · branche `lot/racing-club-defilement`_
 Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → **[ Intégré (merge) ]** → Déployé (déploiement) → Terminé
@@ -203,6 +203,8 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Pro
 > 📌 2026-12-22 — Une fois le vote révélé, l'élue se découvre en descendant : le Top 10 de la dernière à la deuxième, puis l'affiche de l'année en grand (le site actuel montre la première d'abord sur téléphone). À égalité en tête, les gagnantes ont la même taille, au lieu d'une seule en grand. Sur « Ton vote », un geste vertical sur un sticker fait défiler la page, un geste de côté l'emporte. À confirmer par Guillaume au téléphone (DS-029).
 > 📌 2026-12-22 — Téléphone (retour de Guillaume après essai) : on ne reprend pas le défilement de l'ordinateur. Un geste = un écran, l'animation de révélation se joue seule en arrivant, et dure autant pour chaque mois. Chaque mois tient sur un écran, sauf mai (la phrase, puis les affiches). Une animation vue ne se rejoue pas en remontant. L'ordinateur garde l'animation au fil du défilement. Validé par Guillaume sur son téléphone, mai en deux gestes compris.
 > 📌 2026-12-23 — Guillaume a validé l'essai sur téléphone : la nouvelle version prend la place de racing-club/index.html, la page d'essai est retirée. Vérifié sur la base d'essai : les ♥ donnés sur l'ancienne page et leur votant se retrouvent dans la nouvelle, et les anciennes adresses mènent à l'ouverture.
+> 📌 2026-12-23 — L'Ép. 43 et le Top 5 (DS-025) rejoignent la PR 13 avant le merge. Déployer dans cet ordre : programme des votes, back-office, puis le merge (la page).
+- DS-025 · P1 · **Fait** · _Feature_ — Racing Club : ajouter l'émission 43 (Reipertswiller, « Sans éclat ! ») et le Top 5 · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Facile** · Conseillé **Haiku 4.5**
 - DS-026 · P2 · **Fait** · _Feature_ — Racing Club défilement : le socle sur les vraies données · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Difficile** · Conseillé **Opus 5.5**
 - DS-027 · P2 · **Fait** · _Feature_ — Racing Club défilement : ♥, zoom et liens YouTube sur les affiches en mouvement · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Difficile** · Conseillé **Opus 5.5**
 - DS-028 · P2 · **Fait** · _Feature_ — Racing Club défilement : « Ton vote », l'élue, Merci et la suite · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Difficile** · Conseillé **Opus 5.5**
@@ -210,20 +212,20 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Pro
 - DS-030 · P2 · **Fait** · _Feature_ — Racing Club défilement : remplacer le site en ligne · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Moyen** · Conseillé **Sonnet 5.5**
 
 ### Sans lot (backlog non planifié) — 1
-- DS-025 · P1 · **À faire** · _Feature_ — Racing Club : ajouter l'émission 43 (Reipertswiller, « Sans éclat ! ») et le Top 5 au site en ligne
+- DS-031 · P1 · **À faire** · _Feature_ — Racing Club : poser le lien YouTube du Top 5
 
 ## Détail par statut
 
 ### À faire (1)
 
-#### DS-025 · Feature · P1 · 
-**Racing Club : ajouter l'émission 43 (Reipertswiller, « Sans éclat ! ») et le Top 5 au site en ligne**
+#### DS-031 · Feature · P1 · 
+**Racing Club : poser le lien YouTube du Top 5**
 
-Sur le site actuel, sans attendre la nouvelle version : personne ne peut encore donner de ♥ à l'Ép. 43. Ép. 43 : « Débrief RC Lens - US Reipertswiller (2-0) + Bilan de Noël : Sans éclat ! », vidéo SL6v2QtTKEA ; images déjà fabriquées depuis l'affiche de Guillaume (racing-club/2026/img/ep43.webp et p/ep43.webp, pas encore commitées). Date de sortie et vues à relever. Top 5 : affiche et lien attendus de Guillaume, annoncés pour le 23/12/2026 ; émission hors numérotation, donc un identifiant à choisir. Toucher la page (D, X, MATCHS, nombre d'émissions des métas), AFFICHES de worker/src/retro.js et la mosaïque du back-office. Déployer dans cet ordre, comme pour l'Ép. 42 : programme des votes, back-office, puis la page.
+Quand Guillaume donne le lien : dans racing-club/2026/donnees.js, ligne top5 de X, remplir la vidéo (dernier champ, vide), puis relever la date de sortie (23/12/2026 posée en attendant) et les vues (0). La page seule est à mettre en ligne.
 
-<sub>créé le 2026-12-22T18:17:28.238Z</sub>
+<sub>créé le 2026-12-23T12:12:40.962Z</sub>
 
-### Fait (27)
+### Fait (28)
 
 #### DS-019 · Feature · P1 · 
 **Racing Club : le site prêt à ouvrir le vote des cœurs (duels retirés, écran de fin qui récompense, Top 10, votants des ♥ blocables)**
@@ -236,6 +238,13 @@ Vérifications : npm run essai, admin:essai, retro:essai, connexion:essai mis à
 Modèle recommandé : Opus 5.5 (changement du programme des votes).
 
 <sub>créé le 2026-12-14T00:38:32.962Z · maj 2026-12-14T12:00:00.000Z · Codé avec Claude Code · Modèle Opus 5.5 · Difficulté Difficile · Conseillé Opus 5.5</sub>
+
+#### DS-025 · Feature · P1 · 
+**Racing Club : ajouter l'émission 43 (Reipertswiller, « Sans éclat ! ») et le Top 5**
+
+Sur le site actuel, sans attendre la nouvelle version : personne ne peut encore donner de ♥ à l'Ép. 43. Ép. 43 : « Débrief RC Lens - US Reipertswiller (2-0) + Bilan de Noël : Sans éclat ! », vidéo SL6v2QtTKEA ; images déjà fabriquées depuis l'affiche de Guillaume (racing-club/2026/img/ep43.webp et p/ep43.webp, pas encore commitées). Date de sortie et vues à relever. Top 5 : affiche et lien attendus de Guillaume, annoncés pour le 23/12/2026 ; émission hors numérotation, donc un identifiant à choisir. Toucher la page (D, X, MATCHS, nombre d'émissions des métas), AFFICHES de worker/src/retro.js et la mosaïque du back-office. Déployer dans cet ordre, comme pour l'Ép. 42 : programme des votes, back-office, puis la page. — Fait le 23/12/2026 dans la PR 13, à la demande de Guillaume : 50 affiches ; le Top 5 a l'identifiant top5 et annonce « Bientôt sur YouTube » tant que sa vidéo est vide.
+
+<sub>créé le 2026-12-22T18:17:28.238Z · maj 2026-12-23T12:12:40.962Z · Codé avec Claude Code · Modèle Opus 5.6 · Difficulté Facile · Conseillé Haiku 4.5</sub>
 
 #### DS-001 · Idée · P2 · Maquettes
 **Repenser les catégories de trophées**

@@ -3,14 +3,15 @@
 // affiche, autant d'affiches qu'il veut. Partagé par le programme des votes (src/index.js) et le back-office
 // (src/admin.js).
 
-// Les 48 affiches de la rétro : les 42 épisodes (le 42 ajouté le 15/12/2026) et les 6 débriefs de Ligue des champions. Mêmes identifiants
+// Les 50 affiches de la rétro : les 43 épisodes, les 6 débriefs de Ligue des champions et le Top 5 (ajoutés le 23/12/2026 : ep43, top5). Mêmes identifiants
 // que la page (racing-club/index.html, onglet Rétro depuis DS-016) : un cœur ne se pose que sur l'une d'elles.
 export const AFFICHES = [
-  ...Array.from({ length: 42 }, (_, i) => 'ep' + String(i + 1).padStart(2, '0')),
+  ...Array.from({ length: 43 }, (_, i) => 'ep' + String(i + 1).padStart(2, '0')),
   ...Array.from({ length: 6 }, (_, i) => 'ldc' + (i + 1)),
+  'top5',
 ];
 
-export const nomAffiche = id => id.startsWith('ldc') ? `Ligue des champions · J${id.slice(3)}` : `Épisode ${+id.slice(2)}`;
+export const nomAffiche = id => id === 'top5' ? 'Top 5' : id.startsWith('ldc') ? `Ligue des champions · J${id.slice(3)}` : `Épisode ${+id.slice(2)}`;
 
 // La révélation (décision du 13/12/2026) : Guillaume choisit le moment, par un bouton du back-office. Avant,
 // la page est en version « vote » et les totaux de cœurs restent cachés ; après, le vote est clos et la

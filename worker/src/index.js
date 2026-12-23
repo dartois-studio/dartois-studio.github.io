@@ -14,7 +14,7 @@
 import { AFFICHES, estBloque, estRevelee, lireRevelation, recompterAffiche } from './retro.js';
 import { dernieresVideos } from './youtube.js';
 
-// Limites contre les abus. Un cœur posé ou retiré compte pour un changement ; 48 affiches en tout.
+// Limites contre les abus. Un cœur posé ou retiré compte pour un changement ; 50 affiches en tout.
 const HEURE = 3600;
 const JOUR = 86400;
 const COEURS_PAR_VOTANT = 150;

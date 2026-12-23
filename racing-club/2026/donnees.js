@@ -44,16 +44,19 @@ const D = [[1,"2026-01-12",1370,"FCSM vs RC Lens & Toulouse FC vs RC Lens","Le R
 [39,"2026-11-23",9491,"RC Lens vs Toulouse FC","Casse les c******s !","w4XjrYwK38s"],
 [40,"2026-11-30",4315,"Angers SCO - RC Lens (2-5)","High Five !","U6k9oob1JOc"],
 [41,"2026-12-07",8809,"RC Lens - Le Havre AC (0-1)","Clean Shit !","-D2MEFrk9KM"],
-[42,"2026-12-14",446,"OGC Nice - RC Lens (1-2)","Sang froid !","20IqoMlHODM"]];
+[42,"2026-12-14",446,"OGC Nice - RC Lens (1-2)","Sang froid !","20IqoMlHODM"],
+[43,"2026-12-21",1751,"RC Lens - US Reipertswiller (2-0) et bilan de Noël","Sans éclat !","SL6v2QtTKEA"]];
 // Les émissions hors numérotation : débriefs de Ligue des champions (J1 à J6 ; l'affiche de la J5, RB Leipzig, fournie
 // par Guillaume le 13/12/2026). Le tuto du Racing Quiz n'est pas une émission : il sort de la rétro le 13/12/2026, et
-// juillet devient un mois vide. [image, titre, date, vues, match, vidéo]
+// juillet devient un mois vide. Le Top 5 est la dernière émission de l'année (affiche fournie le 23/12/2026) : tant que sa
+// vidéo est vide (''), la page annonce « Bientôt sur YouTube » au lieu d'un lien. [image, titre, date, vues, match, vidéo]
 const X = [["ldc1","Ligue des champions · J1","2026-09-11",1791,"Slavia Prague vs RC Lens","Jmlra2hpXRM"],
 ["ldc2","Ligue des champions · J2","2026-10-14",1007,"RC Lens vs Sporting","GvG9Z_I3XX4"],
 ["ldc3","Ligue des champions · J3","2026-10-22",954,"Club Bruges vs RC Lens","f5anPtJQlVY"],
 ["ldc4","Ligue des champions · J4","2026-11-05",6092,"RC Lens vs Como 1907","NNq1_JVc1Is"],
 ["ldc5","Ligue des champions · J5","2026-11-25",1728,"RB Leipzig vs RC Lens","y7e1cMM5Tso"],
-["ldc6","Ligue des champions · J6","2026-12-10",1521,"RC Lens vs Bodø/Glimt (4-0)","arB1ACE1IRw"]];
+["ldc6","Ligue des champions · J6","2026-12-10",1521,"RC Lens vs Bodø/Glimt (4-0)","arB1ACE1IRw"],
+["top5","Top 5, 100 % subjectif","2026-12-23",0,"La dernière émission de l'année",""]];
 // Les matchs officiels du RC Lens en 2026 (retour de Guillaume du 13/12/2026 : « ajouter les scores des matchs qu'il y a eu
 // dans la semaine »), relevés le 13/12/2026 sur Wikipédia (« Saison 2025-2026 » et « Saison 2026-2027 du Racing Club de
 // Lens »). Les deux derniers n'y figuraient pas encore : score pris dans le titre des émissions (Ép. 41, débrief de la J6),
@@ -74,6 +77,7 @@ const MATCHS = [["2026-01-02","L1","Toulouse","0-3","Lens"],["2026-01-11","CdF",
 ["2026-10-30","L1","Lille","1-0","Lens"],["2026-11-04","LdC","Lens","1-9","Como"],["2026-11-08","L1","Lens","1-2","Marseille"],
 ["2026-11-21","L1","Lens","1-1","Toulouse"],["2026-11-24","LdC","Leipzig","3-1","Lens"],["2026-11-28","L1","Angers","2-5","Lens"],
 ["2026-12-05","L1","Lens","0-1","Le Havre"],["2026-12-09","LdC","Lens","4-0","Bodø/Glimt"],
+["2026-12-20","CdF","Lens","2-0","Reipertswiller"],   // score et jour (« dimanche ») pris sur la page de l'Ép. 43
 ["2026-12-13","L1","Nice","1-2","Lens"]];   // Nice : score pris dans le titre de l'Ép. 42 (15/12/2026), date approchée (entre l'Ép. 41 et l'Ép. 42)
 const COMP = { L1: 'Ligue 1', CdF: 'Coupe de France', LdC: 'Ligue des champions', TdC: 'Trophée des champions' };
 const MOIS = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];

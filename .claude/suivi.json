@@ -377,18 +377,18 @@
     {
       "n": 25,
       "created": "2026-12-22T18:17:28.238Z",
-      "title": "Racing Club : ajouter l'émission 43 (Reipertswiller, « Sans éclat ! ») et le Top 5 au site en ligne",
-      "desc": "Sur le site actuel, sans attendre la nouvelle version : personne ne peut encore donner de ♥ à l'Ép. 43. Ép. 43 : « Débrief RC Lens - US Reipertswiller (2-0) + Bilan de Noël : Sans éclat ! », vidéo SL6v2QtTKEA ; images déjà fabriquées depuis l'affiche de Guillaume (racing-club/2026/img/ep43.webp et p/ep43.webp, pas encore commitées). Date de sortie et vues à relever. Top 5 : affiche et lien attendus de Guillaume, annoncés pour le 23/12/2026 ; émission hors numérotation, donc un identifiant à choisir. Toucher la page (D, X, MATCHS, nombre d'émissions des métas), AFFICHES de worker/src/retro.js et la mosaïque du back-office. Déployer dans cet ordre, comme pour l'Ép. 42 : programme des votes, back-office, puis la page.",
+      "title": "Racing Club : ajouter l'émission 43 (Reipertswiller, « Sans éclat ! ») et le Top 5",
+      "desc": "Sur le site actuel, sans attendre la nouvelle version : personne ne peut encore donner de ♥ à l'Ép. 43. Ép. 43 : « Débrief RC Lens - US Reipertswiller (2-0) + Bilan de Noël : Sans éclat ! », vidéo SL6v2QtTKEA ; images déjà fabriquées depuis l'affiche de Guillaume (racing-club/2026/img/ep43.webp et p/ep43.webp, pas encore commitées). Date de sortie et vues à relever. Top 5 : affiche et lien attendus de Guillaume, annoncés pour le 23/12/2026 ; émission hors numérotation, donc un identifiant à choisir. Toucher la page (D, X, MATCHS, nombre d'émissions des métas), AFFICHES de worker/src/retro.js et la mosaïque du back-office. Déployer dans cet ordre, comme pour l'Ép. 42 : programme des votes, back-office, puis la page. — Fait le 23/12/2026 dans la PR 13, à la demande de Guillaume : 50 affiches ; le Top 5 a l'identifiant top5 et annonce « Bientôt sur YouTube » tant que sa vidéo est vide.",
       "type": "Feature",
       "dom": "",
-      "lot": "",
+      "lot": "L-racing-club-defilement",
       "prio": "P1",
-      "stat": "À faire",
-      "codedWith": "",
-      "model": "",
-      "difficulty": "",
+      "stat": "Fait",
+      "codedWith": "Claude Code",
+      "model": "Opus 5.6",
+      "difficulty": "Facile",
       "captures": [],
-      "updated": "2026-12-22T18:17:28.238Z"
+      "updated": "2026-12-23T12:12:40.962Z"
     },
     {
       "n": 26,
@@ -469,6 +469,22 @@
       "difficulty": "Moyen",
       "captures": [],
       "updated": "2026-12-23T11:34:10.778Z"
+    },
+    {
+      "n": 31,
+      "created": "2026-12-23T12:12:40.962Z",
+      "title": "Racing Club : poser le lien YouTube du Top 5",
+      "desc": "Quand Guillaume donne le lien : dans racing-club/2026/donnees.js, ligne top5 de X, remplir la vidéo (dernier champ, vide), puis relever la date de sortie (23/12/2026 posée en attendant) et les vues (0). La page seule est à mettre en ligne.",
+      "type": "Feature",
+      "dom": "",
+      "lot": "",
+      "prio": "P1",
+      "stat": "À faire",
+      "codedWith": "",
+      "model": "",
+      "difficulty": "",
+      "captures": [],
+      "updated": "2026-12-23T12:12:40.962Z"
     }
   ],
   "categories": [
@@ -1083,6 +1099,10 @@
         {
           "date": "2026-12-23",
           "txt": "Guillaume a validé l'essai sur téléphone : la nouvelle version prend la place de racing-club/index.html, la page d'essai est retirée. Vérifié sur la base d'essai : les ♥ donnés sur l'ancienne page et leur votant se retrouvent dans la nouvelle, et les anciennes adresses mènent à l'ouverture."
+        },
+        {
+          "date": "2026-12-23",
+          "txt": "L'Ép. 43 et le Top 5 (DS-025) rejoignent la PR 13 avant le merge. Déployer dans cet ordre : programme des votes, back-office, puis le merge (la page)."
         }
       ],
       "reprise": {

@@ -145,7 +145,7 @@ th.n button.tri{flex-direction:row-reverse}
 .v .af.h .lb span{font-size:calc(var(--s) * 26px);color:var(--ac)}
 .v.sans-coeurs .lb{display:none}
 .v .rien{font:800 calc(var(--s) * 30px)/1.3 "Plus Jakarta Sans";color:var(--mu);text-align:center}
-/* vote ouvert : la mosaïque des 48 affiches, inclinée comme le bandeau d'ouverture du site */
+/* vote ouvert : la mosaïque des 50 affiches, inclinée comme le bandeau d'ouverture du site */
 .v .mos{position:absolute;inset:calc(var(--s) * -60px) calc(var(--s) * -120px);display:grid;align-content:center;gap:calc(var(--s) * 14px);transform:rotate(-4deg)}
 .v .mos div{display:flex;gap:calc(var(--s) * 14px);justify-content:center}
 .v .mos img{flex:none;aspect-ratio:16/9;object-fit:cover;border-radius:calc(var(--s) * 10px);box-shadow:0 calc(var(--s) * 8px) calc(var(--s) * 20px) #0006}
@@ -454,10 +454,10 @@ $('#rEtat').addEventListener('click', async ev => {
 const SITE = 'https://dartois.studio/racing-club/2026/';
 const IMG = SITE + 'img/', LOGO = SITE + 'logo.svg', URL_SITE = 'dartois.studio/racing-club';
 const POLICES = document.querySelector('link[href*="fonts.googleapis.com/css2"]').href;
-// Les 48 affiches dans l'ordre de la saison (42 épisodes et 6 débriefs de Ligue des champions, comme sur le site).
+// Les 50 affiches dans l'ordre de la saison (43 épisodes, 6 débriefs de Ligue des champions et le Top 5, comme sur le site).
 const ORDRE = ['ep01','ep02','ep03','ep04','ep05','ep06','ep07','ep08','ep09','ep10','ep11','ep12','ep13','ep14','ep15','ep16',
   'ep17','ep18','ep19','ep20','ep21','ep22','ep23','ep24','ep25','ep26','ep27','ldc1','ep28','ep29','ep30','ep31','ep32',
-  'ldc2','ep33','ldc3','ep34','ep35','ldc4','ep36','ep37','ep38','ep39','ldc5','ep40','ep41','ldc6','ep42'];
+  'ldc2','ep33','ldc3','ep34','ep35','ldc4','ep36','ep37','ep38','ep39','ldc5','ep40','ep41','ldc6','ep42','ep43','top5'];
 const FORMATS = [
   { id: 'carre', nom: 'Carré', dim: '1080 × 1080', usage: 'Instagram, X, onglet Communauté YouTube', w: 1080, h: 1080, s: 1 },
   { id: 'portrait', nom: 'Portrait 4:5', dim: '1080 × 1350', usage: 'Instagram (fil)', w: 1080, h: 1350, s: 1 },

@@ -1,9 +1,9 @@
 # dartois-studio — suivi actif
 
-_Sommaire dérivé de `suivi.json` le 23/12/2026 12:34. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
+_Sommaire dérivé de `suivi.json` le 23/12/2026 13:12. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
 
 **Résumé** — 1 ouverts · 1 lots non clos · en cours : L-racing-club-defilement · branche : lot/racing-club-defilement
-**Avancement** — 97 % (56 points faits sur 58, pondéré par la difficulté ; 1 ticket(s) sans difficulté, comptés Moyen)
+**Avancement** — 97 % (57 points faits sur 59, pondéré par la difficulté ; 1 ticket(s) sans difficulté, comptés Moyen)
 
 ## Reprise
 
@@ -15,7 +15,7 @@ _Sommaire dérivé de `suivi.json` le 23/12/2026 12:34. **Ne pas éditer** (`.cl
 
 ## Tickets ouverts (1)
 
-- DS-025 · P1 · À faire — Racing Club : ajouter l'émission 43 (Reipertswiller, « Sans éclat ! ») et le Top 5 au site en ligne
+- DS-031 · P1 · À faire — Racing Club : poser le lien YouTube du Top 5
 
 ## Gains mesurés (0 sur 0)
 
