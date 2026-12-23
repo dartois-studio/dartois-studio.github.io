@@ -30,7 +30,7 @@
 
 - Depuis DS-019 (14/12/2026), `racing-club/` n'est plus que la rétro : les ♥ sont le seul vote, les duels, le
   classement et les Racing Awards sont supprimés (leurs votes restent en base, jamais affichés). Les écrans :
-  `#2026`, `#janvier`… `#decembre`, `#elue`, `#merci`, `#la-suite` ; les anciennes adresses `#duels`,
+  `#2026`, `#janvier`… `#decembre`, `#galerie` (ordinateur seulement), `#elue`, `#merci`, `#la-suite` ; les anciennes adresses `#duels`,
   `#classement`, `#awards` mènent à `#2026`. `racing-club-podcast/` et `racing-club/2026/` ne sont plus que des
   renvois.
 - Depuis DS-030 (23/12/2026), la page est un défilement continu (GSAP et Lenis servis depuis `racing-club/lib/`), avec deux

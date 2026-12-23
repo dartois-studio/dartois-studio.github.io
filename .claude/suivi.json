@@ -1,5 +1,5 @@
 {
-  "nextId": 32,
+  "nextId": 36,
   "entries": [
     {
       "n": 1,
@@ -485,6 +485,70 @@
       "difficulty": "",
       "captures": [],
       "updated": "2026-12-23T12:12:40.962Z"
+    },
+    {
+      "n": 32,
+      "created": "2026-12-23T14:21:10.784Z",
+      "title": "Racing Club : avril et août montrent chaque affiche en grand",
+      "desc": "Ordinateur : chaque affiche passe entière, aussi grande que l'écran le permet, avant de prendre sa place (enGrand, MISE.plan, MISE.mosaique). Rangées, elles sont aussi plus grandes. Le téléphone garde l'ancienne mise en scène (MISE_TEL). Principe validé par Guillaume le 23/12/2026.",
+      "type": "UI & UX",
+      "dom": "",
+      "lot": "L-racing-club-en-grand",
+      "prio": "P2",
+      "stat": "Fait",
+      "codedWith": "Claude Code",
+      "model": "Opus 5.6",
+      "difficulty": "Moyen",
+      "captures": [],
+      "updated": "2026-12-23T14:34:54.641Z"
+    },
+    {
+      "n": 33,
+      "created": "2026-12-23T14:21:10.784Z",
+      "title": "Racing Club : la galerie, toutes les affiches sur un mur",
+      "desc": "Ordinateur : un écran #galerie après décembre et un bouton en haut ouvrent le mur en plein écran : tirer pour se déplacer, molette pour zoomer, ♥ sur l'affiche, filtres (tout, mes cœurs, un mois), clic pour l'affiche en grand. Loupe au survol dans tous les mois. Cachée au téléphone. De près, une marge de 30 % de l'écran entoure le mur (demande de Guillaume, 23/12/2026).",
+      "type": "UI & UX",
+      "dom": "",
+      "lot": "L-racing-club-en-grand",
+      "prio": "P2",
+      "stat": "Fait",
+      "codedWith": "Claude Code",
+      "model": "Opus 5.6",
+      "difficulty": "Difficile",
+      "captures": [],
+      "updated": "2026-12-23T14:34:54.641Z"
+    },
+    {
+      "n": 34,
+      "created": "2026-12-23T14:21:10.784Z",
+      "title": "Racing Club : les autres mois en grand, sans affiche coupée",
+      "desc": "Ordinateur. Février : affiches entières. Mai : une affiche à la fois, à gauche puis à droite, avec un arrêt sur chacune. Septembre : le titre reste, chaque affiche se dévoile en grand sur la précédente. Novembre : les affiches éparpillées partent de l'intérieur de l'écran. Décembre : chaque affiche se lève en grand, puis rejoint une rangée de trois et deux, sous un titre plus petit. Le téléphone garde l'ancienne mise en scène (MISE_TEL).",
+      "type": "UI & UX",
+      "dom": "",
+      "lot": "L-racing-club-en-grand",
+      "prio": "P2",
+      "stat": "Fait",
+      "codedWith": "Claude Code",
+      "model": "Opus 5.6",
+      "difficulty": "Difficile",
+      "captures": [],
+      "updated": "2026-12-23T14:34:54.641Z"
+    },
+    {
+      "n": 35,
+      "created": "2026-12-23T14:21:10.784Z",
+      "title": "Racing Club : des images plus grandes pour les grands formats",
+      "desc": "Les affiches font 960 px de large et sont agrandies au-delà en plein écran. Il faut les originaux de Guillaume (1920 px si possible), chargés seulement pour les grands formats.",
+      "type": "UI & UX",
+      "dom": "",
+      "lot": "",
+      "prio": "P2",
+      "stat": "À faire",
+      "codedWith": "",
+      "model": "",
+      "difficulty": "",
+      "captures": [],
+      "updated": "2026-12-23T14:34:54.641Z"
     }
   ],
   "categories": [
@@ -1114,6 +1178,32 @@
       "pr": 13,
       "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/13",
       "prState": "open"
+    },
+    {
+      "id": "L-racing-club-en-grand",
+      "name": "Racing Club — les affiches en grand",
+      "goal": "Sur ordinateur, voir chaque affiche en grand et entière au fil des mois, et pouvoir les comparer toutes pour choisir ses ♥. Le lot se clôt quand Guillaume a validé les mois et la galerie, et que la page est en ligne.",
+      "order": 14,
+      "status": "Mergé — à déployer",
+      "difficulty": "Difficile",
+      "decisions": [
+        {
+          "date": "2026-12-23",
+          "txt": "Validé par Guillaume : les deux idées, les mois en grand et une galerie complète avant l'élue. On commence par avril, août et la galerie ; les autres mois suivent si le principe « en grand, puis rangé » lui plaît. Le téléphone ne change pas pour l'instant."
+        },
+        {
+          "date": "2026-12-23",
+          "txt": "Guillaume valide avril, août et la galerie après essai : le principe « en grand, puis rangé » s'étend à février, mai, septembre, novembre et décembre. Dans la galerie, plus de marge autour des affiches quand on zoome."
+        },
+        {
+          "date": "2026-12-23",
+          "txt": "Les images plus grandes (DS-035) sortent du lot : elles attendent les originaux de Guillaume. Seule la page change : pas de programme des votes à redéployer."
+        }
+      ],
+      "branch": "lot/racing-club-en-grand",
+      "pr": 14,
+      "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/14",
+      "prState": "open"
     }
   ],
   "defaults": {
@@ -1244,5 +1334,5 @@
     },
     "extensions": []
   },
-  "savedAt": "2026-12-22T18:17:28.238Z"
+  "savedAt": "2026-12-23T14:38:54.632Z"
 }
