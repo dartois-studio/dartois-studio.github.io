@@ -41,9 +41,10 @@ img{display:block}
 @keyframes bump{40%{scale:1.2}}
 .sub svg,.btn svg{width:13px;height:13px;fill:#ff3b30;flex:none}
 /* Le rail des écrans (ordinateur), la pastille et sa feuille (téléphone) */
-.rail{position:fixed;right:20px;top:50%;translate:0 -50%;z-index:20;display:flex;flex-direction:column;gap:2px;padding-left:12px}
-.rail::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:2px;background:currentColor;opacity:.2}
-.rail i{position:absolute;left:0;top:6px;bottom:6px;width:2px;background:currentColor;transform-origin:top;transform:scaleY(0)}
+/* Son fond sombre, comme S'abonner : les affiches passent dessous */
+.rail{position:fixed;right:6px;top:50%;translate:0 -50%;z-index:20;display:flex;flex-direction:column;gap:2px;padding:8px 6px 8px 16px;border-radius:14px;background:#101010eb;color:var(--cream)}
+.rail::before{content:"";position:absolute;left:9px;top:12px;bottom:12px;width:2px;background:currentColor;opacity:.2}
+.rail i{position:absolute;left:9px;top:12px;bottom:12px;width:2px;background:var(--gold);transform-origin:top;transform:scaleY(0)}
 .rail a{color:inherit;text-decoration:none;font:800 12px/1 "Plus Jakarta Sans";padding:6px 4px;opacity:.75;transition:opacity .3s,translate .3s}
 .rail a[aria-current]{opacity:1;translate:-4px 0}
 .rail a:hover{opacity:1}
@@ -416,8 +417,6 @@ button.btn:not(.or){background:none}
 .plat .cards,.plat .track,.plat .grid4,.plat .cols,.plat .cols2,.plat .strips{display:grid!important;container-type:normal!important;grid-template-columns:repeat(auto-fill,minmax(clamp(150px,20vw,280px),1fr));gap:14px;position:static!important;flex:none;margin:20px 0 0!important;padding:0!important;width:auto!important}
 .plat .card{position:static!important;rotate:none!important;width:auto!important;translate:none!important;margin:0!important;background:none!important;padding:0!important;box-shadow:none!important}
 .plat .m.libre{min-height:100svh}
-.plat .rail{background:#101010eb;color:var(--cream);border-radius:14px;padding:8px 10px 8px 20px;right:12px}
-.plat .rail::before,.plat .rail i{left:10px;top:12px;bottom:12px}
 .plat .strip{display:contents}
 .plat .strip.s2,.plat .ghost,.plat .hero,.plat .fls,.plat .hint{display:none}
 .plat .phr{height:auto;padding-bottom:0}
