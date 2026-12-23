@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 22/12/2026 23:02:45 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 23/12/2026 10:42:19 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -8,8 +8,8 @@ _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticke
 
 | Statut | P0 | P1 | P2 | P3 | Total |
 |---|---:|---:|---:|---:|---:|
-| À faire | 0 | 1 | 1 | 0 | 2 |
-| En cours | 0 | 0 | 4 | 0 | 4 |
+| À faire | 0 | 1 | 0 | 0 | 1 |
+| En cours | 0 | 0 | 5 | 0 | 5 |
 | En PR | 0 | 0 | 0 | 0 | 0 |
 | Fait | 0 | 1 | 21 | 0 | 22 |
 | Parké | 0 | 0 | 0 | 0 | 0 |
@@ -202,18 +202,19 @@ Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé 
 > 📌 2026-12-22 — Le ♥ est un rond dans le coin de l'affiche et voyage avec elle. Dans les mois où les affiches se rangent ou s'ouvrent (janvier, août, septembre, novembre), il n'apparaît qu'une fois l'affiche en place ; ailleurs il est actif dès qu'on la voit. Une touche ouvre l'affiche en grand, deux donnent un ♥, la légende mène à l'émission. À confirmer par Guillaume au téléphone (DS-029).
 > 📌 2026-12-22 — Une fois le vote révélé, l'élue se découvre en descendant : le Top 10 de la dernière à la deuxième, puis l'affiche de l'année en grand (le site actuel montre la première d'abord sur téléphone). À égalité en tête, les gagnantes ont la même taille, au lieu d'une seule en grand. Sur « Ton vote », un geste vertical sur un sticker fait défiler la page, un geste de côté l'emporte. À confirmer par Guillaume au téléphone (DS-029).
 > 📌 2026-12-22 — Téléphone (retour de Guillaume après essai) : on ne reprend pas le défilement de l'ordinateur. Un geste = un écran, l'animation de révélation se joue seule en arrivant, et dure autant pour chaque mois. Chaque mois tient sur un écran, sauf mai (la phrase, puis les affiches). Une animation vue ne se rejoue pas en remontant. L'ordinateur garde l'animation au fil du défilement. Validé par Guillaume sur son téléphone, mai en deux gestes compris.
+> 📌 2026-12-23 — Guillaume a validé l'essai sur téléphone : la nouvelle version prend la place de racing-club/index.html, la page d'essai est retirée. Vérifié sur la base d'essai : les ♥ donnés sur l'ancienne page et leur votant se retrouvent dans la nouvelle, et les anciennes adresses mènent à l'ouverture.
 - DS-026 · P2 · **En cours** · _Feature_ — Racing Club défilement : le socle sur les vraies données · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Difficile** · Conseillé **Opus 5.5**
 - DS-027 · P2 · **En cours** · _Feature_ — Racing Club défilement : ♥, zoom et liens YouTube sur les affiches en mouvement · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Difficile** · Conseillé **Opus 5.5**
 - DS-028 · P2 · **En cours** · _Feature_ — Racing Club défilement : « Ton vote », l'élue, Merci et la suite · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Difficile** · Conseillé **Opus 5.5**
 - DS-029 · P2 · **En cours** · _UI & UX_ — Racing Club défilement : essai sur téléphone et réglage des mouvements, mois par mois · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Difficile** · Conseillé **Opus 5.5**
-- DS-030 · P2 · **À faire** · _Feature_ — Racing Club défilement : remplacer le site en ligne
+- DS-030 · P2 · **En cours** · _Feature_ — Racing Club défilement : remplacer le site en ligne · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Moyen** · Conseillé **Sonnet 5.5**
 
 ### Sans lot (backlog non planifié) — 1
 - DS-025 · P1 · **À faire** · _Feature_ — Racing Club : ajouter l'émission 43 (Reipertswiller, « Sans éclat ! ») et le Top 5 au site en ligne
 
 ## Détail par statut
 
-### À faire (2)
+### À faire (1)
 
 #### DS-025 · Feature · P1 · 
 **Racing Club : ajouter l'émission 43 (Reipertswiller, « Sans éclat ! ») et le Top 5 au site en ligne**
@@ -222,14 +223,7 @@ Sur le site actuel, sans attendre la nouvelle version : personne ne peut encore 
 
 <sub>créé le 2026-12-22T18:17:28.238Z</sub>
 
-#### DS-030 · Feature · P2 · 
-**Racing Club défilement : remplacer le site en ligne**
-
-Seulement après la validation de Guillaume : la nouvelle version prend la place de racing-club/index.html. Les ♥ déjà donnés et les votants sont conservés, les anciennes adresses mènent toujours au bon endroit. Retirer la page d'essai et mettre à jour CLAUDE.md.
-
-<sub>créé le 2026-12-22T18:17:28.238Z</sub>
-
-### En cours (4)
+### En cours (5)
 
 #### DS-026 · Feature · P2 · 
 **Racing Club défilement : le socle sur les vraies données**
@@ -257,7 +251,14 @@ Porter les écrans de fin dans le défilement : « Ton vote » et sa table d'aff
 
 Faire essayer Guillaume sur son téléphone, puis régler vitesse, lisibilité et fluidité de chaque mois. Surveiller le poids des images et la fluidité sur un téléphone ordinaire. Vérifier aussi la rotation, le retour en arrière et l'ouverture directe d'un mois par son adresse.
 
-<sub>créé le 2026-12-22T18:17:28.238Z · maj 2026-12-22T21:53:28.391Z · Codé avec Claude Code · Modèle Opus 5.6 · Difficulté Difficile · Conseillé Opus 5.5</sub>
+<sub>créé le 2026-12-22T18:17:28.238Z · maj 2026-12-23T09:42:18.292Z · Codé avec Claude Code · Modèle Opus 5.6 · Difficulté Difficile · Conseillé Opus 5.5</sub>
+
+#### DS-030 · Feature · P2 · 
+**Racing Club défilement : remplacer le site en ligne**
+
+Seulement après la validation de Guillaume : la nouvelle version prend la place de racing-club/index.html. Les ♥ déjà donnés et les votants sont conservés, les anciennes adresses mènent toujours au bon endroit. Retirer la page d'essai et mettre à jour CLAUDE.md.
+
+<sub>créé le 2026-12-22T18:17:28.238Z · maj 2026-12-23T09:42:18.292Z · Codé avec Claude Code · Modèle Opus 5.6 · Difficulté Moyen · Conseillé Sonnet 5.5</sub>
 
 ### Fait (22)
 

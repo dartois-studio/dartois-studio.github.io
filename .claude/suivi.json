@@ -452,7 +452,7 @@
       "model": "Opus 5.6",
       "difficulty": "Difficile",
       "captures": [],
-      "updated": "2026-12-22T21:53:28.391Z"
+      "updated": "2026-12-23T09:42:18.292Z"
     },
     {
       "n": 30,
@@ -463,12 +463,12 @@
       "dom": "",
       "lot": "L-racing-club-defilement",
       "prio": "P2",
-      "stat": "À faire",
-      "codedWith": "",
-      "model": "",
-      "difficulty": "",
+      "stat": "En cours",
+      "codedWith": "Claude Code",
+      "model": "Opus 5.6",
+      "difficulty": "Moyen",
       "captures": [],
-      "updated": "2026-12-22T18:17:28.238Z"
+      "updated": "2026-12-23T09:42:18.292Z"
     }
   ],
   "categories": [
@@ -1079,6 +1079,10 @@
         {
           "date": "2026-12-22",
           "txt": "Téléphone (retour de Guillaume après essai) : on ne reprend pas le défilement de l'ordinateur. Un geste = un écran, l'animation de révélation se joue seule en arrivant, et dure autant pour chaque mois. Chaque mois tient sur un écran, sauf mai (la phrase, puis les affiches). Une animation vue ne se rejoue pas en remontant. L'ordinateur garde l'animation au fil du défilement. Validé par Guillaume sur son téléphone, mai en deux gestes compris."
+        },
+        {
+          "date": "2026-12-23",
+          "txt": "Guillaume a validé l'essai sur téléphone : la nouvelle version prend la place de racing-club/index.html, la page d'essai est retirée. Vérifié sur la base d'essai : les ♥ donnés sur l'ancienne page et leur votant se retrouvent dans la nouvelle, et les anciennes adresses mènent à l'ouverture."
         }
       ],
       "reprise": {

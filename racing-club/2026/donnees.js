@@ -1,7 +1,5 @@
 // Les données de la rétro 2026 du Racing Club : émissions, matchs, mois et couleurs (DS-026).
-// Copiées de racing-club/index.html le 22/12/2026, lues par racing-club/defilement.html. Tant que les deux pages
-// coexistent (lot L-racing-club-defilement), une émission ajoutée au site en ligne s'ajoute aussi ici ; au remplacement
-// du site (DS-030), ce fichier devient la seule liste.
+// La seule liste, lue par racing-club/index.html ; une affiche ajoutée ici s'ajoute aussi à worker/src/retro.js.
 // Toutes les vidéos longues de la chaîne qui ont une affiche (relevé du 13/12/2026 : liste des mises en ligne, puis
 // date et vues sur chaque page vidéo ; seul le total des vues s'affiche, sur l'écran Merci).
 // [épisode, date, vues, match, titre de l'affiche, vidéo]
