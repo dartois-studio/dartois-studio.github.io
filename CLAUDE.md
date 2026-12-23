@@ -33,6 +33,13 @@
   `#2026`, `#janvier`… `#decembre`, `#elue`, `#merci`, `#la-suite` ; les anciennes adresses `#duels`,
   `#classement`, `#awards` mènent à `#2026`. `racing-club-podcast/` et `racing-club/2026/` ne sont plus que des
   renvois.
+- Depuis DS-030 (23/12/2026), la page est un défilement continu (GSAP et Lenis servis depuis `racing-club/lib/`), avec deux
+  moteurs : sur ordinateur, le défilement pilote l'animation (`MISE`) ; au téléphone, un geste = un écran et l'animation
+  se joue seule (`.tel`, `MISE_TEL`). Un changement de mise en scène se vérifie dans les deux, et sans mouvement (`.plat`).
+- Les émissions sont dans `racing-club/2026/donnees.js`, plus dans la page. Une affiche ajoutée va aussi dans `AFFICHES` de
+  `worker/src/retro.js` : sinon ses ♥ sont refusés.
+- Le navigateur intégré de Claude garde un pointeur de souris : le téléphone couché n'y passe pas en `.tel` (relevé le
+  22/12/2026). L'essayer sur une copie de la page sans `(pointer: coarse)`, puis faire essayer Guillaume.
 - Pour voir le résultat révélé (Top 10, couronnes, ex aequo) sans cliquer 47 cœurs : poser des cœurs par
   `POST /api/coeur` avec plusieurs votants, puis révéler dans le back-office local (onglet « Rétro 2026 ») ;
   « Revenir au vote » ensuite.

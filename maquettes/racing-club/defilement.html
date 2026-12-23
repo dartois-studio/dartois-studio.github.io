@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1">
+<title>Le Racing Club · 2026, un défilement continu (maquette)</title>
+<!-- Maquette du 21/12/2026, après le retour de Guillaume sur transitions.html (« trop basique, monotone, ça casse la
+     fluidité ») : plus de diapos ni de passage entre elles. On descend dans l'année d'un seul tenant ; le défilement
+     pilote chaque animation (on peut aller et revenir), le fond passe d'une couleur de mois à l'autre sans coupure, et
+     chaque mois a sa propre mise en scène. GSAP (ScrollTrigger, SplitText) et Lenis viennent de jsDelivr.
+     Animations réduites (prefers-reduced-motion) : une page simple, mois après mois, sans mouvement. -->
+<link rel="icon" href="logos/fav_blason_colors_round.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#A71B1C;--fg:#f7f1e6;--gold:#F6D40C;--ink:#101010;--cream:#f7f1e6;--red:#A71B1C}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{background:var(--bg);overflow-x:clip}
+body{background:var(--bg);color:var(--fg);font:16px/1.45 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+button{font:inherit;color:inherit}
+img{display:block}
+.disp{font-family:"Bowlby One",sans-serif;font-weight:400;text-transform:uppercase;line-height:.9}
+
+/* En-tête, rail des mois (ordinateur), pastille (téléphone) */
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:10px;padding:12px 16px;pointer-events:none}
+.top img{height:36px}
+.tag{font:800 11px/1.2 "Plus Jakarta Sans";letter-spacing:.08em;text-transform:uppercase;background:#000b;color:var(--cream);padding:6px 10px;border-radius:999px}
+.rail{position:fixed;right:20px;top:50%;translate:0 -50%;z-index:20;display:flex;flex-direction:column;gap:2px;padding-left:12px}
+.rail::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:2px;background:currentColor;opacity:.2}
+.rail i{position:absolute;left:0;top:6px;bottom:6px;width:2px;background:currentColor;transform-origin:top;transform:scaleY(0)}
+.rail button{all:unset;cursor:pointer;font:800 12px/1 "Plus Jakarta Sans";padding:6px 4px;opacity:.45;transition:opacity .3s,translate .3s}
+.rail button.on{opacity:1;translate:-4px 0}
+.rail button:hover{opacity:.85}
+.rail button:focus-visible,.pill:focus-visible,.sheet button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.pill{display:none}
+.sheet{position:fixed;inset:0;z-index:40;background:#101010f5;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:24px}
+.sheet[hidden]{display:none}
+.sheet p{font:800 13px "Plus Jakarta Sans";letter-spacing:.1em;text-transform:uppercase;color:#aaa}
+.sheet .g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sheet button{all:unset;box-sizing:border-box;cursor:pointer;background:var(--b);color:var(--f);border-radius:12px;padding:14px 10px;font:400 15px "Bowlby One";text-transform:uppercase;box-shadow:inset 0 0 0 1px #ffffff22}
+.sheet .x{background:none;border:2px solid #fff4;color:#fff;font:800 15px "Plus Jakarta Sans";text-transform:none;text-align:center;border-radius:999px}
+
+/* Une scène = un mois */
+.mw{position:relative}
+.m{position:relative;height:100svh;overflow:hidden;display:flex;flex-direction:column;padding:84px 7vw 72px 6vw}
+.meta{display:flex;gap:14px;font:800 13px/1 "Plus Jakarta Sans";letter-spacing:.1em;text-transform:uppercase;opacity:.75;margin-bottom:10px}
+.mh{position:relative;z-index:3}
+.mt{font-size:min(calc(88vw / var(--n)),21svh);white-space:nowrap}
+.mt.acc{margin-top:.34em}   /* la place de l'accent, sous la ligne du nombre d'émissions */
+.cards{position:relative;flex:1;min-height:0}
+.card{margin:0}
+.ph{overflow:hidden;border-radius:12px;aspect-ratio:16/9;box-shadow:0 16px 40px #0008;background:#0003}
+.ph img{width:100%;height:100%;object-fit:cover}
+figcaption{font:800 14px/1.25 "Plus Jakarta Sans";margin-top:9px}
+
+/* Ouverture */
+#intro{align-items:center;justify-content:center;text-align:center}
+.fl{position:absolute;width:calc(var(--w) * 1vw);translate:-50% -50%;z-index:1}
+.fl img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;box-shadow:0 18px 40px #0009}
+.ic{position:relative;z-index:2}
+.big{font-size:min(27vw,42svh);white-space:nowrap;text-shadow:0 10px 60px #0006}
+.sous{font-weight:800;font-size:clamp(16px,2vw,22px);margin-top:12px}
+.hint{position:absolute;left:50%;bottom:28px;translate:-50% 0;z-index:2;font:800 12px "Plus Jakarta Sans";letter-spacing:.12em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:8px}
+.hint::after{content:"";width:2px;height:34px;background:currentColor;animation:hint 1.6s ease-in-out infinite;transform-origin:top}
+@keyframes hint{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* Janvier monte pendant que l'ouverture s'efface : jamais d'écran vide entre les deux */
+:root:not(.plat) .mw:nth-child(2){margin-top:-95svh;z-index:1}
+:root:not(.plat) .mw:first-child{z-index:0}
+/* Janvier : la pile s'ouvre en éventail */
+[data-scene=pile] .cards{display:flex;align-items:center;justify-content:center;gap:2.4vw}
+[data-scene=pile] .card{width:26vw}
+/* Février : la galerie qui glisse, le nom en fond */
+[data-scene=galerie] .cards{display:flex;align-items:center;margin:0 -7vw 0 -6vw}
+.track{display:flex;flex:none;gap:4vw;padding:0 6vw;width:max-content;align-items:center}
+.track .card,.strip .card{flex:none}
+[data-scene=galerie] .card{width:min(44vw,95svh)}
+[data-scene=galerie] .ph img{width:116%;max-width:none;margin-left:-8%}
+.ghost{position:absolute;left:0;top:58%;translate:0 -50%;font-size:min(34vw,62svh);white-space:nowrap;color:transparent;-webkit-text-stroke:2px var(--fg);opacity:.2;pointer-events:none;z-index:0}
+/* Mars : les cartes s'empilent */
+[data-scene=cartes] .card{position:absolute;left:50%;top:50%;width:min(44vw,88svh);translate:-50% -50%;background:#241f1b;padding:10px 10px 14px;border-radius:18px;box-shadow:0 26px 60px #000a}
+[data-scene=cartes] .ph{box-shadow:none}
+/* Avril : le grand plan */
+.hero{position:absolute;inset:0;z-index:1}
+.hero img{width:100%;height:100%;object-fit:cover}
+.veil{position:absolute;inset:0;background:#000;opacity:0}
+[data-scene=plan] .cards{position:absolute;left:6vw;right:7vw;bottom:72px;z-index:2;display:flex;justify-content:center;gap:2vw;flex:none}
+[data-scene=plan] .card{width:21vw}
+[data-scene=plan] figcaption{color:#fff}
+/* Mai : la phrase, puis les affiches en profondeur */
+.m.auto{height:auto;overflow:visible;display:block;padding:0}
+.phr{height:100svh;display:flex;flex-direction:column;padding:84px 7vw 72px 6vw}
+.pz{flex:1;display:flex;align-items:center}
+.phrase{font-size:min(7.6vw,10svh);line-height:1.02;max-width:16ch}
+.phrase .w{color:transparent;-webkit-text-stroke:1.5px var(--fg)}
+.phrase .q .w{-webkit-text-stroke-color:var(--gold)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;padding:4vh 7vw 34vh 6vw;align-items:start}
+.cols .card:nth-child(3n+2){margin-top:28vh}
+.cols .card:nth-child(3n){margin-top:12vh}
+/* Juin : face à face */
+[data-scene=face] .cards{display:flex;align-items:center;justify-content:center;gap:3vw}
+[data-scene=face] .card{width:36vw}
+/* Juillet : la trêve */
+.calm{font:800 min(6vw,8svh)/1.15 "Plus Jakarta Sans";max-width:17ch;letter-spacing:-.01em}
+/* Août : la mosaïque s'ouvre */
+[data-scene=mosaique] .cards{display:grid;place-items:center}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:1.6vw;width:min(62vw,104svh)}
+/* Septembre : le titre reste, les affiches se dévoilent */
+[data-scene=colonnes].m.auto{display:grid;grid-template-columns:36% 1fr;gap:5vw;padding:84px 7vw 26vh 6vw}
+[data-scene=colonnes] .mh{position:sticky;top:110px;align-self:start}
+[data-scene=colonnes] .mt{font-size:calc(34vw / var(--n))}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:3vw;padding-top:30vh}
+.cols2 .card:nth-child(2n){margin-top:18vh}
+/* Octobre : les bandes se croisent */
+.strips{position:absolute;inset:0;z-index:1;pointer-events:none}
+.strip{position:absolute;left:0;display:flex;gap:2vw;width:max-content;padding:0 4vw;translate:0 -50%}
+.s1{top:50%;rotate:-5deg}
+.s2{top:78%;rotate:3.5deg}
+.strip .card{width:27vw}
+/* Novembre : du chaos à l'ordre */
+[data-scene=chaos] .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6vw 1.8vw;align-content:center}
+[data-scene=chaos] figcaption{font-size:13px}
+/* Décembre : la dernière ligne se lève */
+/* La rangée s'adapte : quatre affiches aujourd'hui, deux rangs dès la cinquième (le Top 5 à venir) */
+[data-scene=fin] .cards{display:flex;align-items:center;justify-content:center;align-content:center;gap:2.4vh 2vw;perspective:1400px}
+[data-scene=fin] .card{width:19.5vw}
+[data-scene=fin] .cards:has(.card:nth-child(5)){flex-wrap:wrap}
+[data-scene=fin] .card:first-child:nth-last-child(n+5),[data-scene=fin] .card:first-child:nth-last-child(n+5)~.card{width:min(24vw,36svh)}
+/* Fin */
+#outro{align-items:center;justify-content:center;text-align:center}
+.big2{font-size:min(11vw,20svh);white-space:nowrap}
+#revoir{all:unset;cursor:pointer;margin-top:28px;display:inline-flex;min-height:48px;align-items:center;padding:0 22px;border-radius:999px;background:var(--gold);color:#111;font:800 16px "Plus Jakarta Sans"}
+
+@media(max-width:767px){
+  .rail{display:none}
+  .hint{display:none}
+  .top img{height:32px}
+  .pill{all:unset;box-sizing:border-box;cursor:pointer;position:fixed;left:50%;bottom:14px;translate:-50% 0;z-index:20;display:flex;align-items:center;gap:10px;min-width:168px;height:48px;padding:0 18px;border-radius:999px;background:#101010eb;color:var(--cream);box-shadow:0 10px 30px #0008;font:800 15px "Plus Jakarta Sans";overflow:hidden}
+  .pill .lab{position:relative;overflow:hidden;height:20px;flex:1}
+  .pill .lab span{display:block;white-space:nowrap}
+  .pill .n{color:var(--gold)}
+  .pill i{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--gold);transform-origin:left;transform:scaleX(0)}
+  .m,.phr{padding:76px 18px 82px}
+  .mt{font-size:min(calc(104vw / var(--n)),19svh)}
+  figcaption{font-size:12px;margin-top:6px}
+  [data-scene=pile] .cards{flex-direction:column;gap:12px}
+  [data-scene=pile] .card{width:60vw}
+  [data-scene=galerie] .cards{margin:0 -18px}
+  [data-scene=galerie] .card{width:80vw}
+  .track{padding:0 18px;gap:16px}
+  [data-scene=cartes] .card{width:86vw;padding:8px 8px 12px;border-radius:14px}
+  [data-scene=plan] .cards{left:18px;right:18px;bottom:82px;gap:8px}
+  [data-scene=plan] .card{width:30vw}
+  [data-scene=plan] figcaption{font-size:10.5px}
+  .phrase{font-size:11vw}
+  .cols{grid-template-columns:1fr 1fr;gap:14px;padding:2vh 18px 30vh}
+  .cols .card:nth-child(n){margin-top:0}
+  .cols .card:nth-child(2n){margin-top:16vh}
+  [data-scene=face] .cards{flex-direction:column;gap:18px}
+  [data-scene=face] .card{width:76vw}
+  .calm{font-size:8.6vw}
+  .grid4{width:100%;gap:10px}
+  [data-scene=colonnes].m.auto{display:block;padding:76px 18px 24vh}
+  [data-scene=colonnes] .mh{position:static}
+  [data-scene=colonnes] .mt{font-size:min(calc(104vw / var(--n)),19svh)}
+  .cols2{gap:12px;padding-top:6vh}
+  .strip{gap:12px;padding:0 12px}
+  .strip .card{width:58vw}
+  .s1{top:48%}.s2{top:76%}
+  [data-scene=chaos] .cards{grid-template-columns:1fr 1fr;gap:10px}
+  [data-scene=chaos] figcaption{font-size:11px}
+  [data-scene=fin] .cards{flex-wrap:wrap;gap:14px 10px}
+  [data-scene=fin] .card:nth-child(n){width:calc(50% - 5px)}
+  .fl{width:calc(var(--w) * 1.9vw)}
+}
+
+/* Animations réduites : une page simple, chaque mois sur son fond, sans mouvement */
+.plat .mw{background:var(--sbg);color:var(--sfg)}
+.plat .m{height:auto!important;min-height:0;overflow:visible;padding-bottom:60px}
+.plat .cards,.plat .track,.plat .grid4,.plat .cols,.plat .cols2,.plat .strips{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;position:static!important;flex:none;margin:20px 0 0!important;padding:0!important;width:auto!important}
+.plat .card{position:static!important;width:auto!important;translate:none!important;margin:0!important;background:none!important;padding:0!important;box-shadow:none!important}
+.plat .strip{display:contents}
+.plat .strip.s2,.plat .ghost,.plat .hero,.plat .fls,.plat .hint{display:none}
+.plat .phr{height:auto;padding-bottom:0}
+.plat [data-scene=colonnes] .mh{position:static}
+.plat [data-scene=plan] figcaption{color:inherit}
+</style>
+</head>
+<body>
+<div class="top"><img src="../../racing-club/2026/logo.svg" alt="Le Racing Club"><span class="tag">Maquette · défilement</span></div>
+<nav class="rail" aria-label="Les mois"><i></i></nav>
+<button class="pill" type="button" aria-label="Aller à un mois"><span class="lab"><span>2026</span></span><i></i></button>
+<div class="sheet" hidden role="dialog" aria-label="Aller à un mois"><p>Aller à…</p><div class="g"></div><button class="x" type="button">Fermer</button></div>
+<main id="page"></main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pad = n => String(n).padStart(2, '0');
+
+// Les mois, leurs couleurs et leurs affiches : ceux de racing-club/index.html au 21/12/2026.
+const MOIS = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+const COURTS = ['Janv.','Févr.','Mars','Avril','Mai','Juin','Juil.','Août','Sept.','Oct.','Nov.','Déc.'];
+const COUL = [['#101010'],['#A71B1C'],['#161311'],['#F6D40C','#111111'],['#A71B1C'],['#f7f1e6','#111111'],['#101010'],['#A71B1C'],['#F6D40C','#111111'],['#161311'],['#A71B1C'],['#101010']];
+const EPM = {"1":[["ep01","Le Racing Clutch !"],["ep02","Dreamin' !"],["ep03","Gagner le rebond !"]],"2":[["ep04","Le caviar Udol !"],["ep05","Vu du banc !"],["ep06","Paris fessé !"],["ep07","Un rocher dans la chaussure !"]],"3":[["ep08","Un bon matelas !"],["ep09","Super Racing !"],["ep10","À la pêche !"],["ep11","SCOré !"],["ep12","Soft Power !"]],"4":[["ep13","La clim ?"],["ep14","Big Flow & All-in !"],["ep15","Contre-coup !"]],"5":[["ep16","Objectif Ligue des champions !"],["ep17","The Champiooooons !"],["ep18","The Last Dance !"],["ep19","Bouquet final !"],["ep20","Pour l'Histoire !"]],"6":[["ep21","Le bilan, sagement !"],["ep22","Topp Coach !"]],"8":[["ep23","RC Lens, Til I Die !"],["ep24","Culture de la gagne !"],["ep25","5-2 Méfie-te !"],["ep26","Sous l'eau !"]],"9":[["ep27","Vertige !"],["ep28","Double face !"],["ep29","Toppmöller licencié !"],["ep30","Nouveau départ ?"],["ep31","Le mercato"],["ldc1","Ligue des champions · J1"]],"10":[["ep32","Avec la niaque !"],["ep33","GOAT !"],["ep34","Lancés !"],["ldc2","Ligue des champions · J2"],["ldc3","Ligue des champions · J3"]],"11":[["ep35","Le néant !"],["ep36","Bienvenue chez le psy !"],["ep37","Cahuzac débarqué"],["ep38","Digard nommé !"],["ep39","Casse les c******s !"],["ep40","High Five !"],["ldc4","Ligue des champions · J4"],["ldc5","Ligue des champions · J5"]],"12":[["ep41","Clean Shit !"],["ep42","Sang froid !"],["ldc6","Ligue des champions · J6"],["ep43","Sans éclat !"]]};
+const IMG = id => `../../racing-club/2026/img/${id}.webp`;
+const eps = i => EPM[i + 1] || [];
+const fg = i => COUL[i][1] || '#f7f1e6';
+const NB = Object.values(EPM).flat().length;
+const nbTxt = i => { const n = eps(i).length; return n ? `${n} émission${n > 1 ? 's' : ''}` : 'La trêve'; };
+
+// Une mise en scène et une entrée de titre différentes pour chaque mois.
+const SCENES = ['pile','galerie','cartes','plan','histoire','face','treve','mosaique','colonnes','bandes','chaos','fin'];
+const TITRES = ['monte','vague','chute','ecart','zoom','eclate','doux','bascule','glisse','machine','chaos','balai'];
+
+// ——— La page ———
+const card = ([id, t], x = '') => `<figure class="card"${x}><div class="ph"><img src="${IMG(id)}" alt="" decoding="async"></div><figcaption>${esc(t)}</figcaption></figure>`;
+const tete = i => `<div class="mh"><p class="meta"><span>${pad(i + 1)}</span><span>${nbTxt(i)}</span></p><h2 class="mt disp${/[éûÉ]/.test(MOIS[i]) ? ' acc' : ''}" style="--n:${MOIS[i].length}">${MOIS[i]}</h2></div>`;
+const FL = [[13,24,16,.7],[84,20,14,1],[22,80,15,.8],[72,82,17,.6],[50,13,11,1.3],[91,55,12,.9],[8,56,12,1.1],[40,90,10,1.2],[64,32,9,1.5],[31,38,8,1.6],[77,60,9,1.4]];
+const premieres = Object.values(EPM).map(l => l[0][0]);
+
+function scene(i){
+  const e = eps(i), cs = e.map(x => card(x)).join(''), s = SCENES[i];
+  const ouvre = (cls = 'm', extra = '') => `<section class="${cls}" data-scene="${s}" data-i="${i}"${extra}>`;
+  switch (s) {
+    case 'galerie': return ouvre() + tete(i) + `<div class="ghost disp" aria-hidden="true">${MOIS[i]}</div><div class="cards"><div class="track">${cs}</div></div></section>`;
+    case 'plan': return ouvre() + `<div class="hero"><img src="${IMG(e[1][0])}" alt=""><i class="veil"></i></div>` + tete(i) + `<div class="cards">${cs}</div></section>`;
+    case 'histoire': return ouvre('m auto') + `<div class="phr">${tete(i)}<div class="pz"><p class="phrase disp">De <span class="q">« Objectif Ligue des champions »</span> à <span class="q">« Pour l'Histoire »</span>.</p></div></div><div class="cols">${e.map((x, k) => card(x, ` data-s="${[.5, 1.2, .8, 1.4, .6][k]}"`)).join('')}</div></section>`;
+    case 'treve': return ouvre() + tete(i) + `<div class="pz"><p class="calm">Pas d'émission en juillet : c'est la trêve. La saison reprend en août.</p></div></section>`;
+    case 'mosaique': return ouvre() + tete(i) + `<div class="cards"><div class="grid4">${cs}</div></div></section>`;
+    case 'colonnes': return ouvre('m auto') + tete(i) + `<div class="cols2">${cs}</div></section>`;
+    case 'bandes': return ouvre() + tete(i) + `<div class="strips"><div class="strip s1">${cs}</div><div class="strip s2">${e.slice().reverse().map(x => card(x)).join('')}</div></div></section>`;
+    default: return ouvre() + tete(i) + `<div class="cards">${cs}</div></section>`;
+  }
+}
+$('#page').innerHTML =
+  `<div class="mw" style="--sbg:#A71B1C;--sfg:#f7f1e6"><section class="m" id="intro"><div class="fls" aria-hidden="true">${FL.map(([x, y, w, z], k) => `<div class="fl" style="left:${x}%;top:${y}%;--w:${w}" data-z="${z}"><img src="${IMG(premieres[k])}" alt=""></div>`).join('')}</div>
+    <div class="ic"><p class="meta" style="justify-content:center">Le Racing Club Podcast</p><h1 class="big disp">2026</h1><p class="sous">Une saison, ${NB} émissions, leurs affiches.</p></div><p class="hint">Fais défiler</p></section></div>` +
+  MOIS.map((_, i) => `<div class="mw" style="--sbg:${COUL[i][0]};--sfg:${fg(i)}">${scene(i)}</div>`).join('') +
+  `<div class="mw" style="--sbg:#101010;--sfg:#f7f1e6"><section class="m" id="outro"><div><p class="meta" style="justify-content:center">Fin de la saison</p><h2 class="big2 disp">À suivre…</h2><p class="sous">Sur le site, c'est ici que tu élis l'affiche de l'année.</p><button id="revoir" type="button">Revoir l'année ↑</button></div></section></div>`;
+const WR = $$('.mw');   // 0 : ouverture, 1…12 : les mois, 13 : fin
+
+// ——— Navigation : rail (ordinateur), pastille et feuille des mois (téléphone) ———
+const rail = $('.rail'), pill = $('.pill'), sheet = $('.sheet');
+rail.insertAdjacentHTML('beforeend', COURTS.map((m, i) => `<button type="button" data-i="${i}">${m}</button>`).join(''));
+$('.g', sheet).innerHTML = MOIS.map((m, i) => `<button type="button" data-i="${i}" style="--b:${COUL[i][0]};--f:${fg(i)}">${m}</button>`).join('');
+let actifI = -2;
+function actif(i){
+  if (i === actifI) return;
+  const bas = i > actifI; actifI = i;
+  $$('button', rail).forEach(b => b.classList.toggle('on', +b.dataset.i === i));
+  const lab = $('.lab', pill), neuf = document.createElement('span');
+  neuf.innerHTML = i < 0 ? (i === -1 ? '2026' : 'Fin') : `<b class="n">${pad(i + 1)}</b> ${MOIS[i]}`;
+  const vieux = lab.lastElementChild;
+  [...lab.children].forEach(x => { gsap.killTweensOf(x); if (x !== vieux) x.remove(); });   // un saut de plusieurs mois ne laisse pas de noms empilés
+  lab.append(neuf);
+  gsap.set(neuf, { position: 'absolute', left: 0, top: 0 });
+  gsap.fromTo(neuf, { yPercent: bas ? 100 : -100 }, { yPercent: 0, duration: .45, ease: 'power3.out' });
+  gsap.to(vieux, { yPercent: bas ? -100 : 100, duration: .45, ease: 'power3.out', onComplete: () => vieux.remove() });
+}
+const mois = k => k <= 0 ? -1 : k === 13 ? -3 : k - 1;
+// un seul repère par mois, à l'entrée : l'ouverture et janvier se chevauchent
+const suivre = () => WR.forEach((w, k) => k && ScrollTrigger.create({ trigger: w, start: 'top 50%', end: 'max', onEnter: () => actif(mois(k)), onLeaveBack: () => actif(mois(k - 1)) }));
+const PINS = new Map();
+let garde = null, retour = 0;   // le mois à retrouver quand on passe du téléphone à l'écran large (téléphone tourné)
+function aller(i, net){
+  if (lenis) lenis.resize();
+  const w = WR[i + 1], st = PINS.get(i);
+  const y = st ? st.start + (st.end - st.start) * .82 : w.getBoundingClientRect().top + scrollY + 2;
+  if (lenis && net) lenis.scrollTo(y, { immediate: true, force: true });
+  else if (lenis) lenis.scrollTo(y, { duration: Math.min(2.6, 1 + Math.abs(y - scrollY) / innerHeight * .12), easing: t => 1 - Math.pow(1 - t, 4) });
+  else scrollTo({ top: y });
+}
+rail.addEventListener('click', e => { const b = e.target.closest('button'); if (b) aller(+b.dataset.i); });
+pill.addEventListener('click', () => { sheet.hidden = false; gsap.from($$('.g button', sheet), { opacity: 0, y: 24, scale: .9, stagger: .025, duration: .5, ease: 'back.out(1.6)' }); $('.g button', sheet).focus(); });
+sheet.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sheet.hidden = true; if (b.dataset.i) aller(+b.dataset.i); });
+addEventListener('keydown', e => { if (e.key === 'Escape') sheet.hidden = true; });
+$('#revoir').addEventListener('click', () => lenis ? lenis.scrollTo(0, { duration: 3.2, easing: t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2 }) : scrollTo({ top: 0 }));
+
+// ——— Mouvement ———
+gsap.registerPlugin(ScrollTrigger, SplitText);
+ScrollTrigger.config({ ignoreMobileResize: true });
+const PLAT = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lenis = null;
+if (PLAT) document.documentElement.classList.add('plat');
+else {
+  lenis = new Lenis({ lerp: .085, wheelMultiplier: .9 });
+  lenis.on('scroll', ScrollTrigger.update);
+  // les scènes allongent la page : Lenis doit la remesurer, sinon il bloque avant la fin
+  ScrollTrigger.addEventListener('refresh', () => lenis.resize());
+  gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+}
+ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => { gsap.set('.rail i', { scaleY: s.progress }); gsap.set('.pill i', { scaleX: s.progress }); } });
+
+const R = (i, k) => { const s = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return (s - Math.floor(s)) * 2 - 1; };
+const W = () => innerWidth, H = () => innerHeight;
+const pin = (sec, i, len, scrub = .7) => {
+  const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: sec, start: 'top top', end: typeof len === 'function' ? len : '+=' + len, pin: true, scrub, anticipatePin: 1, invalidateOnRefresh: true } });
+  PINS.set(i, tl.scrollTrigger); return tl;
+};
+// où est le centre d'une boîte, vu de l'intérieur de son parent positionné
+const versCentre = box => ({ x: (k, el) => box.clientWidth / 2 - (el.offsetLeft + el.offsetWidth / 2), y: (k, el) => box.clientHeight / 2 - (el.offsetTop + el.offsetHeight / 2) });
+
+function titre(sec, kind){
+  const el = $('.mt', sec), meta = $('.meta', sec);
+  const masque = ['monte', 'chute', 'glisse'].includes(kind);
+  const ch = SplitText.create(el, masque ? { type: 'chars', mask: 'chars' } : { type: 'chars' }).chars;
+  const mid = (ch.length - 1) / 2;
+  const F = {
+    monte: { yPercent: 115, stagger: .05 },
+    chute: { yPercent: -115, stagger: { each: .05, from: 'end' } },
+    glisse: { xPercent: -105, stagger: .04 },
+    vague: { y: k => Math.sin(k * 1.3) * 90, rotation: k => Math.cos(k) * 25, opacity: 0, stagger: .05 },
+    ecart: { x: k => (k - mid) * 70, opacity: 0, stagger: { each: .03, from: 'center' } },
+    eclate: { x: k => (mid - k) * ch[0].offsetWidth * .9, scale: .3, opacity: 0, stagger: { each: .04, from: 'center' } },
+    doux: { opacity: 0, y: 24, stagger: .07 },
+    bascule: { rotationX: -100, transformOrigin: '50% 100%', opacity: 0, stagger: .05 },
+    machine: { opacity: 0, duration: .02, stagger: .09 },
+    chaos: { x: k => R(k, 1) * 220, y: k => R(k, 2) * 170, rotation: k => R(k, 3) * 100, opacity: 0, stagger: .03 },
+    zoom: { scale: 3.2, opacity: 0, stagger: { each: .05, from: 'edges' } },
+    balai: { yPercent: 40, skewX: -30, opacity: 0, stagger: .04 },
+  };
+  if (kind === 'bascule') gsap.set(el, { perspective: 700 });
+  const tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top 90%', end: 'top 12%', scrub: .6 } });
+  tl.from(ch, { duration: .6, ease: 'power3.out', ...F[kind] }, 0);
+  if (meta) tl.from(meta, { opacity: 0, y: 16, duration: .3 }, .25);
+}
+
+const MISE = {
+  pile(sec, i, ph){
+    const box = $('.cards', sec), cards = $$('.card', sec);
+    pin(sec, i, '140%')
+      .from(cards, { ...versCentre(box), rotation: k => [-14, 5, 16][k % 3], scale: .82, duration: 1, ease: 'power2.inOut', stagger: .04 }, 0)
+      .from($$('figcaption', sec), { opacity: 0, y: 10, stagger: .08, duration: .3 }, .85)
+      .to({}, { duration: .3 });
+  },
+  galerie(sec, i){
+    const track = $('.track', sec), dist = () => track.offsetWidth - W();
+    pin(sec, i, () => '+=' + dist() * 1.15)
+      .to(track, { x: () => -dist(), duration: 1 }, 0)
+      .fromTo($('.ghost', sec), { xPercent: 6 }, { xPercent: -36, duration: 1 }, 0)
+      .fromTo($$('.ph img', sec), { xPercent: -7 }, { xPercent: 7, duration: 1 }, 0)
+      .fromTo($$('.card', sec), { rotation: 0 }, { rotation: 0, duration: 1 }, 0);
+  },
+  cartes(sec, i){
+    const cards = $$('.card', sec);
+    gsap.set(cards, { rotation: k => [-2, 1.6, -1.2, 2.2, -1.6][k % 5] });
+    const tl = pin(sec, i, (cards.length * 60) + '%');
+    cards.forEach((c, k) => {
+      if (!k) return;
+      tl.from(c, { y: () => H() * .9, rotation: k % 2 ? 10 : -10, duration: 1, ease: 'power2.out' }, k - 1)
+        .to(cards[k - 1], { scale: .9, yPercent: -6, filter: 'brightness(.5)', duration: 1, ease: 'power1.in' }, k - 1);
+    });
+    tl.to({}, { duration: .4 });
+  },
+  plan(sec, i, ph){
+    const hero = $('.hero', sec), cards = $$('.card', sec);
+    pin(sec, i, '200%')
+      .fromTo(hero, { clipPath: ph ? 'inset(34% 10% 34% 10% round 16px)' : 'inset(28% 31% 28% 31% round 18px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1, ease: 'power2.inOut' }, 0)
+      .fromTo($('img', hero), { scale: 1.4 }, { scale: 1, duration: 1, ease: 'power2.inOut' }, 0)
+      .to($('.mh', sec), { color: '#ffffff', duration: .25 }, .45)
+      .to($('.veil', sec), { opacity: .62, duration: .5 }, 1)
+      .from(cards, { yPercent: 160, opacity: 0, rotation: k => (k - 1) * 8, stagger: .12, duration: .6, ease: 'power3.out' }, 1.1)
+      .to({}, { duration: .25 });
+  },
+  histoire(sec, i){
+    const phr = $('.phr', sec), words = SplitText.create($('.phrase', sec), { type: 'words', wordsClass: 'w' }).words;
+    const tl = gsap.timeline({ scrollTrigger: { trigger: phr, start: 'top top', end: '+=110%', pin: true, scrub: .6, anticipatePin: 1 } });
+    PINS.set(i, tl.scrollTrigger);
+    tl.to(words, { color: (k, el) => el.closest('.q') ? '#F6D40C' : fg(i), stagger: .14, duration: .3, ease: 'none' })
+      .from(words, { yPercent: 30, stagger: .14, duration: .3, ease: 'power2.out' }, 0)
+      .to({}, { duration: .3 });
+    $$('.cols .card', sec).forEach(c => {
+      const s = +c.dataset.s;
+      gsap.fromTo(c, { y: s * 140 }, { y: -s * 140, ease: 'none', scrollTrigger: { trigger: c, start: 'top bottom', end: 'bottom top', scrub: .5 } });
+      gsap.fromTo($('img', c), { scale: 1.25 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: c, start: 'top bottom', end: 'center center', scrub: .5 } });
+    });
+  },
+  face(sec, i, ph){
+    const cards = $$('.card', sec);
+    pin(sec, i, '110%')
+      .from(cards, { x: k => (k ? 1 : -1) * W() * .75, y: k => (k ? 1 : -1) * H() * (ph ? .2 : .1), rotation: k => k ? 28 : -28, duration: 1, ease: 'power3.out' }, 0)
+      .to(cards, { rotation: k => k ? 3 : -3, duration: .4, ease: 'power1.inOut' }, 1)
+      .to({}, { duration: .2 });
+  },
+  treve(sec, i){
+    const w = SplitText.create($('.calm', sec), { type: 'words' }).words;
+    pin(sec, i, '110%').fromTo(w, { opacity: .12 }, { opacity: 1, stagger: .1, duration: .3 }).to({}, { duration: .3 });
+  },
+  mosaique(sec, i){
+    const g = $('.grid4', sec), c0 = $('.card', g);
+    pin(sec, i, '140%')
+      .from(g, { scale: 2.3, transformOrigin: () => `${c0.offsetLeft + c0.offsetWidth / 2}px ${c0.offsetTop + c0.offsetHeight / 2}px`, duration: 1, ease: 'power2.inOut' }, 0)
+      .from($$('.card', g).slice(1), { opacity: 0, duration: .5, stagger: .1 }, .2)
+      .from($$('figcaption', g), { opacity: 0, y: 8, duration: .3, stagger: .06 }, .85)
+      .to({}, { duration: .25 });
+  },
+  colonnes(sec){
+    $$('.cols2 .card', sec).forEach((c, k) => {
+      const tl = gsap.timeline({ scrollTrigger: { trigger: c, start: 'top 95%', end: 'top 45%', scrub: .6 } });
+      tl.fromTo($('.ph', c), { clipPath: k % 2 ? 'inset(0% 0% 100% 0%)' : 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.out' }, 0)
+        .fromTo($('img', c), { scale: 1.35 }, { scale: 1, ease: 'power2.out' }, 0)
+        .from($('figcaption', c), { opacity: 0, y: 12 }, .5);
+    });
+  },
+  bandes(sec, i){
+    const [a, b] = $$('.strip', sec), d = el => el.offsetWidth - W();
+    pin(sec, i, '160%')
+      .fromTo(a, { x: W() * .3 }, { x: () => -d(a) - W() * .1, duration: 1 }, 0)
+      .fromTo(b, { x: () => -d(b) - W() * .3 }, { x: W() * .1, duration: 1 }, 0);
+  },
+  chaos(sec, i){
+    const cards = $$('.card', sec);
+    pin(sec, i, '160%')
+      .from(cards, { x: k => R(k, 4) * W() * .55, y: k => R(k, 5) * H() * .5, rotation: k => R(k, 6) * 40, scale: k => 1 + R(k, 7) * .35, duration: 1, ease: 'power3.inOut', stagger: .03 }, 0)
+      .from($$('figcaption', sec), { opacity: 0, duration: .3, stagger: .03 }, .9)
+      .to({}, { duration: .25 });
+  },
+  fin(sec, i){
+    const cards = $$('.card', sec);
+    pin(sec, i, '120%')
+      .from(cards, { rotationX: -80, yPercent: 60, opacity: 0, transformOrigin: '50% 100%', duration: 1, stagger: .22, ease: 'power3.out' }, 0)
+      .to({}, { duration: .3 });
+  },
+};
+
+function ouverture(ph){
+  const sec = $('#intro'), ch = SplitText.create($('.big', sec), { type: 'chars' }).chars, fl = $$('.fl', sec);
+  // L'arrivée et le défilement ne touchent jamais la même propriété du même élément : sinon le défilement retient la
+  // transparence du début de l'arrivée, et l'ouverture disparaît au premier coup de molette (vu par Guillaume, 22/12/2026).
+  gsap.from($('.big', sec), { opacity: 0, duration: .5, delay: .15 });
+  gsap.from(ch, { yPercent: 110, rotation: 10, stagger: .08, duration: 1.2, ease: 'expo.out', delay: .15 });
+  gsap.from(fl.map(f => $('img', f)), { opacity: 0, scale: .5, duration: 1.4, stagger: .04, ease: 'expo.out', delay: .3 });
+  gsap.from([$('.sous', sec), $('.meta', sec)], { clipPath: 'inset(0% 0% 100% 0%)', yPercent: 60, duration: 1, stagger: .1, delay: .6, ease: 'power3.out' });
+  // à l'arrêt, les affiches flottent doucement
+  fl.forEach((f, k) => gsap.to($('img', f), { y: 10 + R(k, 9) * 8, rotation: R(k, 8) * 3, duration: 3 + R(k, 1), ease: 'sine.inOut', yoyo: true, repeat: -1 }));
+  gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: sec, start: 'top top', end: '+=110%', pin: true, scrub: .7 } })
+    .to(ch, { x: k => (k - 1.5) * W() * .14, opacity: 0, duration: .26, stagger: { each: .02, from: 'center' } }, 0)
+    .to(fl, { x: (k, el) => (el.offsetLeft - W() / 2) * 1.5, y: (k, el) => (el.offsetTop - H() / 2) * 1.5, scale: (k, el) => 1 + +el.dataset.z * 1.6, opacity: 0 }, 0)
+    .to([$('.sous', sec), $('.meta', sec), $('.hint', sec)], { opacity: 0, y: -30, duration: .2 }, 0);
+}
+function sortie(){
+  const sec = $('#outro');
+  gsap.from([...$$('.meta,.big2,.sous,#revoir', sec)], { opacity: 0, y: 40, stagger: .12, ease: 'power3.out', scrollTrigger: { trigger: sec, start: 'top 80%', end: 'top 25%', scrub: .6 } });
+}
+// Le fond passe d'une couleur à l'autre au fil du défilement, sans coupure.
+function couleurs(){
+  const root = document.documentElement;
+  const C = [['#A71B1C', '#f7f1e6'], ...COUL.map((c, i) => [c[0], fg(i)]), ['#101010', '#f7f1e6']];
+  WR.forEach((w, k) => {
+    if (!k) return;
+    gsap.fromTo(root, { '--bg': C[k - 1][0], '--fg': C[k - 1][1] }, { '--bg': C[k][0], '--fg': C[k][1], ease: 'none', immediateRender: false,
+      scrollTrigger: { trigger: w, start: 'top 85%', end: 'top 30%', scrub: true } });
+  });
+}
+
+document.fonts.ready.then(() => {
+  actif(-1);
+  if (PLAT) { suivre(); return; }
+  const mm = gsap.matchMedia();
+  mm.add({ ph: '(max-width: 767px)', pc: '(min-width: 768px)' }, ctx => {
+    const ph = ctx.conditions.ph;
+    PINS.clear();
+    ouverture(ph);
+    $$('[data-scene]').forEach(sec => { const i = +sec.dataset.i; titre(sec, TITRES[i]); MISE[SCENES[i]](sec, i, ph); });
+    sortie(); couleurs();
+    // créés après les épinglages, pour compter leur place dans la page
+    suivre();
+    if (garde !== null) { const i = garde; clearTimeout(retour); retour = setTimeout(() => { garde = null; ScrollTrigger.refresh(); if (i >= 0) aller(i, true); }, 400); }
+    return () => { if (garde === null) garde = actifI; };
+  });
+  addEventListener('load', () => ScrollTrigger.refresh());
+});
+</script>
+</body>
+</html>

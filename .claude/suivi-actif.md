@@ -1,17 +1,21 @@
 # dartois-studio — suivi actif
 
-_Sommaire dérivé de `suivi.json` le 15/12/2026 00:47. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
+_Sommaire dérivé de `suivi.json` le 23/12/2026 13:13. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
 
-**Résumé** — 0 ouverts · 0 lots non clos · en cours : — · branche : —
-**Avancement** — 100 % (42 points faits sur 42, pondéré par la difficulté)
+**Résumé** — 1 ouverts · 1 lots non clos · en cours : L-racing-club-defilement · branche : lot/racing-club-defilement
+**Avancement** — 97 % (57 points faits sur 59, pondéré par la difficulté ; 1 ticket(s) sans difficulté, comptés Moyen)
 
-## Lots non clos (0)
+## Reprise
 
-_Aucun._
+- **L-racing-club-defilement** (2026-12-22) — Lot ouvert, rien de codé sur le site. → `.claude/lots/L-racing-club-defilement.md`
 
-## Tickets ouverts (0)
+## Lots non clos (1)
 
-_Aucun._
+- **L-racing-club-defilement** · Racing Club — la rétro en défilement continu · Mergé — à déployer · au travail · 0 ticket(s) ouvert(s) · reprise du 2026-12-22
+
+## Tickets ouverts (1)
+
+- DS-031 · P1 · À faire — Racing Club : poser le lien YouTube du Top 5
 
 ## Gains mesurés (0 sur 0)
 

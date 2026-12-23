@@ -69,7 +69,7 @@ const envois = (await sql(`SELECT COUNT(*) AS c FROM retro_envois`))[0].c;
 verifier('relevé : 4 changements (les renvois sans effet ne comptent pas)', envois === 4, envois);
 
 console.log('\nDemandes refusées');
-r = await coeur(a, 'ep42');
+r = await coeur(a, 'ep99');
 verifier('affiche inconnue : 400', r.status === 400, r);
 r = await coeur(a, 'ldc7');
 verifier('débrief inconnu : 400', r.status === 400, r);

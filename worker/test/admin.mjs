@@ -148,7 +148,7 @@ await coeur(fan, 'ep33', '203.0.113.7'); await coeur(fan, 'ldc2', '203.0.113.7')
 verifier('sans session, la rétro est refusée (401)', (await appel(ADMIN, '/api/retro', { cookie: '' })).status === 401);
 verifier('sans session, la révélation aussi (401)', (await appel(ADMIN, '/api/retro/revelation', { corps: { revelation: true }, origine: ADMIN, cookie: '' })).status === 401);
 rt = (await admin('/api/retro')).data;
-verifier('avant la révélation, le back-office voit les totaux', rt.revelation === false && rt.coeurs === 3 && rt.votants === 2 && rt.affiches.length === 47
+verifier('avant la révélation, le back-office voit les totaux', rt.revelation === false && rt.coeurs === 3 && rt.votants === 2 && rt.affiches.length === 50
   && rt.affiches[0].id === 'ep33' && rt.affiches[0].n === 2 && rt.affiches[0].nom === 'Épisode 33' && rt.affiches[1].nom === 'Ligue des champions · J2', rt);
 verifier('… le public, non', !('coeurs' in (await appel(VOTES, '/api/retro')).data));
 verifier('révélation depuis un autre site refusée (403)', (await admin('/api/retro/revelation', { revelation: true }, { origine: 'https://pirate.example' })).status === 403);

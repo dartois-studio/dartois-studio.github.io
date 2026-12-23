@@ -1,5 +1,5 @@
 {
-  "nextId": 25,
+  "nextId": 32,
   "entries": [
     {
       "n": 1,
@@ -373,6 +373,118 @@
       "difficulty": "Facile",
       "captures": [],
       "updated": "2026-12-15T10:00:00.000Z"
+    },
+    {
+      "n": 25,
+      "created": "2026-12-22T18:17:28.238Z",
+      "title": "Racing Club : ajouter l'émission 43 (Reipertswiller, « Sans éclat ! ») et le Top 5",
+      "desc": "Sur le site actuel, sans attendre la nouvelle version : personne ne peut encore donner de ♥ à l'Ép. 43. Ép. 43 : « Débrief RC Lens - US Reipertswiller (2-0) + Bilan de Noël : Sans éclat ! », vidéo SL6v2QtTKEA ; images déjà fabriquées depuis l'affiche de Guillaume (racing-club/2026/img/ep43.webp et p/ep43.webp, pas encore commitées). Date de sortie et vues à relever. Top 5 : affiche et lien attendus de Guillaume, annoncés pour le 23/12/2026 ; émission hors numérotation, donc un identifiant à choisir. Toucher la page (D, X, MATCHS, nombre d'émissions des métas), AFFICHES de worker/src/retro.js et la mosaïque du back-office. Déployer dans cet ordre, comme pour l'Ép. 42 : programme des votes, back-office, puis la page. — Fait le 23/12/2026 dans la PR 13, à la demande de Guillaume : 50 affiches ; le Top 5 a l'identifiant top5 et annonce « Bientôt sur YouTube » tant que sa vidéo est vide.",
+      "type": "Feature",
+      "dom": "",
+      "lot": "L-racing-club-defilement",
+      "prio": "P1",
+      "stat": "Fait",
+      "codedWith": "Claude Code",
+      "model": "Opus 5.6",
+      "difficulty": "Facile",
+      "captures": [],
+      "updated": "2026-12-23T12:12:40.962Z"
+    },
+    {
+      "n": 26,
+      "created": "2026-12-22T18:17:28.238Z",
+      "title": "Racing Club défilement : le socle sur les vraies données",
+      "desc": "Construire la nouvelle version dans une page à part, à côté de racing-club/index.html qui ne change pas, à partir de maquettes/racing-club/defilement.html (retour de Guillaume le 22/12/2026 : « on s'approche de ce que je recherche »). Une mise en scène par mois, le défilement pilote tout. Reprendre les données de la rétro, les adresses (#2026, #janvier… #decembre, #elue, #merci, #la-suite), l'en-tête (S'abonner) et la liste des mois. Servir GSAP et Lenis depuis le dépôt plutôt que jsDelivr. Garder la version sans mouvement (animations réduites). Fait le 22/12/2026, à essayer par Guillaume : racing-club/defilement.html, données dans racing-club/2026/donnees.js, bibliothèques dans racing-club/lib/ ; une adresse par écran, tenue à l'ouverture et à la rotation. Corrigé par rapport à la maquette : la carte de mars qui devenait noire et tombait hors de l'écran, la seconde rangée d'août coupée, les affiches sur le titre des écrans peu hauts. L'élue et la suite sont provisoires (DS-028). Fluidité non mesurée (DS-029).",
+      "type": "Feature",
+      "dom": "",
+      "lot": "L-racing-club-defilement",
+      "prio": "P2",
+      "stat": "Fait",
+      "codedWith": "Claude Code",
+      "model": "Opus 5.6",
+      "difficulty": "Difficile",
+      "captures": [],
+      "updated": "2026-12-23T11:34:10.778Z"
+    },
+    {
+      "n": 27,
+      "created": "2026-12-22T18:17:28.238Z",
+      "title": "Racing Club défilement : ♥, zoom et liens YouTube sur les affiches en mouvement",
+      "desc": "Donner et retirer un ♥ (bouton et double appui), compteur de ♥ toujours visible, zoom sur l'affiche, lien vers l'épisode. À trancher à l'essai : où placer le ♥ sur une affiche qui bouge, et quand il devient actif (pile de janvier, cartes de mars, bandes d'octobre). Mêmes clés de navigateur que le site actuel (racing-club-retro-coeurs, racing-club-retro-votant), pour retrouver les ♥ déjà donnés.",
+      "type": "Feature",
+      "dom": "",
+      "lot": "L-racing-club-defilement",
+      "prio": "P2",
+      "stat": "Fait",
+      "codedWith": "Claude Code",
+      "model": "Opus 5.6",
+      "difficulty": "Difficile",
+      "captures": [],
+      "updated": "2026-12-23T11:34:10.778Z"
+    },
+    {
+      "n": 28,
+      "created": "2026-12-22T18:17:28.238Z",
+      "title": "Racing Club défilement : « Ton vote », l'élue, Merci et la suite",
+      "desc": "Porter les écrans de fin dans le défilement : « Ton vote » et sa table d'affiches, l'affiche de l'année avant et après la révélation (Top 10, couronnes, ex aequo), Merci, la suite avec les dernières vidéos. Vérifier la révélation et le retour au vote avec le back-office local.",
+      "type": "Feature",
+      "dom": "",
+      "lot": "L-racing-club-defilement",
+      "prio": "P2",
+      "stat": "Fait",
+      "codedWith": "Claude Code",
+      "model": "Opus 5.6",
+      "difficulty": "Difficile",
+      "captures": [],
+      "updated": "2026-12-23T11:34:10.778Z"
+    },
+    {
+      "n": 29,
+      "created": "2026-12-22T18:17:28.238Z",
+      "title": "Racing Club défilement : essai sur téléphone et réglage des mouvements, mois par mois",
+      "desc": "Faire essayer Guillaume sur son téléphone, puis régler vitesse, lisibilité et fluidité de chaque mois. Surveiller le poids des images et la fluidité sur un téléphone ordinaire. Vérifier aussi la rotation, le retour en arrière et l'ouverture directe d'un mois par son adresse.",
+      "type": "UI & UX",
+      "dom": "",
+      "lot": "L-racing-club-defilement",
+      "prio": "P2",
+      "stat": "Fait",
+      "codedWith": "Claude Code",
+      "model": "Opus 5.6",
+      "difficulty": "Difficile",
+      "captures": [],
+      "updated": "2026-12-23T11:34:10.778Z"
+    },
+    {
+      "n": 30,
+      "created": "2026-12-22T18:17:28.238Z",
+      "title": "Racing Club défilement : remplacer le site en ligne",
+      "desc": "Seulement après la validation de Guillaume : la nouvelle version prend la place de racing-club/index.html. Les ♥ déjà donnés et les votants sont conservés, les anciennes adresses mènent toujours au bon endroit. Retirer la page d'essai et mettre à jour CLAUDE.md.",
+      "type": "Feature",
+      "dom": "",
+      "lot": "L-racing-club-defilement",
+      "prio": "P2",
+      "stat": "Fait",
+      "codedWith": "Claude Code",
+      "model": "Opus 5.6",
+      "difficulty": "Moyen",
+      "captures": [],
+      "updated": "2026-12-23T11:34:10.778Z"
+    },
+    {
+      "n": 31,
+      "created": "2026-12-23T12:12:40.962Z",
+      "title": "Racing Club : poser le lien YouTube du Top 5",
+      "desc": "Quand Guillaume donne le lien : dans racing-club/2026/donnees.js, ligne top5 de X, remplir la vidéo (dernier champ, vide), puis relever la date de sortie (23/12/2026 posée en attendant) et les vues (0). La page seule est à mettre en ligne.",
+      "type": "Feature",
+      "dom": "",
+      "lot": "",
+      "prio": "P1",
+      "stat": "À faire",
+      "codedWith": "",
+      "model": "",
+      "difficulty": "",
+      "captures": [],
+      "updated": "2026-12-23T12:12:40.962Z"
     }
   ],
   "categories": [
@@ -947,6 +1059,61 @@
       "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/11",
       "prState": "merged",
       "merged": "2026-12-15"
+    },
+    {
+      "id": "L-racing-club-defilement",
+      "name": "Racing Club — la rétro en défilement continu",
+      "goal": "Remplacer les écrans qui se ressemblent par une seule descente dans l'année, où le défilement pilote les animations et où chaque mois a sa propre mise en scène, avec toutes les fonctions du site actuel (♥, zoom, vidéos, « Ton vote », révélation). Le lot se clôt quand la nouvelle version, validée par Guillaume sur son téléphone, remplace le site en ligne sans perdre un ♥.",
+      "order": 13,
+      "status": "Mergé — à déployer",
+      "difficulty": "Difficile",
+      "decisions": [
+        {
+          "date": "2026-12-22",
+          "txt": "Découpage validé par Guillaume : nouvelle version construite à part, essai sur téléphone, puis remplacement du site. Le site en ligne et ses votes ne bougent pas avant la validation."
+        },
+        {
+          "date": "2026-12-22",
+          "txt": "La monotonie venait de la même mise en page chaque mois, pas du passage de l'un à l'autre. Refusés par Guillaume : les transitions entre diapos (rideau, nom en fenêtre), qui cassent la fluidité ; le circuit, hors sujet (un club de foot, pas de voitures) ; la vitesse, illisible."
+        },
+        {
+          "date": "2026-12-22",
+          "txt": "L'Ép. 43 et le Top 5 passent hors du lot (DS-025) : ils vont sur le site actuel tout de suite, avec leur propre PR."
+        },
+        {
+          "date": "2026-12-22",
+          "txt": "Les données de la rétro sont copiées dans racing-club/2026/donnees.js pour la nouvelle page, le site en ligne gardant les siennes jusqu'à DS-030. Une émission ajoutée au site entre-temps (Ép. 43, Top 5 : DS-025) s'ajoute donc aussi dans ce fichier."
+        },
+        {
+          "date": "2026-12-22",
+          "txt": "Le ♥ est un rond dans le coin de l'affiche et voyage avec elle. Dans les mois où les affiches se rangent ou s'ouvrent (janvier, août, septembre, novembre), il n'apparaît qu'une fois l'affiche en place ; ailleurs il est actif dès qu'on la voit. Une touche ouvre l'affiche en grand, deux donnent un ♥, la légende mène à l'émission. À confirmer par Guillaume au téléphone (DS-029)."
+        },
+        {
+          "date": "2026-12-22",
+          "txt": "Une fois le vote révélé, l'élue se découvre en descendant : le Top 10 de la dernière à la deuxième, puis l'affiche de l'année en grand (le site actuel montre la première d'abord sur téléphone). À égalité en tête, les gagnantes ont la même taille, au lieu d'une seule en grand. Sur « Ton vote », un geste vertical sur un sticker fait défiler la page, un geste de côté l'emporte. À confirmer par Guillaume au téléphone (DS-029)."
+        },
+        {
+          "date": "2026-12-22",
+          "txt": "Téléphone (retour de Guillaume après essai) : on ne reprend pas le défilement de l'ordinateur. Un geste = un écran, l'animation de révélation se joue seule en arrivant, et dure autant pour chaque mois. Chaque mois tient sur un écran, sauf mai (la phrase, puis les affiches). Une animation vue ne se rejoue pas en remontant. L'ordinateur garde l'animation au fil du défilement. Validé par Guillaume sur son téléphone, mai en deux gestes compris."
+        },
+        {
+          "date": "2026-12-23",
+          "txt": "Guillaume a validé l'essai sur téléphone : la nouvelle version prend la place de racing-club/index.html, la page d'essai est retirée. Vérifié sur la base d'essai : les ♥ donnés sur l'ancienne page et leur votant se retrouvent dans la nouvelle, et les anciennes adresses mènent à l'ouverture."
+        },
+        {
+          "date": "2026-12-23",
+          "txt": "L'Ép. 43 et le Top 5 (DS-025) rejoignent la PR 13 avant le merge. Déployer dans cet ordre : programme des votes, back-office, puis le merge (la page)."
+        }
+      ],
+      "reprise": {
+        "date": "2026-12-22",
+        "arret": "Lot ouvert, rien de codé sur le site. La maquette maquettes/racing-club/defilement.html est prête, pas encore commitée : elle part avec la première branche du lot.",
+        "reste": "Commencer par DS-026 (le socle). À confirmer avec Guillaume : l'essai sur téléphone par le Wi-Fi, sur les programmes de l'ordinateur, plutôt qu'en ligne ; cela garde une seule PR et n'écrit aucun vote réel."
+      },
+      "branch": "lot/racing-club-defilement",
+      "pr": 13,
+      "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/13",
+      "prState": "open"
     }
   ],
   "defaults": {
@@ -1077,5 +1244,5 @@
     },
     "extensions": []
   },
-  "savedAt": "2026-12-15T08:23:09.313Z"
+  "savedAt": "2026-12-22T18:17:28.238Z"
 }
