@@ -1,6 +1,6 @@
 # L-racing-club-defilement · Racing Club — la rétro en défilement continu
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 23/12/2026 13:13. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 23/12/2026 15:34. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
 _Mergé — à déployer · Difficile · branche `lot/racing-club-defilement` · PR #13 (ouverte) · 0 ticket(s) ouvert(s) · 100 % fait (15/15 points)_
 

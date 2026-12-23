@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 23/12/2026 13:13:07 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 23/12/2026 15:34:55 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -8,13 +8,13 @@ _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticke
 
 | Statut | P0 | P1 | P2 | P3 | Total |
 |---|---:|---:|---:|---:|---:|
-| À faire | 0 | 1 | 0 | 0 | 1 |
+| À faire | 0 | 1 | 1 | 0 | 2 |
 | En cours | 0 | 0 | 0 | 0 | 0 |
 | En PR | 0 | 0 | 0 | 0 | 0 |
-| Fait | 0 | 2 | 26 | 0 | 28 |
+| Fait | 0 | 2 | 29 | 0 | 31 |
 | Parké | 0 | 0 | 0 | 0 | 0 |
 | Abandonné | 0 | 0 | 0 | 0 | 0 |
-| **Total** | 0 | 3 | 26 | 0 | **29** |
+| **Total** | 0 | 3 | 30 | 0 | **33** |
 
 ## Par lot
 
@@ -211,12 +211,24 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Pro
 - DS-029 · P2 · **Fait** · _UI & UX_ — Racing Club défilement : essai sur téléphone et réglage des mouvements, mois par mois · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Difficile** · Conseillé **Opus 5.5**
 - DS-030 · P2 · **Fait** · _Feature_ — Racing Club défilement : remplacer le site en ligne · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Moyen** · Conseillé **Sonnet 5.5**
 
-### Sans lot (backlog non planifié) — 1
+### Racing Club — les affiches en grand — 3
+_Objectif : Sur ordinateur, voir chaque affiche en grand et entière au fil des mois, et pouvoir les comparer toutes pour choisir ses ♥. Le lot se clôt quand Guillaume a validé les mois et la galerie, et que la page est en ligne._
+_statut : Mergé — à déployer · branche `lot/racing-club-en-grand`_
+Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → **[ Intégré (merge) ]** → Déployé (déploiement) → Terminé
+> 📌 2026-12-23 — Validé par Guillaume : les deux idées, les mois en grand et une galerie complète avant l'élue. On commence par avril, août et la galerie ; les autres mois suivent si le principe « en grand, puis rangé » lui plaît. Le téléphone ne change pas pour l'instant.
+> 📌 2026-12-23 — Guillaume valide avril, août et la galerie après essai : le principe « en grand, puis rangé » s'étend à février, mai, septembre, novembre et décembre. Dans la galerie, plus de marge autour des affiches quand on zoome.
+> 📌 2026-12-23 — Les images plus grandes (DS-035) sortent du lot : elles attendent les originaux de Guillaume. Seule la page change : pas de programme des votes à redéployer.
+- DS-032 · P2 · **Fait** · _UI & UX_ — Racing Club : avril et août montrent chaque affiche en grand · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Moyen** · Conseillé **Sonnet 5.5**
+- DS-033 · P2 · **Fait** · _UI & UX_ — Racing Club : la galerie, toutes les affiches sur un mur · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Difficile** · Conseillé **Opus 5.5**
+- DS-034 · P2 · **Fait** · _UI & UX_ — Racing Club : les autres mois en grand, sans affiche coupée · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Difficile** · Conseillé **Opus 5.5**
+
+### Sans lot (backlog non planifié) — 2
 - DS-031 · P1 · **À faire** · _Feature_ — Racing Club : poser le lien YouTube du Top 5
+- DS-035 · P2 · **À faire** · _UI & UX_ — Racing Club : des images plus grandes pour les grands formats
 
 ## Détail par statut
 
-### À faire (1)
+### À faire (2)
 
 #### DS-031 · Feature · P1 · 
 **Racing Club : poser le lien YouTube du Top 5**
@@ -225,7 +237,14 @@ Quand Guillaume donne le lien : dans racing-club/2026/donnees.js, ligne top5 de 
 
 <sub>créé le 2026-12-23T12:12:40.962Z</sub>
 
-### Fait (28)
+#### DS-035 · UI & UX · P2 · 
+**Racing Club : des images plus grandes pour les grands formats**
+
+Les affiches font 960 px de large et sont agrandies au-delà en plein écran. Il faut les originaux de Guillaume (1920 px si possible), chargés seulement pour les grands formats.
+
+<sub>créé le 2026-12-23T14:21:10.784Z · maj 2026-12-23T14:34:54.641Z</sub>
+
+### Fait (31)
 
 #### DS-019 · Feature · P1 · 
 **Racing Club : le site prêt à ouvrir le vote des cœurs (duels retirés, écran de fin qui récompense, Top 10, votants des ♥ blocables)**
@@ -438,3 +457,24 @@ Faire essayer Guillaume sur son téléphone, puis régler vitesse, lisibilité e
 Seulement après la validation de Guillaume : la nouvelle version prend la place de racing-club/index.html. Les ♥ déjà donnés et les votants sont conservés, les anciennes adresses mènent toujours au bon endroit. Retirer la page d'essai et mettre à jour CLAUDE.md.
 
 <sub>créé le 2026-12-22T18:17:28.238Z · maj 2026-12-23T11:34:10.778Z · Codé avec Claude Code · Modèle Opus 5.6 · Difficulté Moyen · Conseillé Sonnet 5.5</sub>
+
+#### DS-032 · UI & UX · P2 · 
+**Racing Club : avril et août montrent chaque affiche en grand**
+
+Ordinateur : chaque affiche passe entière, aussi grande que l'écran le permet, avant de prendre sa place (enGrand, MISE.plan, MISE.mosaique). Rangées, elles sont aussi plus grandes. Le téléphone garde l'ancienne mise en scène (MISE_TEL). Principe validé par Guillaume le 23/12/2026.
+
+<sub>créé le 2026-12-23T14:21:10.784Z · maj 2026-12-23T14:34:54.641Z · Codé avec Claude Code · Modèle Opus 5.6 · Difficulté Moyen · Conseillé Sonnet 5.5</sub>
+
+#### DS-033 · UI & UX · P2 · 
+**Racing Club : la galerie, toutes les affiches sur un mur**
+
+Ordinateur : un écran #galerie après décembre et un bouton en haut ouvrent le mur en plein écran : tirer pour se déplacer, molette pour zoomer, ♥ sur l'affiche, filtres (tout, mes cœurs, un mois), clic pour l'affiche en grand. Loupe au survol dans tous les mois. Cachée au téléphone. De près, une marge de 30 % de l'écran entoure le mur (demande de Guillaume, 23/12/2026).
+
+<sub>créé le 2026-12-23T14:21:10.784Z · maj 2026-12-23T14:34:54.641Z · Codé avec Claude Code · Modèle Opus 5.6 · Difficulté Difficile · Conseillé Opus 5.5</sub>
+
+#### DS-034 · UI & UX · P2 · 
+**Racing Club : les autres mois en grand, sans affiche coupée**
+
+Ordinateur. Février : affiches entières. Mai : une affiche à la fois, à gauche puis à droite, avec un arrêt sur chacune. Septembre : le titre reste, chaque affiche se dévoile en grand sur la précédente. Novembre : les affiches éparpillées partent de l'intérieur de l'écran. Décembre : chaque affiche se lève en grand, puis rejoint une rangée de trois et deux, sous un titre plus petit. Le téléphone garde l'ancienne mise en scène (MISE_TEL).
+
+<sub>créé le 2026-12-23T14:21:10.784Z · maj 2026-12-23T14:34:54.641Z · Codé avec Claude Code · Modèle Opus 5.6 · Difficulté Difficile · Conseillé Opus 5.5</sub>
