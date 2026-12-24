@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 23/12/2026 15:38:55 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 24/12/2026 10:19:35 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -11,10 +11,10 @@ _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticke
 | À faire | 0 | 1 | 1 | 0 | 2 |
 | En cours | 0 | 0 | 0 | 0 | 0 |
 | En PR | 0 | 0 | 0 | 0 | 0 |
-| Fait | 0 | 2 | 29 | 0 | 31 |
+| Fait | 0 | 2 | 30 | 0 | 32 |
 | Parké | 0 | 0 | 0 | 0 | 0 |
 | Abandonné | 0 | 0 | 0 | 0 | 0 |
-| **Total** | 0 | 3 | 30 | 0 | **33** |
+| **Total** | 0 | 3 | 31 | 0 | **34** |
 
 ## Par lot
 
@@ -192,8 +192,8 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Pro
 
 ### Racing Club — la rétro en défilement continu — 6
 _Objectif : Remplacer les écrans qui se ressemblent par une seule descente dans l'année, où le défilement pilote les animations et où chaque mois a sa propre mise en scène, avec toutes les fonctions du site actuel (♥, zoom, vidéos, « Ton vote », révélation). Le lot se clôt quand la nouvelle version, validée par Guillaume sur son téléphone, remplace le site en ligne sans perdre un ♥._
-_statut : Mergé — à déployer · PR #13 (ouverte) · branche `lot/racing-club-defilement`_
-Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → **[ Intégré (merge) ]** → Déployé (déploiement) → Terminé
+_statut : Déployé · PR #13 (mergée) · branche `lot/racing-club-defilement`_
+Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → ~~Intégré (merge)~~ → ~~Déployé (déploiement)~~ → **[ Terminé ]**
 > ↩ **Reprise** 2026-12-22 — arrêt : Lot ouvert, rien de codé sur le site. La maquette maquettes/racing-club/defilement.html est prête, pas encore commitée : elle part avec la première branche du lot. · reste : Commencer par DS-026 (le socle). À confirmer avec Guillaume : l'essai sur téléphone par le Wi-Fi, sur les programmes de l'ordinateur, plutôt qu'en ligne ; cela garde une seule PR et n'écrit aucun vote réel.
 > 📌 2026-12-22 — Découpage validé par Guillaume : nouvelle version construite à part, essai sur téléphone, puis remplacement du site. Le site en ligne et ses votes ne bougent pas avant la validation.
 > 📌 2026-12-22 — La monotonie venait de la même mise en page chaque mois, pas du passage de l'un à l'autre. Refusés par Guillaume : les transitions entre diapos (rideau, nom en fenêtre), qui cassent la fluidité ; le circuit, hors sujet (un club de foot, pas de voitures) ; la vitesse, illisible.
@@ -204,6 +204,7 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Pro
 > 📌 2026-12-22 — Téléphone (retour de Guillaume après essai) : on ne reprend pas le défilement de l'ordinateur. Un geste = un écran, l'animation de révélation se joue seule en arrivant, et dure autant pour chaque mois. Chaque mois tient sur un écran, sauf mai (la phrase, puis les affiches). Une animation vue ne se rejoue pas en remontant. L'ordinateur garde l'animation au fil du défilement. Validé par Guillaume sur son téléphone, mai en deux gestes compris.
 > 📌 2026-12-23 — Guillaume a validé l'essai sur téléphone : la nouvelle version prend la place de racing-club/index.html, la page d'essai est retirée. Vérifié sur la base d'essai : les ♥ donnés sur l'ancienne page et leur votant se retrouvent dans la nouvelle, et les anciennes adresses mènent à l'ouverture.
 > 📌 2026-12-23 — L'Ép. 43 et le Top 5 (DS-025) rejoignent la PR 13 avant le merge. Déployer dans cet ordre : programme des votes, back-office, puis le merge (la page).
+> 📌 2026-12-23 — Lot clos : la page est en ligne et Guillaume a vérifié sur le vrai site que les ♥ de l'Ép. 43 et du Top 5 sont acceptés.
 - DS-025 · P1 · **Fait** · _Feature_ — Racing Club : ajouter l'émission 43 (Reipertswiller, « Sans éclat ! ») et le Top 5 · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Facile** · Conseillé **Haiku 4.5**
 - DS-026 · P2 · **Fait** · _Feature_ — Racing Club défilement : le socle sur les vraies données · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Difficile** · Conseillé **Opus 5.5**
 - DS-027 · P2 · **Fait** · _Feature_ — Racing Club défilement : ♥, zoom et liens YouTube sur les affiches en mouvement · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Difficile** · Conseillé **Opus 5.5**
@@ -213,14 +214,22 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Pro
 
 ### Racing Club — les affiches en grand — 3
 _Objectif : Sur ordinateur, voir chaque affiche en grand et entière au fil des mois, et pouvoir les comparer toutes pour choisir ses ♥. Le lot se clôt quand Guillaume a validé les mois et la galerie, et que la page est en ligne._
-_statut : Mergé — à déployer · PR #14 (ouverte) · branche `lot/racing-club-en-grand`_
-Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → **[ Intégré (merge) ]** → Déployé (déploiement) → Terminé
+_statut : Déployé · PR #14 (mergée) · branche `lot/racing-club-en-grand`_
+Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → ~~Intégré (merge)~~ → ~~Déployé (déploiement)~~ → **[ Terminé ]**
 > 📌 2026-12-23 — Validé par Guillaume : les deux idées, les mois en grand et une galerie complète avant l'élue. On commence par avril, août et la galerie ; les autres mois suivent si le principe « en grand, puis rangé » lui plaît. Le téléphone ne change pas pour l'instant.
 > 📌 2026-12-23 — Guillaume valide avril, août et la galerie après essai : le principe « en grand, puis rangé » s'étend à février, mai, septembre, novembre et décembre. Dans la galerie, plus de marge autour des affiches quand on zoome.
 > 📌 2026-12-23 — Les images plus grandes (DS-035) sortent du lot : elles attendent les originaux de Guillaume. Seule la page change : pas de programme des votes à redéployer.
 - DS-032 · P2 · **Fait** · _UI & UX_ — Racing Club : avril et août montrent chaque affiche en grand · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Moyen** · Conseillé **Sonnet 5.5**
 - DS-033 · P2 · **Fait** · _UI & UX_ — Racing Club : la galerie, toutes les affiches sur un mur · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Difficile** · Conseillé **Opus 5.5**
 - DS-034 · P2 · **Fait** · _UI & UX_ — Racing Club : les autres mois en grand, sans affiche coupée · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Difficile** · Conseillé **Opus 5.5**
+
+### Racing Club — deux affiches par écran au téléphone — 1
+_Objectif : Au téléphone, voir les affiches de chaque mois en grand, comme en juin. Le lot se clôt quand Guillaume a essayé la page sur son téléphone et qu'elle est en ligne._
+_statut : Mergé — à déployer · PR #15 (ouverte) · branche `lot/racing-club-deux-par-ecran`_
+Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → **[ Intégré (merge) ]** → Déployé (déploiement) → Terminé
+> 📌 2026-12-24 — Guillaume choisit « Comme juin » parmi trois pistes (maquettes/racing-club/mois-telephone.html) : deux affiches par écran, quitte à passer de 13 à 29 écrans. Écartées : « On feuillette » (glisser sur le côté) et « L'éventail » (tranches à ouvrir), qui avantagent la première affiche du mois dans le vote.
+> 📌 2026-12-24 — Seule la page change : pas de programme des votes à redéployer. DS-036 est inscrit à la main, avec l'accord de Guillaume : l'outil de l'Atelier est absent de cet ordinateur.
+- DS-036 · P2 · **Fait** · _UI & UX_ — Racing Club : au téléphone, deux affiches par écran dans tous les mois · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Moyen** · Conseillé **Sonnet 5.5**
 
 ### Sans lot (backlog non planifié) — 2
 - DS-031 · P1 · **À faire** · _Feature_ — Racing Club : poser le lien YouTube du Top 5
@@ -244,7 +253,7 @@ Les affiches font 960 px de large et sont agrandies au-delà en plein écran. Il
 
 <sub>créé le 2026-12-23T14:21:10.784Z · maj 2026-12-23T14:34:54.641Z</sub>
 
-### Fait (31)
+### Fait (32)
 
 #### DS-019 · Feature · P1 · 
 **Racing Club : le site prêt à ouvrir le vote des cœurs (duels retirés, écran de fin qui récompense, Top 10, votants des ♥ blocables)**
@@ -478,3 +487,10 @@ Ordinateur : un écran #galerie après décembre et un bouton en haut ouvrent le
 Ordinateur. Février : affiches entières. Mai : une affiche à la fois, à gauche puis à droite, avec un arrêt sur chacune. Septembre : le titre reste, chaque affiche se dévoile en grand sur la précédente. Novembre : les affiches éparpillées partent de l'intérieur de l'écran. Décembre : chaque affiche se lève en grand, puis rejoint une rangée de trois et deux, sous un titre plus petit. Le téléphone garde l'ancienne mise en scène (MISE_TEL).
 
 <sub>créé le 2026-12-23T14:21:10.784Z · maj 2026-12-23T14:34:54.641Z · Codé avec Claude Code · Modèle Opus 5.6 · Difficulté Difficile · Conseillé Opus 5.5</sub>
+
+#### DS-036 · UI & UX · P2 · 
+**Racing Club : au téléphone, deux affiches par écran dans tous les mois**
+
+Au téléphone, les affiches faisaient 113 à 177 px de large dans la plupart des mois, contre 296 en juin. Chaque mois montre maintenant deux affiches par écran (337 à 354 px sur un écran de 390) : les deux premières sous le titre, les suivantes sur des écrans à la suite, avec l'arrivée propre au mois (ranger, ARRIVEE). Petit téléphone couché : deux côte à côte. Animations réduites : une colonne. L'ordinateur ne change pas.
+
+<sub>créé le 2026-12-24T09:07:45.957Z · Codé avec Claude Code · Modèle Opus 5.6 · Difficulté Moyen · Conseillé Sonnet 5.5</sub>

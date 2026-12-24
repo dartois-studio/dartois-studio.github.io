@@ -1,18 +1,13 @@
 # dartois-studio — suivi actif
 
-_Sommaire dérivé de `suivi.json` le 23/12/2026 15:38. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
+_Sommaire dérivé de `suivi.json` le 24/12/2026 10:19. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
 
-**Résumé** — 2 ouverts · 2 lots non clos · en cours : L-racing-club-defilement · branche : lot/racing-club-defilement
-**Avancement** — 94 % (65 points faits sur 69, pondéré par la difficulté ; 2 ticket(s) sans difficulté, comptés Moyen)
+**Résumé** — 2 ouverts · 1 lots non clos · en cours : L-racing-club-deux-par-ecran · branche : lot/racing-club-deux-par-ecran
+**Avancement** — 94 % (67 points faits sur 71, pondéré par la difficulté ; 2 ticket(s) sans difficulté, comptés Moyen)
 
-## Reprise
+## Lots non clos (1)
 
-- **L-racing-club-defilement** (2026-12-22) — Lot ouvert, rien de codé sur le site. → `.claude/lots/L-racing-club-defilement.md`
-
-## Lots non clos (2)
-
-- **L-racing-club-defilement** · Racing Club — la rétro en défilement continu · Mergé — à déployer · au travail · 0 ticket(s) ouvert(s) · reprise du 2026-12-22
-- **L-racing-club-en-grand** · Racing Club — les affiches en grand · Mergé — à déployer · au travail · 0 ticket(s) ouvert(s)
+- **L-racing-club-deux-par-ecran** · Racing Club — deux affiches par écran au téléphone · Mergé — à déployer · au travail · 0 ticket(s) ouvert(s)
 
 ## Tickets ouverts (2)
 

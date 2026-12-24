@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le Racing Club · les mois au téléphone, en plus grand (maquette)</title>
+<!-- Maquette du 23/12/2026. Guillaume : « en mobile, les miniatures dans les mois sont trop petites, juin est bien ».
+     Trois pistes, sur les vraies données. Sur ordinateur, trois téléphones côte à côte ; au téléphone, un onglet par piste.
+     Les ♥ d'ici ne partent nulle part et ne sont pas gardés. -->
+<link rel="icon" href="logos/fav_blason_colors_round.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--gold:#F6D40C;--cream:#f7f1e6}
+*{box-sizing:border-box;margin:0;min-width:0}
+body{background:#26211e;color:var(--cream);font:16px/1.45 "Plus Jakarta Sans",system-ui,sans-serif}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.disp{font-family:"Bowlby One",sans-serif;font-weight:400;text-transform:uppercase;line-height:.9}
+
+/* Autour des téléphones */
+.haut{padding:28px 24px 20px;text-align:center}
+.haut h1{font-size:26px;line-height:1.1}
+.mois{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:16px}
+.mois button,.ong button{min-height:44px;padding:0 14px;border-radius:999px;background:#0006;font-weight:800;font-size:14px}
+.mois button:hover{background:#000a}
+.ong{display:none}
+.rang{display:flex;flex-wrap:wrap;justify-content:center;gap:28px 36px;padding:0 24px 48px}
+.piste{width:390px}
+.piste h2{font-size:20px;font-weight:800;line-height:1.2}
+.piste>p{margin:4px 0 14px;font-size:15px;min-height:4.4em}
+
+/* Un téléphone : ses tailles se règlent sur lui (cqw, cqh) */
+.tel{position:relative;height:760px;border-radius:34px;overflow:hidden;container-type:size;box-shadow:0 0 0 8px #0c0a09,0 30px 60px #0009}
+.def{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.def::-webkit-scrollbar,.bande::-webkit-scrollbar{display:none}
+.ec{position:relative;height:100cqh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;display:flex;flex-direction:column;padding:76px 18px 82px;background:var(--bg);color:var(--fg)}
+.meta{display:flex;gap:14px;font:800 13px/1 "Plus Jakarta Sans";letter-spacing:.1em;text-transform:uppercase;opacity:.8;margin-bottom:10px}
+.mt{font-size:min(calc(104cqw / var(--n)),19cqh);white-space:nowrap}
+.mt.acc{margin-top:.34em}
+.calm{margin:auto 0;font-weight:800;font-size:8cqw;line-height:1.2}
+.bar{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;pointer-events:none}
+.bar img{width:36px;height:36px}
+.bar span,.pill{border-radius:999px;background:#101010eb;color:var(--cream);font-weight:800;font-size:15px}
+.bar span{padding:11px 16px;line-height:22px}
+.pill{position:absolute;left:50%;bottom:16px;translate:-50% 0;z-index:5;min-width:168px;padding:12px 18px;pointer-events:none}
+.pill b{color:var(--gold)}
+
+/* Une affiche */
+.ph{display:block;position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;box-shadow:0 14px 32px #0007;background:#0003}
+.leg{display:block;margin-top:8px;font:800 14px/1.25 "Plus Jakarta Sans";overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb{position:absolute;right:7px;bottom:7px;z-index:2;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#101010e0;color:var(--cream)}
+.hb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
+.hb[aria-pressed=true]{background:var(--cream);color:#d3202b}
+.hb[aria-pressed=true] svg{fill:currentColor}
+
+/* 1. Comme juin : deux affiches avec le titre, puis deux par écran */
+.duo{flex:1;min-height:0;container-type:size;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center}
+.duo .c{position:relative;width:min(100cqw,(100cqh / var(--k) - 38px) * 16 / 9);rotate:var(--r)}
+.suite{display:flex;justify-content:space-between;align-items:baseline;font-size:24px}
+.suite span{font:800 14px "Plus Jakarta Sans"}
+
+/* 2. On feuillette : une grande affiche, les autres en vignettes dessous */
+.feu{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:22px}
+.bande{display:flex;gap:10px;margin:0 -18px;padding:0 5cqw 24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.bande .c{position:relative;flex:none;width:90cqw;scroll-snap-align:center;scroll-snap-stop:always}
+.bande .c:only-child{margin:auto}
+.bande .leg{font-size:17px;margin-top:12px}
+.vig{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.vig button{aspect-ratio:16/9;border-radius:7px;overflow:hidden;opacity:.55;transition:opacity .2s}
+.vig button[aria-current=true]{opacity:1;box-shadow:0 0 0 3px var(--fg)}
+
+/* 3. L'éventail : une affiche ouverte, les autres en tranches ; on touche une tranche, elle s'ouvre */
+.ev{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:6px;margin-top:16px}
+.ev .c{position:relative;flex:0 1 72px;min-height:0;transition:flex-basis .45s cubic-bezier(.2,.8,.2,1)}
+.ev .c.on{flex:0 0 calc((100cqw - 36px) * 9 / 16)}
+.ev .ph{height:100%;aspect-ratio:auto;box-shadow:0 6px 16px #0006}
+.ev .ph img{position:absolute;left:0;top:50%;height:auto;aspect-ratio:16/9;translate:0 -50%}
+.ev .hb{opacity:0;pointer-events:none;visibility:hidden}
+.ev .on .hb{opacity:1;pointer-events:auto;visibility:visible;transition:opacity .25s .25s}
+.evl{font:800 17px/1.25 "Plus Jakarta Sans";margin-top:12px;min-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* L'arrivée sur un écran */
+@media(prefers-reduced-motion:no-preference){
+  .ec .c{opacity:0}
+  .ec.vu .c{opacity:1;animation:arrive .7s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--j) * 90ms)}
+  .duo .c{--dx:calc(var(--s) * 90cqw);--dr:calc(var(--s) * 14deg)}
+  .bande .c{--dx:80cqw}
+  .ev .c{--dy:60cqh}
+  @keyframes arrive{from{opacity:0;transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--dr,0deg))}}
+}
+@media(prefers-reduced-motion:reduce){.ev .c,.ev .on .hb,.vig button{transition:none}}
+
+/* Sur un vrai téléphone : une piste à la fois, en plein écran */
+@media(max-width:767px){
+  body{overflow:hidden}
+  .haut,.piste h2,.piste>p{display:none}
+  .ong{display:flex;gap:6px;height:56px;padding:6px 8px;background:#0c0a09}
+  .ong button{flex:1;padding:0 4px;font-size:13px}
+  .ong button[aria-pressed=true]{background:var(--gold);color:#111}
+  .rang{display:block;padding:0}
+  .piste{width:100%;display:none}.piste.ici{display:block}
+  .tel{height:calc(100svh - 56px);border-radius:0;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<header class="haut"><h1>Les mois au téléphone, en plus grand</h1><nav class="mois" aria-label="Aller à un mois"></nav></header>
+<nav class="ong" aria-label="Choisir une piste"></nav>
+<main class="rang"></main>
+<script src="../../racing-club/2026/donnees.js"></script>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const pad = n => String(n).padStart(2, '0');
+const IMG = '../../racing-club/2026/img/';
+const EP = [...D.map(([n, date, , , pun]) => ({ id: 'ep' + pad(n), date, t: pun })), ...X.map(([id, t, date]) => ({ id, date, t }))]
+  .sort((a, b) => a.date.localeCompare(b.date));
+const PAR_MOIS = MOIS.map((_, i) => EP.filter(e => +e.date.slice(5, 7) === i + 1));
+const aime = new Set();
+
+const COEUR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3 15 3 8.8A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 9 2.2c0 6.200-9 11.700-9 11.700z"/></svg>';
+const img = e => `<img src="${IMG}${e.id}.webp" alt="" loading="lazy" decoding="async">`;
+const hb = e => `<button class="hb" type="button" data-h="${e.id}" aria-pressed="false" aria-label="Mettre un ♥ : ${esc(e.t)}">${COEUR}</button>`;
+const titre = i => { const n = PAR_MOIS[i].length;
+  return `<p class="meta"><span>${pad(i + 1)}</span><span>${n ? `${n} émission${n > 1 ? 's' : ''}` : 'La trêve'}</span></p><h3 class="mt disp${/[éûÉ]/.test(MOIS[i]) ? ' acc' : ''}" style="--n:${MOIS[i].length}">${MOIS[i]}</h3>`; };
+const ecran = (i, h) => `<section class="ec" data-m="${i}" style="--bg:${COUL[i][0]};--fg:${COUL[i][1] || '#f7f1e6'}">${h}</section>`;
+
+// Deux affiches par écran, jamais trois : sur un petit téléphone, trois retombent à 188 px de large
+const coupe = n => Array.from({ length: Math.ceil(n / 2) }, (_, p) => Math.min(2, n - 2 * p));
+const PISTES = [
+  { nom: 'Comme juin', txt: 'Deux affiches par écran, tous les mois. Le geste reste le même, avec plus d’écrans : jusqu’à quatre en novembre.',
+    mois: (i, es) => { let d = 0; const c = coupe(es.length);
+      return c.map((k, p) => { const l = es.slice(d, d += k);
+        return ecran(i, (p ? `<p class="suite disp">${MOIS[i]}<span>${p + 1} / ${c.length}</span></p>` : titre(i)) + `<div class="duo" style="--k:${Math.max(k, 2)}">${l.map((e, j) =>
+          `<div class="c" style="--j:${j};--s:${j % 2 ? 1 : -1};--r:${[-2, 1.8, -1.2][j]}deg"><div class="ph">${img(e)}${hb(e)}</div><span class="leg">${esc(e.t)}</span></div>`).join('')}</div>`); }).join(''); } },
+  { nom: 'On feuillette', txt: 'Une affiche à la fois, presque toute la largeur. On glisse sur le côté, ou on touche une vignette. Un mois reste un seul écran.',
+    mois: (i, es) => ecran(i, titre(i) + `<div class="feu"><div class="bande">${es.map((e, j) =>
+      `<div class="c" style="--j:${Math.min(j, 2)}"><div class="ph">${img(e)}${hb(e)}</div><span class="leg">${esc(e.t)}</span></div>`).join('')}</div><div class="vig">${es.map((e, j) =>
+      `<button type="button" data-v="${j}" aria-current="${!j}" aria-label="${esc(e.t)}">${img(e)}</button>`).join('')}</div></div>`) },
+  { nom: 'L’éventail', txt: 'Une affiche ouverte en pleine largeur, les autres en tranches. On touche une tranche, elle s’ouvre. Un mois reste un seul écran.',
+    mois: (i, es) => ecran(i, titre(i) + `<div class="ev">${es.map((e, j) =>
+      `<div class="c${j ? '' : ' on'}" style="--j:${j}"><button class="ph" type="button" data-o data-t="${esc(e.t)}" aria-expanded="${!j}" aria-label="Ouvrir : ${esc(e.t)}">${img(e)}</button>${hb(e)}</div>`).join('')}<p class="evl">${esc(es[0].t)}</p></div>`) },
+];
+
+$('.rang').innerHTML = PISTES.map((p, k) => `<article class="piste${k ? '' : ' ici'}"><h2>${k + 1}. ${p.nom}</h2><p>${p.txt}</p><div class="tel"><div class="bar"><img src="../../racing-club/2026/logo.svg" alt=""><span>♥ <b data-nb>0</b></span></div><div class="def" tabindex="0" aria-label="${p.nom}">${
+  PAR_MOIS.map((es, i) => es.length ? p.mois(i, es) : ecran(i, titre(i) + '<p class="calm">Pas d’émission en juillet : c’est la trêve. La saison reprend en août.</p>')).join('')}</div><div class="pill"></div></div></article>`).join('');
+$('.ong').innerHTML = PISTES.map((p, k) => `<button type="button" data-p="${k}" aria-pressed="${!k}">${k + 1}. ${p.nom}</button>`).join('');
+$('.mois').innerHTML = MOIS.map((m, i) => `<button type="button" data-a="${i}">${m}</button>`).join('');
+
+const DEF = $$('.def');
+const montre = (def, i) => { const e = $(`[data-m="${i}"]`, def); def.scrollTo({ top: e.offsetTop, behavior: 'instant' }); };
+let mois = 0;
+DEF.forEach(def => {
+  const pill = $('.pill', def.parentNode);
+  const g = new IntersectionObserver(l => l.forEach(x => { if (!x.isIntersecting) return;
+    x.target.classList.add('vu'); const i = +x.target.dataset.m; pill.innerHTML = `<b>${pad(i + 1)}</b> ${MOIS[i]}`;
+    if (def.closest('.piste').offsetWidth && innerWidth < 768) mois = i; }), { root: def, threshold: .55 });
+  $$('.ec', def).forEach(e => g.observe(e));
+});
+// La vignette allumée suit l'affiche au centre
+const place = b => { const c = $$('.c', b), mil = b.scrollLeft + b.clientWidth / 2;
+  return c.reduce((m, x, j) => Math.abs(x.offsetLeft + x.offsetWidth / 2 - mil) < Math.abs(c[m].offsetLeft + c[m].offsetWidth / 2 - mil) ? j : m, 0); };
+$$('.bande').forEach(b => b.addEventListener('scroll', () => { const j = place(b);
+  $$('.vig button', b.parentNode).forEach((v, k) => v.setAttribute('aria-current', k === j)); }, { passive: true }));
+
+const doux = matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth';
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  const d = b.dataset;
+  if (d.h) { aime.has(d.h) ? aime.delete(d.h) : aime.add(d.h);
+    $$(`[data-h="${d.h}"]`).forEach(x => x.setAttribute('aria-pressed', aime.has(d.h)));
+    $$('[data-nb]').forEach(x => { x.textContent = aime.size; }); }
+  else if (d.v) { const bande = $('.bande', b.closest('.feu')), c = $$('.c', bande)[d.v];
+    bande.scrollTo({ left: c.offsetLeft - (bande.clientWidth - c.offsetWidth) / 2, behavior: doux }); }
+  else if ('o' in d) { const ev2 = b.closest('.ev');
+    $$('.c', ev2).forEach(c => { const on = c === b.parentNode; c.classList.toggle('on', on); $('.ph', c).setAttribute('aria-expanded', on); });
+    $('.evl', ev2).textContent = d.t; }
+  else if (d.a) DEF.forEach(def => montre(def, d.a));
+  else if (d.p) { const garde = mois;
+    $$('.ong button').forEach((o, k) => o.setAttribute('aria-pressed', k === +d.p));
+    $$('.piste').forEach((p, k) => p.classList.toggle('ici', k === +d.p));
+    montre(DEF[d.p], garde); }
+});
+}
+</script>
+</body>
+</html>
