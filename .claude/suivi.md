@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 24/12/2026 10:07:46 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 24/12/2026 10:19:35 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -225,7 +225,7 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Pro
 
 ### Racing Club — deux affiches par écran au téléphone — 1
 _Objectif : Au téléphone, voir les affiches de chaque mois en grand, comme en juin. Le lot se clôt quand Guillaume a essayé la page sur son téléphone et qu'elle est en ligne._
-_statut : Mergé — à déployer · branche `lot/racing-club-deux-par-ecran`_
+_statut : Mergé — à déployer · PR #15 (ouverte) · branche `lot/racing-club-deux-par-ecran`_
 Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → **[ Intégré (merge) ]** → Déployé (déploiement) → Terminé
 > 📌 2026-12-24 — Guillaume choisit « Comme juin » parmi trois pistes (maquettes/racing-club/mois-telephone.html) : deux affiches par écran, quitte à passer de 13 à 29 écrans. Écartées : « On feuillette » (glisser sur le côté) et « L'éventail » (tranches à ouvrir), qui avantagent la première affiche du mois dans le vote.
 > 📌 2026-12-24 — Seule la page change : pas de programme des votes à redéployer. DS-036 est inscrit à la main, avec l'accord de Guillaume : l'outil de l'Atelier est absent de cet ordinateur.

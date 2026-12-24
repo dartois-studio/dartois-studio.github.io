@@ -1242,7 +1242,10 @@
           "txt": "Seule la page change : pas de programme des votes à redéployer. DS-036 est inscrit à la main, avec l'accord de Guillaume : l'outil de l'Atelier est absent de cet ordinateur."
         }
       ],
-      "branch": "lot/racing-club-deux-par-ecran"
+      "branch": "lot/racing-club-deux-par-ecran",
+      "pr": 15,
+      "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/15",
+      "prState": "open"
     }
   ],
   "defaults": {
@@ -1373,5 +1376,5 @@
     },
     "extensions": []
   },
-  "savedAt": "2026-12-24T09:07:45.957Z"
+  "savedAt": "2026-12-24T09:19:34.193Z"
 }

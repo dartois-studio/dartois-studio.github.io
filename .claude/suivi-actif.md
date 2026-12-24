@@ -1,6 +1,6 @@
 # dartois-studio — suivi actif
 
-_Sommaire dérivé de `suivi.json` le 24/12/2026 10:07. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
+_Sommaire dérivé de `suivi.json` le 24/12/2026 10:19. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
 
 **Résumé** — 2 ouverts · 1 lots non clos · en cours : L-racing-club-deux-par-ecran · branche : lot/racing-club-deux-par-ecran
 **Avancement** — 94 % (67 points faits sur 71, pondéré par la difficulté ; 2 ticket(s) sans difficulté, comptés Moyen)
