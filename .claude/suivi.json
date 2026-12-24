@@ -1,5 +1,5 @@
 {
-  "nextId": 36,
+  "nextId": 37,
   "entries": [
     {
       "n": 1,
@@ -549,6 +549,22 @@
       "difficulty": "",
       "captures": [],
       "updated": "2026-12-23T14:34:54.641Z"
+    },
+    {
+      "n": 36,
+      "created": "2026-12-24T09:07:45.957Z",
+      "title": "Racing Club : au téléphone, deux affiches par écran dans tous les mois",
+      "desc": "Au téléphone, les affiches faisaient 113 à 177 px de large dans la plupart des mois, contre 296 en juin. Chaque mois montre maintenant deux affiches par écran (337 à 354 px sur un écran de 390) : les deux premières sous le titre, les suivantes sur des écrans à la suite, avec l'arrivée propre au mois (ranger, ARRIVEE). Petit téléphone couché : deux côte à côte. Animations réduites : une colonne. L'ordinateur ne change pas.",
+      "type": "UI & UX",
+      "dom": "",
+      "lot": "L-racing-club-deux-par-ecran",
+      "prio": "P2",
+      "stat": "Fait",
+      "codedWith": "Claude Code",
+      "model": "Opus 5.6",
+      "difficulty": "Moyen",
+      "captures": [],
+      "updated": "2026-12-24T09:07:45.957Z"
     }
   ],
   "categories": [
@@ -1129,7 +1145,7 @@
       "name": "Racing Club — la rétro en défilement continu",
       "goal": "Remplacer les écrans qui se ressemblent par une seule descente dans l'année, où le défilement pilote les animations et où chaque mois a sa propre mise en scène, avec toutes les fonctions du site actuel (♥, zoom, vidéos, « Ton vote », révélation). Le lot se clôt quand la nouvelle version, validée par Guillaume sur son téléphone, remplace le site en ligne sans perdre un ♥.",
       "order": 13,
-      "status": "Mergé — à déployer",
+      "status": "Déployé",
       "difficulty": "Difficile",
       "decisions": [
         {
@@ -1167,6 +1183,10 @@
         {
           "date": "2026-12-23",
           "txt": "L'Ép. 43 et le Top 5 (DS-025) rejoignent la PR 13 avant le merge. Déployer dans cet ordre : programme des votes, back-office, puis le merge (la page)."
+        },
+        {
+          "date": "2026-12-23",
+          "txt": "Lot clos : la page est en ligne et Guillaume a vérifié sur le vrai site que les ♥ de l'Ép. 43 et du Top 5 sont acceptés."
         }
       ],
       "reprise": {
@@ -1177,14 +1197,14 @@
       "branch": "lot/racing-club-defilement",
       "pr": 13,
       "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/13",
-      "prState": "open"
+      "prState": "merged"
     },
     {
       "id": "L-racing-club-en-grand",
       "name": "Racing Club — les affiches en grand",
       "goal": "Sur ordinateur, voir chaque affiche en grand et entière au fil des mois, et pouvoir les comparer toutes pour choisir ses ♥. Le lot se clôt quand Guillaume a validé les mois et la galerie, et que la page est en ligne.",
       "order": 14,
-      "status": "Mergé — à déployer",
+      "status": "Déployé",
       "difficulty": "Difficile",
       "decisions": [
         {
@@ -1203,7 +1223,26 @@
       "branch": "lot/racing-club-en-grand",
       "pr": 14,
       "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/14",
-      "prState": "open"
+      "prState": "merged"
+    },
+    {
+      "id": "L-racing-club-deux-par-ecran",
+      "name": "Racing Club — deux affiches par écran au téléphone",
+      "goal": "Au téléphone, voir les affiches de chaque mois en grand, comme en juin. Le lot se clôt quand Guillaume a essayé la page sur son téléphone et qu'elle est en ligne.",
+      "order": 15,
+      "status": "Mergé — à déployer",
+      "difficulty": "Moyen",
+      "decisions": [
+        {
+          "date": "2026-12-24",
+          "txt": "Guillaume choisit « Comme juin » parmi trois pistes (maquettes/racing-club/mois-telephone.html) : deux affiches par écran, quitte à passer de 13 à 29 écrans. Écartées : « On feuillette » (glisser sur le côté) et « L'éventail » (tranches à ouvrir), qui avantagent la première affiche du mois dans le vote."
+        },
+        {
+          "date": "2026-12-24",
+          "txt": "Seule la page change : pas de programme des votes à redéployer. DS-036 est inscrit à la main, avec l'accord de Guillaume : l'outil de l'Atelier est absent de cet ordinateur."
+        }
+      ],
+      "branch": "lot/racing-club-deux-par-ecran"
     }
   ],
   "defaults": {
@@ -1334,5 +1373,5 @@
     },
     "extensions": []
   },
-  "savedAt": "2026-12-23T14:38:54.632Z"
+  "savedAt": "2026-12-24T09:07:45.957Z"
 }
