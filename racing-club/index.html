@@ -8,7 +8,8 @@
      maquettes/racing-club/defilement.html. Chaque écran a son adresse (#2026, #janvier… #decembre, #galerie, #elue, #merci,
      #la-suite) ; les anciennes (#duels, #classement, #awards, racing-club-podcast/, racing-club/2026/) mènent à l'ouverture.
      Ordinateur : on descend dans l'année d'un seul tenant, le défilement pilote chaque animation, dans les deux sens.
-     Téléphone : un geste = un écran, l'animation se joue seule en arrivant (.tel, MISE_TEL). Chaque mois a sa propre mise
+     Téléphone : un geste = un écran, l'animation se joue seule en arrivant (.tel, MISE_TEL) ; debout, deux affiches par
+     écran (ranger). Chaque mois a sa propre mise
      en scène (SCENES, MISE), et le fond passe d'une couleur de mois à l'autre.
      Animations réduites (prefers-reduced-motion) : une page simple, mois après mois, sans mouvement (.plat).
      Les données sont dans 2026/donnees.js ; GSAP (ScrollTrigger, SplitText) et Lenis sont servis depuis lib/.
@@ -380,43 +381,31 @@ button.btn:not(.or){background:none}
   .hb{width:32px;height:32px;right:5px;bottom:5px}.hb::before{inset:-6px}
   .co{width:18px;height:18px}
   .cc{padding:0 12px}
-  [data-scene=pile] .cards{flex-direction:column;gap:12px}
-  [data-scene=pile] .card{width:min(60vw,(33.3cqh - 36px) * 16 / 9)}
-  /* Un mois = un écran : deux colonnes, et l'affiche seule d'un mois impair en grand sur sa ligne. Tailles réglées sur la
-     hauteur qui reste sous le titre (cqh). */
-  .track,.cols,.cols2,.s1,[data-scene=cartes] .cards{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;align-content:center;justify-items:center}
-  .cols2,.strips{position:relative;inset:auto;flex:1;min-height:0;container-type:size;padding:0}
-  .track,.s1{position:static;width:100%;height:100%;padding:0;translate:none}
-  :is(.track,.cols,.cols2,.s1,[data-scene=cartes] .cards) .card:nth-child(n){margin:0;width:min(100%,(33cqh - 44px) * 16 / 9)}
-  :is(.cols,.s1,[data-scene=cartes] .cards) .card:first-child{grid-column:1/-1;width:min(100%,max(44vw,(100cqh - 2 * (25vw + 36px) - 60px) * 16 / 9))}
-  :is(.track,.cols,.cols2,.s1,[data-scene=cartes]) figcaption a{max-width:100%}
-  :is(.track,.cols,.cols2,.s1,[data-scene=cartes]) figcaption{font-size:11px;letter-spacing:-.01em}
-  :is(.track,.cols,.cols2,.s1,[data-scene=cartes]) figcaption span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  [data-scene=galerie] .cards{margin:0}
-  .track{align-content:space-evenly}
-  .track .card:nth-child(n){width:min(100%,(42cqh - 44px) * 16 / 9)}
-  .track .card:nth-child(2n){translate:0 9cqh}
-  [data-scene=cartes] .card{position:static;translate:none;padding:5px 5px 7px;border-radius:12px}
-  [data-scene=plan] .cards{left:18px;right:18px;bottom:82px;gap:8px}
-  [data-scene=plan] .card{width:30vw}
-  [data-scene=plan] figcaption{font-size:10.5px}
+  /* Comme juin : deux affiches par écran, dans tous les mois (choix de Guillaume, 24/12/2026, maquettes/racing-club/
+     mois-telephone.html). Les deux premières restent sous le titre ; ranger() place les suivantes, par deux, dans des écrans
+     à la suite (.pg). La taille se règle sur la hauteur qui reste (cqh). */
+  [data-scene] .cards{position:relative;inset:auto;flex:1;min-height:0;margin:0}
+  .strips{position:relative;inset:auto;flex:1;min-height:0}
+  [data-scene=mosaique] .cards{display:block}
+  [data-scene=galerie] .ph img{width:100%;margin:0}
+  :is(.track,.s1,.grid4,.cols,.cols2,.duo),[data-scene]:not([data-scene=galerie],[data-scene=mosaique]) .cards{container-type:size;display:flex;flex-flow:column nowrap;align-items:center;justify-content:space-evenly;gap:0;width:100%}
+  .track,.s1,.grid4{position:static;height:100%;padding:0;translate:none}
+  .cols2,.duo{position:relative;flex:1;min-height:0;padding:0}
+  .cols{height:100svh;padding:76px 18px 82px}
+  [data-scene] .card.card:nth-child(n),.duo .card{position:relative;left:auto;top:auto;flex:none;translate:none;margin:0;width:min(100%,(50cqh - 42px) * 16 / 9)}
+  :is([data-scene]:not([data-scene=face],[data-scene=cartes],[data-scene=bandes]),.pg) .card{rotate:-1.6deg}
+  :is([data-scene]:not([data-scene=face],[data-scene=cartes],[data-scene=bandes]),.pg) .card:nth-child(2n){rotate:1.4deg}
+  .suite{display:flex;justify-content:space-between;align-items:baseline;font-size:24px}
+  .suite small{font:800 14px "Plus Jakarta Sans"}
+  [data-scene] .card figcaption,.duo figcaption{font-size:14px;width:auto}
+  [data-scene=cartes] .card.card:nth-child(n),.pg-cartes .card{padding:6px 6px 4px;border-radius:14px;background:#241f1b;box-shadow:0 18px 40px #000a}
+  .pg-cartes .ph{box-shadow:none}
   .phrase{font-size:11vw}
-  .cols{height:100svh;container-type:size;padding:76px 18px 82px}
-  [data-scene=face] .cards{flex-direction:column;gap:18px}
-  [data-scene=face] .card{width:min(76vw,(50cqh - 36px) * 16 / 9)}
   .calm{font-size:8.6vw}
-  .grid4{width:min(100%,(100cqh - 84px) * 16 / 9);gap:10px}
   [data-scene=colonnes].m.auto{display:flex;height:100svh;overflow:hidden;padding:76px 18px 82px}
   [data-scene=colonnes] .mh{position:static}
-  [data-scene=colonnes] .mt{font-size:min(calc(104vw / var(--n)),19svh)}
-  .s1{rotate:-2deg}.s2{display:none}
-  [data-scene=chaos] .cards{grid-template-columns:1fr 1fr;gap:10px}
-  [data-scene=chaos] .card{width:min(100%,(25cqh - 40px) * 16 / 9)}
-  [data-scene=chaos] figcaption{font-size:11px}
-  [data-scene=fin] .cards{flex-wrap:wrap;gap:14px 10px}
-  [data-scene=fin] .card:nth-child(n){width:min(50% - 5px,((100svh - 262px) / 3 - 34px) * 16 / 9)}
-  [data-scene=fin] figcaption{font-size:11px;letter-spacing:-.01em;white-space:nowrap}
-  [data-scene=fin] .card:nth-child(5):last-child{width:clamp(50% - 5px,(100svh - 365px - 50.6vw) * 16 / 9,100%)}   /* le Top 5 conclut en grand, si la hauteur le permet */
+  [data-scene].m .mt{font-size:min(calc(104vw / var(--n)),max(52px,(100svh - 560px) * .6))}   /* écran court : le titre laisse la hauteur aux affiches */
+  .s1{rotate:none}.s2{display:none}
   .fl{width:calc(var(--w) * 1.9vw)}
   .fl:nth-child(6),.fl:nth-child(7),.fl:nth-child(11){display:none}   /* elles passaient derrière la phrase */
   .big2{font-size:12.4vw}
@@ -430,6 +419,15 @@ button.btn:not(.or){background:none}
   .n1.xn .gr{width:min(42vw,(33svh - 110px) * 16 / 9)}
   .cr{left:5px;top:5px;padding:4px 7px;font-size:11px}
   .vids{grid-template-columns:1fr;gap:22px;width:100%}
+}
+
+/* Petit téléphone couché (moins de 768 px) : les deux affiches côte à côte */
+@media(max-width:767px) and (orientation:landscape){
+  [data-scene].m:not(.auto),[data-scene=colonnes].m.auto,.phr,.pg,.cols{padding:54px 18px 66px}
+  [data-scene].m .mt{font-size:32px}
+  :is(.track,.s1,.grid4,.cols,.cols2,.duo),[data-scene]:not([data-scene=galerie],[data-scene=mosaique]) .cards{flex-direction:row;justify-content:center;gap:14px}
+  [data-scene] .card.card:nth-child(n),.duo .card{width:min(50% - 7px,(100cqh - 40px) * 16 / 9)}
+  .phrase{font-size:min(7.6vw,13svh)}
 }
 
 /* Téléphone couché : le titre et les marges laissent la hauteur aux affiches */
@@ -504,11 +502,13 @@ figcaption a:not([href]):hover{text-decoration:none}
 .plat .cards,.plat .track,.plat .grid4,.plat .cols,.plat .cols2,.plat .strips{display:grid!important;container-type:normal!important;grid-template-columns:repeat(auto-fill,minmax(clamp(150px,20vw,280px),1fr));gap:14px;position:static!important;flex:none;margin:20px 0 0!important;padding:0!important;width:auto!important}
 .plat .card{position:static!important;rotate:none!important;width:auto!important;translate:none!important;margin:0!important;background:none!important;padding:0!important;box-shadow:none!important}
 .plat .m.libre{min-height:100svh}
-.plat .strip{display:contents}
+.plat .strip:not(.s2){display:contents!important}
 .plat .strip.s2,.plat .ghost,.plat .hero,.plat .fls,.plat .hint{display:none}
 .plat .phr{height:auto;padding-bottom:0}
 .plat [data-scene=colonnes] .mh{position:static}
 .plat [data-scene=plan] figcaption{color:inherit}
+/* Au téléphone : toutes les affiches du mois en grand, l'une sous l'autre */
+@media(max-width:767px){.plat .cards,.plat .track,.plat .grid4,.plat .cols,.plat .cols2,.plat .strips{grid-template-columns:minmax(0,1fr);height:auto!important;gap:18px!important;justify-content:stretch!important;place-items:start stretch!important}.plat .cols{margin:20px 18px 0!important}}
 </style>
 </head>
 <body>
@@ -630,6 +630,24 @@ const CORPS = [
     <div class="liens"><a class="btn or" href="${SABONNER}">${PLAY}S'abonner à la chaîne</a><a class="btn demi" href="https://x.com/racingclub_pod">Suivre sur 𝕏</a><a class="btn demi" href="https://www.instagram.com/leracingclubpodcast/">Instagram</a><button class="btn" type="button" data-part="retro">Partager la rétro</button><a class="btn" href="#2026">Revoir l'année ↑</a></div></section>`];
 $('#page').innerHTML = ECRANS.map((e, k) => `<div class="mw${k === GAL ? ' bur' : ''}" style="--sbg:${e.bg};--sfg:${e.fg}">${CORPS[k]}</div>`).join('');
 const WR = $$('.mw');
+
+// Au téléphone debout, un mois montre deux affiches par écran : les deux premières restent dans sa scène, les suivantes
+// passent dans des écrans à la suite (.pg). Ailleurs, elles reviennent toutes dans la scène.
+const DEBOUT = matchMedia('(max-width: 767px)');
+const CADRES = { galerie: '.track', histoire: '.cols', mosaique: '.grid4', colonnes: '.cols2', bandes: '.s1' };
+function ranger(){
+  $$('[data-scene]').forEach(sec => {
+    const s = sec.dataset.scene, box = $(CADRES[s] || '.cards', sec), w = sec.parentNode; if (!box) return;
+    const pages = $$('.pg', w);
+    if (!DEBOUT.matches) { if (pages.length) { box.append(...$$('.pg .card', w)); w.replaceChildren(sec); } return; }
+    if (pages.length) return;
+    const cards = [...box.children], total = Math.ceil(cards.length / 2);
+    for (let p = 1; p < total; p++) {
+      w.insertAdjacentHTML('beforeend', `<section class="m pg pg-${s}"><p class="suite disp">${MOIS[sec.dataset.i]}<small>${p + 1} / ${total}</small></p><div class="duo"></div></section>`);
+      $('.duo', w.lastElementChild).append(...cards.slice(p * 2, p * 2 + 2));
+    }
+  });
+}
 
 const charger = k => { for (const j of [k, k + 1, k - 1]) if (WR[j]) $$('img[data-src]', WR[j]).forEach(im => { im.src = im.dataset.src; im.removeAttribute('data-src'); }); };
 
@@ -1026,6 +1044,7 @@ $('.g', sheet).innerHTML = ECRANS.map((e, k) => `<a href="#${e.id}"${groupe(k)} 
 
 // Sans mouvement si l'appareil le demande, ou si une bibliothèque n'a pas chargé.
 const PLAT = matchMedia('(prefers-reduced-motion: reduce)').matches || !window.gsap || !window.ScrollTrigger || !window.SplitText || !window.Lenis;
+if (!PLAT) ranger();   // sans mouvement, les affiches d'un mois se suivent simplement
 let lenis = null, cur = -1, majAdresse = 0;
 
 function actif(k){
@@ -1472,12 +1491,31 @@ const MISE_TEL = {
       .from($$('.hb', sec), { ...COIN, duration: .25, stagger: .12 }, .5);
   },
   bandes(sec, i){
-    const rang = k => (k + 1) >> 1;   // la grande affiche, puis les deux rangs de deux
     pin(sec, i)
-      .from($$('.s1 .card', sec), { x: k => (rang(k) % 2 ? 1 : -1) * W() * 1.2, duration: 1, stagger: .1, ease: 'expo.out' }, 0)
+      .from($$('.s1 .card', sec), { x: k => (k % 2 ? 1 : -1) * W() * 1.2, duration: 1, stagger: .1, ease: 'expo.out' }, 0)
       .from($$('.s1 .hb', sec), { ...COIN, duration: .25, stagger: .08 }, .9);
   },
 };
+
+// Les écrans suivants d'un mois, au téléphone : ses affiches y arrivent à la façon de sa scène.
+const ARRIVEE = {
+  pile: { y: k => (k ? -1 : 1) * H() * .2, rotation: k => k ? 16 : -14, scale: .82, opacity: 0, ease: 'power2.inOut' },
+  galerie: { x: k => (k % 2 ? 1 : -1) * W() * 1.1, rotation: k => k % 2 ? 10 : -10 },
+  cartes: { y: () => H() * .9, rotation: k => k % 2 ? 26 : -26, scale: 1.25 },
+  plan: { yPercent: 160, opacity: 0, rotation: k => k ? 8 : -8 },
+  histoire: { y: k => 90 + 50 * k, opacity: 0, scale: .8 },
+  mosaique: { scale: 1.9, opacity: 0, ease: 'power2.inOut' },
+  colonnes: { xPercent: k => k % 2 ? 60 : -60, opacity: 0 },
+  bandes: { x: k => (k % 2 ? 1 : -1) * W() * 1.2, ease: 'expo.out' },
+  chaos: { x: k => R(k, 4) * W() * .55, y: k => R(k, 5) * H() * .5, rotation: k => R(k, 6) * 40, scale: k => 1 + R(k, 7) * .35, opacity: 0, ease: 'power3.inOut' },
+  fin: { rotationX: -80, yPercent: 60, opacity: 0, transformPerspective: 1400, transformOrigin: '50% 100%' },
+};
+function suites(sec, i){
+  $$('.pg', sec.parentNode).forEach((pg, p) => jouer(pg, `scene${i}p${p}`, gsap.timeline({ paused: true }))
+    .from($('.suite', pg), { opacity: 0, y: 16, duration: .4 }, 0)
+    .from($$('.card', pg), { duration: .9, stagger: .16, ease: 'power3.out', ...ARRIVEE[SCENES[i]] }, 0)
+    .from($$('.hb', pg), { ...COIN, duration: .25, stagger: .12 }, .8));
+}
 
 function ouverture(){
   const sec = $('#intro'), ch = SplitText.create($('.big', sec), { type: 'chars' }).chars, fl = $$('.fl', sec);
@@ -1562,10 +1600,10 @@ Promise.race([Promise.all([polices, Promise.race([etat, new Promise(ok => setTim
   if (!PLAT) {
     // tel : le téléphone, debout ou couché. debout : la mise en page change, on remet en scène. tout : toujours vrai.
     gsap.matchMedia().add({ tel: TELEPHONE, debout: '(max-width: 767px)', tout: 'all' }, ctx => {
-      moteur(ctx.conditions.tel);
+      ranger(); moteur(ctx.conditions.tel);
       PINS.clear(); ARRETS.clear(); JEUX.clear(); guetteur.disconnect();
       ouverture();
-      $$('[data-scene]').forEach(sec => { const i = +sec.dataset.i, s = SCENES[i]; titre(sec, TITRES[i]); (TEL && MISE_TEL[s] || MISE[s])(sec, i); });
+      $$('[data-scene]').forEach(sec => { const i = +sec.dataset.i, s = SCENES[i]; titre(sec, TITRES[i]); (TEL && MISE_TEL[s] || MISE[s])(sec, i); suites(sec, i); });
       sortie(); couleurs(); animerElue(); animer = true;
     });
     ScrollTrigger.refresh();
