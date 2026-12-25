@@ -1,18 +1,17 @@
 # dartois-studio — suivi actif
 
-_Sommaire dérivé de `suivi.json` le 24/12/2026 10:19. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
+_Sommaire dérivé de `suivi.json` le 25/12/2026 10:38. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
 
-**Résumé** — 2 ouverts · 1 lots non clos · en cours : L-racing-club-deux-par-ecran · branche : lot/racing-club-deux-par-ecran
-**Avancement** — 94 % (67 points faits sur 71, pondéré par la difficulté ; 2 ticket(s) sans difficulté, comptés Moyen)
+**Résumé** — 1 ouverts · 1 lots non clos · en cours : L-racing-club-grandes-images · branche : lot/racing-club-grandes-images
+**Avancement** — 97 % (68 points faits sur 70, pondéré par la difficulté ; 1 ticket(s) sans difficulté, comptés Moyen)
 
 ## Lots non clos (1)
 
-- **L-racing-club-deux-par-ecran** · Racing Club — deux affiches par écran au téléphone · Mergé — à déployer · au travail · 0 ticket(s) ouvert(s)
+- **L-racing-club-grandes-images** · Racing Club — des affiches plus nettes sur grand écran · Mergé — à déployer · au travail · 0 ticket(s) ouvert(s)
 
-## Tickets ouverts (2)
+## Tickets ouverts (1)
 
 - DS-031 · P1 · À faire — Racing Club : poser le lien YouTube du Top 5
-- DS-035 · P2 · À faire — Racing Club : des images plus grandes pour les grands formats
 
 ## Gains mesurés (0 sur 0)
 
