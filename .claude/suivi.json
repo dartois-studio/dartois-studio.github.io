@@ -538,17 +538,17 @@
       "n": 35,
       "created": "2026-12-23T14:21:10.784Z",
       "title": "Racing Club : des images plus grandes pour les grands formats",
-      "desc": "Les affiches font 960 px de large et sont agrandies au-delà en plein écran. Il faut les originaux de Guillaume (1920 px si possible), chargés seulement pour les grands formats.",
+      "desc": "Les affiches font 960 px de large et sont agrandies au-delà en plein écran. Il faut les originaux de Guillaume (1920 px si possible), chargés seulement pour les grands formats.\nFait : 49 affiches sur 50 en 1270 px (originaux du dossier miniatures) dans racing-club/2026/img/g/, chargées à partir de 900 px de large dans les mois, le Top 10 et l'affiche ouverte ; le téléphone et la galerie gardent les images légères. L'ép. 42 reste en 960 px, faute d'original (SANS_GRANDE dans la page). Des exports en 1920 px feraient mieux : remplacer les fichiers suffit.",
       "type": "UI & UX",
       "dom": "",
-      "lot": "",
+      "lot": "L-racing-club-grandes-images",
       "prio": "P2",
-      "stat": "À faire",
-      "codedWith": "",
-      "model": "",
-      "difficulty": "",
+      "stat": "Fait",
+      "codedWith": "Claude Code",
+      "model": "Opus 5.6",
+      "difficulty": "Facile",
       "captures": [],
-      "updated": "2026-12-23T14:34:54.641Z"
+      "updated": "2026-12-25T09:38:30.819Z"
     },
     {
       "n": 36,
@@ -1230,7 +1230,7 @@
       "name": "Racing Club — deux affiches par écran au téléphone",
       "goal": "Au téléphone, voir les affiches de chaque mois en grand, comme en juin. Le lot se clôt quand Guillaume a essayé la page sur son téléphone et qu'elle est en ligne.",
       "order": 15,
-      "status": "Mergé — à déployer",
+      "status": "Déployé",
       "difficulty": "Moyen",
       "decisions": [
         {
@@ -1245,7 +1245,26 @@
       "branch": "lot/racing-club-deux-par-ecran",
       "pr": 15,
       "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/15",
-      "prState": "open"
+      "prState": "merged"
+    },
+    {
+      "id": "L-racing-club-grandes-images",
+      "name": "Racing Club — des affiches plus nettes sur grand écran",
+      "goal": "Sur grand écran, des affiches moins agrandies. Le lot se clôt quand la page est en ligne.",
+      "order": 16,
+      "status": "Mergé — à déployer",
+      "difficulty": "Facile",
+      "decisions": [
+        {
+          "date": "2026-12-25",
+          "txt": "Guillaume demande DS-035 sans attendre des exports en 1920 px : les originaux de 1270 px du dossier miniatures servent."
+        },
+        {
+          "date": "2026-12-25",
+          "txt": "Le lot emporte deux retouches de l'écran Merci : Simon rejoint l'équipe (demande de Guillaume), et la marge du téléphone, perdue avec DS-036, revient. Seule la page change : pas de programme des votes à redéployer."
+        }
+      ],
+      "branch": "lot/racing-club-grandes-images"
     }
   ],
   "defaults": {
@@ -1376,5 +1395,5 @@
     },
     "extensions": []
   },
-  "savedAt": "2026-12-24T09:19:34.193Z"
+  "savedAt": "2026-12-25T09:38:30.819Z"
 }

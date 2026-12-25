@@ -245,7 +245,7 @@ button.btn:not(.or){background:none}
 .btn[hidden]{display:none}
 .big2{overflow-wrap:break-word}
 .gb{margin-top:8px}
-@media(min-width:900px){.libre.duo{display:grid;grid-template-columns:1.25fr 1fr;gap:0 5vw;align-items:center;align-content:center}}
+@media(min-width:900px){.libre.merci{display:grid;grid-template-columns:1.25fr 1fr;gap:0 5vw;align-items:center;align-content:center}}
 
 /* ——— La galerie : son écran, après décembre, puis le mur en plein écran ——— */
 #gal{overflow:clip}
@@ -548,7 +548,11 @@ const fmt = n => n.toLocaleString('fr-FR');
 
 // ——— Les émissions ———
 const YT = 'https://www.youtube.com/watch?v=';
-const affiche = id => ({ id, img: `2026/img/${id}.webp`, mini: `2026/img/p/${id}.webp` });
+// Trois tailles : p/ 320 px, 960 px, et g/ 1270 px (les originaux, DS-035), pour les grands écrans seulement.
+const SANS_GRANDE = ['ep42'];   // pas d'original : l'affiche de 960 px sert partout
+const affiche = id => ({ id, img: `2026/img/${id}.webp`, mini: `2026/img/p/${id}.webp`, hd: `2026/img/${SANS_GRANDE.includes(id) ? '' : 'g/'}${id}.webp` });
+const GRAND_ECRAN = matchMedia('(min-width:900px) and (min-height:481px)');
+const large = e => GRAND_ECRAN.matches ? e.hd : e.img;
 // leg : la légende sous l'affiche, le titre seul (le numéro d'épisode reste dans le texte de l'image)
 const EP = [
   ...D.map(([n, date, vues, match, pun, v]) => ({ ...affiche('ep' + pad(n)), t: `Ép. ${n} · ${pun}`, leg: pun, date, vues, match, v, url: YT + v })),
@@ -576,7 +580,7 @@ const TITRES = ['monte','vague','chute','ecart','zoom','eclate','doux','bascule'
 
 // ——— La page ———
 // Les images attendent dans data-src : charger() les demande quand on approche de leur écran.
-const photo = e => `<img data-src="${e.img}" alt="" decoding="async">`;
+const photo = e => `<img data-src="${large(e)}" alt="" decoding="async">`;
 const PLAY = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 .8L11.2 6 2 11.2z"/></svg>';
 const TRACE = $('.cc path').getAttribute('d');
 const COEUR = `<svg class="co" viewBox="0 0 24 24" aria-hidden="true"><path d="${TRACE}"/></svg>`;
@@ -618,13 +622,13 @@ const CORPS = [
     <div class="liens"><button class="btn or" type="button" data-mur>Ouvrir la galerie</button></div></div>
     <button class="apercu" type="button" data-mur tabindex="-1" aria-hidden="true">${EP.map((_, k) => EP[k * 17 % EP.length]).map(e => `<img data-src="${e.mini}" alt="">`).join('')}</button></section>`,
   '',   // l'élue : posée par elue(), qui dépend de l'état du vote
-  `<section class="m libre duo" id="mer"><div class="ga"><h2 class="big2 disp"><em>Merci.</em></h2>
+  `<section class="m libre merci" id="mer"><div class="ga"><h2 class="big2 disp"><em>Merci.</em></h2>
     <p class="txt">Pour la plupart d’entre nous, ça fait dix ans qu’on se connaît. En janvier, on a lancé ce podcast pour se faire plaisir et partager un bon moment avec vous. <b>Sérieusement, sans se prendre au sérieux.</b></p>
     <p class="txt">Et quelle année&nbsp;! <b>Une Coupe de France soulevée</b>, la Ligue des champions, des entraîneurs qui arrivent, d’autres qui repartent…</p>
     <p class="txt">Chaque semaine, <b>vous étiez là</b>, à écouter, commenter, partager. Merci de faire vivre ce rendez-vous avec nous.</p>
     <p class="txt">En 2027, on remet ça. <b>Allez Lens, et son Racing Club&nbsp;!</b></p></div><div class="gb">
     <div class="stats"><div><b data-n="${EP.length}">${EP.length}</b><span>émissions</span></div><div><b data-n="${VUES}">${fmt(VUES)}</b><span>vues</span></div></div>
-    <p class="sig">L’équipe du Racing Club<small>Antoine, Guiche, Rémi, Val, Lucas, Guigui</small></p></div></section>`,
+    <p class="sig">L’équipe du Racing Club<small>Antoine, Guiche, Rémi, Val, Lucas, Guigui, Simon</small></p></div></section>`,
   `<section class="m libre fins"><h2 class="big2 disp">La saison continue</h2>
     <div class="vids">${vidsHtml()}</div>
     <div class="liens"><a class="btn or" href="${SABONNER}">${PLAY}S'abonner à la chaîne</a><a class="btn demi" href="https://x.com/racingclub_pod">Suivre sur 𝕏</a><a class="btn demi" href="https://www.instagram.com/leracingclubpodcast/">Instagram</a><button class="btn" type="button" data-part="retro">Partager la rétro</button><a class="btn" href="#2026">Revoir l'année ↑</a></div></section>`];
@@ -778,7 +782,7 @@ function peindreZoom(){
 }
 function montrerZoom(id){
   const e = ep(id), im = $('.im img', zoom); zoom.dataset.id = id;
-  im.src = e.img; im.alt = 'Affiche : ' + e.t;
+  im.src = large(e); im.alt = 'Affiche : ' + e.t;
   $('#zt').textContent = e.t; $('.zm', zoom).textContent = `${e.match} · ${dateFr(e.date)}`;
   $('.zsc', zoom).innerHTML = e.matchs.map(m => { const q = issue(m); return `<p class="sc"><i class="${q}" title="${ISSUE[q]}" role="img" aria-label="${ISSUE[q]}">${q}</i><span>${COMP[m[1]]} · ${m[2]} ${m[3]} ${m[4]}${m[5] ? ` (${m[5]} aux t.a.b.)` : ''}</span></p>`; }).join('');
   const v = $('.zv', zoom); v.toggleAttribute('data-bientot', !e.url);
@@ -847,7 +851,8 @@ function filtrer(f){
 function ouvrirMur(){
   if (!grille.children.length) {
     grille.innerHTML = EP.map(e => card(e)).join('');
-    $$('.card', grille).forEach(c => { $('.ph', c).style.backgroundImage = `url("${ep(c.dataset.c).mini}")`; });
+    // le mur peut toutes les charger : 960 px y suffisent
+    $$('.card', grille).forEach(c => { const e = ep(c.dataset.c); $('.ph', c).style.backgroundImage = `url("${e.mini}")`; $('img', c).dataset.src = e.img; });
     peindre();
   }
   mur.showModal(); if (lenis) lenis.stop(); filtrer(filtre);

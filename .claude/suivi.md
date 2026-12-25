@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 24/12/2026 10:19:35 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 25/12/2026 10:38:32 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -8,10 +8,10 @@ _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticke
 
 | Statut | P0 | P1 | P2 | P3 | Total |
 |---|---:|---:|---:|---:|---:|
-| À faire | 0 | 1 | 1 | 0 | 2 |
+| À faire | 0 | 1 | 0 | 0 | 1 |
 | En cours | 0 | 0 | 0 | 0 | 0 |
 | En PR | 0 | 0 | 0 | 0 | 0 |
-| Fait | 0 | 2 | 30 | 0 | 32 |
+| Fait | 0 | 2 | 31 | 0 | 33 |
 | Parké | 0 | 0 | 0 | 0 | 0 |
 | Abandonné | 0 | 0 | 0 | 0 | 0 |
 | **Total** | 0 | 3 | 31 | 0 | **34** |
@@ -225,19 +225,26 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Pro
 
 ### Racing Club — deux affiches par écran au téléphone — 1
 _Objectif : Au téléphone, voir les affiches de chaque mois en grand, comme en juin. Le lot se clôt quand Guillaume a essayé la page sur son téléphone et qu'elle est en ligne._
-_statut : Mergé — à déployer · PR #15 (ouverte) · branche `lot/racing-club-deux-par-ecran`_
-Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → **[ Intégré (merge) ]** → Déployé (déploiement) → Terminé
+_statut : Déployé · PR #15 (mergée) · branche `lot/racing-club-deux-par-ecran`_
+Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → ~~Intégré (merge)~~ → ~~Déployé (déploiement)~~ → **[ Terminé ]**
 > 📌 2026-12-24 — Guillaume choisit « Comme juin » parmi trois pistes (maquettes/racing-club/mois-telephone.html) : deux affiches par écran, quitte à passer de 13 à 29 écrans. Écartées : « On feuillette » (glisser sur le côté) et « L'éventail » (tranches à ouvrir), qui avantagent la première affiche du mois dans le vote.
 > 📌 2026-12-24 — Seule la page change : pas de programme des votes à redéployer. DS-036 est inscrit à la main, avec l'accord de Guillaume : l'outil de l'Atelier est absent de cet ordinateur.
 - DS-036 · P2 · **Fait** · _UI & UX_ — Racing Club : au téléphone, deux affiches par écran dans tous les mois · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Moyen** · Conseillé **Sonnet 5.5**
 
-### Sans lot (backlog non planifié) — 2
+### Racing Club — des affiches plus nettes sur grand écran — 1
+_Objectif : Sur grand écran, des affiches moins agrandies. Le lot se clôt quand la page est en ligne._
+_statut : Mergé — à déployer · branche `lot/racing-club-grandes-images`_
+Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → **[ Intégré (merge) ]** → Déployé (déploiement) → Terminé
+> 📌 2026-12-25 — Guillaume demande DS-035 sans attendre des exports en 1920 px : les originaux de 1270 px du dossier miniatures servent.
+> 📌 2026-12-25 — Le lot emporte deux retouches de l'écran Merci : Simon rejoint l'équipe (demande de Guillaume), et la marge du téléphone, perdue avec DS-036, revient. Seule la page change : pas de programme des votes à redéployer.
+- DS-035 · P2 · **Fait** · _UI & UX_ — Racing Club : des images plus grandes pour les grands formats · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Facile** · Conseillé **Haiku 4.5**
+
+### Sans lot (backlog non planifié) — 1
 - DS-031 · P1 · **À faire** · _Feature_ — Racing Club : poser le lien YouTube du Top 5
-- DS-035 · P2 · **À faire** · _UI & UX_ — Racing Club : des images plus grandes pour les grands formats
 
 ## Détail par statut
 
-### À faire (2)
+### À faire (1)
 
 #### DS-031 · Feature · P1 · 
 **Racing Club : poser le lien YouTube du Top 5**
@@ -246,14 +253,7 @@ Quand Guillaume donne le lien : dans racing-club/2026/donnees.js, ligne top5 de 
 
 <sub>créé le 2026-12-23T12:12:40.962Z</sub>
 
-#### DS-035 · UI & UX · P2 · 
-**Racing Club : des images plus grandes pour les grands formats**
-
-Les affiches font 960 px de large et sont agrandies au-delà en plein écran. Il faut les originaux de Guillaume (1920 px si possible), chargés seulement pour les grands formats.
-
-<sub>créé le 2026-12-23T14:21:10.784Z · maj 2026-12-23T14:34:54.641Z</sub>
-
-### Fait (32)
+### Fait (33)
 
 #### DS-019 · Feature · P1 · 
 **Racing Club : le site prêt à ouvrir le vote des cœurs (duels retirés, écran de fin qui récompense, Top 10, votants des ♥ blocables)**
@@ -487,6 +487,14 @@ Ordinateur : un écran #galerie après décembre et un bouton en haut ouvrent le
 Ordinateur. Février : affiches entières. Mai : une affiche à la fois, à gauche puis à droite, avec un arrêt sur chacune. Septembre : le titre reste, chaque affiche se dévoile en grand sur la précédente. Novembre : les affiches éparpillées partent de l'intérieur de l'écran. Décembre : chaque affiche se lève en grand, puis rejoint une rangée de trois et deux, sous un titre plus petit. Le téléphone garde l'ancienne mise en scène (MISE_TEL).
 
 <sub>créé le 2026-12-23T14:21:10.784Z · maj 2026-12-23T14:34:54.641Z · Codé avec Claude Code · Modèle Opus 5.6 · Difficulté Difficile · Conseillé Opus 5.5</sub>
+
+#### DS-035 · UI & UX · P2 · 
+**Racing Club : des images plus grandes pour les grands formats**
+
+Les affiches font 960 px de large et sont agrandies au-delà en plein écran. Il faut les originaux de Guillaume (1920 px si possible), chargés seulement pour les grands formats.
+Fait : 49 affiches sur 50 en 1270 px (originaux du dossier miniatures) dans racing-club/2026/img/g/, chargées à partir de 900 px de large dans les mois, le Top 10 et l'affiche ouverte ; le téléphone et la galerie gardent les images légères. L'ép. 42 reste en 960 px, faute d'original (SANS_GRANDE dans la page). Des exports en 1920 px feraient mieux : remplacer les fichiers suffit.
+
+<sub>créé le 2026-12-23T14:21:10.784Z · maj 2026-12-25T09:38:30.819Z · Codé avec Claude Code · Modèle Opus 5.6 · Difficulté Facile · Conseillé Haiku 4.5</sub>
 
 #### DS-036 · UI & UX · P2 · 
 **Racing Club : au téléphone, deux affiches par écran dans tous les mois**
