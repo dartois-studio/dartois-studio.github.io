@@ -1,5 +1,5 @@
 {
-  "nextId": 45,
+  "nextId": 47,
   "entries": [
     {
       "n": 1,
@@ -712,6 +712,38 @@
       "updated": "2026-12-31T17:32:43.453Z",
       "pr": 26,
       "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/26"
+    },
+    {
+      "n": 45,
+      "created": "2026-12-31T17:43:36.101Z",
+      "title": "Rétro 2026 : Instagram et X ensemble dans la fenêtre du prénom",
+      "desc": "Demande de Guillaume : on ne pouvait donner qu'un des deux. Chaque bouton (E-mail, Instagram, X) ouvre maintenant son propre champ, les trois peuvent être remplis ; le back-office montre les deux pseudos. Migration 0009 : une colonne par réseau, les pseudos déjà donnés sont recopiés.",
+      "type": "Feature",
+      "dom": "",
+      "lot": "L-racing-club-pseudos-flou",
+      "prio": "P1",
+      "stat": "Fait",
+      "codedWith": "Claude Code",
+      "model": "Opus 5.6",
+      "difficulty": "Moyen",
+      "captures": [],
+      "updated": "2026-12-31T17:51:20.938Z"
+    },
+    {
+      "n": 46,
+      "created": "2026-12-31T17:43:36.101Z",
+      "title": "Back-office : le classement masqué est flouté",
+      "desc": "Demande de Guillaume : comme les applis de banque, la mise en page reste, images et textes floutés, au lieu d'un écran vide. Vues Général et Mois par mois.",
+      "type": "UI & UX",
+      "dom": "",
+      "lot": "L-racing-club-pseudos-flou",
+      "prio": "P1",
+      "stat": "Fait",
+      "codedWith": "Claude Code",
+      "model": "Opus 5.6",
+      "difficulty": "Facile",
+      "captures": [],
+      "updated": "2026-12-31T17:51:20.938Z"
     }
   ],
   "categories": [
@@ -1505,6 +1537,29 @@
       "pr": 26,
       "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/26",
       "prState": "open"
+    },
+    {
+      "id": "L-racing-club-pseudos-flou",
+      "name": "Racing Club — Instagram et X ensemble, classement flouté",
+      "goal": "Laisser ses deux pseudos, et masquer le classement sans vider l'écran. Le lot se clôt quand la base, les deux programmes et la page sont en ligne.",
+      "order": 20,
+      "status": "Mergé — à déployer",
+      "difficulty": "Moyen",
+      "decisions": [
+        {
+          "date": "2026-12-31",
+          "txt": "Sous le flou, un faux classement : affiches mélangées et cœurs inventés. Une affiche se reconnaît à ses couleurs même floutée ; flouter le vrai classement donnerait le podium pendant un partage d'écran. Une ligne à l'écran le dit."
+        },
+        {
+          "date": "2026-12-31",
+          "txt": "Le programme des votes accepte encore l'ancien envoi (un seul pseudo et son réseau) : une page restée ouverte continue de marcher. Mise en ligne par Guillaume, depuis worker/, AVANT l'intégration dans main : migration 0009, npx wrangler deploy, npx wrangler deploy -c wrangler.admin.toml. Dans l'autre ordre, les pseudos seraient perdus."
+        },
+        {
+          "date": "2026-12-31",
+          "txt": "Migration 0009, programme des votes et back-office mis en ligne le 31/12/2026, avec l'accord de Guillaume. Reste l'intégration dans main, qui met la page en ligne."
+        }
+      ],
+      "branch": "lot/racing-club-pseudos-flou"
     }
   ],
   "defaults": {
@@ -1635,5 +1690,5 @@
     },
     "extensions": []
   },
-  "savedAt": "2026-12-31T17:32:43.453Z"
+  "savedAt": "2026-12-31T17:51:20.938Z"
 }

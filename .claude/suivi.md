@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 31/12/2026 18:32:43 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 31/12/2026 18:51:21 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -11,10 +11,10 @@ _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticke
 | À faire | 0 | 0 | 0 | 0 | 0 |
 | En cours | 0 | 0 | 0 | 0 | 0 |
 | En PR | 0 | 0 | 0 | 0 | 0 |
-| Fait | 0 | 7 | 35 | 0 | 42 |
+| Fait | 0 | 9 | 35 | 0 | 44 |
 | Parké | 0 | 0 | 0 | 0 | 0 |
 | Abandonné | 0 | 0 | 0 | 0 | 0 |
-| **Total** | 0 | 7 | 35 | 0 | **42** |
+| **Total** | 0 | 9 | 35 | 0 | **44** |
 
 ## Par lot
 
@@ -274,12 +274,22 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Pro
 > 📌 2026-12-31 — Texte public du vote clos validé par Guillaume : « Le vote est clos. Merci à tous ceux qui ont mis des cœurs ! Le résultat sera révélé dans une prochaine émission. » Pas de date annoncée.
 - DS-044 · P1 · **Fait** · _Feature_ — Rétro 2026 : clore le vote avant de révéler le résultat · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Moyen** · Conseillé **Sonnet 5.5** · PR #26
 
+### Racing Club — Instagram et X ensemble, classement flouté — 2
+_Objectif : Laisser ses deux pseudos, et masquer le classement sans vider l'écran. Le lot se clôt quand la base, les deux programmes et la page sont en ligne._
+_statut : Mergé — à déployer · branche `lot/racing-club-pseudos-flou`_
+Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → **[ Intégré (merge) ]** → Déployé (déploiement) → Terminé
+> 📌 2026-12-31 — Sous le flou, un faux classement : affiches mélangées et cœurs inventés. Une affiche se reconnaît à ses couleurs même floutée ; flouter le vrai classement donnerait le podium pendant un partage d'écran. Une ligne à l'écran le dit.
+> 📌 2026-12-31 — Le programme des votes accepte encore l'ancien envoi (un seul pseudo et son réseau) : une page restée ouverte continue de marcher. Mise en ligne par Guillaume, depuis worker/, AVANT l'intégration dans main : migration 0009, npx wrangler deploy, npx wrangler deploy -c wrangler.admin.toml. Dans l'autre ordre, les pseudos seraient perdus.
+> 📌 2026-12-31 — Migration 0009, programme des votes et back-office mis en ligne le 31/12/2026, avec l'accord de Guillaume. Reste l'intégration dans main, qui met la page en ligne.
+- DS-045 · P1 · **Fait** · _Feature_ — Rétro 2026 : Instagram et X ensemble dans la fenêtre du prénom · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Moyen** · Conseillé **Sonnet 5.5**
+- DS-046 · P1 · **Fait** · _UI & UX_ — Back-office : le classement masqué est flouté · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Facile** · Conseillé **Haiku 4.5**
+
 ### Sans lot (backlog non planifié) — 1
 - DS-031 · P1 · **Fait** · _Feature_ — Racing Club : poser le lien YouTube du Top 5 · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Facile** · Conseillé **Haiku 4.5** · PR #17
 
 ## Détail par statut
 
-### Fait (42)
+### Fait (44)
 
 #### DS-019 · Feature · P1 · 
 **Racing Club : le site prêt à ouvrir le vote des cœurs (duels retirés, écran de fin qui récompense, Top 10, votants des ♥ blocables)**
@@ -335,6 +345,20 @@ Barre latérale, table dense avec recherche et filtres, fiche à droite, retrait
 Un état « Vote clos » entre « Vote ouvert » et « Résultat révélé » : plus aucun ♥ posé ni retiré, totaux toujours cachés au public. Le classement présenté dans l'émission est celui qui sera révélé. Back-office : « Clore le vote », puis « Révéler au public » ou « Rouvrir le vote », état dans la barre latérale. Page publique : le vote est clos, résultat dans une prochaine émission ; une page déjà ouverte bascule au premier ♥ refusé. Texte public validé par Guillaume.
 
 <sub>créé le 2026-12-31T17:00:28.267Z · maj 2026-12-31T17:32:43.453Z · Codé avec Claude Code · Modèle Opus 5.6 · Difficulté Moyen · Conseillé Sonnet 5.5 · PR #26</sub>
+
+#### DS-045 · Feature · P1 · 
+**Rétro 2026 : Instagram et X ensemble dans la fenêtre du prénom**
+
+Demande de Guillaume : on ne pouvait donner qu'un des deux. Chaque bouton (E-mail, Instagram, X) ouvre maintenant son propre champ, les trois peuvent être remplis ; le back-office montre les deux pseudos. Migration 0009 : une colonne par réseau, les pseudos déjà donnés sont recopiés.
+
+<sub>créé le 2026-12-31T17:43:36.101Z · maj 2026-12-31T17:51:20.938Z · Codé avec Claude Code · Modèle Opus 5.6 · Difficulté Moyen · Conseillé Sonnet 5.5</sub>
+
+#### DS-046 · UI & UX · P1 · 
+**Back-office : le classement masqué est flouté**
+
+Demande de Guillaume : comme les applis de banque, la mise en page reste, images et textes floutés, au lieu d'un écran vide. Vues Général et Mois par mois.
+
+<sub>créé le 2026-12-31T17:43:36.101Z · maj 2026-12-31T17:51:20.938Z · Codé avec Claude Code · Modèle Opus 5.6 · Difficulté Facile · Conseillé Haiku 4.5</sub>
 
 #### DS-001 · Idée · P2 · Maquettes
 **Repenser les catégories de trophées**
