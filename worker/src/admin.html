@@ -136,9 +136,13 @@ main{padding:26px 32px 72px;min-width:0;max-width:1320px;width:100%}
 .cl .ti small{display:block;color:var(--fg2);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* Classement masqué : flouté comme le solde d'une appli de banque, sur un faux classement (voir leurre) */
 #cCherche:disabled{opacity:.45}
-.flou .vig{filter:blur(18px);clip-path:inset(0 round 8px)}
-.flou .cl .vig{filter:blur(7px);clip-path:inset(0 round 6px)}
-.flou :is(.pdt b,.pdt .c,.pdt small,.ti button,.ti small,td.co,td.pc,.l span){filter:blur(6px)}
+/* Seul le centre de l'image, agrandi : plus de titre ni de silhouette, et pas de bord délavé par le flou */
+.flou{overflow-x:clip}
+.flou .vig{filter:blur(34px);clip-path:inset(25% round 5px);transform:scale(2)}
+.flou .podium.p3 .pd:first-child .vig{filter:blur(64px)}
+.flou .cl .vig{filter:blur(12px);clip-path:inset(25% round 3px)}
+.flou :is(.pdt b,.pdt .c,.pdt small,.ti button,.ti small,td.co,td.pc,.l span){filter:blur(8px)}
+.flou .podium.p3 .pd:first-child :is(b,.c){filter:blur(12px)}
 .jauge{height:8px;border-radius:0 4px 4px 0;background:var(--gold);min-width:2px}
 .lim td{padding:16px 10px 7px;color:var(--fg2);font-weight:500;border-bottom-color:var(--line2)}
 
