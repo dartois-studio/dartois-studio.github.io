@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 25/12/2026 10:38:32 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 31/12/2026 10:29:05 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -8,10 +8,10 @@ _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticke
 
 | Statut | P0 | P1 | P2 | P3 | Total |
 |---|---:|---:|---:|---:|---:|
-| À faire | 0 | 1 | 0 | 0 | 1 |
+| À faire | 0 | 0 | 0 | 0 | 0 |
 | En cours | 0 | 0 | 0 | 0 | 0 |
 | En PR | 0 | 0 | 0 | 0 | 0 |
-| Fait | 0 | 2 | 31 | 0 | 33 |
+| Fait | 0 | 3 | 31 | 0 | 34 |
 | Parké | 0 | 0 | 0 | 0 | 0 |
 | Abandonné | 0 | 0 | 0 | 0 | 0 |
 | **Total** | 0 | 3 | 31 | 0 | **34** |
@@ -240,20 +240,11 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Pro
 - DS-035 · P2 · **Fait** · _UI & UX_ — Racing Club : des images plus grandes pour les grands formats · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Facile** · Conseillé **Haiku 4.5**
 
 ### Sans lot (backlog non planifié) — 1
-- DS-031 · P1 · **À faire** · _Feature_ — Racing Club : poser le lien YouTube du Top 5
+- DS-031 · P1 · **Fait** · _Feature_ — Racing Club : poser le lien YouTube du Top 5 · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Facile** · Conseillé **Haiku 4.5**
 
 ## Détail par statut
 
-### À faire (1)
-
-#### DS-031 · Feature · P1 · 
-**Racing Club : poser le lien YouTube du Top 5**
-
-Quand Guillaume donne le lien : dans racing-club/2026/donnees.js, ligne top5 de X, remplir la vidéo (dernier champ, vide), puis relever la date de sortie (23/12/2026 posée en attendant) et les vues (0). La page seule est à mettre en ligne.
-
-<sub>créé le 2026-12-23T12:12:40.962Z</sub>
-
-### Fait (33)
+### Fait (34)
 
 #### DS-019 · Feature · P1 · 
 **Racing Club : le site prêt à ouvrir le vote des cœurs (duels retirés, écran de fin qui récompense, Top 10, votants des ♥ blocables)**
@@ -273,6 +264,14 @@ Modèle recommandé : Opus 5.5 (changement du programme des votes).
 Sur le site actuel, sans attendre la nouvelle version : personne ne peut encore donner de ♥ à l'Ép. 43. Ép. 43 : « Débrief RC Lens - US Reipertswiller (2-0) + Bilan de Noël : Sans éclat ! », vidéo SL6v2QtTKEA ; images déjà fabriquées depuis l'affiche de Guillaume (racing-club/2026/img/ep43.webp et p/ep43.webp, pas encore commitées). Date de sortie et vues à relever. Top 5 : affiche et lien attendus de Guillaume, annoncés pour le 23/12/2026 ; émission hors numérotation, donc un identifiant à choisir. Toucher la page (D, X, MATCHS, nombre d'émissions des métas), AFFICHES de worker/src/retro.js et la mosaïque du back-office. Déployer dans cet ordre, comme pour l'Ép. 42 : programme des votes, back-office, puis la page. — Fait le 23/12/2026 dans la PR 13, à la demande de Guillaume : 50 affiches ; le Top 5 a l'identifiant top5 et annonce « Bientôt sur YouTube » tant que sa vidéo est vide.
 
 <sub>créé le 2026-12-22T18:17:28.238Z · maj 2026-12-23T12:12:40.962Z · Codé avec Claude Code · Modèle Opus 5.6 · Difficulté Facile · Conseillé Haiku 4.5</sub>
+
+#### DS-031 · Feature · P1 · 
+**Racing Club : poser le lien YouTube du Top 5**
+
+Quand Guillaume donne le lien : dans racing-club/2026/donnees.js, ligne top5 de X, remplir la vidéo (dernier champ, vide), puis relever la date de sortie (23/12/2026 posée en attendant) et les vues (0). La page seule est à mettre en ligne.
+Fait : lien KgE-UvN8fnU, sortie le 26/12/2026, 3 211 vues relevées sur YouTube le 31/12/2026.
+
+<sub>créé le 2026-12-23T12:12:40.962Z · maj 2026-12-31T10:28:25.000Z · Codé avec Claude Code · Modèle Opus 5.6 · Difficulté Facile · Conseillé Haiku 4.5</sub>
 
 #### DS-001 · Idée · P2 · Maquettes
 **Repenser les catégories de trophées**
