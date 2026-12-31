@@ -8,6 +8,8 @@
 //   POST /api/coeur  { votant, affiche, coeur: true | false } — pose ou retire un cœur de la rétro 2026
 //   POST /api/profil { votant, prenom, email?, reseau?, pseudo? } — qui vote, pour le back-office seulement ; jamais relu
 //                    par la page. { votant, effacer: true } efface tout
+//   POST /api/moi    { votant } — ce que la base garde de ce votant : { coeurs: [affiche, …], profil: true | false } ;
+//                    la page s'y aligne, si bien qu'un votant retiré au back-office repart de zéro
 //   GET  /api/videos les deux dernières vidéos de la chaîne, sans les Shorts (src/youtube.js), pour la rétro 2026
 //
 // Pas d'inscription : le navigateur tire au sort un identifiant (votant). Rien ne prouve qui vote ; les limites
@@ -41,6 +43,7 @@ export default {
       if (url.pathname === '/api/retro' && req.method === 'GET') return json(await retro(env), 200, cors);
       if (url.pathname === '/api/coeur' && req.method === 'POST') return json(await coeur(req, env), 200, cors);
       if (url.pathname === '/api/profil' && req.method === 'POST') return json(await profil(req, env), 200, cors);
+      if (url.pathname === '/api/moi' && req.method === 'POST') return json(await moi(req, env), 200, cors);
       // Le flux de YouTube est gardé 10 minutes par Cloudflare (src/youtube.js) ; s'il ne répond pas, la page
       // garde les vidéos écrites en dur.
       if (url.pathname === '/api/videos' && req.method === 'GET') return json({ videos: ((await dernieresVideos()) || []).slice(0, 2) }, 200, cors);
@@ -107,6 +110,17 @@ async function coeur(req, env) {
     env.DB.prepare('INSERT INTO retro_envois (votant, ip, cree) VALUES (?, ?, ?)').bind(votant, ip, t),
   ]);
   return { ok: true };
+}
+
+// Lecture seule. Le prénom et le contact ne sortent pas d'ici : seulement s'il y en a. En POST, pour que l'identifiant du
+// votant, qui vaut mot de passe, ne traîne pas dans une adresse.
+async function moi(req, env) {
+  const votant = verifierVotant((await lireCorps(req)).votant);
+  const [coeurs, profil] = await env.DB.batch([
+    env.DB.prepare('SELECT affiche FROM retro_coeurs WHERE votant = ?').bind(votant),
+    env.DB.prepare('SELECT 1 AS x FROM retro_profils WHERE votant = ?').bind(votant),
+  ]);
+  return { coeurs: coeurs.results.map(c => c.affiche), profil: profil.results.length > 0 };
 }
 
 // Le prénom du votant, et s'il le veut un e-mail et un pseudo Instagram ou X. Il faut avoir déjà posé un cœur : sans

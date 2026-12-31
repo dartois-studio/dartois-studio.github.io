@@ -108,6 +108,11 @@ for (const [nom, corps] of [['prénom vide', { prenom: '  ' }], ['prénom absent
 verifier('… et rien n\'a changé', (await enBase(a)).email === 'lea@example.org');
 verifier('origine refusée : 403', (await profil(a, { prenom: 'Léa' }, 'https://ailleurs.example')).status === 403);
 verifier('la page publique ne peut pas relire les prénoms', (await api('/api/profil')).status === 404 && !JSON.stringify((await api('/api/retro')).data).includes('Léa'));
+const moi = votant => api('/api/moi', { methode: 'POST', corps: { votant } });
+r = await moi(a);
+verifier('/api/moi : ses cœurs, et qu\'il y a un prénom sans le dire', JSON.stringify(r.data) === '{"coeurs":["ep33"],"profil":true}', r);
+verifier('… un inconnu n\'a rien', JSON.stringify((await moi(randomUUID())).data) === '{"coeurs":[],"profil":false}');
+verifier('… identifiant invalide : 400', (await moi('x')).status === 400);
 r = await profil(a, { effacer: true });
 verifier('effacer ses infos ; ses cœurs restent', r.status === 200 && !(await enBase(a)) && await total('ep33') === 2, r);
 
