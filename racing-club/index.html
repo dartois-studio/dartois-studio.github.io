@@ -530,7 +530,7 @@ figcaption a:not([href]):hover{text-decoration:none}
 <dialog class="zoom" aria-labelledby="zt" data-lenis-prevent>
   <button class="rd fx" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   <div class="im"><img alt="" draggable="false"><button class="rd zp" type="button" aria-label="Affiche précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="rd zs" type="button" aria-label="Affiche suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-  <div class="zt"><div><h2 class="disp" id="zt"></h2><p class="zm"></p><div class="zsc"></div></div><div class="za"><button class="zh" type="button"></button><a class="zv" href="#">Voir l'émission</a></div></div>
+  <div class="zt"><div><h2 class="disp" id="zt"></h2><p class="zm"></p><div class="zsc"></div></div><div class="za"><button class="zh" type="button"></button><a class="zv" href="#" target="_blank" rel="noopener">Voir l'émission</a></div></div>
 </dialog>
 <div id="toast" role="status"></div>
 
@@ -585,7 +585,7 @@ const PLAY = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 .8L11.2 6 
 const TRACE = $('.cc path').getAttribute('d');
 const COEUR = `<svg class="co" viewBox="0 0 24 24" aria-hidden="true"><path d="${TRACE}"/></svg>`;
 // L'affiche ouvre le zoom (deux touches : un ♥), le rond donne ou retire le ♥, la légende mène à l'émission.
-const card = (e, x = '') => `<figure class="card" data-c="${e.id}"${x}><div class="cad"><button class="ph" type="button" aria-label="Agrandir l'affiche : ${esc(e.t)}">${photo(e)}</button><button class="hb" type="button">${COEUR}</button><svg class="burst" viewBox="0 0 24 24" aria-hidden="true"><path d="${TRACE}"/></svg></div><figcaption>${e.url ? `<a href="${e.url}" aria-label="Voir l'émission : ${esc(e.t)}">${PLAY}<span>${esc(e.leg)}</span></a>` : `<a><span>${esc(e.leg)}</span></a>`}</figcaption></figure>`;
+const card = (e, x = '') => `<figure class="card" data-c="${e.id}"${x}><div class="cad"><button class="ph" type="button" aria-label="Agrandir l'affiche : ${esc(e.t)}">${photo(e)}</button><button class="hb" type="button">${COEUR}</button><svg class="burst" viewBox="0 0 24 24" aria-hidden="true"><path d="${TRACE}"/></svg></div><figcaption>${e.url ? `<a href="${e.url}" target="_blank" rel="noopener" aria-label="Voir l'émission : ${esc(e.t)} (nouvel onglet)">${PLAY}<span>${esc(e.leg)}</span></a>` : `<a><span>${esc(e.leg)}</span></a>`}</figcaption></figure>`;
 const tete = i => `<div class="mh"><p class="meta"><span>${pad(i + 1)}</span><span>${nbTxt(i)}</span></p><h2 class="mt disp${/[éûÉ]/.test(MOIS[i]) ? ' acc' : ''}" style="--n:${MOIS[i].length}">${MOIS[i]}</h2></div>`;
 const FL = [[13,24,16,.7],[84,20,14,1],[22,80,15,.8],[72,82,17,.6],[50,13,11,1.3],[87,55,12,.9],[8,56,12,1.1],[40,90,10,1.2],[64,32,9,1.5],[31,38,8,1.6],[77,60,9,1.4]];
 const premieres = PAR_MOIS.filter(p => p.length).map(p => p[0]);
@@ -610,7 +610,7 @@ const VUES = EP.reduce((s, e) => s + e.vues, 0);
 let VIDEOS = EP.filter(e => e.url).slice(-2).reverse().map(e => ({ id: e.v, titre: `${e.match} : ${e.leg}`, publiee: Date.parse(e.date + 'T18:00') / 1000, lien: e.url }));
 const vidsHtml = () => VIDEOS.map((x, i) => {
   const e = EP.find(a => a.v === x.id), neuve = i === 0 && x.publiee && Date.now() / 1000 - x.publiee < 8 * 86400;
-  return `<a class="vid" href="${esc(x.lien)}"><span class="im"><img data-src="${esc(e ? e.img : x.vignette)}" alt="">${neuve ? '<span class="nw">Nouveau</span>' : ''}${PLAY}</span><b>${esc(x.titre)}</b><small>${x.publiee ? new Date(x.publiee * 1000).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) : ''}</small></a>`;
+  return `<a class="vid" href="${esc(x.lien)}" target="_blank" rel="noopener"><span class="im"><img data-src="${esc(e ? e.img : x.vignette)}" alt="">${neuve ? '<span class="nw">Nouveau</span>' : ''}${PLAY}</span><b>${esc(x.titre)}</b><small>${x.publiee ? new Date(x.publiee * 1000).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) : ''}</small></a>`;
 }).join('');
 const SABONNER = 'https://www.youtube.com/@LeRacingClubPodcast?sub_confirmation=1';
 const CORPS = [
