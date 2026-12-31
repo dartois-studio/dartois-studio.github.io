@@ -38,7 +38,7 @@ async function sql(commandes) {
   const j = await r.json();
   if (!j.success) throw new Error('requête refusée : ' + JSON.stringify(j.errors));
 }
-const viderRetro = () => sql(`DELETE FROM retro_coeurs; DELETE FROM retro_totaux; DELETE FROM retro_envois; DELETE FROM retro_bloques;
+const viderRetro = () => sql(`DELETE FROM retro_coeurs; DELETE FROM retro_totaux; DELETE FROM retro_envois; DELETE FROM retro_bloques; DELETE FROM retro_profils;
                               DELETE FROM essais_connexion; UPDATE reglages SET valeur = 'non' WHERE cle = 'retro_revelation'`);
 
 /* ------------------------------------------------------------------ */
@@ -119,6 +119,18 @@ verifier('fiche de Spam : ses 4 cœurs, nommés', det.coeurs.length === 4 && det
 verifier('fiche d\'un inconnu (404)', (await admin('/api/votant?id=' + randomUUID())).status === 404);
 
 /* ------------------------------------------------------------------ */
+console.log('\nPrénom et contact');
+const profil = (votant, corps) => appel(VOTES, '/api/profil', { corps: { votant, ...corps }, origine: ORIGINE, ip: '203.0.113.1' });
+await profil(lea, { prenom: 'Léa', email: 'lea@example.org', reseau: 'instagram', pseudo: 'lea_62' });
+await profil(spam, { prenom: '<b>Spam</b>' });
+const lp = (await admin('/api/votants')).data;
+const pl = lp.votants.find(v => v.id === lea);
+verifier('la liste donne prénom, e-mail et pseudo', pl.prenom === 'Léa' && pl.email === 'lea@example.org' && pl.reseau === 'instagram' && pl.pseudo === 'lea_62' && pl.coeurs === 2, pl);
+verifier('… et un votant sans prénom reste là', lp.votants.find(v => v.id === tom).prenom === null);
+verifier('la fiche aussi', (await admin('/api/votant?id=' + lea)).data.votant.prenom === 'Léa');
+verifier('sans session, rien ne sort (401)', (await appel(ADMIN, '/api/votants', { cookie: '' })).status === 401);
+
+/* ------------------------------------------------------------------ */
 console.log('\nRetirer et bloquer');
 const s = await admin('/api/supprimer', { votants: [spam], bloquer: true });
 verifier('4 cœurs retirés, 1 bloqué', s.status === 200 && s.data.coeurs === 4 && s.data.bloques === 1, s);
@@ -128,6 +140,7 @@ verifier('le bloqué ne peut plus poser de cœur (403)', (await coeur(spam, 'ep0
 const l2 = (await admin('/api/votants')).data;
 verifier('il reste dans la liste, marqué bloqué, sans cœur', l2.votants.some(v => v.id === spam && v.bloque && v.coeurs === 0) && l2.resume.bloques === 1 && l2.resume.votants === 2, l2.resume);
 verifier('sa fiche se lit encore (bloqué, aucun cœur)', (await admin('/api/votant?id=' + spam)).data.votant.bloque === true);
+verifier('… et son prénom est effacé', l2.votants.find(v => v.id === spam).prenom === null);
 verifier('le bloquer deux fois ne compte pas deux fois', (await admin('/api/supprimer', { votants: [spam], bloquer: true })).data.bloques === 0);
 
 const d = await admin('/api/supprimer', { votants: [lea, lea] });
@@ -135,6 +148,7 @@ verifier('retirer les cœurs de Léa, sans bloquer', d.data.coeurs === 2 && d.da
 verifier('… elle n\'est plus dans la liste', !(await admin('/api/votants')).data.votants.some(v => v.id === lea));
 verifier('… elle peut revoter, et repart de zéro', (await coeur(lea, 'ep04', '203.0.113.1')).status === 200
   && (await admin('/api/votants')).data.votants.some(v => v.id === lea && v.coeurs === 1));
+verifier('… sans son prénom ni son contact', (await admin('/api/votant?id=' + lea)).data.votant.prenom === null);
 verifier('débloquer le spam', (await admin('/api/debloquer', { votant: spam })).status === 200);
 verifier('… qui peut revoter', (await coeur(spam, 'ep01', '203.0.113.1')).status === 200);
 verifier('débloquer un votant pas bloqué (404)', (await admin('/api/debloquer', { votant: randomUUID() })).status === 404);

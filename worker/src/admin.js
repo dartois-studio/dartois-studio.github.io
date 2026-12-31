@@ -4,9 +4,9 @@
 // leurs données restent en base, jamais affichées.
 //
 //   GET  /                 la page du back-office (src/admin.html)
-//   GET  /api/votants      les votants des ♥ (cœurs, dates, adresse partagée, bloqué) et les nouveaux votants par jour
+//   GET  /api/votants      les votants des ♥ (prénom et contact s'ils les ont donnés, cœurs, dates, adresse partagée, bloqué) et les nouveaux votants par jour
 //   GET  /api/votant?id=   les cœurs d'un votant
-//   POST /api/supprimer    { votants: [id, …], bloquer: true|false } : retire leurs cœurs, recalcule les totaux ;
+//   POST /api/supprimer    { votants: [id, …], bloquer: true|false } : retire leurs cœurs et leur prénom, recalcule les totaux ;
 //                          avec bloquer, leurs cœurs suivants sont refusés (table retro_bloques)
 //   POST /api/debloquer    { votant }
 //   GET  /api/retro                l'état du vote et les cœurs de chaque affiche, même avant la révélation
@@ -70,9 +70,10 @@ const jour = t => JOUR.format(new Date(t * 1000));
 // Tout se calcule ici, à partir des cœurs gardés : quelques milliers de lignes, lues seulement quand Guillaume
 // ouvre le back-office. Un votant bloqué sans cœur (ses cœurs ont été retirés en le bloquant) reste dans la liste.
 async function votants(env) {
-  const [coeurs, bloques] = await env.DB.batch([
+  const [coeurs, bloques, profils] = await env.DB.batch([
     env.DB.prepare('SELECT votant, ip, cree FROM retro_coeurs'),
     env.DB.prepare('SELECT votant, cree FROM retro_bloques'),
+    env.DB.prepare('SELECT votant, prenom, email, reseau, pseudo, modifie FROM retro_profils'),
   ]);
   const parVotant = new Map(), parAdresse = new Map();
   for (const c of coeurs.results) {
@@ -88,6 +89,11 @@ async function votants(env) {
   for (const b of bloques.results) {
     if (!parVotant.has(b.votant)) parVotant.set(b.votant, { id: b.votant, coeurs: 0, premier: null, dernier: b.cree, ips: new Set() });
   }
+  // Un votant qui a retiré tous ses cœurs mais laissé son prénom reste aussi dans la liste.
+  const profil = new Map(profils.results.map(({ votant, modifie, ...p }) => [votant, p]));
+  for (const p of profils.results) {
+    if (!parVotant.has(p.votant)) parVotant.set(p.votant, { id: p.votant, coeurs: 0, premier: null, dernier: p.modifie, ips: new Set() });
+  }
 
   // L'empreinte d'adresse ne sort pas d'ici : seulement une lettre commune aux votants qui la partagent.
   const lettres = new Map();
@@ -96,7 +102,7 @@ async function votants(env) {
     const partagees = [...ips].filter(ip => parAdresse.get(ip).size > 1);
     for (const ip of partagees) if (!lettres.has(ip)) lettres.set(ip, lettre(lettres.size));
     return {
-      ...v, bloque: bloque.has(v.id),
+      ...v, prenom: null, email: null, reseau: null, pseudo: null, ...profil.get(v.id), bloque: bloque.has(v.id),
       adresses: partagees.map(ip => lettres.get(ip)).sort(),
       memeAdresse: Math.max(0, ...partagees.map(ip => parAdresse.get(ip).size)),
     };
@@ -116,20 +122,21 @@ async function votants(env) {
 
 async function votant(env, id) {
   verifierVotant(id);
-  const [coeurs, bloque] = await env.DB.batch([
+  const [coeurs, bloque, profil] = await env.DB.batch([
     env.DB.prepare('SELECT affiche, cree FROM retro_coeurs WHERE votant = ? ORDER BY cree').bind(id),
     env.DB.prepare('SELECT cree FROM retro_bloques WHERE votant = ?').bind(id),
+    env.DB.prepare('SELECT prenom, email, reseau, pseudo FROM retro_profils WHERE votant = ?').bind(id),
   ]);
-  if (!coeurs.results.length && !bloque.results.length) throw new Refus(404, 'votant inconnu');
+  if (!coeurs.results.length && !bloque.results.length && !profil.results.length) throw new Refus(404, 'votant inconnu');
   return {
-    votant: { id, bloque: bloque.results.length > 0 },
+    votant: { id, bloque: bloque.results.length > 0, prenom: null, email: null, reseau: null, pseudo: null, ...profil.results[0] },
     coeurs: coeurs.results.map(c => ({ ...c, nom: nomAffiche(c.affiche) })),
   };
 }
 
 /* ---------- Supprimer, bloquer ---------- */
 
-// Retire tous les cœurs des votants donnés, puis recalcule les totaux — en un seul lot : tout s'applique ou rien.
+// Retire tous les cœurs des votants donnés, avec leur prénom et leur contact, puis recalcule les totaux — en un seul lot : tout s'applique ou rien.
 // Bloquer les inscrit dans retro_bloques : leurs cœurs suivants sont refusés. Sans bloquer, ils peuvent revenir et
 // repartent de zéro. Un votant déjà bloqué le reste : seul « Débloquer » le libère.
 async function supprimer(env, b) {
@@ -142,10 +149,11 @@ async function supprimer(env, b) {
   const res = await env.DB.batch([
     env.DB.prepare(`DELETE FROM retro_coeurs WHERE votant IN (${marques})`).bind(...uniques),
     env.DB.prepare(`DELETE FROM retro_envois WHERE votant IN (${marques})`).bind(...uniques),
+    env.DB.prepare(`DELETE FROM retro_profils WHERE votant IN (${marques})`).bind(...uniques),
     ...recalculerRetro(env.DB),
     ...(bloquer ? uniques.map(id => env.DB.prepare('INSERT INTO retro_bloques (votant, cree) VALUES (?, ?) ON CONFLICT DO NOTHING').bind(id, t)) : []),
   ]);
-  const bloques = res.slice(4).reduce((s, r) => s + r.meta.changes, 0);
+  const bloques = res.slice(5).reduce((s, r) => s + r.meta.changes, 0);
   return { ok: true, coeurs: res[0].meta.changes, votants: uniques.length, bloques };
 }
 
