@@ -699,7 +699,7 @@
       "n": 44,
       "created": "2026-12-31T17:00:28.267Z",
       "title": "Rétro 2026 : clore le vote avant de révéler le résultat",
-      "desc": "Un état « Vote clos » entre « Vote ouvert » et « Résultat révélé » : plus aucun ♥ posé ni retiré, totaux toujours cachés au public. Le classement présenté dans l'émission est celui qui sera révélé. Back-office : « Clore le vote », puis « Révéler au public » ou « Rouvrir le vote », état dans la barre latérale. Page publique : le vote est clos, résultat dans une prochaine émission ; une page déjà ouverte bascule au premier ♥ refusé. Reste : le texte public à valider par Guillaume.",
+      "desc": "Un état « Vote clos » entre « Vote ouvert » et « Résultat révélé » : plus aucun ♥ posé ni retiré, totaux toujours cachés au public. Le classement présenté dans l'émission est celui qui sera révélé. Back-office : « Clore le vote », puis « Révéler au public » ou « Rouvrir le vote », état dans la barre latérale. Page publique : le vote est clos, résultat dans une prochaine émission ; une page déjà ouverte bascule au premier ♥ refusé. Texte public validé par Guillaume. Reste : la PR, une fois DS-041 à DS-043 commités.",
       "type": "Feature",
       "dom": "",
       "lot": "L-racing-club-vote-clos",
@@ -709,7 +709,7 @@
       "model": "Opus 5.6",
       "difficulty": "Moyen",
       "captures": [],
-      "updated": "2026-12-31T17:00:28.267Z"
+      "updated": "2026-12-31T17:09:10.079Z"
     }
   ],
   "categories": [
@@ -1493,6 +1493,10 @@
         {
           "date": "2026-12-31",
           "txt": "Construit sur L-racing-club-back-office (DS-041 à DS-043), à intégrer d'abord. Mise en ligne par Guillaume, depuis worker/ : npx wrangler deploy, puis npx wrangler deploy -c wrangler.admin.toml, puis l'intégration de la page dans main."
+        },
+        {
+          "date": "2026-12-31",
+          "txt": "Texte public du vote clos validé par Guillaume : « Le vote est clos. Merci à tous ceux qui ont mis des cœurs ! Le résultat sera révélé dans une prochaine émission. » Pas de date annoncée."
         }
       ],
       "branch": "claude/gracious-chatelet-894999"
@@ -1626,5 +1630,5 @@
     },
     "extensions": []
   },
-  "savedAt": "2026-12-31T17:00:28.267Z"
+  "savedAt": "2026-12-31T17:09:10.079Z"
 }

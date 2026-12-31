@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 31/12/2026 18:21:45 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 31/12/2026 18:21:54 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -271,6 +271,7 @@ Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé 
 > 📌 2026-12-31 — Le back-office ne propose « Révéler au public » que si le vote est clos : le classement ne bouge plus entre la présentation et la révélation, sauf si un votant est retiré (un avertissement le dit).
 > 📌 2026-12-31 — Vote clos, un votant ne peut plus donner ni changer son prénom, mais peut encore l'effacer : la page promet « effaçable jusqu'à la révélation ».
 > 📌 2026-12-31 — Construit sur L-racing-club-back-office (DS-041 à DS-043), à intégrer d'abord. Mise en ligne par Guillaume, depuis worker/ : npx wrangler deploy, puis npx wrangler deploy -c wrangler.admin.toml, puis l'intégration de la page dans main.
+> 📌 2026-12-31 — Texte public du vote clos validé par Guillaume : « Le vote est clos. Merci à tous ceux qui ont mis des cœurs ! Le résultat sera révélé dans une prochaine émission. » Pas de date annoncée.
 - DS-044 · P1 · **En cours** · _Feature_ — Rétro 2026 : clore le vote avant de révéler le résultat · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Moyen** · Conseillé **Sonnet 5.5**
 
 ### Sans lot (backlog non planifié) — 1
@@ -283,9 +284,9 @@ Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé 
 #### DS-044 · Feature · P1 · 
 **Rétro 2026 : clore le vote avant de révéler le résultat**
 
-Un état « Vote clos » entre « Vote ouvert » et « Résultat révélé » : plus aucun ♥ posé ni retiré, totaux toujours cachés au public. Le classement présenté dans l'émission est celui qui sera révélé. Back-office : « Clore le vote », puis « Révéler au public » ou « Rouvrir le vote », état dans la barre latérale. Page publique : le vote est clos, résultat dans une prochaine émission ; une page déjà ouverte bascule au premier ♥ refusé. Reste : le texte public à valider par Guillaume.
+Un état « Vote clos » entre « Vote ouvert » et « Résultat révélé » : plus aucun ♥ posé ni retiré, totaux toujours cachés au public. Le classement présenté dans l'émission est celui qui sera révélé. Back-office : « Clore le vote », puis « Révéler au public » ou « Rouvrir le vote », état dans la barre latérale. Page publique : le vote est clos, résultat dans une prochaine émission ; une page déjà ouverte bascule au premier ♥ refusé. Texte public validé par Guillaume. Reste : la PR, une fois DS-041 à DS-043 commités.
 
-<sub>créé le 2026-12-31T17:00:28.267Z · Codé avec Claude Code · Modèle Opus 5.6 · Difficulté Moyen · Conseillé Sonnet 5.5</sub>
+<sub>créé le 2026-12-31T17:00:28.267Z · maj 2026-12-31T17:09:10.079Z · Codé avec Claude Code · Modèle Opus 5.6 · Difficulté Moyen · Conseillé Sonnet 5.5</sub>
 
 ### Fait (41)
 
