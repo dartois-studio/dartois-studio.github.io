@@ -162,9 +162,9 @@ await viderRetro();
 const fan = randomUUID(), autre = randomUUID();
 await coeur(fan, 'ep33', '203.0.113.7'); await coeur(fan, 'ldc2', '203.0.113.7'); await coeur(autre, 'ep33', '203.0.113.7');
 verifier('sans session, la rétro est refusée (401)', (await appel(ADMIN, '/api/retro', { cookie: '' })).status === 401);
-verifier('sans session, la révélation aussi (401)', (await appel(ADMIN, '/api/retro/revelation', { corps: { revelation: true }, origine: ADMIN, cookie: '' })).status === 401);
+verifier('sans session, la révélation aussi (401)', (await appel(ADMIN, '/api/retro/etat', { corps: { etat: 'revele' }, origine: ADMIN, cookie: '' })).status === 401);
 rt = (await admin('/api/retro')).data;
-verifier('avant la révélation, le back-office voit les totaux', rt.revelation === false && rt.coeurs === 3 && rt.votants === 2 && rt.affiches.length === 50
+verifier('avant la révélation, le back-office voit les totaux', rt.etat === 'ouvert' && rt.coeurs === 3 && rt.votants === 2 && rt.affiches.length === 50
   && rt.affiches[0].id === 'ep33' && rt.affiches[0].n === 2 && rt.affiches[0].nom === 'Épisode 33' && rt.affiches[1].nom === 'Ligue des champions · J2', rt);
 const e33 = rt.affiches[0], ldc2 = rt.affiches[1];
 verifier('… avec le titre, le match et la date de l\'émission (DS-041)', e33.titre === 'GOAT !' && e33.match === 'ESTAC vs RC Lens' && e33.date === '2026-10-19' && ldc2.titre === 'Ligue des champions · J2', e33);
@@ -175,15 +175,24 @@ await coeur(autre, 'ldc6', '203.0.113.7'); await coeur(autre, 'ep02', '203.0.113
 verifier('… à égalité, la plus ancienne d\'abord, comme la page publique', (await admin('/api/retro')).data.affiches.slice(1, 4).map(a => a.id).join() === 'ep02,ldc2,ldc6');
 await coeur(autre, 'ldc6', '203.0.113.7', false); await coeur(autre, 'ep02', '203.0.113.7', false);
 verifier('… le public, non', !('coeurs' in (await appel(VOTES, '/api/retro')).data));
-verifier('révélation depuis un autre site refusée (403)', (await admin('/api/retro/revelation', { revelation: true }, { origine: 'https://pirate.example' })).status === 403);
-verifier('révélation mal formée refusée (400)', (await admin('/api/retro/revelation', { revelation: 'oui' })).status === 400);
-const rv = await admin('/api/retro/revelation', { revelation: true });
-verifier('Révéler le résultat', rv.status === 200 && rv.data.revelation === true, rv);
+verifier('révélation depuis un autre site refusée (403)', (await admin('/api/retro/etat', { etat: 'revele' }, { origine: 'https://pirate.example' })).status === 403);
+for (const etat of ['oui', 'toString', true, undefined]) verifier(`état ${etat} refusé (400)`, (await admin('/api/retro/etat', { etat })).status === 400);
+// DS-044 : clore fige le classement sans rien montrer au public ; révéler le montre, à l'identique.
+const chiffres = async () => JSON.stringify((await admin('/api/retro')).data.affiches.map(a => [a.id, a.n]));
+const cl = await admin('/api/retro/etat', { etat: 'clos' });
+verifier('Clore le vote', cl.status === 200 && cl.data.etat === 'clos' && (await admin('/api/retro')).data.etat === 'clos', cl);
+const presente = await chiffres();
+verifier('… la page publique sait que le vote est clos, sans les totaux', JSON.stringify((await appel(VOTES, '/api/retro')).data) === '{"revelation":false,"clos":true}');
+verifier('… plus aucun cœur accepté (409)', (await coeur(randomUUID(), 'ep01', '203.0.113.7')).status === 409);
+const rv = await admin('/api/retro/etat', { etat: 'revele' });
+verifier('Révéler le résultat', rv.status === 200 && rv.data.etat === 'revele' && (await admin('/api/retro')).data.etat === 'revele', rv);
+verifier('… le classement est celui d\'avant la révélation', await chiffres() === presente);
 const pub = (await appel(VOTES, '/api/retro')).data;
 verifier('… la page publique voit le résultat', pub.revelation === true && pub.coeurs.ep33 === 2 && pub.coeurs.ldc2 === 1, pub);
 verifier('… et le vote est clos (409)', (await coeur(randomUUID(), 'ep01', '203.0.113.7')).status === 409);
-await admin('/api/retro/revelation', { revelation: false });
-verifier('Revenir au vote : la page cache de nouveau le résultat', (await appel(VOTES, '/api/retro')).data.revelation === false);
+await admin('/api/retro/etat', { etat: 'ouvert' });
+verifier('Rouvrir le vote : la page cache de nouveau le résultat', JSON.stringify((await appel(VOTES, '/api/retro')).data) === '{"revelation":false,"clos":false}');
+verifier('… et les cœurs sont de nouveau acceptés', (await coeur(randomUUID(), 'ep01', '203.0.113.7')).status === 200);
 
 /* ------------------------------------------------------------------ */
 // Les vidéos de la chaîne (src/youtube.js), que la page de la rétro reçoit par /api/videos.

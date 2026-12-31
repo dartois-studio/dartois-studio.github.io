@@ -13,11 +13,17 @@ export const AFFICHES = [
 
 export const nomAffiche = id => id === 'top5' ? 'Top 5' : id.startsWith('ldc') ? `Ligue des champions · J${id.slice(3)}` : `Épisode ${+id.slice(2)}`;
 
-// La révélation (décision du 13/12/2026) : Guillaume choisit le moment, par un bouton du back-office. Avant,
-// la page est en version « vote » et les totaux de cœurs restent cachés ; après, le vote est clos et la
-// même adresse montre l'affiche n° 1.
-export const lireRevelation = db => db.prepare("SELECT valeur FROM reglages WHERE cle = 'retro_revelation'");
-export const estRevelee = ligne => !!ligne && ligne.valeur === 'oui';
+// L'état du vote, choisi par Guillaume au back-office (décision du 13/12/2026 ; « clos » ajouté par DS-044) :
+//   ouvert  les cœurs sont acceptés, les totaux cachés ;
+//   clos    plus aucun cœur posé ni retiré, les totaux toujours cachés : le classement montré dans l'émission est
+//           celui qui sera révélé ;
+//   revele  vote clos, et la page publique montre le résultat.
+// Gardé dans le réglage retro_revelation, sans migration : 'non', 'clos' ou 'oui'.
+export const VALEURS = { ouvert: 'non', clos: 'clos', revele: 'oui' };
+export const lireEtat = db => db.prepare("SELECT valeur FROM reglages WHERE cle = 'retro_revelation'");
+export const etatDe = ligne => Object.keys(VALEURS).find(e => VALEURS[e] === ligne?.valeur) || 'ouvert';
+// À mettre dans l'écriture d'un cœur : un cœur en route au moment de la clôture ne s'écrit pas après elle.
+export const SI_OUVERT = "NOT EXISTS (SELECT 1 FROM reglages WHERE cle = 'retro_revelation' AND valeur IN ('clos', 'oui'))";
 
 // Les votants bloqués au back-office (DS-019, migration 0007) : leurs cœurs sont refusés.
 export const estBloque = (db, votant) => db.prepare('SELECT 1 AS x FROM retro_bloques WHERE votant = ?').bind(votant);

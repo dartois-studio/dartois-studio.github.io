@@ -24,6 +24,11 @@
 #  1. npx wrangler d1 migrations apply racing-club-votes --remote   (migration 0008 : table retro_profils)
 #  2. npx wrangler deploy                                           (ce programme)
 #  3. npx wrangler deploy -c wrangler.admin.toml                     (le back-office)
+#
+# Vote clos (lot L-racing-club-vote-clos, DS-044). Pas de migration. Mise en ligne, dans cet ordre, AVANT d'intégrer la
+# page racing-club/ dans main :
+#  1. npx wrangler deploy                                           (ce programme : sinon « Clore le vote » ne ferme rien)
+#  2. npx wrangler deploy -c wrangler.admin.toml                     (le back-office)
 name = "racing-club-votes"
 main = "src/index.js"
 compatibility_date = "2026-12-01"

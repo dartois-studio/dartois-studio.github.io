@@ -114,6 +114,10 @@ figcaption svg{width:.75em;height:.75em;flex:none;fill:currentColor}
 .hb[aria-pressed=true]{background:var(--cream)}
 .hb.bat .co{animation:bat 1.15s ease-in-out var(--d,0s) 2}
 @keyframes bat{0%,60%,100%{scale:1}14%{scale:1.4;stroke:#ff5a62}28%{scale:1}42%{scale:1.22;stroke:#ff5a62}}
+/* Vote clos (.ferme : clos ou révélé) : les ♥ pas donnés s'effacent, les appels à voter aussi */
+.ferme .hb{cursor:default}.ferme .hb:not(.tot):hover .co{scale:1}
+.ferme .hb[aria-pressed=false]:not(.tot) .co{opacity:.35}
+.ferme .inv,.ferme .profil :is(input,.pfc,.pfn,[type=submit]){display:none}
 /* Résultat révélé : le rond devient le nombre de cœurs, sans clic */
 .hb.tot{width:auto;padding:0 10px;grid-auto-flow:column;gap:5px;border-radius:999px;font:800 13px "Plus Jakarta Sans";cursor:default}
 .hb.tot .co{width:15px;height:15px;scale:1}
@@ -557,7 +561,7 @@ figcaption a:not([href]):hover{text-decoration:none}
   <div class="mb"><div class="fi" role="group" aria-label="Filtrer les affiches"></div>
     <div class="lo"><button type="button" data-l="-1" aria-label="Réduire les affiches">−</button><button type="button" data-l="1" aria-label="Agrandir les affiches">+</button></div>
     <button class="fm" type="button" aria-label="Fermer la galerie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
-  <div class="toile"><div class="grille"></div><p class="vide" hidden>Aucun cœur pour l'instant.<br>Touche le ♥ d'une affiche pour la retrouver ici.</p></div>
+  <div class="toile"><div class="grille"></div><p class="vide" hidden>Aucun cœur<span class="inv"> pour l'instant.<br>Touche le ♥ d'une affiche pour la retrouver ici.</span></p></div>
   <p class="aide">Glisse pour te balader · molette pour zoomer · clique sur une affiche pour la voir en grand</p>
 </dialog>
 <dialog class="zoom" aria-labelledby="zt" data-lenis-prevent>
@@ -666,7 +670,7 @@ const CORPS = [
     <div class="ic"><p class="meta" style="justify-content:center">Le Racing Club Podcast</p><h1 class="big disp">2026</h1><p class="sous">Une saison, ${EP.length} émissions, leurs affiches.<span class="but">Mets un ♥ à tes préférées : <b>vous élisez l'affiche de l'année.</b></span></p></div><p class="hint">Fais défiler</p></section>`,
   ...MOIS.map((_, i) => scene(i)),
   `<section class="m libre" id="gal"><div class="ga"><h2 class="big2 disp">Toute l'année <em>d'un coup</em></h2>
-    <p class="txt">Les ${EP.length} affiches côte à côte. Balade-toi, approche-toi, compare, et mets un ♥ à tes préférées.</p>
+    <p class="txt">Les ${EP.length} affiches côte à côte. Balade-toi, approche-toi, compare<span class="inv">, et mets un ♥ à tes préférées</span>.</p>
     <div class="liens"><button class="btn or" type="button" data-mur>Ouvrir la galerie</button></div></div>
     <button class="apercu" type="button" data-mur tabindex="-1" aria-hidden="true">${EP.map((_, k) => EP[k * 17 % EP.length]).map(e => `<img data-src="${e.mini}" alt="">`).join('')}</button></section>`,
   '',   // l'élue : posée par elue(), qui dépend de l'état du vote
@@ -732,7 +736,8 @@ const VOTANT = (() => {
   try { localStorage.setItem('racing-club-retro-votant', id); } catch {}
   return id;
 })();
-// « v » pendant le vote, « r » une fois le résultat révélé (back-office) : les totaux remplacent alors les ronds.
+// « v » pendant le vote ; « c » une fois le vote clos : plus aucun ♥ posé ni retiré, le résultat pas encore montré (DS-044) ;
+// « r » une fois le résultat révélé : les totaux remplacent alors les ronds. Guillaume passe de l'un à l'autre au back-office.
 let MODE = 'v', TOTAUX = {};
 const nbCoeurs = n => `${fmt(n)} cœur${n > 1 ? 's' : ''}`;
 const ep = id => EP.find(e => e.id === id);
@@ -743,10 +748,12 @@ function compter(){ $$('.cc .n,.fi .n').forEach(n => { n.textContent = mine.size
 // Remet à jour les ronds d'une affiche (octobre la montre deux fois), ou de toutes.
 function peindre(id){
   $$(id ? `.card[data-c="${id}"]` : '.card').forEach(c => { const e = ep(c.dataset.c), b = $('.hb', c), r = MODE === 'r', n = TOTAUX[e.id] || 0;
-    b.setAttribute('aria-pressed', mine.has(e.id)); b.classList.toggle('tot', r); b.setAttribute('aria-disabled', r);
+    b.setAttribute('aria-pressed', mine.has(e.id)); b.classList.toggle('tot', r); b.setAttribute('aria-disabled', MODE !== 'v');
     b.setAttribute('aria-label', r ? `${nbCoeurs(n)} : ${e.t}` : `J'aime : ${e.t}`);
     if (r) b.innerHTML = COEUR + fmt(n); });
   if (zoom.open && (!id || id === zoom.dataset.id)) peindreZoom();
+  document.documentElement.classList.toggle('ferme', MODE !== 'v');
+  if (MODE === 'c' && !id) $('.but').innerHTML = 'Le vote est clos : <b>le résultat sera révélé dans une prochaine émission.</b>';
   if (MODE === 'r' && !id) { $('.but').innerHTML = 'Le vote est clos : <b>l\'affiche de l\'année est élue.</b>'; couronner(); }
   compter(); elue();
 }
@@ -775,9 +782,10 @@ function envol(cad){
 }
 // Une file par affiche : chaque envoi dit l'état du moment, si bien que des touches rapides finissent toujours sur le
 // bon état. Le ♥ s'affiche tout de suite ; refusé ou perdu, il est retiré et un message le dit.
+const direClos = () => toast(MODE === 'r' ? 'Le vote est clos : voici le résultat.' : 'Le vote est clos : résultat dans une prochaine émission.');
 const files = {}, gestes = new Set();   // gestes : les affiches touchées pendant que « accorder » interroge la base
 function coeur(id, cad, seulementAjouter){
-  if (MODE === 'r') { toast('Le vote est clos : voici le résultat.'); return; }
+  if (MODE !== 'v') { direClos(); return; }
   const ajoute = !mine.has(id); gestes.add(id);
   if ((ajoute || seulementAjouter) && cad) { const b = $('.burst', cad); b.classList.remove('go'); void b.getBoundingClientRect(); b.classList.add('go'); }
   if (!ajoute && seulementAjouter) return;   // déjà aimée : on rejoue seulement l'animation
@@ -788,8 +796,9 @@ function coeur(id, cad, seulementAjouter){
     try { await appel('/api/coeur', { votant: VOTANT, affiche: id, coeur: voulu }); }
     catch (err) {
       if (mine.has(id) === voulu) { if (voulu) mine.delete(id); else mine.add(id); garder(); peindre(id); }
-      toast(err.status === 409 ? 'Le vote est clos : recharge la page pour voir le résultat.'
-        : err.status ? `Cœur pas enregistré : ${err.message}.` : 'Pas de connexion : ton cœur n\'est pas parti, réessaie.');
+      // Clos pendant que la page était ouverte : elle passe tout de suite au bon état.
+      if (err.status === 409) { await lireEtat(); if (MODE !== 'v') { if (profil.open) profil.close(); direClos(); return; } }
+      toast(err.status ? `Cœur pas enregistré : ${err.message}.` : 'Pas de connexion : ton cœur n\'est pas parti, réessaie.');
     }
   });
 }
@@ -801,7 +810,7 @@ const profil = $('.profil'), CLE_PROFIL = 'racing-club-retro-profil';
 let QUI = null, plusTard = false, demande = 0;
 try { const q = JSON.parse(localStorage.getItem(CLE_PROFIL)); if (q && q.plusTard) plusTard = true; else if (q && typeof q.prenom === 'string') QUI = q; } catch {}
 const garderProfil = v => { try { localStorage.setItem(CLE_PROFIL, JSON.stringify(v)); } catch {} };
-const quiHtml = () => `<button class="qui" type="button" data-qui>${QUI ? `Tu votes en tant que ${esc(QUI.prenom)} · modifier` : 'Dis-nous qui tu es'}</button>`;
+const quiHtml = () => MODE !== 'v' ? QUI ? `<button class="qui" type="button" data-qui>Tu as voté en tant que ${esc(QUI.prenom)} · effacer mes infos</button>` : '' : `<button class="qui" type="button" data-qui>${QUI ? `Tu votes en tant que ${esc(QUI.prenom)} · modifier` : 'Dis-nous qui tu es'}</button>`;
 function demanderProfil(){
   clearTimeout(demande);
   if (QUI || plusTard) return;
@@ -830,7 +839,9 @@ function ouvrirProfil(){
   const f = $('form', profil).elements, q = QUI || {};
   f.prenom.value = q.prenom || ''; f.email.value = q.email || ''; f.pseudo.value = q.pseudo ? '@' + q.pseudo : '';
   email = !!q.email; reseau = q.pseudo ? q.reseau : ''; montrerContact();
-  $('.pfs', profil).hidden = !!QUI; $('.pfx', profil).hidden = !QUI; $('[data-tard]', profil).textContent = QUI ? 'Annuler' : 'Plus tard';
+  // Vote clos : le programme refuse un prénom, mais ce qui a été donné reste effaçable jusqu'à la révélation, comme promis.
+  $('.pfs', profil).hidden = !!QUI && MODE === 'v';
+  $('.pfs', profil).textContent = MODE === 'v' ? 'Ton cœur est compté. Dis-nous qui vote\u00a0!' : 'Le vote est clos : tu ne peux plus les modifier, seulement les effacer.'; $('.pfx', profil).hidden = !QUI; $('[data-tard]', profil).textContent = QUI ? 'Annuler' : 'Plus tard';
   $('#pft').textContent = QUI ? 'Tes infos' : 'C\'est quoi ton prénom\u00a0?';
   erreurProfil(); profil.showModal(); profil.scrollTop = 0; if (lenis) lenis.stop();
   // Au doigt, le titre prend le focus (autofocus) : le clavier ne s'ouvre qu'en touchant un champ.
@@ -882,7 +893,7 @@ $('#page').addEventListener('click', ev => { if (ev.target.closest('[data-qui]')
 let inviter = mine.size === 0, repos = 0;
 const invites = new Set();
 addEventListener('scroll', () => { clearTimeout(repos); repos = setTimeout(() => {
-  if (!inviter || MODE === 'r' || cur < 1 || cur > 12 || invites.has(cur)) return;
+  if (!inviter || MODE !== 'v' || cur < 1 || cur > 12 || invites.has(cur)) return;
   const vus = $$('.hb', WR[cur]).filter(b => { const q = b.getBoundingClientRect(); return getComputedStyle(b).visibility === 'visible' && q.top > 0 && q.bottom < innerHeight && q.left > 0 && q.right < innerWidth; });
   if (!vus.length) return;
   invites.add(cur);
@@ -910,8 +921,8 @@ const ISSUE = { V: 'Victoire', N: 'Match nul', D: 'Défaite' };
 const dateFr = s => new Date(s + 'T12:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
 function peindreZoom(){
   const e = ep(zoom.dataset.id), h = $('.zh', zoom), r = MODE === 'r', a = mine.has(e.id);
-  h.setAttribute('aria-pressed', a); h.disabled = r;
-  h.innerHTML = COEUR + (r ? nbCoeurs(TOTAUX[e.id] || 0) : a ? 'Dans tes cœurs' : 'J\'aime');
+  h.setAttribute('aria-pressed', a); h.disabled = MODE !== 'v';
+  h.innerHTML = COEUR + (r ? nbCoeurs(TOTAUX[e.id] || 0) : a ? 'Dans tes cœurs' : MODE === 'c' ? 'Vote clos' : 'J\'aime');
 }
 function montrerZoom(id){
   const e = ep(id), im = $('.im img', zoom); zoom.dataset.id = id;
@@ -1055,14 +1066,15 @@ const PILE_MAX = 20;   // au-delà, des bandes
 const AGRANDIR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>';
 const mesAffiches = () => EP.filter(e => mine.has(e.id));
 const voteHtml = () => `<section class="m libre rv vote"><div class="ra"><h2 class="big2 disp">Votre <em>affiche</em> de l'année&nbsp;?</h2>
-    <p class="txt">C'est vous qui l'élisez, à coups de cœur. <b>Le résultat sera révélé dans une prochaine émission.</b></p></div>
+    <p class="txt">${MODE === 'v' ? 'C\'est vous qui l\'élisez, à coups de cœur.' : 'Le vote est clos. Merci à tous ceux qui ont mis des cœurs&nbsp;!'} <b>Le résultat sera révélé dans une prochaine émission.</b></p></div>
     <div class="mes"></div><div class="pile" hidden></div>
-    <div class="liens"><a class="btn or voir" href="#janvier">Voir les affiches</a><button class="btn or pote" type="button" data-part="vote">Faire voter mes potes</button><a class="btn" href="${SABONNER}">${PLAY}S'abonner pour ne pas la rater</a></div>
+    <div class="liens"><a class="btn or voir" href="#janvier">Voir les affiches</a>${MODE === 'v' ? '<button class="btn or pote" type="button" data-part="vote">Faire voter mes potes</button>' : ''}<a class="btn" href="${SABONNER}">${PLAY}S'abonner pour ne pas la rater</a></div>
     <div class="table"></div><button class="ranger" type="button" hidden>↺ Ranger</button></section>`;
 function mesHtml(l){
+  if (!l.length && MODE === 'c') return `<p class="ok">Tu n'as mis aucun cœur.<small>Le vote est clos, mais toutes les affiches de l'année restent là.</small></p>${quiHtml()}`;
   if (!l.length) return `<p class="ok">Tu n'as encore mis aucun cœur.<small>Remonte dans l'année et touche le ♥ des affiches que tu préfères, ou touche-les deux fois.</small></p>${QUI ? quiHtml() : ''}`;
   const t = etiquette(l.length);
-  return `<p class="ok">✓ Ton vote est compté<small>${l.length} affiche${l.length > 1 ? 's' : ''} dans tes cœurs, modifiable jusqu'à la révélation</small></p>${quiHtml()}
+  return `<p class="ok">✓ Ton vote est compté<small>${l.length} affiche${l.length > 1 ? 's' : ''} dans tes cœurs${MODE === 'v' ? ', modifiable jusqu\'à la clôture du vote' : ''}</small></p>${quiHtml()}
     <div class="etq"><span>Ton profil de votant</span><b class="disp">${t.nom}</b><small>${t.phrase}</small></div>`;
 }
 // Le résultat : les affiches classées 10e ou mieux, ex aequo comprises (il peut y en avoir plus de dix), de la dernière à
@@ -1092,14 +1104,14 @@ function elue(){
     w.dataset.mode = MODE; w.dataset.ids = '-'; suivrePile.disconnect();
     w.innerHTML = MODE === 'r' ? resultatHtml() : voteHtml();
     observer($('section', w));
-    if (MODE === 'v') suivrePile.observe($('.pile', w));
+    if (MODE !== 'r') suivrePile.observe($('.pile', w));
     if (animer) animerElue();
   }
-  if (MODE === 'v') {
+  if (MODE !== 'r') {
     const l = mesAffiches(), ids = l.map(e => e.id).join(), T = $('.table', w), P = $('.pile', w);
     if (w.dataset.ids !== ids) {
       w.dataset.ids = ids; $('.mes', w).innerHTML = mesHtml(l);
-      P.hidden = !l.length; $('.voir', w).hidden = !!l.length; $('.pote', w).hidden = !l.length;
+      P.hidden = !l.length; $('.voir', w).hidden = !!l.length; const pote = $('.pote', w); if (pote) pote.hidden = !l.length;
       P.innerHTML = l.length > PILE_MAX ? bandesHtml(l) : '';
       T.innerHTML = l.length > PILE_MAX ? '' : l.map((e, k) => `<button class="pst" type="button" data-s="${e.id}" style="--k:${k}" aria-label="Agrandir l'affiche : ${esc(e.t)}"><span class="pi"><img data-src="${e.img}" alt="" draggable="false"></span><span class="ag" aria-hidden="true">${AGRANDIR}</span></button>`).join('');
       placer(); if (animer) jeter();
@@ -1160,7 +1172,7 @@ page.addEventListener('click', ev => {
 const ADRESSE = 'https://dartois.studio/racing-club/#2026';
 async function partager(vote){
   const q = vote && MODE === 'v' && mine.size ? etiquette(mine.size) : null;
-  const text = q ? `Je suis ${q.nom} au vote des affiches du Racing Club. Et toi ?` : MODE === 'v' ? 'Vote pour l\'affiche de l\'année du Racing Club ♥' : 'L\'affiche de l\'année du Racing Club est élue !';
+  const text = q ? `Je suis ${q.nom} au vote des affiches du Racing Club. Et toi ?` : MODE === 'v' ? 'Vote pour l\'affiche de l\'année du Racing Club ♥' : MODE === 'c' ? 'Toutes les affiches 2026 du Racing Club' : 'L\'affiche de l\'année du Racing Club est élue !';
   if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title: document.title, text, url: ADRESSE }); } catch {} return; }
   try { await navigator.clipboard.writeText(q ? `${text} ${ADRESSE}` : ADRESSE); toast(q ? 'Message copié, à coller à tes potes' : 'Lien copié : ' + ADRESSE.replace('https://', '')); }
   catch { toast('Le lien : ' + ADRESSE.replace('https://', '')); }
@@ -1312,7 +1324,10 @@ addEventListener('resize', () => {
 peindre(); $$('.libre').forEach(observer);
 // L'état du vote : sans réponse, la page reste en version vote. La mise en scène l'attend 1,5 s au plus ; arrivé plus tard,
 // le résultat remplace « Ton vote » dans la page.
-const etat = appel('/api/retro').then(t => { if (t && t.revelation) { MODE = 'r'; TOTAUX = t.coeurs || {}; peindre(); } }).catch(() => {});
+async function lireEtat(){
+  try { const t = await appel('/api/retro'), m = t.revelation ? 'r' : t.clos ? 'c' : 'v'; if (m === MODE) return; MODE = m; TOTAUX = t.coeurs || {}; peindre(); } catch {}
+}
+const etat = lireEtat();
 // Les ♥ gardés ici s'alignent sur ceux que la base compte vraiment : un votant retiré au back-office repart de zéro
 // (demande de Guillaume du 31/12/2026). À l'ouverture et au retour sur la page. Sans réponse, rien ne change.
 let accord = 0;
@@ -1723,7 +1738,7 @@ function animerElue(){
   if (ctxElue) ctxElue.revert();
   const sec = $('section', WR[ELUE]);
   ctxElue = gsap.context(() => {
-    const textes = MODE === 'v' ? $$('.ra>*,.mes', sec) : $$('.big2,.txt', sec), monte = { opacity: 0, y: 40, stagger: .12, ease: 'power3.out' };
+    const textes = MODE !== 'r' ? $$('.ra>*,.mes', sec) : $$('.big2,.txt', sec), monte = { opacity: 0, y: 40, stagger: .12, ease: 'power3.out' };
     if (TEL) jouer(sec, 'elue' + MODE, gsap.timeline({ paused: true })).from(textes, { ...monte, duration: .7 });
     else gsap.from(textes, { ...monte, scrollTrigger: { trigger: sec, start: 'top 80%', end: 'top 25%', scrub: .6 } });
     $$('.t10 .p', sec).forEach((p, k) => gsap.from(p, { y: 120, rotation: k % 2 ? 7 : -7, scale: .7, opacity: 0, ease: 'back.out(1.4)',

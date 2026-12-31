@@ -11,7 +11,8 @@
 //   POST /api/debloquer    { votant }
 //   GET  /api/retro                l'état du vote et le classement des affiches, même avant la révélation : titre, match, date,
 //                                  cœurs, cœurs par jour, adresses différentes (DS-041)
-//   POST /api/retro/revelation     { revelation: true | false } — révèle le résultat (vote clos) ou revient au vote
+//   POST /api/retro/etat           { etat: 'ouvert' | 'clos' | 'revele' } — rouvre le vote, le clôt sans rien montrer au
+//                                  public, ou révèle le résultat (DS-044)
 //
 // Réservé à Guillaume par mot de passe (décision du 12/12/2026, src/connexion.js) :
 //   POST /connexion        formulaire : mot_de_passe — pose le cookie de session, renvoie vers /
@@ -21,7 +22,7 @@
 
 import PAGE from './admin.html';
 import { EMISSIONS } from './emissions.js';
-import { AFFICHES, estRevelee, lireRevelation, nomAffiche, recalculerRetro } from './retro.js';
+import { AFFICHES, VALEURS, etatDe, lireEtat, nomAffiche, recalculerRetro } from './retro.js';
 import {
   COOKIE, MOT_DE_PASSE_MIN, SESSION_DUREE,
   creerSession, empreinteAdresse, lireCookie, motDePasseJuste, pageConnexion, sessionValide,
@@ -53,7 +54,7 @@ export default {
       if (url.pathname === '/api/supprimer' && req.method === 'POST') return json(await supprimer(env, await lireCorps(req)));
       if (url.pathname === '/api/debloquer' && req.method === 'POST') return json(await debloquer(env, await lireCorps(req)));
       if (url.pathname === '/api/retro' && req.method === 'GET') return json(await retro(env));
-      if (url.pathname === '/api/retro/revelation' && req.method === 'POST') return json(await reveler(env, await lireCorps(req)));
+      if (url.pathname === '/api/retro/etat' && req.method === 'POST') return json(await changerEtat(env, await lireCorps(req)));
       throw new Refus(404, 'introuvable');
     } catch (e) {
       if (e instanceof Refus) return json({ erreur: e.message }, e.status);
@@ -174,7 +175,7 @@ async function debloquer(env, b) {
 // les empreintes elles-mêmes ne sortent pas d'ici.
 async function retro(env) {
   const [reg, totaux, resume, heures, adresses] = await env.DB.batch([
-    lireRevelation(env.DB),
+    lireEtat(env.DB),
     env.DB.prepare('SELECT affiche, n FROM retro_totaux'),
     env.DB.prepare('SELECT COUNT(*) AS coeurs, COUNT(DISTINCT votant) AS votants FROM retro_coeurs'),
     env.DB.prepare('SELECT affiche, cree / 3600 AS heure, COUNT(*) AS n FROM retro_coeurs GROUP BY affiche, heure'),
@@ -190,14 +191,14 @@ async function retro(env) {
     id, nom: nomAffiche(id), titre: nomAffiche(id), match: '', date: '', video: '', ...EMISSIONS[id],
     n: n[id] || 0, adresses: adr[id] || 0, jours: jours[id] || {},
   })).sort((a, b) => b.n - a.n || a.date.localeCompare(b.date));
-  return { revelation: estRevelee(reg.results[0]), ...resume.results[0], lu: maintenant(), affiches };
+  return { etat: etatDe(reg.results[0]), ...resume.results[0], lu: maintenant(), affiches };
 }
 
-async function reveler(env, b) {
-  if (typeof b.revelation !== 'boolean') throw new Refus(400, 'revelation : true ou false');
+async function changerEtat(env, b) {
+  if (typeof b.etat !== 'string' || !Object.hasOwn(VALEURS, b.etat)) throw new Refus(400, 'etat : ouvert, clos ou revele');
   await env.DB.prepare(`INSERT INTO reglages (cle, valeur) VALUES ('retro_revelation', ?)
-                        ON CONFLICT(cle) DO UPDATE SET valeur = excluded.valeur`).bind(b.revelation ? 'oui' : 'non').run();
-  return { ok: true, revelation: b.revelation };
+                        ON CONFLICT(cle) DO UPDATE SET valeur = excluded.valeur`).bind(VALEURS[b.etat]).run();
+  return { ok: true, etat: b.etat };
 }
 
 /* ---------- Accès réservé ---------- */

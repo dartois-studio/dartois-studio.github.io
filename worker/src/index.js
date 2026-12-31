@@ -4,7 +4,7 @@
 // et les Racing Awards sont fermés (/api/etat, /api/duel, /api/prix, /img/ répondent 404). Leurs votes restent en
 // base, jamais affichés.
 //
-//   GET  /api/retro  la rétro 2026 (DS-015, src/retro.js) : { revelation } ; une fois révélée, les cœurs par affiche
+//   GET  /api/retro  la rétro 2026 (DS-015, src/retro.js) : { revelation, clos } ; une fois révélée, les cœurs par affiche
 //   POST /api/coeur  { votant, affiche, coeur: true | false } — pose ou retire un cœur de la rétro 2026
 //   POST /api/profil { votant, prenom, email?, reseau?, pseudo? } — qui vote, pour le back-office seulement ; jamais relu
 //                    par la page. { votant, effacer: true } efface tout
@@ -15,7 +15,7 @@
 // Pas d'inscription : le navigateur tire au sort un identifiant (votant). Rien ne prouve qui vote ; les limites
 // ci-dessous freinent les abus, le back-office (DS-009, DS-019) voit, supprime et bloque les votants des ♥.
 
-import { AFFICHES, estBloque, estRevelee, lireRevelation, recompterAffiche } from './retro.js';
+import { AFFICHES, SI_OUVERT, estBloque, etatDe, lireEtat, recompterAffiche } from './retro.js';
 import { dernieresVideos } from './youtube.js';
 
 // Limites contre les abus. Un cœur posé ou retiré compte pour un changement ; 50 affiches en tout.
@@ -58,12 +58,12 @@ export default {
 
 /* ---------- La rétro 2026 (DS-015) ---------- */
 
-// Pendant le vote, rien que l'état : les totaux restent cachés jusqu'à la révélation.
+// Rien que l'état, vote ouvert ou clos : les totaux restent cachés jusqu'à la révélation.
 async function retro(env) {
-  const reg = await lireRevelation(env.DB).first();
-  if (!estRevelee(reg)) return { revelation: false };
+  const etat = etatDe(await lireEtat(env.DB).first());
+  if (etat !== 'revele') return { revelation: false, clos: etat === 'clos' };
   const { results } = await env.DB.prepare('SELECT affiche, n FROM retro_totaux WHERE n > 0').all();
-  return { revelation: true, coeurs: Object.fromEntries(results.map(r => [r.affiche, r.n])) };
+  return { revelation: true, clos: true, coeurs: Object.fromEntries(results.map(r => [r.affiche, r.n])) };
 }
 
 // Pose (coeur: true) ou retire (coeur: false) un cœur. La demande dit l'état voulu, pas un basculement :
@@ -74,12 +74,12 @@ async function coeur(req, env) {
   if (!AFFICHES.includes(b.affiche)) throw new Refus(400, 'affiche inconnue');
   if (typeof b.coeur !== 'boolean') throw new Refus(400, 'cœur invalide');
   const [reg, bloque, deja] = await env.DB.batch([
-    lireRevelation(env.DB),
+    lireEtat(env.DB),
     estBloque(env.DB, votant),
     env.DB.prepare('SELECT 1 AS x FROM retro_coeurs WHERE votant = ? AND affiche = ?').bind(votant, b.affiche),
   ]);
-  // La clôture : une fois le résultat révélé, plus aucun cœur posé ni retiré.
-  if (estRevelee(reg.results[0])) throw new Refus(409, 'le vote est clos');
+  // La clôture : plus aucun cœur posé ni retiré.
+  if (etatDe(reg.results[0]) !== 'ouvert') throw new Refus(409, 'le vote est clos');
   if (bloque.results.length) throw new Refus(403, 'vote refusé');
   // Déjà dans l'état voulu : rien à écrire, ni compté ni limité.
   if ((deja.results.length > 0) === b.coeur) return { ok: true };
@@ -99,16 +99,19 @@ async function coeur(req, env) {
   const va = votantsAdresse.results[0];
   if (!va.moi && va.c >= VOTANTS_COEURS_PAR_ADRESSE) throw new Refus(429, 'trop de nouveaux votants depuis cette adresse, reviens dans un moment');
 
-  // Un seul lot : le cœur, le total de l'affiche et le relevé s'écrivent ensemble ou pas du tout.
-  await env.DB.batch([
+  // Un seul lot : le cœur, le total de l'affiche et le relevé s'écrivent ensemble ou pas du tout. Le vote a pu être clos
+  // depuis la lecture plus haut : le lot relit l'état, et n'écrit le cœur que s'il est encore ouvert.
+  const [encore] = await env.DB.batch([
+    lireEtat(env.DB),
     b.coeur
-      ? env.DB.prepare('INSERT INTO retro_coeurs (votant, affiche, ip, cree) VALUES (?, ?, ?, ?) ON CONFLICT DO NOTHING')
+      ? env.DB.prepare(`INSERT INTO retro_coeurs (votant, affiche, ip, cree) SELECT ?, ?, ?, ? WHERE ${SI_OUVERT} ON CONFLICT DO NOTHING`)
           .bind(votant, b.affiche, ip, t)
-      : env.DB.prepare('DELETE FROM retro_coeurs WHERE votant = ? AND affiche = ?').bind(votant, b.affiche),
+      : env.DB.prepare(`DELETE FROM retro_coeurs WHERE votant = ? AND affiche = ? AND ${SI_OUVERT}`).bind(votant, b.affiche),
     recompterAffiche(env.DB, b.affiche),
     env.DB.prepare('DELETE FROM retro_envois WHERE ip = ? AND cree <= ?').bind(ip, t - JOUR),
     env.DB.prepare('INSERT INTO retro_envois (votant, ip, cree) VALUES (?, ?, ?)').bind(votant, ip, t),
   ]);
+  if (etatDe(encore.results[0]) !== 'ouvert') throw new Refus(409, 'le vote est clos');
   return { ok: true };
 }
 
@@ -138,14 +141,14 @@ async function profil(req, env) {
   const ip = await empreinteAdresse(req, env);
   const t = maintenant();
   const [reg, bloque, vote, parVotant, parAdresse, parAdresseJour] = await env.DB.batch([
-    lireRevelation(env.DB),
+    lireEtat(env.DB),
     estBloque(env.DB, votant),
     env.DB.prepare('SELECT 1 AS x FROM retro_coeurs WHERE votant = ? LIMIT 1').bind(votant),
     env.DB.prepare('SELECT COUNT(*) AS c FROM retro_envois WHERE votant = ? AND cree > ?').bind(votant, t - HEURE),
     env.DB.prepare('SELECT COUNT(*) AS c FROM retro_envois WHERE ip = ? AND cree > ?').bind(ip, t - HEURE),
     env.DB.prepare('SELECT COUNT(*) AS c FROM retro_envois WHERE ip = ? AND cree > ?').bind(ip, t - JOUR),
   ]);
-  if (estRevelee(reg.results[0])) throw new Refus(409, 'le vote est clos');
+  if (etatDe(reg.results[0]) !== 'ouvert') throw new Refus(409, 'le vote est clos');
   if (bloque.results.length) throw new Refus(403, 'vote refusé');
   if (!vote.results.length) throw new Refus(403, 'mets d\'abord un cœur');
   if (parVotant.results[0].c >= COEURS_PAR_VOTANT || parAdresse.results[0].c >= COEURS_PAR_ADRESSE
