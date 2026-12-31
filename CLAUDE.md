@@ -41,8 +41,11 @@
 - Le navigateur intégré de Claude garde un pointeur de souris : le téléphone couché n'y passe pas en `.tel` (relevé le
   22/12/2026). L'essayer sur une copie de la page sans `(pointer: coarse)`, puis faire essayer Guillaume.
 - Pour voir le résultat révélé (Top 10, couronnes, ex aequo) sans cliquer 47 cœurs : poser des cœurs par
-  `POST /api/coeur` avec plusieurs votants, puis révéler dans le back-office local (écran « Classement ») ;
-  « Revenir au vote » ensuite.
+  `POST /api/coeur` avec plusieurs votants, puis « Clore le vote » et « Révéler au public » dans le back-office local (écran « Classement ») ;
+  « Rouvrir le vote » ensuite.
+- Le vote a trois états (DS-044, réglage `retro_revelation`) : ouvert (`non`), clos (`clos` : cœurs refusés, totaux cachés),
+  révélé (`oui`). Un changement de la page publique se vérifie dans les trois. Dans le navigateur intégré de Claude, un
+  panneau masqué ne confirme un dialogue du back-office qu'à la capture d'écran suivante : en prendre une après le clic.
 
 - La page parle au programme des votes en ligne (base D1 réelle) : un clic de vote y écrit vraiment.
   Pour essayer, lancer le programme sur l'ordinateur (`worker/` : `npm run base:locale`, puis

@@ -48,6 +48,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:400 14px/1.45 Geist,syst
 .vote{margin-top:auto;padding:12px 8px 0;border-top:1px solid var(--line);display:grid;gap:3px;font-size:13px}
 .vote b{display:flex;gap:8px;align-items:center;font-weight:600}
 .vote b::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.vote.clos b::before{background:var(--fg)}
 .vote.revele b::before{background:var(--gold)}
 .vote.inconnu b::before{background:var(--fg3)}
 .vote a{color:var(--fg2);text-underline-offset:3px}
@@ -396,7 +397,9 @@ kbd{font:500 12.5px/1 Geist,system-ui,sans-serif;background:var(--bg4);border-ra
     <div class="fait">
       <button type="button" class="b ico nu" data-relire aria-label="Actualiser" title="Actualiser"><svg class="ic"><use href="#i-relire"/></svg></button>
       <button type="button" class="b nu" data-masquer></button>
-      <button type="button" class="b" id="reveler" hidden></button>
+      <button type="button" class="b" data-etat="ouvert" hidden>Rouvrir le vote</button>
+      <button type="button" class="b" data-etat="clos" hidden>Clore le vote</button>
+      <button type="button" class="b dgr" data-etat="revele" hidden>Révéler au public</button>
       <button type="button" class="b" id="csv"><svg class="ic"><use href="#i-bas"/></svg>Exporter</button>
       <button type="button" class="b pri" id="presenter"><svg class="ic"><use href="#i-jouer"/></svg>Présenter</button>
     </div>
@@ -535,6 +538,11 @@ let RETRO = null, ORDRE = [];   // la réponse de /api/retro, et les affiches da
 let ONGLET = '', VUE = 'general';
 const VUES = { classement:'#vClassement', votants:'#vVotants', visuels:'#vVisuels' };
 
+// Vote ouvert, clos, puis révélé (DS-044) : le nom de l'état et ce que le public en voit.
+const ETATS = { ouvert:['Vote ouvert', 'Le public ne voit pas les totaux'], clos:['Vote clos', 'Le public attend le résultat'], revele:['Résultat révélé', 'Le public voit le Top 10'] };
+// Les boutons de chaque état. On ne révèle qu'un vote clos : le résultat publié est alors celui qui a été présenté.
+const GESTES = { ouvert:['clos'], clos:['ouvert', 'revele'], revele:['ouvert'] };
+
 async function lireRetro(){
   RETRO = await api('/api/retro');
   ORDRE = [...RETRO.affiches].sort((a, b) => a.date.localeCompare(b.date)).map(a => a.id);
@@ -544,8 +552,9 @@ async function lireRetro(){
     a.pc = RETRO.votants ? 100 * a.n / RETRO.votants : 0;
   });
   const e = $('#etatVote');
-  e.className = 'vote' + (RETRO.revelation ? ' revele' : '');
-  e.innerHTML = `<b>${RETRO.revelation ? 'Résultat révélé' : 'Vote ouvert'}</b><span class="doux">${RETRO.revelation ? 'Le vote est clos' : 'Le public ne voit pas les totaux'}</span>
+  const [nom, detail] = ETATS[RETRO.etat];
+  e.className = 'vote ' + RETRO.etat;
+  e.innerHTML = `<b>${nom}</b><span class="doux">${detail}</span>
     <a href="https://dartois.studio/racing-club/" target="_blank" rel="noopener">Voir la page publique</a>`;
   $('#nbVotants').textContent = nombre(RETRO.votants);
 }
@@ -614,7 +623,7 @@ function peindreClassement(){
   const auj = new Intl.DateTimeFormat('en-CA', { timeZone:'Europe/Paris', year:'numeric', month:'2-digit', day:'2-digit' }).format(new Date());
   const duJour = l.reduce((s, a) => s + (a.jours[auj] || 0), 0);
   $('#cResume').innerHTML = `<b>${nombre(RETRO.votants)}</b> votant${s_(RETRO.votants)}, <b>${nombre(RETRO.coeurs)}</b> cœur${s_(RETRO.coeurs)}${duJour ? ` dont ${nombre(duJour)} aujourd'hui` : ''}. Lu à ${heure(RETRO.lu)}.`;
-  const rv = $('#reveler'); rv.hidden = false; rv.className = RETRO.revelation ? 'b' : 'b dgr'; rv.textContent = RETRO.revelation ? 'Revenir au vote' : 'Révéler au public';
+  document.querySelectorAll('[data-etat]').forEach(b => { b.hidden = !GESTES[RETRO.etat].includes(b.dataset.etat); });
   $('#csv').disabled = $('#presenter').disabled = !RETRO.coeurs;
   $('#cBarre').hidden = MASQUE || !RETRO.coeurs;
   $('#cAvis').innerHTML = MASQUE ? '' : avisHtml();
@@ -686,17 +695,21 @@ $('#csv').addEventListener('click', () => {
   message('Classement exporté, à ouvrir dans Excel ou Google Sheets.');
 });
 
-$('#reveler').addEventListener('click', async () => {
-  const oui = !RETRO.revelation;
-  if (!await demander(oui
-    ? { titre:'Révéler le résultat au public ?', oui:'Révéler au public', danger:true, corps:`<p>Tout de suite, sur <b>dartois.studio/racing-club</b> : le Top 10 et le coup de cœur de chaque mois deviennent visibles, et le vote se ferme.</p><p>Tu pourras revenir au vote, mais pas effacer ce que les gens auront vu. Pour montrer le classement dans l'émission sans l'ouvrir au public, utilise plutôt « Présenter ».</p>` }
-    : { titre:'Revenir au vote ?', oui:'Rouvrir le vote', corps:'<p>La page publique cache de nouveau le résultat et accepte les cœurs.</p>' })) return;
+const QUESTIONS = {
+  clos: () => ({ titre:'Clore le vote ?', oui:'Clore le vote', corps:'<p>Plus aucun cœur ne sera accepté ni retiré. La page publique annonce que le vote est clos, sans montrer le résultat.</p><p>Le classement ne bouge plus : tu peux le présenter dans l\'émission, puis le révéler au public.</p>' }),
+  revele: () => ({ titre:'Révéler le résultat au public ?', oui:'Révéler au public', danger:true, corps:`<p>Tout de suite, sur <b>dartois.studio/racing-club</b> : le Top 10 et le coup de cœur de chaque mois deviennent visibles.</p><p>Tu pourras rouvrir le vote, mais pas effacer ce que les gens auront vu. Pour montrer le classement dans l'émission sans l'ouvrir au public, utilise plutôt « Présenter ».</p>` }),
+  ouvert: () => ({ titre:'Rouvrir le vote ?', oui:'Rouvrir le vote', corps:`<p>La page publique ${RETRO.etat === 'revele' ? 'cache de nouveau le résultat et ' : ''}accepte de nouveau les cœurs : le classement pourra changer.</p>` }),
+};
+const FAITS = { clos:'Vote clos : plus aucun cœur n\'est accepté.', revele:'Résultat révélé : la page publique le montre dès qu\'on la recharge.', ouvert:'Vote rouvert : la page publique accepte de nouveau les cœurs.' };
+document.querySelectorAll('[data-etat]').forEach(b => b.addEventListener('click', async () => {
+  const etat = b.dataset.etat;
+  if (!await demander(QUESTIONS[etat]())) return;
   try {
-    await api('/api/retro/revelation', { revelation: oui });
-    message(oui ? 'Résultat révélé : la page publique le montre dès qu\'on la recharge.' : 'Vote rouvert : la page publique cache de nouveau le résultat.');
+    await api('/api/retro/etat', { etat });
+    message(FAITS[etat]);
     chargerClassement();
   } catch (e) { message('Rien n\'a changé : ' + e.message, true); }
-});
+}));
 
 /* ================= La présentation (DS-042) =================
    Un rang par appui, les ex aequo ensemble, puis les 50 affiches sur un écran. Tout est lu et chargé avant la première
@@ -708,7 +721,7 @@ $('#presenter').addEventListener('click', () => {
   const d = $('#dia');
   const seg = (cle, l) => `<div class="seg">${l.map(([v, t]) => `<button type="button" data-cle="${cle}" data-val="${v}" aria-pressed="${String(pres[cle]) === String(v)}">${t}</button>`).join('')}</div>`;
   d.innerHTML = `<h2 id="diaT">Présenter le classement</h2><p>En plein écran, un rang à la fois jusqu'à la première, puis les ${RETRO.affiches.length} affiches ensemble. Le public du site ne voit rien de plus.</p>
-    ${RETRO.revelation ? '' : '<p>Le vote est encore ouvert : la présentation garde les cœurs lus maintenant, mais le résultat révélé plus tard pourra différer.</p>'}
+    ${RETRO.etat === 'ouvert' ? '<p>Le vote est encore ouvert : le résultat révélé plus tard pourra différer de cette présentation. Pour l\'éviter, clos le vote avant de présenter.</p>' : ''}
     <div class="opt"><span>Partir du</span>${seg('top', [[10, 'Top 10'], [5, 'Top 5'], [3, 'Top 3']])}</div>
     <div class="opt"><span>Nombre de cœurs</span>${seg('coeurs', [['oui', 'Affiché'], ['non', 'Caché']])}</div>
     <div class="opt doux"><span><kbd>→</kbd> ou <kbd>Espace</kbd> suivant, <kbd>←</kbd> retour, <kbd>Échap</kbd> quitter</span></div>
@@ -895,7 +908,7 @@ async function supprimer(ids, bloquer){
   if (!await demander({ danger:true, oui: bloquer ? 'Retirer et bloquer' : 'Retirer', titre: `${bloquer ? 'Retirer et bloquer' : 'Retirer les cœurs de'} ${un ? (bloquer || l[0].prenom ? nomDe(l[0]) : 'ce votant') : `${l.length} votants`} ?`,
     corps: `${un ? '' : `<ul class="liste">${l.map(v => `<li><span>${esc(maj(nomDe(v)))}</span><span class="doux num">${nbc(v.coeurs)}</span></li>`).join('')}</ul>`}
       <p><b>${nbc(n)}</b>, le prénom et le contact seront effacés pour de bon, et le classement recalculé. ${bloquer ? 'Plus aucun cœur ne sera accepté depuis ce' + (un ? ' navigateur' : 's navigateurs') + ', sauf si tu ' + (un ? 'le' : 'les') + ' débloques.' : 'Rien n\'empêche de revenir voter, en repartant de zéro.'}</p>
-      ${RETRO?.revelation ? '<p><b>Le résultat est déjà public : il va changer sur le site.</b></p>' : ''}` })) return;
+      ${RETRO?.etat === 'revele' ? '<p><b>Le résultat est déjà public : il va changer sur le site.</b></p>' : RETRO?.etat === 'clos' ? '<p><b>Le vote est clos : si tu as déjà présenté le classement, le résultat révélé pourra en différer.</b></p>' : ''}` })) return;
   let faits = 0, bloques = 0;
   try {
     for (let i = 0; i < ids.length; i += 100) { const r = await api('/api/supprimer', { votants: ids.slice(i, i + 100), bloquer }); faits += r.coeurs; bloques += r.bloques; }   // 100 au plus par envoi
@@ -1082,7 +1095,7 @@ function peindreReglages(){
 function infoVisuels(){
   const l = classement(), n = TOPS[vEtat.v];
   let info = `${nombre(RETRO.coeurs)} cœurs de ${nombre(RETRO.votants)} votants, lus à ${heure(RETRO.lu)}.`;
-  if (n && !RETRO.revelation) info += ' <span class="attention">Résultat pas encore révélé : un Top posté maintenant dévoile le classement avant l\'émission.</span>';
+  if (n && RETRO.etat !== 'revele') info += ' <span class="attention">Résultat pas encore révélé : un Top posté maintenant dévoile le classement avant l\'émission.</span>';
   if ((n || vEtat.v === 'cand') && l.length < (n || 10)) info += ` <span class="attention">Seulement ${l.length} affiche(s) avec des cœurs.</span>`;
   $('#vInfo').innerHTML = info;
 }

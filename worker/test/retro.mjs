@@ -35,7 +35,7 @@ async function sql(commandes) {
   const { columns, rows } = j.result[j.result.length - 1].results;
   return rows.map(row => Object.fromEntries(columns.map((c, i) => [c, row[i]])));
 }
-const reveler = oui => sql(`UPDATE reglages SET valeur = '${oui ? 'oui' : 'non'}' WHERE cle = 'retro_revelation'`);
+const regler = valeur => sql(`UPDATE reglages SET valeur = '${valeur}' WHERE cle = 'retro_revelation'`);   // 'non', 'clos' ou 'oui'
 const viderRetro = () => sql(`DELETE FROM retro_coeurs; DELETE FROM retro_totaux; DELETE FROM retro_envois; DELETE FROM retro_bloques; DELETE FROM retro_profils;
                               UPDATE reglages SET valeur = 'non' WHERE cle = 'retro_revelation'`);
 const coeur = (votant, affiche, oui = true, extra = {}) =>
@@ -47,7 +47,7 @@ console.log('\nPendant le vote');
 await viderRetro();
 const r0 = await api('/api/retro');
 verifier('GET /api/retro répond', r0.status === 200, r0.status);
-verifier('vote ouvert, totaux cachés', r0.data.revelation === false && !('coeurs' in r0.data), r0.data);
+verifier('vote ouvert, totaux cachés', r0.data.revelation === false && r0.data.clos === false && !('coeurs' in r0.data), r0.data);
 // DS-019 : plus d'écran d'arrivée à choisir (les duels sont fermés), la réponse ne le dit plus.
 verifier('plus d\'écran d\'arrivée dans la réponse', !('arrivee' in r0.data), r0.data);
 
@@ -131,18 +131,42 @@ r = await coeur(venu, 'ep11', true, { ip: ipFoule });
 verifier('un votant déjà venu de cette adresse continue', r.status === 200, r);
 verifier('les cœurs refusés ne sont pas comptés', await total('ep10') === 20);
 
+console.log('\nVote clos, résultat pas encore révélé (DS-044)');
+await profil(a, { prenom: 'Léa' });
+await regler('clos');
+const rc = await api('/api/retro');
+verifier('la page apprend que le vote est clos, sans aucun total', JSON.stringify(rc.data) === '{"revelation":false,"clos":true}', rc.data);
+r = await coeur(randomUUID(), 'ep01', true, { ip: '10.0.0.2' });
+verifier('poser un cœur : 409', r.status === 409 && await total('ep01') === 0, r);
+r = await coeur(a, 'ep33', false);
+verifier('retirer un cœur : 409', r.status === 409 && await total('ep33') === 2, r);
+r = await profil(a, { prenom: 'Autre' });
+verifier('donner ou changer son prénom : 409', r.status === 409 && (await enBase(a)).prenom === 'Léa', r);
+verifier('… mais l\'effacer reste possible', (await profil(a, { effacer: true })).status === 200 && !(await enBase(a)));
+verifier('/api/moi rend toujours ses cœurs', (await moi(a)).data.coeurs.join() === 'ep33');
+// Des cœurs en route au moment de la clôture : ceux acceptés sont comptés, les autres refusés, et rien n'arrive ensuite.
+await regler('non');
+const volee = Array.from({ length: 15 }, (_, i) => coeur(randomUUID(), 'ep20', true, { ip: `10.0.1.${i}` }));
+await regler('clos');
+const fige = await total('ep20'), rendus = await Promise.all(volee);
+const pris = rendus.filter(x => x.status === 200).length;
+verifier(`clôture pendant une volée de cœurs : ${pris} acceptés, le total n'a pas bougé ensuite`,
+  pris === fige && await total('ep20') === fige && rendus.every(x => [200, 409].includes(x.status)), { fige, pris, statuts: rendus.map(x => x.status) });
+
 console.log('\nRévélation');
-await reveler(true);
+await regler('oui');
 const r1 = await api('/api/retro');
-verifier('révélé : les totaux sont publics', r1.data.revelation === true && r1.data.coeurs.ep33 === 2 && r1.data.coeurs.ep10 === 20, r1.data);
+verifier('révélé : les totaux sont publics', r1.data.revelation === true && r1.data.clos === true && r1.data.coeurs.ep33 === 2 && r1.data.coeurs.ep10 === 20, r1.data);
 verifier('une affiche sans cœur n\'apparaît pas', !('ldc4' in r1.data.coeurs), r1.data.coeurs);
 r = await coeur(randomUUID(), 'ep01');
 verifier('vote clos : 409', r.status === 409, r);
 r = await coeur(a, 'ep33', false);
 verifier('retirer après la révélation : 409 aussi', r.status === 409 && await total('ep33') === 2, r);
-await reveler(false);
+await regler('non');
 const r2 = await api('/api/retro');
-verifier('retour au vote : totaux de nouveau cachés', r2.data.revelation === false && !('coeurs' in r2.data), r2.data);
+verifier('retour au vote : totaux de nouveau cachés', r2.data.revelation === false && r2.data.clos === false && !('coeurs' in r2.data), r2.data);
+
+verifier('… et les cœurs sont de nouveau acceptés', (await coeur(randomUUID(), 'ep01', true, { ip: '10.0.0.3' })).status === 200);
 
 await viderRetro();
 console.log(`\n${ok} réussis, ${ko} en échec`);
