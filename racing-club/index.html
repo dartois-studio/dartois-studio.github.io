@@ -174,6 +174,7 @@ figcaption svg{width:.75em;height:.75em;flex:none;fill:currentColor}
 .phr{height:100svh;display:flex;flex-direction:column;padding:84px 7vw 72px 6vw}
 .pz{flex:1;display:flex;align-items:center}
 .phrase{font-size:min(7.6vw,10svh);line-height:1.02;max-width:16ch}
+.phrase .tl{display:none}   /* le retour à la ligne avant « la Coupe » : au téléphone seulement */
 .phrase .w{color:transparent;-webkit-text-stroke:1.5px var(--fg)}
 .phrase .q .w{-webkit-text-stroke-color:var(--gold)}
 .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;padding:4vh 7vw 34vh 6vw;align-items:start}
@@ -401,6 +402,7 @@ button.btn:not(.or){background:none}
   [data-scene=cartes] .card.card:nth-child(n),.pg-cartes .card{padding:6px 6px 4px;border-radius:14px;background:#241f1b;box-shadow:0 18px 40px #000a}
   .pg-cartes .ph{box-shadow:none}
   .phrase{font-size:11vw}
+  .phrase .tl{display:inline}
   .calm{font-size:8.6vw}
   [data-scene=colonnes].m.auto{display:flex;height:100svh;overflow:hidden;padding:76px 18px 82px}
   [data-scene=colonnes] .mh{position:static}
@@ -596,7 +598,7 @@ function scene(i){
   switch (s) {
     case 'galerie': return ouvre() + tete(i) + `<div class="ghost disp" aria-hidden="true">${MOIS[i]}</div><div class="cards"><div class="track">${cs}</div></div></section>`;
     case 'plan': return ouvre() + `<div class="hero">${photo(e[1])}<i class="veil"></i>${e.map(x => `<div class="amb"><img data-src="${x.mini}" alt=""></div>`).join('')}</div>` + tete(i) + `<div class="cards">${cs}</div></section>`;
-    case 'histoire': return ouvre('m auto') + `<div class="phr">${tete(i)}<div class="pz"><p class="phrase disp">De <span class="q">«\u00a0Objectif Ligue des champions\u00a0»</span> à <span class="q">«\u00a0Pour l'Histoire\u00a0»</span>.</p></div></div><div class="cols">${e.map((x, k) => card(x, ` data-s="${[.5, 1.2, .8, 1.4, .6][k % 5]}"`)).join('')}</div></section>`;
+    case 'histoire': return ouvre('m auto') + `<div class="phr">${tete(i)}<div class="pz"><p class="phrase disp">La Ligue des champions <span class="q">en ligne de mire</span>, <br class="tl">la Coupe de France <span class="q">dans les bras</span>.</p></div></div><div class="cols">${e.map((x, k) => card(x, ` data-s="${[.5, 1.2, .8, 1.4, .6][k % 5]}"`)).join('')}</div></section>`;
     case 'treve': return ouvre() + tete(i) + `<div class="pz"><p class="calm">Pas d'émission en juillet : c'est la trêve. La saison reprend en août.</p></div></section>`;
     case 'mosaique': return ouvre() + tete(i) + `<div class="cards"><div class="grid4">${cs}</div></div></section>`;
     case 'colonnes': return ouvre('m auto') + tete(i) + `<div class="cols2">${cs}</div></section>`;
@@ -1323,8 +1325,8 @@ const MISE = {
     const phr = $('.phr', sec), words = SplitText.create($('.phrase', sec), { type: 'words', wordsClass: 'w' }).words;
     const tl = gsap.timeline({ scrollTrigger: { trigger: phr, start: 'top top', end: '+=110%', pin: true, scrub: .6, anticipatePin: 1 } });
     PINS.set(i, tl.scrollTrigger);
-    tl.to(words, { color: (k, el) => el.closest('.q') ? '#F6D40C' : fg(i), stagger: .14, duration: .3, ease: 'none' })
-      .from(words, { yPercent: 30, stagger: .14, duration: .3, ease: 'power2.out' }, 0)
+    tl.to(words, { color: (k, el) => el.closest('.q') ? '#F6D40C' : fg(i), stagger: { amount: 1.1 }, duration: .3, ease: 'none' })
+      .from(words, { yPercent: 30, stagger: { amount: 1.1 }, duration: .3, ease: 'power2.out' }, 0)
       .to({}, { duration: .3 });
     // une affiche à la fois, à gauche puis à droite : l'une sort par le haut pendant que l'autre arrive, puis l'arrêt
     const cols = $('.cols', sec), cards = $$('.card', cols), pas = 1.3, n = cards.length;
