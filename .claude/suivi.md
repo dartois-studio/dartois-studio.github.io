@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 31/12/2026 18:51:21 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 31/12/2026 18:54:57 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -11,10 +11,10 @@ _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticke
 | À faire | 0 | 0 | 0 | 0 | 0 |
 | En cours | 0 | 0 | 0 | 0 | 0 |
 | En PR | 0 | 0 | 0 | 0 | 0 |
-| Fait | 0 | 9 | 35 | 0 | 44 |
+| Fait | 0 | 10 | 35 | 0 | 45 |
 | Parké | 0 | 0 | 0 | 0 | 0 |
 | Abandonné | 0 | 0 | 0 | 0 | 0 |
-| **Total** | 0 | 9 | 35 | 0 | **44** |
+| **Total** | 0 | 10 | 35 | 0 | **45** |
 
 ## Par lot
 
@@ -284,12 +284,19 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Pro
 - DS-045 · P1 · **Fait** · _Feature_ — Rétro 2026 : Instagram et X ensemble dans la fenêtre du prénom · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Moyen** · Conseillé **Sonnet 5.5**
 - DS-046 · P1 · **Fait** · _UI & UX_ — Back-office : le classement masqué est flouté · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Facile** · Conseillé **Haiku 4.5**
 
+### Racing Club — flou plus fort au back-office — 1
+_Objectif : Qu'aucune miniature ne se reconnaisse sous le masque. Le lot se clôt quand le back-office est redéployé._
+_statut : Mergé — à déployer · branche `lot/racing-club-flou-fort`_
+Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → **[ Intégré (merge) ]** → Déployé (déploiement) → Terminé
+> 📌 2026-12-31 — Le faux classement de DS-046 reste sous le flou. Pas de migration. Mise en ligne : npx wrangler deploy -c wrangler.admin.toml depuis worker/.
+- DS-047 · P1 · **Fait** · _UI & UX_ — Back-office : flou plus fort, miniatures méconnaissables · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Facile** · Conseillé **Haiku 4.5**
+
 ### Sans lot (backlog non planifié) — 1
 - DS-031 · P1 · **Fait** · _Feature_ — Racing Club : poser le lien YouTube du Top 5 · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Facile** · Conseillé **Haiku 4.5** · PR #17
 
 ## Détail par statut
 
-### Fait (44)
+### Fait (45)
 
 #### DS-019 · Feature · P1 · 
 **Racing Club : le site prêt à ouvrir le vote des cœurs (duels retirés, écran de fin qui récompense, Top 10, votants des ♥ blocables)**
@@ -359,6 +366,13 @@ Demande de Guillaume : on ne pouvait donner qu'un des deux. Chaque bouton (E-mai
 Demande de Guillaume : comme les applis de banque, la mise en page reste, images et textes floutés, au lieu d'un écran vide. Vues Général et Mois par mois.
 
 <sub>créé le 2026-12-31T17:43:36.101Z · maj 2026-12-31T17:51:20.938Z · Codé avec Claude Code · Modèle Opus 5.6 · Difficulté Facile · Conseillé Haiku 4.5</sub>
+
+#### DS-047 · UI & UX · P1 · 
+**Back-office : flou plus fort, miniatures méconnaissables**
+
+Retour de Guillaume sur DS-046 : on reconnaissait les miniatures à travers le flou. Seul le centre de l'image reste, agrandi et bien plus flouté : des taches de couleur, sans titre ni silhouette. Titres plus floutés aussi.
+
+<sub>créé le 2026-12-31T17:54:56.608Z · Codé avec Claude Code · Modèle Opus 5.6 · Difficulté Facile · Conseillé Haiku 4.5</sub>
 
 #### DS-001 · Idée · P2 · Maquettes
 **Repenser les catégories de trophées**

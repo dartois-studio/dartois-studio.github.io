@@ -1,5 +1,5 @@
 {
-  "nextId": 47,
+  "nextId": 48,
   "entries": [
     {
       "n": 1,
@@ -744,6 +744,22 @@
       "difficulty": "Facile",
       "captures": [],
       "updated": "2026-12-31T17:51:20.938Z"
+    },
+    {
+      "n": 47,
+      "created": "2026-12-31T17:54:56.608Z",
+      "title": "Back-office : flou plus fort, miniatures méconnaissables",
+      "desc": "Retour de Guillaume sur DS-046 : on reconnaissait les miniatures à travers le flou. Seul le centre de l'image reste, agrandi et bien plus flouté : des taches de couleur, sans titre ni silhouette. Titres plus floutés aussi.",
+      "type": "UI & UX",
+      "dom": "",
+      "lot": "L-racing-club-flou-fort",
+      "prio": "P1",
+      "stat": "Fait",
+      "codedWith": "Claude Code",
+      "model": "Opus 5.6",
+      "difficulty": "Facile",
+      "captures": [],
+      "updated": "2026-12-31T17:54:56.608Z"
     }
   ],
   "categories": [
@@ -1560,6 +1576,21 @@
         }
       ],
       "branch": "lot/racing-club-pseudos-flou"
+    },
+    {
+      "id": "L-racing-club-flou-fort",
+      "name": "Racing Club — flou plus fort au back-office",
+      "goal": "Qu'aucune miniature ne se reconnaisse sous le masque. Le lot se clôt quand le back-office est redéployé.",
+      "order": 21,
+      "status": "Mergé — à déployer",
+      "difficulty": "Facile",
+      "decisions": [
+        {
+          "date": "2026-12-31",
+          "txt": "Le faux classement de DS-046 reste sous le flou. Pas de migration. Mise en ligne : npx wrangler deploy -c wrangler.admin.toml depuis worker/."
+        }
+      ],
+      "branch": "lot/racing-club-flou-fort"
     }
   ],
   "defaults": {
@@ -1690,5 +1721,5 @@
     },
     "extensions": []
   },
-  "savedAt": "2026-12-31T17:51:20.938Z"
+  "savedAt": "2026-12-31T17:54:56.608Z"
 }

@@ -1,6 +1,6 @@
 # L-racing-club-pseudos-flou · Racing Club — Instagram et X ensemble, classement flouté
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 31/12/2026 18:51. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 31/12/2026 18:54. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
 _Mergé — à déployer · Moyen · branche `lot/racing-club-pseudos-flou` · 0 ticket(s) ouvert(s) · 100 % fait (3/3 points)_
 
