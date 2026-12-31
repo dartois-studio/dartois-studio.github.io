@@ -1,13 +1,13 @@
 # dartois-studio — suivi actif
 
-_Sommaire dérivé de `suivi.json` le 31/12/2026 13:55. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
+_Sommaire dérivé de `suivi.json` le 31/12/2026 18:20. **Ne pas éditer** (`.claude\generate-suivi.ps1`). Un lot se travaille sur sa page `.claude/lots/<ID>.md` ; on écrit dans `suivi.json`._
 
-**Résumé** — 0 ouverts · 0 lots non clos · en cours : — · branche : —
-**Avancement** — 100 % (76 points faits sur 76, pondéré par la difficulté)
+**Résumé** — 0 ouverts · 1 lots non clos · en cours : L-racing-club-back-office · branche : lot/racing-club-back-office
+**Avancement** — 100 % (84 points faits sur 84, pondéré par la difficulté)
 
-## Lots non clos (0)
+## Lots non clos (1)
 
-_Aucun._
+- **L-racing-club-back-office** · Racing Club — le back-office refait autour du classement · Mergé — à déployer · au travail · 0 ticket(s) ouvert(s)
 
 ## Tickets ouverts (0)
 

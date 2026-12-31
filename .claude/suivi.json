@@ -1,5 +1,5 @@
 {
-  "nextId": 41,
+  "nextId": 44,
   "entries": [
     {
       "n": 1,
@@ -640,6 +640,60 @@
       "updated": "2026-12-31T13:53:17.000Z",
       "pr": 19,
       "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/19"
+    },
+    {
+      "n": 41,
+      "created": "2026-12-31T14:38:27.641Z",
+      "title": "Back-office : l'écran Classement, avec les vignettes",
+      "desc": "Accueil du back-office : podium en grand, les 50 affiches classées (vignette, titre, match, ♥, part des votants, ex aequo), coup de cœur mois par mois, recherche, fiche avec ♥ par jour, export pour tableur. Contrôle « un ♥ par adresse internet », qui signale si le podium en changerait, sans toucher au résultat. Titres et matchs lus dans racing-club/2026/donnees.js (worker/src/emissions.js), sans copie.",
+      "type": "Feature",
+      "dom": "",
+      "lot": "L-racing-club-back-office",
+      "prio": "P1",
+      "stat": "Fait",
+      "codedWith": "Claude Code",
+      "model": "Opus 5.6",
+      "difficulty": "Difficile",
+      "captures": [],
+      "updated": "2026-12-31T17:20:02.586Z",
+      "pr": 25,
+      "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/25"
+    },
+    {
+      "n": 42,
+      "created": "2026-12-31T14:38:27.641Z",
+      "title": "Back-office : présenter le classement en plein écran",
+      "desc": "Pour la fin de l'émission : un rang par appui, ex aequo ensemble, du Top 10, 5 ou 3 jusqu'à la première, puis les 50 affiches sur un écran. Images et ♥ chargés avant le départ : rien ne change en route. Reste à essayer par Guillaume dans Chrome ou Edge : le vrai plein écran, absent du navigateur intégré de Claude.",
+      "type": "Feature",
+      "dom": "",
+      "lot": "L-racing-club-back-office",
+      "prio": "P1",
+      "stat": "Fait",
+      "codedWith": "Claude Code",
+      "model": "Opus 5.6",
+      "difficulty": "Difficile",
+      "captures": [],
+      "updated": "2026-12-31T17:20:02.586Z",
+      "pr": 25,
+      "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/25"
+    },
+    {
+      "n": 43,
+      "created": "2026-12-31T14:38:27.641Z",
+      "title": "Back-office : Votants et Visuels refaits, bouton Masquer",
+      "desc": "Barre latérale, table dense avec recherche et filtres, fiche à droite, retraits plus discrets avec la liste des votants touchés ; changer de filtre vide la sélection. « Masquer » cache classement, visuels et contacts avant un partage d'écran. Images PNG des visuels identiques à avant (9 comparées à l'octet près).",
+      "type": "UI & UX",
+      "dom": "",
+      "lot": "L-racing-club-back-office",
+      "prio": "P1",
+      "stat": "Fait",
+      "codedWith": "Claude Code",
+      "model": "Opus 5.6",
+      "difficulty": "Moyen",
+      "captures": [],
+      "updated": "2026-12-31T17:20:02.586Z",
+      "pr": 25,
+      "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/25"
     }
   ],
   "categories": [
@@ -1373,6 +1427,32 @@
       "pr": 23,
       "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/23",
       "prState": "merged"
+    },
+    {
+      "id": "L-racing-club-back-office",
+      "name": "Racing Club — le back-office refait autour du classement",
+      "goal": "Voir d'un coup d'œil quelles vignettes gagnent, et montrer le classement global en fin d'émission. Le lot se clôt quand le back-office est redéployé.",
+      "order": 18,
+      "status": "Mergé — à déployer",
+      "difficulty": "Difficile",
+      "decisions": [
+        {
+          "date": "2026-12-31",
+          "txt": "« Présenter » montre le classement dans l'émission sans rien ouvrir au public ; « Révéler au public » reste un geste à part. La page publique ne change pas : Top 10 et coup de cœur de chaque mois, comme décidé le 14/12/2026."
+        },
+        {
+          "date": "2026-12-31",
+          "txt": "Le masquage est un choix retenu par le navigateur, pas un écran caché à chaque ouverture : voir le classement est l'usage principal."
+        },
+        {
+          "date": "2026-12-31",
+          "txt": "Pas de migration de base. Mise en ligne : npx wrangler deploy -c wrangler.admin.toml depuis worker/, par Guillaume."
+        }
+      ],
+      "branch": "lot/racing-club-back-office",
+      "pr": 25,
+      "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/25",
+      "prState": "open"
     }
   ],
   "defaults": {
@@ -1503,5 +1583,5 @@
     },
     "extensions": []
   },
-  "savedAt": "2026-12-31T13:55:11.000Z"
+  "savedAt": "2026-12-31T17:20:02.586Z"
 }

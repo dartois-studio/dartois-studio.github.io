@@ -9,7 +9,8 @@
 //   POST /api/supprimer    { votants: [id, …], bloquer: true|false } : retire leurs cœurs et leur prénom, recalcule les totaux ;
 //                          avec bloquer, leurs cœurs suivants sont refusés (table retro_bloques)
 //   POST /api/debloquer    { votant }
-//   GET  /api/retro                l'état du vote et les cœurs de chaque affiche, même avant la révélation
+//   GET  /api/retro                l'état du vote et le classement des affiches, même avant la révélation : titre, match, date,
+//                                  cœurs, cœurs par jour, adresses différentes (DS-041)
 //   POST /api/retro/revelation     { revelation: true | false } — révèle le résultat (vote clos) ou revient au vote
 //
 // Réservé à Guillaume par mot de passe (décision du 12/12/2026, src/connexion.js) :
@@ -19,6 +20,7 @@
 // publique ne passe jamais par ici.
 
 import PAGE from './admin.html';
+import { EMISSIONS } from './emissions.js';
 import { AFFICHES, estRevelee, lireRevelation, nomAffiche, recalculerRetro } from './retro.js';
 import {
   COOKIE, MOT_DE_PASSE_MIN, SESSION_DUREE,
@@ -130,7 +132,7 @@ async function votant(env, id) {
   if (!coeurs.results.length && !bloque.results.length && !profil.results.length) throw new Refus(404, 'votant inconnu');
   return {
     votant: { id, bloque: bloque.results.length > 0, prenom: null, email: null, reseau: null, pseudo: null, ...profil.results[0] },
-    coeurs: coeurs.results.map(c => ({ ...c, nom: nomAffiche(c.affiche) })),
+    coeurs: coeurs.results.map(c => ({ ...c, nom: nomAffiche(c.affiche), titre: EMISSIONS[c.affiche]?.titre || nomAffiche(c.affiche) })),
   };
 }
 
@@ -166,17 +168,29 @@ async function debloquer(env, b) {
 
 /* ---------- La rétro 2026 (DS-015) ---------- */
 
-// Toutes les affiches, même sans cœur, la plus aimée d'abord ; à égalité, l'ordre de la saison.
+// Toutes les affiches, même sans cœur, la plus aimée d'abord ; à égalité, la plus ancienne d'abord, comme la page publique.
+// « jours » : les cœurs encore posés, rangés par jour de pose (heure de Paris) ; un cœur retiré n'y est plus.
+// « adresses » : combien d'adresses internet différentes derrière ces cœurs. Un repère, jamais le classement officiel ;
+// les empreintes elles-mêmes ne sortent pas d'ici.
 async function retro(env) {
-  const [reg, totaux, resume] = await env.DB.batch([
+  const [reg, totaux, resume, heures, adresses] = await env.DB.batch([
     lireRevelation(env.DB),
     env.DB.prepare('SELECT affiche, n FROM retro_totaux'),
     env.DB.prepare('SELECT COUNT(*) AS coeurs, COUNT(DISTINCT votant) AS votants FROM retro_coeurs'),
+    env.DB.prepare('SELECT affiche, cree / 3600 AS heure, COUNT(*) AS n FROM retro_coeurs GROUP BY affiche, heure'),
+    env.DB.prepare('SELECT affiche, COUNT(DISTINCT ip) AS n FROM retro_coeurs GROUP BY affiche'),
   ]);
-  const n = Object.fromEntries(totaux.results.map(r => [r.affiche, r.n]));
-  const affiches = AFFICHES.map((id, ordre) => ({ id, nom: nomAffiche(id), n: n[id] || 0, ordre }))
-    .sort((a, b) => b.n - a.n || a.ordre - b.ordre).map(({ ordre, ...a }) => a);
-  return { revelation: estRevelee(reg.results[0]), ...resume.results[0], affiches };
+  const parAffiche = l => Object.fromEntries(l.map(r => [r.affiche, r.n]));
+  const n = parAffiche(totaux.results), adr = parAffiche(adresses.results), jours = {};
+  for (const h of heures.results) {
+    const j = jour(h.heure * 3600), d = jours[h.affiche] ||= {};
+    d[j] = (d[j] || 0) + h.n;
+  }
+  const affiches = AFFICHES.map(id => ({
+    id, nom: nomAffiche(id), titre: nomAffiche(id), match: '', date: '', video: '', ...EMISSIONS[id],
+    n: n[id] || 0, adresses: adr[id] || 0, jours: jours[id] || {},
+  })).sort((a, b) => b.n - a.n || a.date.localeCompare(b.date));
+  return { revelation: estRevelee(reg.results[0]), ...resume.results[0], lu: maintenant(), affiches };
 }
 
 async function reveler(env, b) {
