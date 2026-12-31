@@ -497,24 +497,27 @@ button.btn:not(.or){background:none}
 .profil [hidden]{display:none}
 .profil form{display:grid;gap:14px}
 .profil h2{outline:0;font-size:clamp(23px,6.6vw,30px);line-height:1.28;color:var(--gold)}
-.profil :is(label,legend){font-weight:800;font-size:14px}
-.profil i{font-style:normal;font-weight:600;color:#a99f96;margin-left:4px}
-.profil fieldset{border:0;padding:0;margin:0;min-width:0}
-.profil input:not([type=radio]){display:block;width:100%;min-height:48px;margin-top:6px;padding:0 14px;border:2px solid #ffffff38;border-radius:12px;background:#ffffff12;color:var(--cream);font:600 16px "Plus Jakarta Sans",sans-serif}
+.profil input{display:block;width:100%;min-height:46px;padding:0 14px;border:2px solid #ffffff38;border-radius:12px;background:#ffffff12;color:var(--cream);font:600 16px "Plus Jakarta Sans",sans-serif}
 .profil input::placeholder{color:#a99f96}
-.profil input:not([type=radio]):focus{outline:0;border-color:var(--gold)}
-.profil input[aria-invalid=true]:not([type=radio]){border-color:#ff7a70}
-.pfr{display:flex;gap:8px;margin:6px 0 8px}
-.pfr label{position:relative;flex:1}
-.pfr input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
-.pfr span{display:grid;place-items:center;min-height:44px;border:2px solid #ffffff38;border-radius:12px}
-.pfr :checked+span{background:var(--cream);border-color:var(--cream);color:#111}
-.pfr :focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.profil input:focus{outline:0;border-color:var(--gold)}
+.profil input[aria-invalid=true]{border-color:#ff7a70}
+/* Le prénom d'abord, en grand ; le contact en retrait, et ses champs seulement quand on les demande */
+.profil input.pfg{min-height:64px;padding:0 18px;border-color:var(--cream);border-radius:16px;font-weight:800;font-size:22px}
+.profil input.pfg:focus{border-color:var(--gold)}
+.pfc{display:grid;gap:10px;margin-top:4px;padding-top:16px;border-top:1px solid #ffffff24;font-size:14px;color:#a99f96}
+.pfc b{color:#cfc6bc}
+.pfr{display:flex;flex-wrap:wrap;gap:8px}
+.pfr button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1.5px dashed #ffffff52;border-radius:999px;background:none;color:#cfc6bc;font:700 14px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.pfr button::before{content:"+";font-size:17px;line-height:1}
+@media(max-width:350px){.pfr{gap:6px}.pfr button{gap:4px;padding:0 9px}}
+.pfr [aria-pressed=true]{border-style:solid;border-color:var(--cream);color:var(--cream)}
+.pfr [aria-pressed=true]::before{content:"×"}
 .pfe{color:#ff9a90;font-weight:800;font-size:14px}
 .pfn{font-size:13px;line-height:1.4;color:#a99f96}
 .pfb{position:sticky;bottom:-20px;display:flex;gap:10px;margin:0 -22px -20px;padding:12px 22px 20px;background:#161311}   /* toujours visibles, même quand le reste défile */
 .pfb:has(+.pfx:not([hidden])){margin-bottom:-14px}
-.pfb .btn{flex:1;justify-content:center}
+.pfb .btn{flex:1;justify-content:center;min-height:52px}
+.pft{min-width:104px;border:0;background:none;color:#cfc6bc;font:700 15px "Plus Jakarta Sans",sans-serif;cursor:pointer}
 .pfx,.qui{border:0;background:none;color:#cfc6bc;font:600 14px "Plus Jakarta Sans",sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;padding:0}
 .qui{text-align:left}
 .zv[data-bientot]{background:#ffffff1f;cursor:default}
@@ -566,14 +569,14 @@ figcaption a:not([href]):hover{text-decoration:none}
   <form novalidate>
     <h2 class="disp" id="pft" tabindex="-1" autofocus>C'est quoi ton prénom&nbsp;?</h2>
     <p class="pfs">Ton cœur est compté. Dis-nous qui vote&nbsp;!</p>
-    <label>Prénom<input name="prenom" type="text" maxlength="30" autocomplete="given-name" autocapitalize="words"></label>
-    <label><span>E-mail <i>facultatif</i></span><input name="email" type="email" maxlength="120" autocomplete="email" inputmode="email"></label>
-    <fieldset><legend>Ton pseudo <i>facultatif</i></legend>
-      <div class="pfr"><label><input type="radio" name="reseau" value="instagram" checked><span>Instagram</span></label><label><input type="radio" name="reseau" value="x"><span>X (Twitter)</span></label></div>
-      <input name="pseudo" type="text" maxlength="31" placeholder="@tonpseudo" aria-label="Ton pseudo" autocomplete="off" autocapitalize="none" spellcheck="false"></fieldset>
+    <input class="pfg" name="prenom" type="text" maxlength="30" placeholder="Ton prénom" aria-label="Ton prénom" autocomplete="given-name" autocapitalize="words">
+    <div class="pfc"><p><b>Laisser un contact</b> · facultatif</p>
+      <div class="pfr"><button type="button" data-plus="email">E-mail</button><button type="button" data-plus="instagram">Instagram</button><button type="button" data-plus="x">X</button></div>
+      <input name="email" type="email" maxlength="120" placeholder="Ton e-mail" aria-label="Ton e-mail" autocomplete="email" inputmode="email" hidden>
+      <input name="pseudo" type="text" maxlength="31" autocomplete="off" autocapitalize="none" spellcheck="false" hidden></div>
     <p class="pfe" role="alert" hidden></p>
-    <p class="pfn">Pour savoir qui vote et, si tu laisses un contact, pouvoir te recontacter. Visible uniquement par l'équipe du podcast, jamais publié. Effaçable depuis l'écran de ton vote, jusqu'à la révélation.</p>
-    <div class="pfb"><button class="btn or" type="submit">Valider</button><button class="btn" type="button" data-tard>Plus tard</button></div>
+    <p class="pfn">Le contact sert seulement à te recontacter. Tout reste entre toi et l'équipe du podcast, jamais publié. Effaçable depuis l'écran de ton vote, jusqu'à la révélation.</p>
+    <div class="pfb"><button class="btn or" type="submit">Valider</button><button class="pft" type="button" data-tard>Plus tard</button></div>
     <button class="pfx" type="button" hidden>Effacer mes infos</button>
   </form>
 </dialog>
@@ -809,9 +812,24 @@ function erreurProfil(t, champ){
   $$('input', profil).forEach(i => i.removeAttribute('aria-invalid'));
   if (champ) { const i = $(`[name=${champ}]`, profil); i.setAttribute('aria-invalid', true); i.focus(); }
 }
+// Le contact : chaque bouton ouvre son champ, ou le referme et l'oublie. Un seul pseudo, Instagram ou X.
+let email = false, reseau = '';
+function montrerContact(){
+  const f = $('form', profil).elements;
+  $$('[data-plus]', profil).forEach(b => b.setAttribute('aria-pressed', b.dataset.plus === 'email' ? email : b.dataset.plus === reseau));
+  f.email.hidden = !email; f.pseudo.hidden = !reseau;
+  f.pseudo.placeholder = reseau === 'x' ? '@tonpseudo sur X' : '@tonpseudo sur Instagram'; f.pseudo.setAttribute('aria-label', reseau === 'x' ? 'Ton pseudo X' : 'Ton pseudo Instagram');
+}
+$('.pfr', profil).addEventListener('click', ev => {
+  const b = ev.target.closest('[data-plus]'); if (!b) return;
+  const f = $('form', profil).elements, q = b.dataset.plus, champ = q === 'email' ? f.email : f.pseudo;
+  if (q === 'email') email = !email; else reseau = reseau === q ? '' : q;
+  erreurProfil(); montrerContact(); if (champ.hidden) { champ.value = ''; b.focus(); } else champ.focus();
+});
 function ouvrirProfil(){
   const f = $('form', profil).elements, q = QUI || {};
-  f.prenom.value = q.prenom || ''; f.email.value = q.email || ''; f.pseudo.value = q.pseudo ? '@' + q.pseudo : ''; f.reseau.value = q.reseau || 'instagram';
+  f.prenom.value = q.prenom || ''; f.email.value = q.email || ''; f.pseudo.value = q.pseudo ? '@' + q.pseudo : '';
+  email = !!q.email; reseau = q.pseudo ? q.reseau : ''; montrerContact();
   $('.pfs', profil).hidden = !!QUI; $('.pfx', profil).hidden = !QUI; $('[data-tard]', profil).textContent = QUI ? 'Annuler' : 'Plus tard';
   $('#pft').textContent = QUI ? 'Tes infos' : 'C\'est quoi ton prénom\u00a0?';
   erreurProfil(); profil.showModal(); profil.scrollTop = 0; if (lenis) lenis.stop();
@@ -848,11 +866,11 @@ async function envoyerProfil(corps, fait){
 }
 $('form', profil).addEventListener('submit', async ev => {
   ev.preventDefault();
-  const f = ev.target.elements, prenom = f.prenom.value.replace(/\s+/g, ' ').trim(), email = f.email.value.trim(), pseudo = f.pseudo.value.trim().replace(/^@/, '');
+  const f = ev.target.elements, prenom = f.prenom.value.replace(/\s+/g, ' ').trim(), mail = f.email.value.trim(), pseudo = f.pseudo.value.trim().replace(/^@/, '');
   if (!/\p{L}/u.test(prenom)) return erreurProfil('Il manque ton prénom.', 'prenom');
-  if (email && !/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>".]{2,}$/.test(email)) return erreurProfil('Cet e-mail a l\'air incomplet.', 'email');
+  if (mail && !/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>".]{2,}$/.test(mail)) return erreurProfil('Cet e-mail a l\'air incomplet.', 'email');
   if (pseudo && !/^[A-Za-z0-9._]{1,30}$/.test(pseudo)) return erreurProfil('Juste le pseudo : lettres, chiffres, points et tirets bas.', 'pseudo');
-  const q = { prenom, email, reseau: pseudo ? f.reseau.value : '', pseudo };
+  const q = { prenom, email: mail, reseau: pseudo ? reseau : '', pseudo };
   if (await envoyerProfil(q, () => { QUI = q; garderProfil(q); })) toast(`Merci ${prenom} !`);
 });
 $('.pfx', profil).addEventListener('click', async () => {
