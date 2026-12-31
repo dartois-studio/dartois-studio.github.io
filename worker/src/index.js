@@ -6,7 +6,7 @@
 //
 //   GET  /api/retro  la rétro 2026 (DS-015, src/retro.js) : { revelation, clos } ; une fois révélée, les cœurs par affiche
 //   POST /api/coeur  { votant, affiche, coeur: true | false } — pose ou retire un cœur de la rétro 2026
-//   POST /api/profil { votant, prenom, email?, reseau?, pseudo? } — qui vote, pour le back-office seulement ; jamais relu
+//   POST /api/profil { votant, prenom, email?, instagram?, x? } — qui vote, pour le back-office seulement ; jamais relu
 //                    par la page. { votant, effacer: true } efface tout
 //   POST /api/moi    { votant } — ce que la base garde de ce votant : { coeurs: [affiche, …], profil: true | false } ;
 //                    la page s'y aligne, si bien qu'un votant retiré au back-office repart de zéro
@@ -126,7 +126,7 @@ async function moi(req, env) {
   return { coeurs: coeurs.results.map(c => c.affiche), profil: profil.results.length > 0 };
 }
 
-// Le prénom du votant, et s'il le veut un e-mail et un pseudo Instagram ou X. Il faut avoir déjà posé un cœur : sans
+// Le prénom du votant, et s'il le veut un e-mail et ses pseudos Instagram et X. Il faut avoir déjà posé un cœur : sans
 // cette règle, n'importe qui remplirait la base de noms. Chaque envoi remplace le précédent en entier et compte dans
 // les mêmes limites que les cœurs.
 async function profil(req, env) {
@@ -154,9 +154,9 @@ async function profil(req, env) {
   if (parVotant.results[0].c >= COEURS_PAR_VOTANT || parAdresse.results[0].c >= COEURS_PAR_ADRESSE
     || parAdresseJour.results[0].c >= COEURS_PAR_ADRESSE_JOUR) throw new Refus(429, 'trop d\'envois, reviens dans un moment');
   await env.DB.batch([
-    env.DB.prepare(`INSERT INTO retro_profils (votant, prenom, email, reseau, pseudo, cree, modifie) VALUES (?, ?, ?, ?, ?, ?, ?)
-      ON CONFLICT(votant) DO UPDATE SET prenom = excluded.prenom, email = excluded.email, reseau = excluded.reseau,
-        pseudo = excluded.pseudo, modifie = excluded.modifie`).bind(votant, p.prenom, p.email, p.reseau, p.pseudo, t, t),
+    env.DB.prepare(`INSERT INTO retro_profils (votant, prenom, email, instagram, x, cree, modifie) VALUES (?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT(votant) DO UPDATE SET prenom = excluded.prenom, email = excluded.email, instagram = excluded.instagram,
+        x = excluded.x, reseau = NULL, pseudo = NULL, modifie = excluded.modifie`).bind(votant, p.prenom, p.email, p.instagram, p.x, t, t),
     env.DB.prepare('INSERT INTO retro_envois (votant, ip, cree) VALUES (?, ?, ?)').bind(votant, ip, t),
   ]);
   return { ok: true };
@@ -175,10 +175,15 @@ function lireProfil(b) {
   if (!/\p{L}/u.test(prenom)) throw new Refus(400, 'prénom manquant');
   const email = texte(b.email, 120, 'e-mail');
   if (email && !/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>".]{2,}$/.test(email)) throw new Refus(400, 'e-mail invalide');
-  const pseudo = texte(b.pseudo, 31, 'pseudo').replace(/^@/, '');
-  if (pseudo && !/^[A-Za-z0-9._]{1,30}$/.test(pseudo)) throw new Refus(400, 'pseudo invalide');
-  if (pseudo && !['instagram', 'x'].includes(b.reseau)) throw new Refus(400, 'réseau inconnu');
-  return { prenom, email: email || null, reseau: pseudo ? b.reseau : null, pseudo: pseudo || null };
+  const lirePseudo = (v, nom) => {
+    const s = texte(v, 31, nom).replace(/^@/, '');
+    if (s && !/^[A-Za-z0-9._]{1,30}$/.test(s)) throw new Refus(400, `${nom} invalide`);
+    return s || null;
+  };
+  // Une page ouverte avant DS-045 envoie encore un seul pseudo, avec son réseau.
+  if (b.pseudo && !['instagram', 'x'].includes(b.reseau)) throw new Refus(400, 'réseau inconnu');
+  const ancien = b.pseudo ? { [b.reseau]: b.pseudo } : {};
+  return { prenom, email: email || null, instagram: lirePseudo(b.instagram ?? ancien.instagram, 'pseudo Instagram'), x: lirePseudo(b.x ?? ancien.x, 'pseudo X') };
 }
 
 /* ---------- Outils ---------- */
