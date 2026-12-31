@@ -146,6 +146,7 @@ verifier('le bloquer deux fois ne compte pas deux fois', (await admin('/api/supp
 const d = await admin('/api/supprimer', { votants: [lea, lea] });
 verifier('retirer les cœurs de Léa, sans bloquer', d.data.coeurs === 2 && d.data.bloques === 0, d.data);
 verifier('… elle n\'est plus dans la liste', !(await admin('/api/votants')).data.votants.some(v => v.id === lea));
+verifier('… et sa page apprend qu\'elle n\'a plus rien', JSON.stringify((await appel(VOTES, '/api/moi', { corps: { votant: lea }, origine: ORIGINE })).data) === '{"coeurs":[],"profil":false}');
 verifier('… elle peut revoter, et repart de zéro', (await coeur(lea, 'ep04', '203.0.113.1')).status === 200
   && (await admin('/api/votants')).data.votants.some(v => v.id === lea && v.coeurs === 1));
 verifier('… sans son prénom ni son contact', (await admin('/api/votant?id=' + lea)).data.votant.prenom === null);

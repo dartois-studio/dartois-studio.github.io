@@ -772,10 +772,10 @@ function envol(cad){
 }
 // Une file par affiche : chaque envoi dit l'état du moment, si bien que des touches rapides finissent toujours sur le
 // bon état. Le ♥ s'affiche tout de suite ; refusé ou perdu, il est retiré et un message le dit.
-const files = {};
+const files = {}, gestes = new Set();   // gestes : les affiches touchées pendant que « accorder » interroge la base
 function coeur(id, cad, seulementAjouter){
   if (MODE === 'r') { toast('Le vote est clos : voici le résultat.'); return; }
-  const ajoute = !mine.has(id);
+  const ajoute = !mine.has(id); gestes.add(id);
   if ((ajoute || seulementAjouter) && cad) { const b = $('.burst', cad); b.classList.remove('go'); void b.getBoundingClientRect(); b.classList.add('go'); }
   if (!ajoute && seulementAjouter) return;   // déjà aimée : on rejoue seulement l'animation
   if (ajoute) { mine.add(id); inviter = false; envol(cad); demanderProfil(); } else mine.delete(id);
@@ -1295,6 +1295,27 @@ peindre(); $$('.libre').forEach(observer);
 // L'état du vote : sans réponse, la page reste en version vote. La mise en scène l'attend 1,5 s au plus ; arrivé plus tard,
 // le résultat remplace « Ton vote » dans la page.
 const etat = appel('/api/retro').then(t => { if (t && t.revelation) { MODE = 'r'; TOTAUX = t.coeurs || {}; peindre(); } }).catch(() => {});
+// Les ♥ gardés ici s'alignent sur ceux que la base compte vraiment : un votant retiré au back-office repart de zéro
+// (demande de Guillaume du 31/12/2026). À l'ouverture et au retour sur la page. Sans réponse, rien ne change.
+let accord = 0;
+async function accorder(){
+  if ((!mine.size && !QUI) || Date.now() - accord < 15000) return;
+  accord = Date.now();
+  try {
+    await Promise.all(Object.values(files)); gestes.clear();
+    const avant = mine.size, qui = QUI, d = await appel('/api/moi', { votant: VOTANT });
+    if (!Array.isArray(d.coeurs)) return;
+    const base = new Set(d.coeurs.filter(ep));
+    for (const id of [...mine]) if (!base.has(id) && !gestes.has(id)) mine.delete(id);
+    for (const id of base) if (!gestes.has(id)) mine.add(id);
+    // Plus rien en base : la fenêtre du prénom se reposera aussi, au prochain ♥.
+    if (!d.profil && QUI === qui && !profil.open && (QUI || (avant && !base.size))) { QUI = null; plusTard = false; try { localStorage.removeItem(CLE_PROFIL); } catch {} }
+    if (!mine.size) inviter = true;
+    garder(); peindre(); const b = $('.qui'); if (b) b.outerHTML = quiHtml();
+  } catch {}
+}
+accorder();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) accorder(); });
 // Seulement des liens et des vignettes en https : une réponse inattendue ne glisse pas de javascript: ici.
 appel('/api/videos').then(v => { const https = u => typeof u === 'string' && /^https:\/\//.test(u);
   const l = v && Array.isArray(v.videos) ? v.videos.filter(x => x && https(x.lien) && https(x.vignette) && typeof x.titre === 'string') : [];
