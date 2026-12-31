@@ -1,21 +1,22 @@
 # L-racing-club-vote-clos · Racing Club — clore le vote avant la révélation
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 31/12/2026 18:21. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 31/12/2026 18:23. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
-_En cours · Moyen · branche `claude/gracious-chatelet-894999` · 1 ticket(s) ouvert(s) · 0 % fait (0/2 points)_
+_Mergé — à déployer · Moyen · branche `claude/gracious-chatelet-894999` · 0 ticket(s) ouvert(s) · 100 % fait (2/2 points)_
 
-Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé (PR) → Intégré (merge) → Déployé (déploiement) → Terminé
+Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → **[ Intégré (merge) ]** → Déployé (déploiement) → Terminé
 
 ## But
 
 Que le résultat publié soit exactement celui présenté dans l'émission. Le lot se clôt quand le programme des votes, le back-office et la page sont en ligne.
 
-## Tickets ouverts (1)
+## Tickets ouverts (0)
 
-- DS-044 · P1 · En cours · L-racing-club-vote-clos · Moyen (conseillé : Sonnet 5.5) — Rétro 2026 : clore le vote avant de révéler le résultat
+_Aucun._
 
-  Un état « Vote clos » entre « Vote ouvert » et « Résultat révélé » : plus aucun ♥ posé ni retiré, totaux toujours cachés au public. Le classement présenté dans l'émission est celui qui sera révélé. Back-office : « Clore le vote », puis « Révéler au public » ou « Rouvrir le vote », état dans la barre latérale. Page publique : le vote est clos, résultat dans une prochaine émission ; une page déjà ouverte bascule au premier ♥ refusé. Texte public validé par Guillaume. Reste : la PR, une fois DS-041 à DS-043 commités.
+## Livrés (1)
 
+- DS-044 · Fait — Rétro 2026 : clore le vote avant de révéler le résultat
 
 ## Décisions (5)
 

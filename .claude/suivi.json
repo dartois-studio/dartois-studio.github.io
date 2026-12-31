@@ -699,17 +699,17 @@
       "n": 44,
       "created": "2026-12-31T17:00:28.267Z",
       "title": "Rétro 2026 : clore le vote avant de révéler le résultat",
-      "desc": "Un état « Vote clos » entre « Vote ouvert » et « Résultat révélé » : plus aucun ♥ posé ni retiré, totaux toujours cachés au public. Le classement présenté dans l'émission est celui qui sera révélé. Back-office : « Clore le vote », puis « Révéler au public » ou « Rouvrir le vote », état dans la barre latérale. Page publique : le vote est clos, résultat dans une prochaine émission ; une page déjà ouverte bascule au premier ♥ refusé. Texte public validé par Guillaume. Reste : la PR, une fois DS-041 à DS-043 commités.",
+      "desc": "Un état « Vote clos » entre « Vote ouvert » et « Résultat révélé » : plus aucun ♥ posé ni retiré, totaux toujours cachés au public. Le classement présenté dans l'émission est celui qui sera révélé. Back-office : « Clore le vote », puis « Révéler au public » ou « Rouvrir le vote », état dans la barre latérale. Page publique : le vote est clos, résultat dans une prochaine émission ; une page déjà ouverte bascule au premier ♥ refusé. Texte public validé par Guillaume.",
       "type": "Feature",
       "dom": "",
       "lot": "L-racing-club-vote-clos",
       "prio": "P1",
-      "stat": "En cours",
+      "stat": "Fait",
       "codedWith": "Claude Code",
       "model": "Opus 5.6",
       "difficulty": "Moyen",
       "captures": [],
-      "updated": "2026-12-31T17:09:10.079Z"
+      "updated": "2026-12-31T17:22:59.261Z"
     }
   ],
   "categories": [
@@ -1475,7 +1475,7 @@
       "name": "Racing Club — clore le vote avant la révélation",
       "goal": "Que le résultat publié soit exactement celui présenté dans l'émission. Le lot se clôt quand le programme des votes, le back-office et la page sont en ligne.",
       "order": 19,
-      "status": "En cours",
+      "status": "Mergé — à déployer",
       "difficulty": "Moyen",
       "decisions": [
         {
@@ -1630,5 +1630,5 @@
     },
     "extensions": []
   },
-  "savedAt": "2026-12-31T17:09:10.079Z"
+  "savedAt": "2026-12-31T17:22:59.261Z"
 }

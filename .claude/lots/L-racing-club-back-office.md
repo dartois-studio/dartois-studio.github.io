@@ -1,6 +1,6 @@
 # L-racing-club-back-office · Racing Club — le back-office refait autour du classement
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 31/12/2026 18:21. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 31/12/2026 18:23. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
 _Mergé — à déployer · Difficile · branche `lot/racing-club-back-office` · PR #25 (ouverte) · 0 ticket(s) ouvert(s) · 100 % fait (8/8 points)_
 
