@@ -1,5 +1,5 @@
 {
-  "nextId": 37,
+  "nextId": 41,
   "entries": [
     {
       "n": 1,
@@ -568,6 +568,78 @@
       "difficulty": "Moyen",
       "captures": [],
       "updated": "2026-12-24T09:07:45.957Z"
+    },
+    {
+      "n": 37,
+      "created": "2026-12-31T13:53:17.000Z",
+      "title": "Racing Club : demander le prénom des votants, e-mail et pseudo facultatifs",
+      "desc": "Demandé par Guillaume le 31/12/2026 : le prénom avait disparu avec les duels (DS-019). Une fenêtre s'ouvre une fois, après un ♥ déjà compté. Prénom seul et en grand ; E-mail, Instagram ou X s'ouvrent à la demande. « Plus tard » la ferme, un lien sur l'écran du vote permet de donner, corriger ou effacer ses infos. POST /api/profil, table retro_profils (migration 0008), lue au back-office seulement (colonnes Votant et Contact, filtre). Au téléphone, la fenêtre se cale au-dessus du clavier. PR 20, 21 et 23.",
+      "type": "Feature",
+      "dom": "",
+      "lot": "L-racing-club-prenom",
+      "prio": "P2",
+      "stat": "Fait",
+      "codedWith": "Claude Code",
+      "model": "Opus 5.6",
+      "difficulty": "Difficile",
+      "captures": [],
+      "updated": "2026-12-31T13:53:17.000Z",
+      "pr": 23,
+      "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/23"
+    },
+    {
+      "n": 38,
+      "created": "2026-12-31T13:53:17.000Z",
+      "title": "Racing Club : un votant retiré au back-office repart de zéro dans son navigateur",
+      "desc": "Le navigateur gardait des ♥ que la base ne comptait plus. La page demande à la base ce qu'elle compte (POST /api/moi) et s'y aligne, à l'ouverture et au retour sur la page ; ♥, prénom et contact locaux sont oubliés. Sans réponse, rien ne change. PR 22.",
+      "type": "Feature",
+      "dom": "",
+      "lot": "L-racing-club-prenom",
+      "prio": "P2",
+      "stat": "Fait",
+      "codedWith": "Claude Code",
+      "model": "Opus 5.6",
+      "difficulty": "Moyen",
+      "captures": [],
+      "updated": "2026-12-31T13:53:17.000Z",
+      "pr": 22,
+      "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/22"
+    },
+    {
+      "n": 39,
+      "created": "2026-12-31T13:53:17.000Z",
+      "title": "Racing Club : les émissions s'ouvrent dans un nouvel onglet",
+      "desc": "Légende sous l'affiche, bouton « Voir l'émission » et vidéos de « La saison continue ». Les liens S'abonner, X et Instagram ne changent pas. PR 18.",
+      "type": "UI & UX",
+      "dom": "",
+      "lot": "L-racing-club-prenom",
+      "prio": "P2",
+      "stat": "Fait",
+      "codedWith": "Claude Code",
+      "model": "Opus 5.6",
+      "difficulty": "Facile",
+      "captures": [],
+      "updated": "2026-12-31T13:53:17.000Z",
+      "pr": 18,
+      "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/18"
+    },
+    {
+      "n": 40,
+      "created": "2026-12-31T13:53:17.000Z",
+      "title": "Racing Club : la phrase de mai raconte le mois",
+      "desc": "« De « Objectif Ligue des champions » à « Pour l'Histoire » » citait deux titres sans le dire. Texte choisi par Guillaume : « La Ligue des champions en ligne de mire, la Coupe de France dans les bras. » PR 19.",
+      "type": "UI & UX",
+      "dom": "",
+      "lot": "L-racing-club-prenom",
+      "prio": "P2",
+      "stat": "Fait",
+      "codedWith": "Claude Code",
+      "model": "Opus 5.6",
+      "difficulty": "Facile",
+      "captures": [],
+      "updated": "2026-12-31T13:53:17.000Z",
+      "pr": 19,
+      "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/19"
     }
   ],
   "categories": [
@@ -1268,6 +1340,36 @@
         }
       ],
       "branch": "lot/racing-club-grandes-images"
+    },
+    {
+      "id": "L-racing-club-prenom",
+      "name": "Racing Club — le prénom des votants",
+      "goal": "Savoir qui vote, et retouches de la rétro avant d'annoncer le vote. Le lot se clôt quand la base, le programme des votes, le back-office et la page sont en ligne.",
+      "order": 17,
+      "status": "Déployé",
+      "difficulty": "Difficile",
+      "decisions": [
+        {
+          "date": "2026-12-31",
+          "txt": "Le prénom est demandé après le premier ♥, déjà compté, et jamais imposé : « Plus tard » ferme la fenêtre. E-mail et pseudo Instagram ou X facultatifs, demandés par Guillaume ; en retrait dans la fenêtre, pour qu'elle ne ressemble pas à un formulaire."
+        },
+        {
+          "date": "2026-12-31",
+          "txt": "Les infos ne se lisent qu'au back-office. Après la révélation, le votant ne peut plus les effacer lui-même : supprimer les contacts quand ils ne servent plus."
+        },
+        {
+          "date": "2026-12-31",
+          "txt": "Retirer un votant au back-office vide aussi son navigateur, demandé par Guillaume : ♥, prénom et contact."
+        },
+        {
+          "date": "2026-12-31",
+          "txt": "Exception à « une PR par lot » : les retouches ont été publiées au fil de la séance (PR 18 à 23), et le lot est inscrit après coup, à la main, car l'outil de l'Atelier est absent de la séance en ligne. Migration 0008, programme des votes et back-office déployés par Guillaume le 31/12/2026."
+        }
+      ],
+      "branch": "claude/brave-faraday-o6relb",
+      "pr": 23,
+      "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/23",
+      "prState": "merged"
     }
   ],
   "defaults": {
@@ -1398,5 +1500,5 @@
     },
     "extensions": []
   },
-  "savedAt": "2026-12-31T10:28:25.000Z"
+  "savedAt": "2026-12-31T13:53:17.000Z"
 }
