@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 31/12/2026 11:32:58 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 31/12/2026 13:55:11 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -11,10 +11,10 @@ _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticke
 | À faire | 0 | 0 | 0 | 0 | 0 |
 | En cours | 0 | 0 | 0 | 0 | 0 |
 | En PR | 0 | 0 | 0 | 0 | 0 |
-| Fait | 0 | 3 | 31 | 0 | 34 |
+| Fait | 0 | 3 | 35 | 0 | 38 |
 | Parké | 0 | 0 | 0 | 0 | 0 |
 | Abandonné | 0 | 0 | 0 | 0 | 0 |
-| **Total** | 0 | 3 | 31 | 0 | **34** |
+| **Total** | 0 | 3 | 35 | 0 | **38** |
 
 ## Par lot
 
@@ -233,18 +233,31 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Pro
 
 ### Racing Club — des affiches plus nettes sur grand écran — 1
 _Objectif : Sur grand écran, des affiches moins agrandies. Le lot se clôt quand la page est en ligne._
-_statut : Mergé — à déployer · branche `lot/racing-club-grandes-images`_
-Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → **[ Intégré (merge) ]** → Déployé (déploiement) → Terminé
+_statut : Déployé · PR #16 (mergée) · branche `lot/racing-club-grandes-images`_
+Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → ~~Intégré (merge)~~ → ~~Déployé (déploiement)~~ → **[ Terminé ]**
 > 📌 2026-12-25 — Guillaume demande DS-035 sans attendre des exports en 1920 px : les originaux de 1270 px du dossier miniatures servent.
 > 📌 2026-12-25 — Le lot emporte deux retouches de l'écran Merci : Simon rejoint l'équipe (demande de Guillaume), et la marge du téléphone, perdue avec DS-036, revient. Seule la page change : pas de programme des votes à redéployer.
 - DS-035 · P2 · **Fait** · _UI & UX_ — Racing Club : des images plus grandes pour les grands formats · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Facile** · Conseillé **Haiku 4.5**
+
+### Racing Club — le prénom des votants — 4
+_Objectif : Savoir qui vote, et retouches de la rétro avant d'annoncer le vote. Le lot se clôt quand la base, le programme des votes, le back-office et la page sont en ligne._
+_statut : Déployé · PR #23 (mergée) · branche `claude/brave-faraday-o6relb`_
+Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → ~~Intégré (merge)~~ → ~~Déployé (déploiement)~~ → **[ Terminé ]**
+> 📌 2026-12-31 — Le prénom est demandé après le premier ♥, déjà compté, et jamais imposé : « Plus tard » ferme la fenêtre. E-mail et pseudo Instagram ou X facultatifs, demandés par Guillaume ; en retrait dans la fenêtre, pour qu'elle ne ressemble pas à un formulaire.
+> 📌 2026-12-31 — Les infos ne se lisent qu'au back-office. Après la révélation, le votant ne peut plus les effacer lui-même : supprimer les contacts quand ils ne servent plus.
+> 📌 2026-12-31 — Retirer un votant au back-office vide aussi son navigateur, demandé par Guillaume : ♥, prénom et contact.
+> 📌 2026-12-31 — Exception à « une PR par lot » : les retouches ont été publiées au fil de la séance (PR 18 à 23), et le lot est inscrit après coup, à la main, car l'outil de l'Atelier est absent de la séance en ligne. Migration 0008, programme des votes et back-office déployés par Guillaume le 31/12/2026.
+- DS-037 · P2 · **Fait** · _Feature_ — Racing Club : demander le prénom des votants, e-mail et pseudo facultatifs · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Difficile** · Conseillé **Opus 5.5** · PR #23
+- DS-038 · P2 · **Fait** · _Feature_ — Racing Club : un votant retiré au back-office repart de zéro dans son navigateur · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Moyen** · Conseillé **Sonnet 5.5** · PR #22
+- DS-039 · P2 · **Fait** · _UI & UX_ — Racing Club : les émissions s'ouvrent dans un nouvel onglet · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Facile** · Conseillé **Haiku 4.5** · PR #18
+- DS-040 · P2 · **Fait** · _UI & UX_ — Racing Club : la phrase de mai raconte le mois · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Facile** · Conseillé **Haiku 4.5** · PR #19
 
 ### Sans lot (backlog non planifié) — 1
 - DS-031 · P1 · **Fait** · _Feature_ — Racing Club : poser le lien YouTube du Top 5 · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Facile** · Conseillé **Haiku 4.5** · PR #17
 
 ## Détail par statut
 
-### Fait (34)
+### Fait (38)
 
 #### DS-019 · Feature · P1 · 
 **Racing Club : le site prêt à ouvrir le vote des cœurs (duels retirés, écran de fin qui récompense, Top 10, votants des ♥ blocables)**
@@ -501,3 +514,31 @@ Fait : 49 affiches sur 50 en 1270 px (originaux du dossier miniatures) dans raci
 Au téléphone, les affiches faisaient 113 à 177 px de large dans la plupart des mois, contre 296 en juin. Chaque mois montre maintenant deux affiches par écran (337 à 354 px sur un écran de 390) : les deux premières sous le titre, les suivantes sur des écrans à la suite, avec l'arrivée propre au mois (ranger, ARRIVEE). Petit téléphone couché : deux côte à côte. Animations réduites : une colonne. L'ordinateur ne change pas.
 
 <sub>créé le 2026-12-24T09:07:45.957Z · Codé avec Claude Code · Modèle Opus 5.6 · Difficulté Moyen · Conseillé Sonnet 5.5</sub>
+
+#### DS-037 · Feature · P2 · 
+**Racing Club : demander le prénom des votants, e-mail et pseudo facultatifs**
+
+Demandé par Guillaume le 31/12/2026 : le prénom avait disparu avec les duels (DS-019). Une fenêtre s'ouvre une fois, après un ♥ déjà compté. Prénom seul et en grand ; E-mail, Instagram ou X s'ouvrent à la demande. « Plus tard » la ferme, un lien sur l'écran du vote permet de donner, corriger ou effacer ses infos. POST /api/profil, table retro_profils (migration 0008), lue au back-office seulement (colonnes Votant et Contact, filtre). Au téléphone, la fenêtre se cale au-dessus du clavier. PR 20, 21 et 23.
+
+<sub>créé le 2026-12-31T13:53:17.000Z · Codé avec Claude Code · Modèle Opus 5.6 · Difficulté Difficile · Conseillé Opus 5.5 · PR #23</sub>
+
+#### DS-038 · Feature · P2 · 
+**Racing Club : un votant retiré au back-office repart de zéro dans son navigateur**
+
+Le navigateur gardait des ♥ que la base ne comptait plus. La page demande à la base ce qu'elle compte (POST /api/moi) et s'y aligne, à l'ouverture et au retour sur la page ; ♥, prénom et contact locaux sont oubliés. Sans réponse, rien ne change. PR 22.
+
+<sub>créé le 2026-12-31T13:53:17.000Z · Codé avec Claude Code · Modèle Opus 5.6 · Difficulté Moyen · Conseillé Sonnet 5.5 · PR #22</sub>
+
+#### DS-039 · UI & UX · P2 · 
+**Racing Club : les émissions s'ouvrent dans un nouvel onglet**
+
+Légende sous l'affiche, bouton « Voir l'émission » et vidéos de « La saison continue ». Les liens S'abonner, X et Instagram ne changent pas. PR 18.
+
+<sub>créé le 2026-12-31T13:53:17.000Z · Codé avec Claude Code · Modèle Opus 5.6 · Difficulté Facile · Conseillé Haiku 4.5 · PR #18</sub>
+
+#### DS-040 · UI & UX · P2 · 
+**Racing Club : la phrase de mai raconte le mois**
+
+« De « Objectif Ligue des champions » à « Pour l'Histoire » » citait deux titres sans le dire. Texte choisi par Guillaume : « La Ligue des champions en ligne de mire, la Coupe de France dans les bras. » PR 19.
+
+<sub>créé le 2026-12-31T13:53:17.000Z · Codé avec Claude Code · Modèle Opus 5.6 · Difficulté Facile · Conseillé Haiku 4.5 · PR #19</sub>
