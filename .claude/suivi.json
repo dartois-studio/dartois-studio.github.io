@@ -650,12 +650,14 @@
       "dom": "",
       "lot": "L-racing-club-back-office",
       "prio": "P1",
-      "stat": "En cours",
+      "stat": "Fait",
       "codedWith": "Claude Code",
       "model": "Opus 5.6",
       "difficulty": "Difficile",
       "captures": [],
-      "updated": "2026-12-31T14:38:27.641Z"
+      "updated": "2026-12-31T17:20:02.586Z",
+      "pr": 25,
+      "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/25"
     },
     {
       "n": 42,
@@ -666,12 +668,14 @@
       "dom": "",
       "lot": "L-racing-club-back-office",
       "prio": "P1",
-      "stat": "En cours",
+      "stat": "Fait",
       "codedWith": "Claude Code",
       "model": "Opus 5.6",
       "difficulty": "Difficile",
       "captures": [],
-      "updated": "2026-12-31T14:38:27.641Z"
+      "updated": "2026-12-31T17:20:02.586Z",
+      "pr": 25,
+      "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/25"
     },
     {
       "n": 43,
@@ -682,12 +686,14 @@
       "dom": "",
       "lot": "L-racing-club-back-office",
       "prio": "P1",
-      "stat": "En cours",
+      "stat": "Fait",
       "codedWith": "Claude Code",
       "model": "Opus 5.6",
       "difficulty": "Moyen",
       "captures": [],
-      "updated": "2026-12-31T14:38:27.641Z"
+      "updated": "2026-12-31T17:20:02.586Z",
+      "pr": 25,
+      "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/25"
     }
   ],
   "categories": [
@@ -1427,7 +1433,7 @@
       "name": "Racing Club — le back-office refait autour du classement",
       "goal": "Voir d'un coup d'œil quelles vignettes gagnent, et montrer le classement global en fin d'émission. Le lot se clôt quand le back-office est redéployé.",
       "order": 18,
-      "status": "En cours",
+      "status": "Mergé — à déployer",
       "difficulty": "Difficile",
       "decisions": [
         {
@@ -1443,7 +1449,10 @@
           "txt": "Pas de migration de base. Mise en ligne : npx wrangler deploy -c wrangler.admin.toml depuis worker/, par Guillaume."
         }
       ],
-      "branch": "lot/racing-club-back-office"
+      "branch": "lot/racing-club-back-office",
+      "pr": 25,
+      "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/25",
+      "prState": "open"
     }
   ],
   "defaults": {
@@ -1574,5 +1583,5 @@
     },
     "extensions": []
   },
-  "savedAt": "2026-12-31T14:38:27.641Z"
+  "savedAt": "2026-12-31T17:20:02.586Z"
 }
