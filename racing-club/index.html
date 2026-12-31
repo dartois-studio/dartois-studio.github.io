@@ -490,12 +490,13 @@ button.btn:not(.or){background:none}
 .zv{background:#d3202b;color:#fff}
 .zv svg{width:13px;height:13px;fill:#fff}
 /* Le prénom, demandé après le premier ♥. Champs en 16 px : en dessous, l'iPhone zoome sur la page. */
-.profil{width:min(440px,calc(100vw - 28px));max-width:none;max-height:calc(100dvh - 28px);margin:auto;padding:24px 22px 20px;border:0;border-radius:22px;background:#161311;color:var(--cream);overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 80px #000}
+/* --vt et --vb : ce que le clavier du téléphone recouvre (calerProfil) */
+.profil{position:fixed;inset:var(--vt,0px) 0 var(--vb,0px);height:fit-content;width:min(440px,calc(100vw - 28px));max-width:none;max-height:calc(100dvh - var(--vt,0px) - var(--vb,0px) - 28px);margin:auto;padding:24px 22px 20px;border:0;border-radius:22px;background:#161311;color:var(--cream);overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 80px #000}
 .profil::backdrop{background:#000b}
 .profil[open]{animation:zin .25s cubic-bezier(.2,.9,.3,1.2)}
 .profil [hidden]{display:none}
 .profil form{display:grid;gap:14px}
-.profil h2{font-size:clamp(23px,6.6vw,30px);line-height:1.28;color:var(--gold)}
+.profil h2{outline:0;font-size:clamp(23px,6.6vw,30px);line-height:1.28;color:var(--gold)}
 .profil :is(label,legend){font-weight:800;font-size:14px}
 .profil i{font-style:normal;font-weight:600;color:#a99f96;margin-left:4px}
 .profil fieldset{border:0;padding:0;margin:0;min-width:0}
@@ -511,7 +512,8 @@ button.btn:not(.or){background:none}
 .pfr :focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
 .pfe{color:#ff9a90;font-weight:800;font-size:14px}
 .pfn{font-size:13px;line-height:1.4;color:#a99f96}
-.pfb{display:flex;gap:10px}
+.pfb{position:sticky;bottom:-20px;display:flex;gap:10px;margin:0 -22px -20px;padding:12px 22px 20px;background:#161311}   /* toujours visibles, même quand le reste défile */
+.pfb:has(+.pfx:not([hidden])){margin-bottom:-14px}
 .pfb .btn{flex:1;justify-content:center}
 .pfx,.qui{border:0;background:none;color:#cfc6bc;font:600 14px "Plus Jakarta Sans",sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;padding:0}
 .qui{text-align:left}
@@ -562,7 +564,7 @@ figcaption a:not([href]):hover{text-decoration:none}
 </dialog>
 <dialog class="profil" aria-labelledby="pft" data-lenis-prevent>
   <form novalidate>
-    <h2 class="disp" id="pft">C'est quoi ton prénom&nbsp;?</h2>
+    <h2 class="disp" id="pft" tabindex="-1" autofocus>C'est quoi ton prénom&nbsp;?</h2>
     <p class="pfs">Ton cœur est compté. Dis-nous qui vote&nbsp;!</p>
     <label>Prénom<input name="prenom" type="text" maxlength="30" autocomplete="given-name" autocapitalize="words"></label>
     <label><span>E-mail <i>facultatif</i></span><input name="email" type="email" maxlength="120" autocomplete="email" inputmode="email"></label>
@@ -813,7 +815,23 @@ function ouvrirProfil(){
   $('.pfs', profil).hidden = !!QUI; $('.pfx', profil).hidden = !QUI; $('[data-tard]', profil).textContent = QUI ? 'Annuler' : 'Plus tard';
   $('#pft').textContent = QUI ? 'Tes infos' : 'C\'est quoi ton prénom\u00a0?';
   erreurProfil(); profil.showModal(); profil.scrollTop = 0; if (lenis) lenis.stop();
+  // Au doigt, le titre prend le focus (autofocus) : le clavier ne s'ouvre qu'en touchant un champ.
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches) f.prenom.focus();
+  calerProfil();
 }
+// Le clavier du téléphone recouvre la page sans la réduire : la fenêtre se cale dans la partie visible, et le champ
+// en cours reste au-dessus des boutons.
+const vue = window.visualViewport;
+function calerProfil(){
+  if (!vue || !profil.open || vue.scale > 1.05) return;
+  profil.style.setProperty('--vt', Math.max(0, vue.offsetTop) + 'px');
+  profil.style.setProperty('--vb', Math.max(0, document.documentElement.clientHeight - vue.offsetTop - vue.height) + 'px');
+  const c = document.activeElement; if (!c || c.tagName !== 'INPUT' || !profil.contains(c)) return;
+  const q = c.getBoundingClientRect(), haut = profil.getBoundingClientRect().top + 40, bas = $('.pfb', profil).getBoundingClientRect().top - 10;
+  if (q.bottom > bas) profil.scrollTop += q.bottom - bas; else if (q.top < haut) profil.scrollTop -= haut - q.top;
+}
+if (vue) for (const g of ['resize', 'scroll']) vue.addEventListener(g, calerProfil);
+profil.addEventListener('focusin', () => requestAnimationFrame(calerProfil));
 profil.addEventListener('close', () => {
   if (lenis && !mur.open && !zoom.open) lenis.start();
   if (!QUI && !plusTard) { plusTard = true; garderProfil({ plusTard }); }
