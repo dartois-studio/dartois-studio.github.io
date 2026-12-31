@@ -1,6 +1,6 @@
 # L-racing-club-grandes-images · Racing Club — des affiches plus nettes sur grand écran
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 31/12/2026 10:29. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 31/12/2026 11:32. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
 _Mergé — à déployer · Facile · branche `lot/racing-club-grandes-images` · 0 ticket(s) ouvert(s) · 100 % fait (1/1 points)_
 

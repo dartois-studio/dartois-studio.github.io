@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 31/12/2026 10:29:05 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 31/12/2026 11:32:58 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -240,7 +240,7 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Pro
 - DS-035 · P2 · **Fait** · _UI & UX_ — Racing Club : des images plus grandes pour les grands formats · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Facile** · Conseillé **Haiku 4.5**
 
 ### Sans lot (backlog non planifié) — 1
-- DS-031 · P1 · **Fait** · _Feature_ — Racing Club : poser le lien YouTube du Top 5 · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Facile** · Conseillé **Haiku 4.5**
+- DS-031 · P1 · **Fait** · _Feature_ — Racing Club : poser le lien YouTube du Top 5 · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Facile** · Conseillé **Haiku 4.5** · PR #17
 
 ## Détail par statut
 
@@ -271,7 +271,7 @@ Sur le site actuel, sans attendre la nouvelle version : personne ne peut encore 
 Quand Guillaume donne le lien : dans racing-club/2026/donnees.js, ligne top5 de X, remplir la vidéo (dernier champ, vide), puis relever la date de sortie (23/12/2026 posée en attendant) et les vues (0). La page seule est à mettre en ligne.
 Fait : lien KgE-UvN8fnU, sortie le 26/12/2026, 3 211 vues relevées sur YouTube le 31/12/2026.
 
-<sub>créé le 2026-12-23T12:12:40.962Z · maj 2026-12-31T10:28:25.000Z · Codé avec Claude Code · Modèle Opus 5.6 · Difficulté Facile · Conseillé Haiku 4.5</sub>
+<sub>créé le 2026-12-23T12:12:40.962Z · maj 2026-12-31T10:28:25.000Z · Codé avec Claude Code · Modèle Opus 5.6 · Difficulté Facile · Conseillé Haiku 4.5 · PR #17 · branche `claude/brave-faraday-o6relb`</sub>
 
 #### DS-001 · Idée · P2 · Maquettes
 **Repenser les catégories de trophées**
