@@ -474,17 +474,20 @@
       "n": 31,
       "created": "2026-12-23T12:12:40.962Z",
       "title": "Racing Club : poser le lien YouTube du Top 5",
-      "desc": "Quand Guillaume donne le lien : dans racing-club/2026/donnees.js, ligne top5 de X, remplir la vidéo (dernier champ, vide), puis relever la date de sortie (23/12/2026 posée en attendant) et les vues (0). La page seule est à mettre en ligne.",
+      "desc": "Quand Guillaume donne le lien : dans racing-club/2026/donnees.js, ligne top5 de X, remplir la vidéo (dernier champ, vide), puis relever la date de sortie (23/12/2026 posée en attendant) et les vues (0). La page seule est à mettre en ligne.\nFait : lien KgE-UvN8fnU, sortie le 26/12/2026, 3 211 vues relevées sur YouTube le 31/12/2026.",
       "type": "Feature",
       "dom": "",
       "lot": "",
       "prio": "P1",
-      "stat": "À faire",
-      "codedWith": "",
-      "model": "",
-      "difficulty": "",
+      "stat": "Fait",
+      "codedWith": "Claude Code",
+      "model": "Opus 5.6",
+      "difficulty": "Facile",
       "captures": [],
-      "updated": "2026-12-23T12:12:40.962Z"
+      "updated": "2026-12-31T10:28:25.000Z",
+      "branch": "claude/brave-faraday-o6relb",
+      "pr": 17,
+      "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/17"
     },
     {
       "n": 32,
@@ -1395,5 +1398,5 @@
     },
     "extensions": []
   },
-  "savedAt": "2026-12-25T09:38:30.819Z"
+  "savedAt": "2026-12-31T10:28:25.000Z"
 }
