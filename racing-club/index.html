@@ -489,6 +489,32 @@ button.btn:not(.or){background:none}
 .zh:disabled{cursor:default}
 .zv{background:#d3202b;color:#fff}
 .zv svg{width:13px;height:13px;fill:#fff}
+/* Le prénom, demandé après le premier ♥. Champs en 16 px : en dessous, l'iPhone zoome sur la page. */
+.profil{width:min(440px,calc(100vw - 28px));max-width:none;max-height:calc(100dvh - 28px);margin:auto;padding:24px 22px 20px;border:0;border-radius:22px;background:#161311;color:var(--cream);overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 80px #000}
+.profil::backdrop{background:#000b}
+.profil[open]{animation:zin .25s cubic-bezier(.2,.9,.3,1.2)}
+.profil [hidden]{display:none}
+.profil form{display:grid;gap:14px}
+.profil h2{font-size:clamp(23px,6.6vw,30px);line-height:1.28;color:var(--gold)}
+.profil :is(label,legend){font-weight:800;font-size:14px}
+.profil i{font-style:normal;font-weight:600;color:#a99f96;margin-left:4px}
+.profil fieldset{border:0;padding:0;margin:0;min-width:0}
+.profil input:not([type=radio]){display:block;width:100%;min-height:48px;margin-top:6px;padding:0 14px;border:2px solid #ffffff38;border-radius:12px;background:#ffffff12;color:var(--cream);font:600 16px "Plus Jakarta Sans",sans-serif}
+.profil input::placeholder{color:#a99f96}
+.profil input:not([type=radio]):focus{outline:0;border-color:var(--gold)}
+.profil input[aria-invalid=true]:not([type=radio]){border-color:#ff7a70}
+.pfr{display:flex;gap:8px;margin:6px 0 8px}
+.pfr label{position:relative;flex:1}
+.pfr input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.pfr span{display:grid;place-items:center;min-height:44px;border:2px solid #ffffff38;border-radius:12px}
+.pfr :checked+span{background:var(--cream);border-color:var(--cream);color:#111}
+.pfr :focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.pfe{color:#ff9a90;font-weight:800;font-size:14px}
+.pfn{font-size:13px;line-height:1.4;color:#a99f96}
+.pfb{display:flex;gap:10px}
+.pfb .btn{flex:1;justify-content:center}
+.pfx,.qui{border:0;background:none;color:#cfc6bc;font:600 14px "Plus Jakarta Sans",sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;padding:0}
+.qui{text-align:left}
 .zv[data-bientot]{background:#ffffff1f;cursor:default}
 figcaption a:not([href]):hover{text-decoration:none}
 @media(max-width:380px){.za>*{padding:0 10px;font-size:14px}}
@@ -496,7 +522,7 @@ figcaption a:not([href]):hover{text-decoration:none}
 @media(max-height:480px){.zoom{--w:min(100vw - 200px,(100svh - 130px) * 16 / 9)}.zoom .fx{top:0;right:-70px}.zoom .zp{left:-70px}.zoom .zs{right:-70px}.zt .sc{display:none}}
 #toast{position:fixed;left:50%;bottom:80px;translate:-50% 0;z-index:50;width:max-content;max-width:90vw;background:#fff;color:#111;padding:12px 16px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s}
 #toast.v{opacity:1}
-@media(prefers-reduced-motion:reduce){.hb .co,.burst,.cc,.fi .bump,.zoom{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.hb .co,.burst,.cc,.fi .bump,.zoom,.profil{animation:none!important}}
 
 /* Animations réduites : une page simple, chaque mois sur son fond, sans mouvement */
 .plat .mw{background:var(--sbg);color:var(--sfg)}
@@ -533,6 +559,21 @@ figcaption a:not([href]):hover{text-decoration:none}
   <button class="rd fx" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   <div class="im"><img alt="" draggable="false"><button class="rd zp" type="button" aria-label="Affiche précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="rd zs" type="button" aria-label="Affiche suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
   <div class="zt"><div><h2 class="disp" id="zt"></h2><p class="zm"></p><div class="zsc"></div></div><div class="za"><button class="zh" type="button"></button><a class="zv" href="#" target="_blank" rel="noopener">Voir l'émission</a></div></div>
+</dialog>
+<dialog class="profil" aria-labelledby="pft" data-lenis-prevent>
+  <form novalidate>
+    <h2 class="disp" id="pft">C'est quoi ton prénom&nbsp;?</h2>
+    <p class="pfs">Ton cœur est compté. Dis-nous qui vote&nbsp;!</p>
+    <label>Prénom<input name="prenom" type="text" maxlength="30" autocomplete="given-name" autocapitalize="words"></label>
+    <label><span>E-mail <i>facultatif</i></span><input name="email" type="email" maxlength="120" autocomplete="email" inputmode="email"></label>
+    <fieldset><legend>Ton pseudo <i>facultatif</i></legend>
+      <div class="pfr"><label><input type="radio" name="reseau" value="instagram" checked><span>Instagram</span></label><label><input type="radio" name="reseau" value="x"><span>X (Twitter)</span></label></div>
+      <input name="pseudo" type="text" maxlength="31" placeholder="@tonpseudo" aria-label="Ton pseudo" autocomplete="off" autocapitalize="none" spellcheck="false"></fieldset>
+    <p class="pfe" role="alert" hidden></p>
+    <p class="pfn">Pour savoir qui vote et, si tu laisses un contact, pouvoir te recontacter. Visible uniquement par l'équipe du podcast, jamais publié. Effaçable depuis l'écran de ton vote, jusqu'à la révélation.</p>
+    <div class="pfb"><button class="btn or" type="submit">Valider</button><button class="btn" type="button" data-tard>Plus tard</button></div>
+    <button class="pfx" type="button" hidden>Effacer mes infos</button>
+  </form>
 </dialog>
 <div id="toast" role="status"></div>
 
@@ -735,7 +776,7 @@ function coeur(id, cad, seulementAjouter){
   const ajoute = !mine.has(id);
   if ((ajoute || seulementAjouter) && cad) { const b = $('.burst', cad); b.classList.remove('go'); void b.getBoundingClientRect(); b.classList.add('go'); }
   if (!ajoute && seulementAjouter) return;   // déjà aimée : on rejoue seulement l'animation
-  if (ajoute) { mine.add(id); inviter = false; envol(cad); } else mine.delete(id);
+  if (ajoute) { mine.add(id); inviter = false; envol(cad); demanderProfil(); } else mine.delete(id);
   garder(); peindre(id);
   files[id] = (files[id] || Promise.resolve()).then(async () => {
     const voulu = mine.has(id);
@@ -747,6 +788,60 @@ function coeur(id, cad, seulementAjouter){
     }
   });
 }
+// ——— Qui vote : le prénom, un e-mail et un pseudo facultatifs (demande de Guillaume du 31/12/2026) ———
+// La fenêtre s'ouvre une fois, un instant après un ♥ (le premier, ou le prochain pour qui avait déjà voté) : le ♥ est
+// déjà compté. « Plus tard » ne la rouvre plus d'elle-même ; un lien reste sur « Ton vote ». Ce navigateur garde les
+// réponses pour pouvoir les corriger ; en ligne, seul le back-office les lit.
+const profil = $('.profil'), CLE_PROFIL = 'racing-club-retro-profil';
+let QUI = null, plusTard = false, demande = 0;
+try { const q = JSON.parse(localStorage.getItem(CLE_PROFIL)); if (q && q.plusTard) plusTard = true; else if (q && typeof q.prenom === 'string') QUI = q; } catch {}
+const garderProfil = v => { try { localStorage.setItem(CLE_PROFIL, JSON.stringify(v)); } catch {} };
+const quiHtml = () => `<button class="qui" type="button" data-qui>${QUI ? `Tu votes en tant que ${esc(QUI.prenom)} · modifier` : 'Dis-nous qui tu es'}</button>`;
+function demanderProfil(){
+  clearTimeout(demande);
+  if (QUI || plusTard) return;
+  demande = setTimeout(() => { if (mine.size && !QUI && !plusTard && !profil.open && MODE === 'v') ouvrirProfil(); }, 1300);
+}
+function erreurProfil(t, champ){
+  const e = $('.pfe', profil); e.textContent = t || ''; e.hidden = !t;
+  $$('input', profil).forEach(i => i.removeAttribute('aria-invalid'));
+  if (champ) { const i = $(`[name=${champ}]`, profil); i.setAttribute('aria-invalid', true); i.focus(); }
+}
+function ouvrirProfil(){
+  const f = $('form', profil).elements, q = QUI || {};
+  f.prenom.value = q.prenom || ''; f.email.value = q.email || ''; f.pseudo.value = q.pseudo ? '@' + q.pseudo : ''; f.reseau.value = q.reseau || 'instagram';
+  $('.pfs', profil).hidden = !!QUI; $('.pfx', profil).hidden = !QUI; $('[data-tard]', profil).textContent = QUI ? 'Annuler' : 'Plus tard';
+  $('#pft').textContent = QUI ? 'Tes infos' : 'C\'est quoi ton prénom\u00a0?';
+  erreurProfil(); profil.showModal(); profil.scrollTop = 0; if (lenis) lenis.stop();
+}
+profil.addEventListener('close', () => {
+  if (lenis && !mur.open && !zoom.open) lenis.start();
+  if (!QUI && !plusTard) { plusTard = true; garderProfil({ plusTard }); }
+});
+$('[data-tard]', profil).addEventListener('click', () => profil.close());
+// Les ♥ en route partent d'abord : le programme n'accepte un prénom que d'un votant qui a un ♥.
+async function envoyerProfil(corps, fait){
+  const bs = $$('button', profil); bs.forEach(b => { b.disabled = true; }); erreurProfil();
+  try {
+    await Promise.all(Object.values(files)); await appel('/api/profil', { votant: VOTANT, ...corps });
+    fait(); const b = $('.qui'); if (b) b.outerHTML = quiHtml(); profil.close(); return true;
+  } catch (err) { erreurProfil(err.status ? `Pas enregistré : ${err.message}.` : 'Pas de connexion : rien n\'est parti, réessaie.'); return false; }
+  finally { bs.forEach(b => { b.disabled = false; }); }
+}
+$('form', profil).addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const f = ev.target.elements, prenom = f.prenom.value.replace(/\s+/g, ' ').trim(), email = f.email.value.trim(), pseudo = f.pseudo.value.trim().replace(/^@/, '');
+  if (!/\p{L}/u.test(prenom)) return erreurProfil('Il manque ton prénom.', 'prenom');
+  if (email && !/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>".]{2,}$/.test(email)) return erreurProfil('Cet e-mail a l\'air incomplet.', 'email');
+  if (pseudo && !/^[A-Za-z0-9._]{1,30}$/.test(pseudo)) return erreurProfil('Juste le pseudo : lettres, chiffres, points et tirets bas.', 'pseudo');
+  const q = { prenom, email, reseau: pseudo ? f.reseau.value : '', pseudo };
+  if (await envoyerProfil(q, () => { QUI = q; garderProfil(q); })) toast(`Merci ${prenom} !`);
+});
+$('.pfx', profil).addEventListener('click', async () => {
+  if (await envoyerProfil({ effacer: true }, () => { QUI = null; plusTard = true; garderProfil({ plusTard }); })) toast('Tes infos sont effacées.');
+});
+$('#page').addEventListener('click', ev => { if (ev.target.closest('[data-qui]')) ouvrirProfil(); });
+
 // Tant qu'aucun ♥ n'est donné, ceux du mois battent une fois en vague, quand on s'y arrête.
 let inviter = mine.size === 0, repos = 0;
 const invites = new Set();
@@ -929,9 +1024,9 @@ const voteHtml = () => `<section class="m libre rv vote"><div class="ra"><h2 cla
     <div class="liens"><a class="btn or voir" href="#janvier">Voir les affiches</a><button class="btn or pote" type="button" data-part="vote">Faire voter mes potes</button><a class="btn" href="${SABONNER}">${PLAY}S'abonner pour ne pas la rater</a></div>
     <div class="table"></div><button class="ranger" type="button" hidden>↺ Ranger</button></section>`;
 function mesHtml(l){
-  if (!l.length) return `<p class="ok">Tu n'as encore mis aucun cœur.<small>Remonte dans l'année et touche le ♥ des affiches que tu préfères, ou touche-les deux fois.</small></p>`;
+  if (!l.length) return `<p class="ok">Tu n'as encore mis aucun cœur.<small>Remonte dans l'année et touche le ♥ des affiches que tu préfères, ou touche-les deux fois.</small></p>${QUI ? quiHtml() : ''}`;
   const t = etiquette(l.length);
-  return `<p class="ok">✓ Ton vote est compté<small>${l.length} affiche${l.length > 1 ? 's' : ''} dans tes cœurs, modifiable jusqu'à la révélation</small></p>
+  return `<p class="ok">✓ Ton vote est compté<small>${l.length} affiche${l.length > 1 ? 's' : ''} dans tes cœurs, modifiable jusqu'à la révélation</small></p>${quiHtml()}
     <div class="etq"><span>Ton profil de votant</span><b class="disp">${t.nom}</b><small>${t.phrase}</small></div>`;
 }
 // Le résultat : les affiches classées 10e ou mieux, ex aequo comprises (il peut y en avoir plus de dix), de la dernière à
@@ -1155,7 +1250,7 @@ pill.addEventListener('click', () => {
 $('.x', sheet).addEventListener('click', () => sheet.close());
 sheet.addEventListener('close', () => { if (lenis) lenis.start(); });
 addEventListener('keydown', ev => {
-  if (sheet.open || zoom.open || mur.open || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+  if (sheet.open || zoom.open || mur.open || profil.open || ev.ctrlKey || ev.metaKey || ev.altKey) return;
   let s = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0;
   if (cache(cur + s)) s *= 2;
   if (s && ECRANS[cur + s]) { ev.preventDefault(); aller(cur + s); }

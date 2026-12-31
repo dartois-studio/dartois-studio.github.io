@@ -6,6 +6,8 @@
 //
 //   GET  /api/retro  la rétro 2026 (DS-015, src/retro.js) : { revelation } ; une fois révélée, les cœurs par affiche
 //   POST /api/coeur  { votant, affiche, coeur: true | false } — pose ou retire un cœur de la rétro 2026
+//   POST /api/profil { votant, prenom, email?, reseau?, pseudo? } — qui vote, pour le back-office seulement ; jamais relu
+//                    par la page. { votant, effacer: true } efface tout
 //   GET  /api/videos les deux dernières vidéos de la chaîne, sans les Shorts (src/youtube.js), pour la rétro 2026
 //
 // Pas d'inscription : le navigateur tire au sort un identifiant (votant). Rien ne prouve qui vote ; les limites
@@ -38,6 +40,7 @@ export default {
       if (req.method === 'POST' && !cors['Access-Control-Allow-Origin']) throw new Refus(403, 'origine refusée');
       if (url.pathname === '/api/retro' && req.method === 'GET') return json(await retro(env), 200, cors);
       if (url.pathname === '/api/coeur' && req.method === 'POST') return json(await coeur(req, env), 200, cors);
+      if (url.pathname === '/api/profil' && req.method === 'POST') return json(await profil(req, env), 200, cors);
       // Le flux de YouTube est gardé 10 minutes par Cloudflare (src/youtube.js) ; s'il ne répond pas, la page
       // garde les vidéos écrites en dur.
       if (url.pathname === '/api/videos' && req.method === 'GET') return json({ videos: ((await dernieresVideos()) || []).slice(0, 2) }, 200, cors);
@@ -104,6 +107,61 @@ async function coeur(req, env) {
     env.DB.prepare('INSERT INTO retro_envois (votant, ip, cree) VALUES (?, ?, ?)').bind(votant, ip, t),
   ]);
   return { ok: true };
+}
+
+// Le prénom du votant, et s'il le veut un e-mail et un pseudo Instagram ou X. Il faut avoir déjà posé un cœur : sans
+// cette règle, n'importe qui remplirait la base de noms. Chaque envoi remplace le précédent en entier et compte dans
+// les mêmes limites que les cœurs.
+async function profil(req, env) {
+  const b = await lireCorps(req);
+  const votant = verifierVotant(b.votant);
+  // Effacer ses informations reste possible à tout moment, même bloqué ou une fois le vote clos.
+  if (b.effacer === true) {
+    await env.DB.prepare('DELETE FROM retro_profils WHERE votant = ?').bind(votant).run();
+    return { ok: true };
+  }
+  const p = lireProfil(b);
+  const ip = await empreinteAdresse(req, env);
+  const t = maintenant();
+  const [reg, bloque, vote, parVotant, parAdresse, parAdresseJour] = await env.DB.batch([
+    lireRevelation(env.DB),
+    estBloque(env.DB, votant),
+    env.DB.prepare('SELECT 1 AS x FROM retro_coeurs WHERE votant = ? LIMIT 1').bind(votant),
+    env.DB.prepare('SELECT COUNT(*) AS c FROM retro_envois WHERE votant = ? AND cree > ?').bind(votant, t - HEURE),
+    env.DB.prepare('SELECT COUNT(*) AS c FROM retro_envois WHERE ip = ? AND cree > ?').bind(ip, t - HEURE),
+    env.DB.prepare('SELECT COUNT(*) AS c FROM retro_envois WHERE ip = ? AND cree > ?').bind(ip, t - JOUR),
+  ]);
+  if (estRevelee(reg.results[0])) throw new Refus(409, 'le vote est clos');
+  if (bloque.results.length) throw new Refus(403, 'vote refusé');
+  if (!vote.results.length) throw new Refus(403, 'mets d\'abord un cœur');
+  if (parVotant.results[0].c >= COEURS_PAR_VOTANT || parAdresse.results[0].c >= COEURS_PAR_ADRESSE
+    || parAdresseJour.results[0].c >= COEURS_PAR_ADRESSE_JOUR) throw new Refus(429, 'trop d\'envois, reviens dans un moment');
+  await env.DB.batch([
+    env.DB.prepare(`INSERT INTO retro_profils (votant, prenom, email, reseau, pseudo, cree, modifie) VALUES (?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT(votant) DO UPDATE SET prenom = excluded.prenom, email = excluded.email, reseau = excluded.reseau,
+        pseudo = excluded.pseudo, modifie = excluded.modifie`).bind(votant, p.prenom, p.email, p.reseau, p.pseudo, t, t),
+    env.DB.prepare('INSERT INTO retro_envois (votant, ip, cree) VALUES (?, ?, ?)').bind(votant, ip, t),
+  ]);
+  return { ok: true };
+}
+
+// Mêmes règles que la fenêtre de la page (racing-club/index.html).
+function lireProfil(b) {
+  const texte = (v, max, nom) => {
+    if (v === undefined || v === null) return '';
+    if (typeof v !== 'string') throw new Refus(400, `${nom} invalide`);
+    const s = v.replace(/[\p{C}\s]+/gu, ' ').trim();
+    if (s.length > max) throw new Refus(400, `${nom} trop long`);
+    return s;
+  };
+  const prenom = texte(b.prenom, 30, 'prénom');
+  if (!/\p{L}/u.test(prenom)) throw new Refus(400, 'prénom manquant');
+  const email = texte(b.email, 120, 'e-mail');
+  if (email && !/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>".]{2,}$/.test(email)) throw new Refus(400, 'e-mail invalide');
+  const pseudo = texte(b.pseudo, 31, 'pseudo').replace(/^@/, '');
+  if (pseudo && !/^[A-Za-z0-9._]{1,30}$/.test(pseudo)) throw new Refus(400, 'pseudo invalide');
+  if (pseudo && !['instagram', 'x'].includes(b.reseau)) throw new Refus(400, 'réseau inconnu');
+  return { prenom, email: email || null, reseau: pseudo ? b.reseau : null, pseudo: pseudo || null };
 }
 
 /* ---------- Outils ---------- */

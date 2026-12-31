@@ -51,6 +51,8 @@
   ligne donnée en commentaire dans `worker/wrangler.toml`, et ajouter `SEL=` suivi d'une valeur au hasard :
   le secret local, jamais envoyé sur GitHub, dépôt public), puis ouvrir `racing-club/?api=http://127.0.0.1:8787` — le paramètre `api`
   n'est lu que sur localhost.
+- Après un ♥, la page demande le prénom (e-mail et pseudo facultatifs) : `POST /api/profil`, table `retro_profils`, lu au
+  back-office seulement. Pour revoir la fenêtre, effacer la clé `racing-club-retro-profil`.
 - Le navigateur garde son votant et ses cœurs (`localStorage`, clés `racing-club-*`) : les effacer pour
   revoter en nouveau votant.
 - Le back-office (DS-009) est un second programme sur la même base : `npm run admin:dev` dans `worker/`

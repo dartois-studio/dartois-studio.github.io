@@ -31,6 +31,8 @@ button{font:inherit;border-radius:8px;border:1px solid var(--line);background:va
 button:hover:not(:disabled){border-color:var(--gold)}
 button:disabled{opacity:.4;cursor:default}
 button.danger{background:var(--red);border-color:var(--red)}
+.id.vide{font-size:12px}
+td a,dialog a{color:var(--gold)}
 button.lien{background:none;border:0;color:var(--gold);padding:2px 4px;text-decoration:underline}
 .selection{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 12px;background:var(--ink2);border:1px solid var(--line);border-radius:10px;margin-bottom:12px}
 .selection b{color:var(--gold)}
@@ -172,6 +174,7 @@ th.n button.tri{flex-direction:row-reverse}
       <div class="outils">
         <label><input type="checkbox" id="fAdresse"> seulement les adresses partagées</label>
         <label><input type="checkbox" id="fBloques"> seulement les bloqués</label>
+        <label><input type="checkbox" id="fNommes"> seulement ceux qui ont donné leur prénom</label>
         <span id="fLettre" hidden><button type="button" class="adr" id="filtreLettre"></button> <button type="button" class="lien" id="sansLettre">tous</button></span>
         <button id="recharger">Recharger</button>
       </div>
@@ -182,11 +185,11 @@ th.n button.tri{flex-direction:row-reverse}
         <button id="viderSel">Tout décocher</button>
       </div>
       <table>
-        <thead id="vTete"><tr><th><input type="checkbox" id="tous" aria-label="Tout cocher"></th><th>Votant</th>
+        <thead id="vTete"><tr><th><input type="checkbox" id="tous" aria-label="Tout cocher"></th><th><button class="tri" data-tri="prenom">Votant</button></th><th>Contact</th>
           <th title="Les votants qui partagent la même lettre ont voté depuis la même adresse internet (même box, même réseau mobile… ou la même personne). Un clic sur une lettre ne montre qu'elle."><button class="tri" data-tri="adresse">Adresse</button></th>
           <th class="n"><button class="tri" data-tri="coeurs">Cœurs</button></th>
           <th><button class="tri" data-tri="premier">Premier cœur</button></th><th><button class="tri" data-tri="dernier">Dernier cœur</button></th><th></th></tr></thead>
-        <tbody id="liste"><tr><td colspan="7" class="vide">Chargement…</td></tr></tbody>
+        <tbody id="liste"><tr><td colspan="8" class="vide">Chargement…</td></tr></tbody>
       </table>
     </div>
     <div class="bloc">
@@ -196,7 +199,7 @@ th.n button.tri{flex-direction:row-reverse}
     </div>
   </div>
   <p class="note">Une même adresse n'est pas forcément un doublon : une famille, un bureau ou un réseau mobile partagent la leur.
-    « Retirer leurs cœurs » les efface des totaux : le votant peut revenir et repart de zéro. « Bloquer » refuse en plus
+    « Retirer leurs cœurs » les efface des totaux, avec le prénom et le contact donnés : le votant peut revenir et repart de zéro. « Bloquer » refuse en plus
     tout cœur venant ensuite de ce navigateur. L'adresse internet elle-même n'est jamais gardée, seulement une empreinte.</p>
 </main>
 
@@ -247,6 +250,11 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 const date = t => t ? new Date(t * 1000).toLocaleString('fr-FR', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' }) : '—';
 const court = id => id.slice(0, 8);   // assez pour reconnaître un votant à l'œil
+const nomme = v => v.prenom ? `<b>${esc(v.prenom)}</b> <span class="id vide" title="${esc(v.id)}">${esc(court(v.id))}</span>` : `<span class="id" title="${esc(v.id)}">${esc(court(v.id))}</span>`;
+// L'e-mail et le pseudo donnés par le votant : rien ne prouve qu'ils sont à lui.
+const contact = v => [v.email && `<a href="mailto:${esc(encodeURIComponent(v.email).replace('%40', '@'))}">${esc(v.email)}</a>`,
+  v.pseudo && `<a href="https://${v.reseau === 'x' ? 'x.com' : 'www.instagram.com'}/${encodeURIComponent(v.pseudo)}" target="_blank" rel="noopener noreferrer">@${esc(v.pseudo)}</a> <span class="vide">${v.reseau === 'x' ? 'X' : 'Insta'}</span>`]
+  .filter(Boolean).join('<br>');
 
 let VOTANTS = [], LETTRE = null;
 const choisis = new Set();
@@ -307,23 +315,23 @@ async function charger(){
     for (const id of [...choisis]) if (!VOTANTS.some(v => v.id === id)) choisis.delete(id);
     afficher();
   } catch (e) {
-    $('#liste').innerHTML = `<tr><td colspan="7" class="vide">Impossible de lire les votants : ${esc(e.message)}</td></tr>`;
+    $('#liste').innerHTML = `<tr><td colspan="8" class="vide">Impossible de lire les votants : ${esc(e.message)}</td></tr>`;
   }
 }
 
-const visibles = () => trier(VOTANTS.filter(v => (!$('#fAdresse').checked || v.adresses.length) && (!$('#fBloques').checked || v.bloque)
+const visibles = () => trier(VOTANTS.filter(v => (!$('#fAdresse').checked || v.adresses.length) && (!$('#fBloques').checked || v.bloque) && (!$('#fNommes').checked || v.prenom)
   && (!LETTRE || v.adresses.includes(LETTRE))));
 
 function afficher(){
   const l = visibles();
   $('#liste').innerHTML = l.length ? l.map(v => `<tr class="${v.bloque ? 'bloque' : ''}">
       <td><input type="checkbox" data-sel="${esc(v.id)}" ${choisis.has(v.id) ? 'checked' : ''} aria-label="Choisir le votant ${esc(court(v.id))}"></td>
-      <td><span class="id" title="${esc(v.id)}">${esc(court(v.id))}</span> ${v.bloque ? '<span class="etat b">bloqué</span>' : ''}</td>
+      <td>${nomme(v)} ${v.bloque ? '<span class="etat b">bloqué</span>' : ''}</td><td>${contact(v)}</td>
       <td>${v.adresses.map(a => `<button type="button" class="adr" data-lettre="${esc(a)}" title="${v.memeAdresse} votants depuis cette adresse : ne montrer qu'eux">${esc(a)}</button>`).join('')}</td>
       <td class="n">${v.coeurs}</td><td>${date(v.premier)}</td><td>${date(v.dernier)}</td>
       <td><div class="boutons"><button class="lien" data-voir="${esc(v.id)}">Voir</button>
-        ${v.coeurs ? `<button class="danger" data-suppr="${esc(v.id)}" title="Retirer tous ses cœurs des totaux">Retirer</button>` : ''}</div></td></tr>`).join('')
-    : '<tr><td colspan="7" class="vide">Aucun votant.</td></tr>';
+        ${v.coeurs || v.prenom ? `<button class="danger" data-suppr="${esc(v.id)}" title="Retirer tous ses cœurs des totaux">Retirer</button>` : ''}</div></td></tr>`).join('')
+    : '<tr><td colspan="8" class="vide">Aucun votant.</td></tr>';
   $('#tous').checked = l.length > 0 && l.every(v => choisis.has(v.id));
   $('#selection').hidden = !choisis.size;
   $('#nSel').textContent = choisis.size;
@@ -350,17 +358,18 @@ $('#sansLettre').addEventListener('click', () => { LETTRE = null; afficher(); })
 $('#viderSel').addEventListener('click', () => { choisis.clear(); afficher(); });
 $('#supprSel').addEventListener('click', () => supprimer([...choisis], false));
 $('#bloqSel').addEventListener('click', () => supprimer([...choisis], true));
-['#fAdresse', '#fBloques'].forEach(s => $(s).addEventListener('change', afficher));
+['#fAdresse', '#fBloques', '#fNommes'].forEach(s => $(s).addEventListener('change', afficher));
 $('#recharger').addEventListener('click', charger);
 
 async function supprimer(ids, bloquer){
   if (!ids.length) return;
   const n = ids.reduce((s, id) => s + ((VOTANTS.find(v => v.id === id) || {}).coeurs || 0), 0);
-  const qui = ids.length > 1 ? `${ids.length} votants` : `le votant ${court(ids[0])}`;
+  const seul = VOTANTS.find(v => v.id === ids[0]) || {};
+  const qui = ids.length > 1 ? `${ids.length} votants` : seul.prenom ? `${seul.prenom} (${court(ids[0])})` : `le votant ${court(ids[0])}`;
   const question = bloquer
     ? `Retirer les ${n} cœur(s) de ${qui} et les bloquer ?\nPlus aucun cœur ne sera accepté depuis ces navigateurs (« Débloquer » dans leur fiche pour revenir en arrière).`
     : `Retirer les ${n} cœur(s) de ${qui} ?\nS'ils reviennent voter, ils repartent de zéro (pour les en empêcher : « bloquer »).`;
-  if (!confirm(`${question}\n\nLes totaux de la rétro seront recalculés sans eux. Les cœurs retirés ne reviennent pas.`)) return;
+  if (!confirm(`${question}\n\nLes totaux de la rétro seront recalculés sans eux. Les cœurs retirés, le prénom et le contact ne reviennent pas.`)) return;
   try {
     const r = await api('/api/supprimer', { votants: ids, bloquer });
     message(`${r.coeurs} cœur(s) retiré(s)${bloquer ? `, ${r.bloques} votant(s) bloqué(s)` : ''}. Totaux recalculés.`);
@@ -379,12 +388,13 @@ async function voir(id){
   const f = $('#fiche');
   try {
     const { votant: v, coeurs } = await api('/api/votant?id=' + encodeURIComponent(id));
-    f.innerHTML = `<h2>Votant <span class="id">${esc(court(v.id))}</span> ${v.bloque ? '<span class="etat b">bloqué</span>' : ''}</h2>
+    f.innerHTML = `<h2>${v.prenom ? esc(v.prenom) : `Votant <span class="id">${esc(court(v.id))}</span>`} ${v.bloque ? '<span class="etat b">bloqué</span>' : ''}</h2>
       <div class="note">identifiant ${esc(v.id)}</div>
+      ${contact(v) ? `<h3>Contact</h3><div>${contact(v)}</div>` : ''}
       <h3>Cœurs (${coeurs.length})</h3>
       ${coeurs.length ? `<ul>${coeurs.map(c => `<li>${date(c.cree)} · ${esc(c.nom)}</li>`).join('')}</ul>` : '<div class="vide">Aucun.</div>'}
       <div class="actes">
-        ${coeurs.length ? '<button class="danger" data-act="suppr">Retirer ses cœurs</button>' : ''}
+        ${coeurs.length || v.prenom ? '<button class="danger" data-act="suppr">Retirer ses cœurs et ses infos</button>' : ''}
         ${v.bloque ? '<button data-act="debloq">Débloquer</button>' : '<button class="danger" data-act="bloq">Retirer ses cœurs et le bloquer</button>'}
         <button data-act="fermer">Fermer</button>
       </div>`;

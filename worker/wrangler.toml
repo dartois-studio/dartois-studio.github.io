@@ -18,6 +18,12 @@
 #  3. npx wrangler deploy -c wrangler.admin.toml                     (le back-office : onglet Votants des ♥)
 # La page en ligne d'avant DS-019 lit encore /api/etat pour ses duels : entre l'étape 2 et l'intégration, ses onglets
 # Duels et Classement restent vides ; la rétro et ses cœurs marchent.
+#
+# Prénom des votants (31/12/2026 : /api/profil, colonnes Votant et Contact du back-office). Mise en ligne, dans cet
+# ordre, AVANT d'intégrer la page racing-club/ dans main :
+#  1. npx wrangler d1 migrations apply racing-club-votes --remote   (migration 0008 : table retro_profils)
+#  2. npx wrangler deploy                                           (ce programme)
+#  3. npx wrangler deploy -c wrangler.admin.toml                     (le back-office)
 name = "racing-club-votes"
 main = "src/index.js"
 compatibility_date = "2026-12-01"

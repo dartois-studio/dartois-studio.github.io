@@ -36,7 +36,7 @@ async function sql(commandes) {
   return rows.map(row => Object.fromEntries(columns.map((c, i) => [c, row[i]])));
 }
 const reveler = oui => sql(`UPDATE reglages SET valeur = '${oui ? 'oui' : 'non'}' WHERE cle = 'retro_revelation'`);
-const viderRetro = () => sql(`DELETE FROM retro_coeurs; DELETE FROM retro_totaux; DELETE FROM retro_envois; DELETE FROM retro_bloques;
+const viderRetro = () => sql(`DELETE FROM retro_coeurs; DELETE FROM retro_totaux; DELETE FROM retro_envois; DELETE FROM retro_bloques; DELETE FROM retro_profils;
                               UPDATE reglages SET valeur = 'non' WHERE cle = 'retro_revelation'`);
 const coeur = (votant, affiche, oui = true, extra = {}) =>
   api('/api/coeur', { methode: 'POST', corps: { votant, affiche, coeur: oui }, ip: extra.ip || '10.0.0.1', origine: extra.origine });
@@ -89,6 +89,27 @@ verifier('… même pour retirer un cœur', r.status === 403, r);
 await sql(`DELETE FROM retro_bloques WHERE votant = '${bloque}'`);
 verifier('débloqué, il peut voter', (await coeur(bloque, 'ep01')).status === 200);
 await coeur(bloque, 'ep01', false);
+
+console.log('\nQui vote (prénom, e-mail et pseudo facultatifs)');
+const profil = (votant, corps, origine) => api('/api/profil', { methode: 'POST', corps: { votant, ...corps }, ip: '10.0.0.1', origine });
+const enBase = async v => (await sql(`SELECT prenom, email, reseau, pseudo FROM retro_profils WHERE votant = '${v}'`))[0];
+r = await profil(randomUUID(), { prenom: 'Fantôme' });
+verifier('sans aucun cœur : 403', r.status === 403, r);
+r = await profil(a, { prenom: '  Léa   Rose ' });
+verifier('le prénom seul suffit', r.status === 200 && JSON.stringify(await enBase(a)) === '{"prenom":"Léa Rose","email":null,"reseau":null,"pseudo":null}', await enBase(a));
+r = await profil(a, { prenom: 'Léa', email: 'lea@example.org', reseau: 'x', pseudo: '@lea_62' });
+verifier('un second envoi remplace le premier, @ retiré', r.status === 200 && JSON.stringify(await enBase(a)) === '{"prenom":"Léa","email":"lea@example.org","reseau":"x","pseudo":"lea_62"}', await enBase(a));
+for (const [nom, corps] of [['prénom vide', { prenom: '  ' }], ['prénom absent', {}], ['prénom sans lettre', { prenom: '123' }], ['prénom de 31 lettres', { prenom: 'a'.repeat(31) }],
+  ['prénom qui n\'est pas un texte', { prenom: ['Léa'] }], ['e-mail incomplet', { prenom: 'Léa', email: 'lea@example' }], ['pseudo avec un lien', { prenom: 'Léa', reseau: 'x', pseudo: 'x.com/lea' }],
+  ['réseau inconnu', { prenom: 'Léa', reseau: 'myspace', pseudo: 'lea' }]]) {
+  r = await profil(a, corps);
+  verifier(`${nom} : 400`, r.status === 400, r);
+}
+verifier('… et rien n\'a changé', (await enBase(a)).email === 'lea@example.org');
+verifier('origine refusée : 403', (await profil(a, { prenom: 'Léa' }, 'https://ailleurs.example')).status === 403);
+verifier('la page publique ne peut pas relire les prénoms', (await api('/api/profil')).status === 404 && !JSON.stringify((await api('/api/retro')).data).includes('Léa'));
+r = await profil(a, { effacer: true });
+verifier('effacer ses infos ; ses cœurs restent', r.status === 200 && !(await enBase(a)) && await total('ep33') === 2, r);
 
 console.log('\nLimites');
 const ipFoule = '10.0.0.99';
