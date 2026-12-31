@@ -29,6 +29,12 @@
 # page racing-club/ dans main :
 #  1. npx wrangler deploy                                           (ce programme : sinon « Clore le vote » ne ferme rien)
 #  2. npx wrangler deploy -c wrangler.admin.toml                     (le back-office)
+#
+# Instagram et X ensemble (lot L-racing-club-pseudos-flou, DS-045 et DS-046). Mise en ligne, dans cet ordre, AVANT
+# d'intégrer la page racing-club/ dans main :
+#  1. npx wrangler d1 migrations apply racing-club-votes --remote   (migration 0009 : colonnes instagram et x)
+#  2. npx wrangler deploy                                           (ce programme : sinon les pseudos seraient perdus)
+#  3. npx wrangler deploy -c wrangler.admin.toml                     (le back-office)
 name = "racing-club-votes"
 main = "src/index.js"
 compatibility_date = "2026-12-01"

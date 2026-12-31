@@ -90,22 +90,24 @@ await sql(`DELETE FROM retro_bloques WHERE votant = '${bloque}'`);
 verifier('débloqué, il peut voter', (await coeur(bloque, 'ep01')).status === 200);
 await coeur(bloque, 'ep01', false);
 
-console.log('\nQui vote (prénom, e-mail et pseudo facultatifs)');
+console.log('\nQui vote (prénom, e-mail et pseudos facultatifs)');
 const profil = (votant, corps, origine) => api('/api/profil', { methode: 'POST', corps: { votant, ...corps }, ip: '10.0.0.1', origine });
-const enBase = async v => (await sql(`SELECT prenom, email, reseau, pseudo FROM retro_profils WHERE votant = '${v}'`))[0];
+const enBase = async v => (await sql(`SELECT prenom, email, instagram, x FROM retro_profils WHERE votant = '${v}'`))[0];
 r = await profil(randomUUID(), { prenom: 'Fantôme' });
 verifier('sans aucun cœur : 403', r.status === 403, r);
 r = await profil(a, { prenom: '  Léa   Rose ' });
-verifier('le prénom seul suffit', r.status === 200 && JSON.stringify(await enBase(a)) === '{"prenom":"Léa Rose","email":null,"reseau":null,"pseudo":null}', await enBase(a));
-r = await profil(a, { prenom: 'Léa', email: 'lea@example.org', reseau: 'x', pseudo: '@lea_62' });
-verifier('un second envoi remplace le premier, @ retiré', r.status === 200 && JSON.stringify(await enBase(a)) === '{"prenom":"Léa","email":"lea@example.org","reseau":"x","pseudo":"lea_62"}', await enBase(a));
+verifier('le prénom seul suffit', r.status === 200 && JSON.stringify(await enBase(a)) === '{"prenom":"Léa Rose","email":null,"instagram":null,"x":null}', await enBase(a));
+r = await profil(a, { prenom: 'Léa', email: 'lea@example.org', instagram: '@lea.rose', x: '@lea_62' });
+verifier('un second envoi remplace le premier : Instagram et X ensemble, @ retiré', r.status === 200 && JSON.stringify(await enBase(a)) === '{"prenom":"Léa","email":"lea@example.org","instagram":"lea.rose","x":"lea_62"}', await enBase(a));
 for (const [nom, corps] of [['prénom vide', { prenom: '  ' }], ['prénom absent', {}], ['prénom sans lettre', { prenom: '123' }], ['prénom de 31 lettres', { prenom: 'a'.repeat(31) }],
-  ['prénom qui n\'est pas un texte', { prenom: ['Léa'] }], ['e-mail incomplet', { prenom: 'Léa', email: 'lea@example' }], ['pseudo avec un lien', { prenom: 'Léa', reseau: 'x', pseudo: 'x.com/lea' }],
+  ['prénom qui n\'est pas un texte', { prenom: ['Léa'] }], ['e-mail incomplet', { prenom: 'Léa', email: 'lea@example' }], ['pseudo X avec un lien', { prenom: 'Léa', x: 'x.com/lea' }], ['pseudo Instagram avec un lien', { prenom: 'Léa', instagram: 'instagram.com/lea' }],
   ['réseau inconnu', { prenom: 'Léa', reseau: 'myspace', pseudo: 'lea' }]]) {
   r = await profil(a, corps);
   verifier(`${nom} : 400`, r.status === 400, r);
 }
 verifier('… et rien n\'a changé', (await enBase(a)).email === 'lea@example.org');
+r = await profil(a, { prenom: 'Léa', reseau: 'x', pseudo: '@lea_62' });
+verifier('une page d\'avant DS-045 (un seul pseudo) est encore comprise', r.status === 200 && JSON.stringify(await enBase(a)) === '{"prenom":"Léa","email":null,"instagram":null,"x":"lea_62"}', await enBase(a));
 verifier('origine refusée : 403', (await profil(a, { prenom: 'Léa' }, 'https://ailleurs.example')).status === 403);
 verifier('la page publique ne peut pas relire les prénoms', (await api('/api/profil')).status === 404 && !JSON.stringify((await api('/api/retro')).data).includes('Léa'));
 const moi = votant => api('/api/moi', { methode: 'POST', corps: { votant } });

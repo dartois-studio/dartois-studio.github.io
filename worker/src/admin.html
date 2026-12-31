@@ -134,6 +134,11 @@ main{padding:26px 32px 72px;min-width:0;max-width:1320px;width:100%}
 .cl .ti button{all:unset;cursor:pointer;font-weight:600;font-size:15px;display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cl .ti button:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:3px}
 .cl .ti small{display:block;color:var(--fg2);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Classement masqué : flouté comme le solde d'une appli de banque, sur un faux classement (voir leurre) */
+#cCherche:disabled{opacity:.45}
+.flou .vig{filter:blur(18px);clip-path:inset(0 round 8px)}
+.flou .cl .vig{filter:blur(7px);clip-path:inset(0 round 6px)}
+.flou :is(.pdt b,.pdt .c,.pdt small,.ti button,.ti small,td.co,td.pc,.l span){filter:blur(6px)}
 .jauge{height:8px;border-radius:0 4px 4px 0;background:var(--gold);min-width:2px}
 .lim td{padding:16px 10px 7px;color:var(--fg2);font-weight:500;border-bottom-color:var(--line2)}
 
@@ -585,7 +590,7 @@ function peindreMasque(){
 document.addEventListener('click', ev => {
   if (!ev.target.closest('[data-masquer]')) return;
   MASQUE = !MASQUE; localStorage.setItem('back-office-masque', MASQUE ? 'oui' : 'non');
-  peindreMasque();
+  peindreMasque(); LEURRE = null;
   // Les trois écrans, pas seulement celui qu'on voit : revenir sur l'un d'eux ne doit rien laisser paraître.
   peindreClassement(); if (LU) afficher();
   if (ONGLET === 'visuels') rendreVisuels(); else $('#vGal').innerHTML = '';
@@ -617,22 +622,35 @@ function avisHtml(){
   return change.length ? `<div class="avis att">${ic('info')}<span><b>Podium à vérifier.</b> Avec un seul cœur par adresse internet, il changerait : ${change.map(a => `${esc(a.titre)} passerait ${rang(autre(a))}`).join(', ')}. Regarde les adresses partagées dans <a class="lien" href="#votants">Votants</a>.</span></div>` : '';
 }
 
+// Masqué, l'écran montre un faux classement flouté : affiches mélangées et cœurs inventés. Une affiche se reconnaît à ses
+// couleurs même floutée : flouter le vrai classement donnerait le podium à qui regarde l'écran partagé (DS-046).
+let LEURRE = null;
+function leurre(){
+  if (LEURRE) return LEURRE;
+  const l = [...RETRO.affiches];
+  for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; }
+  return LEURRE = l.map((a, i) => ({ ...a, r: i + 1, ex: false, n: Math.round(150 * .95 ** i) + l.length - i, pc: 60 * .95 ** i }));
+}
+
 function peindreClassement(){
   if (!RETRO) return;
-  const l = RETRO.affiches;
+  let l = RETRO.affiches;
   const auj = new Intl.DateTimeFormat('en-CA', { timeZone:'Europe/Paris', year:'numeric', month:'2-digit', day:'2-digit' }).format(new Date());
   const duJour = l.reduce((s, a) => s + (a.jours[auj] || 0), 0);
   $('#cResume').innerHTML = `<b>${nombre(RETRO.votants)}</b> votant${s_(RETRO.votants)}, <b>${nombre(RETRO.coeurs)}</b> cœur${s_(RETRO.coeurs)}${duJour ? ` dont ${nombre(duJour)} aujourd'hui` : ''}. Lu à ${heure(RETRO.lu)}.`;
   document.querySelectorAll('[data-etat]').forEach(b => { b.hidden = !GESTES[RETRO.etat].includes(b.dataset.etat); });
   $('#csv').disabled = $('#presenter').disabled = !RETRO.coeurs;
-  $('#cBarre').hidden = MASQUE || !RETRO.coeurs;
-  $('#cAvis').innerHTML = MASQUE ? '' : avisHtml();
-  if (MASQUE) { $('#cListe').innerHTML = masqueHtml('Classement'); return; }
+  $('#cBarre').hidden = !RETRO.coeurs;
+  $('#cCherche').disabled = MASQUE;
+  $('#cAvis').innerHTML = !MASQUE ? avisHtml() : RETRO.coeurs ? `<div class="avis">${ic('cache')}<span><b>Classement masqué.</b> Sous le flou, l'ordre et les cœurs sont inventés : rien à deviner pendant un partage d'écran.</span></div>` : '';
+  // Ni clic, ni sélection, ni lecteur d'écran sur le faux classement.
+  $('#cListe').classList.toggle('flou', MASQUE); $('#cListe').inert = MASQUE;
   if (!RETRO.coeurs) { $('#cListe').innerHTML = '<div class="vacant"><b>Pas encore de cœur</b><p>Le classement se remplit dès que le public vote sur dartois.studio/racing-club.</p></div>'; return; }
   document.querySelectorAll('#cVue button').forEach(b => b.setAttribute('aria-pressed', b.dataset.vue === VUE));
-  const q = sansAccent($('#cCherche').value.trim());
+  if (MASQUE) l = leurre();
+  const q = MASQUE ? '' : sansAccent($('#cCherche').value.trim());
   const garde = a => !q || sansAccent(`${a.titre} ${a.nom} ${a.match}`).includes(q);
-  if (VUE === 'mois') return peindreMois(garde);
+  if (VUE === 'mois') return peindreMois(l, garde, q);
   const max = l[0].n;
   const ligne = a => `<tr class="lg" data-id="${a.id}"><td class="rg num">${a.r || ''}</td><td class="im"><img class="vig" src="${IMG}p/${a.id}.webp" alt="" loading="lazy" width="104" height="58"></td>
     <td class="ti"><button type="button">${esc(a.titre)}</button><small>${a.ex ? 'Ex aequo · ' : ''}${esc(sous(a))}</small></td>
@@ -652,10 +670,10 @@ function peindreClassement(){
 }
 
 // Le ou les coups de cœur de chaque mois, comme la page publique après la révélation.
-function peindreMois(garde){
+function peindreMois(affiches, garde, q){
   $('#cListe').innerHTML = `<div class="mois">${nomsMois.map((m, i) => {
-    const l = RETRO.affiches.filter(a => +a.date.slice(5, 7) === i + 1), max = Math.max(0, ...l.map(a => a.n)), top = l.filter(a => max && a.n === max && garde(a));
-    if (!top.length && $('#cCherche').value.trim()) return '';
+    const l = affiches.filter(a => +a.date.slice(5, 7) === i + 1), max = Math.max(0, ...l.map(a => a.n)), top = l.filter(a => max && a.n === max && garde(a));
+    if (!top.length && q) return '';
     return `<section class="mo"><h2>${m}${top.length > 1 ? ' <span class="doux">ex aequo</span>' : ''}</h2>${top.length ? top.map(a => `<button type="button" data-id="${a.id}"><img class="vig" src="${IMG}${a.id}.webp" alt="" loading="lazy" width="480" height="270"><span class="l"><span>${esc(a.titre)}</span><span class="num doux">${nombre(a.n)} ♥, ${rang(a.r)} au général</span></span></button>`).join('')
       : `<p>${l.length ? 'Pas encore de cœur' : 'Pas d\'émission'}</p>`}</section>`; }).join('') || '<div class="vacant"><b>Aucun coup de cœur trouvé</b><p>La recherche ne porte ici que sur l\'affiche en tête de chaque mois.</p></div>'}</div>`;
 }
@@ -802,9 +820,10 @@ let VOTANTS = [], LU = false, LETTRE = null, FILTRE = 'tous';
 const choisis = new Set();
 const nomDe = v => v.prenom || `le votant ${court(v.id)}`;
 const maj = t => t[0].toUpperCase() + t.slice(1);
-// L'e-mail et le pseudo donnés par le votant : rien ne prouve qu'ils sont à lui.
-const contact = v => MASQUE ? (v.email || v.pseudo ? '<span class="doux">masqué</span>' : '') : [v.email && `<a href="mailto:${esc(encodeURIComponent(v.email).replace('%40', '@'))}">${esc(v.email)}</a>`,
-  v.pseudo && `<a href="https://${v.reseau === 'x' ? 'x.com' : 'www.instagram.com'}/${encodeURIComponent(v.pseudo)}" target="_blank" rel="noopener noreferrer">@${esc(v.pseudo)}</a> <span class="doux">${v.reseau === 'x' ? 'X' : 'Insta'}</span>`]
+// L'e-mail et les pseudos donnés par le votant : rien ne prouve qu'ils sont à lui.
+const RESEAUX = [['instagram', 'www.instagram.com', 'Insta'], ['x', 'x.com', 'X']];
+const contact = v => MASQUE ? (v.email || v.instagram || v.x ? '<span class="doux">masqué</span>' : '') : [v.email && `<a href="mailto:${esc(encodeURIComponent(v.email).replace('%40', '@'))}">${esc(v.email)}</a>`,
+  ...RESEAUX.map(([r, site, nom]) => v[r] && `<a href="https://${site}/${encodeURIComponent(v[r])}" target="_blank" rel="noopener noreferrer">@${esc(v[r])}</a> <span class="doux">${nom}</span>`)]
   .filter(Boolean).join(', ');
 const FILTRES = [['tous', 'Tous', v => !v.bloque], ['nommes', 'Avec prénom', v => v.prenom], ['adresse', 'Adresse partagée', v => v.adresses.length], ['bloques', 'Bloqués', v => v.bloque]];
 
@@ -860,7 +879,7 @@ async function charger(){
 
 const visibles = () => {
   const q = sansAccent($('#vCherche').value.trim().replace(/^@/, '')), f = FILTRES.find(x => x[0] === FILTRE)[2];
-  return trier(VOTANTS.filter(v => f(v) && (!LETTRE || v.adresses.includes(LETTRE)) && (!q || sansAccent([v.prenom, v.email, v.pseudo, v.id].filter(Boolean).join(' ')).includes(q))));
+  return trier(VOTANTS.filter(v => f(v) && (!LETTRE || v.adresses.includes(LETTRE)) && (!q || sansAccent([v.prenom, v.email, v.instagram, v.x, v.id].filter(Boolean).join(' ')).includes(q))));
 };
 
 function afficher(){

@@ -577,7 +577,8 @@ figcaption a:not([href]):hover{text-decoration:none}
     <div class="pfc"><p><b>Laisser un contact</b> · facultatif</p>
       <div class="pfr"><button type="button" data-plus="email">E-mail</button><button type="button" data-plus="instagram">Instagram</button><button type="button" data-plus="x">X</button></div>
       <input name="email" type="email" maxlength="120" placeholder="Ton e-mail" aria-label="Ton e-mail" autocomplete="email" inputmode="email" hidden>
-      <input name="pseudo" type="text" maxlength="31" autocomplete="off" autocapitalize="none" spellcheck="false" hidden></div>
+      <input name="instagram" type="text" maxlength="31" placeholder="@tonpseudo sur Instagram" aria-label="Ton pseudo Instagram" autocomplete="off" autocapitalize="none" spellcheck="false" hidden>
+      <input name="x" type="text" maxlength="31" placeholder="@tonpseudo sur X" aria-label="Ton pseudo X" autocomplete="off" autocapitalize="none" spellcheck="false" hidden></div>
     <p class="pfe" role="alert" hidden></p>
     <p class="pfn">Le contact sert seulement à te recontacter. Tout reste entre toi et l'équipe du podcast, jamais publié. Effaçable depuis l'écran de ton vote, jusqu'à la révélation.</p>
     <div class="pfb"><button class="btn or" type="submit">Valider</button><button class="pft" type="button" data-tard>Plus tard</button></div>
@@ -802,13 +803,13 @@ function coeur(id, cad, seulementAjouter){
     }
   });
 }
-// ——— Qui vote : le prénom, un e-mail et un pseudo facultatifs (demande de Guillaume du 31/12/2026) ———
+// ——— Qui vote : le prénom, un e-mail et des pseudos facultatifs (demande de Guillaume du 31/12/2026) ———
 // La fenêtre s'ouvre une fois, un instant après un ♥ (le premier, ou le prochain pour qui avait déjà voté) : le ♥ est
 // déjà compté. « Plus tard » ne la rouvre plus d'elle-même ; un lien reste sur « Ton vote ». Ce navigateur garde les
 // réponses pour pouvoir les corriger ; en ligne, seul le back-office les lit.
 const profil = $('.profil'), CLE_PROFIL = 'racing-club-retro-profil';
 let QUI = null, plusTard = false, demande = 0;
-try { const q = JSON.parse(localStorage.getItem(CLE_PROFIL)); if (q && q.plusTard) plusTard = true; else if (q && typeof q.prenom === 'string') QUI = q; } catch {}
+try { const q = JSON.parse(localStorage.getItem(CLE_PROFIL)); if (q && q.plusTard) plusTard = true; else if (q && typeof q.prenom === 'string') { QUI = q; if (q.pseudo && q.reseau) { q[q.reseau] = q.pseudo; delete q.pseudo; } } } catch {}   // gardé avant DS-045 : un seul pseudo, avec son réseau
 const garderProfil = v => { try { localStorage.setItem(CLE_PROFIL, JSON.stringify(v)); } catch {} };
 const quiHtml = () => MODE !== 'v' ? QUI ? `<button class="qui" type="button" data-qui>Tu as voté en tant que ${esc(QUI.prenom)} · effacer mes infos</button>` : '' : `<button class="qui" type="button" data-qui>${QUI ? `Tu votes en tant que ${esc(QUI.prenom)} · modifier` : 'Dis-nous qui tu es'}</button>`;
 function demanderProfil(){
@@ -821,24 +822,22 @@ function erreurProfil(t, champ){
   $$('input', profil).forEach(i => i.removeAttribute('aria-invalid'));
   if (champ) { const i = $(`[name=${champ}]`, profil); i.setAttribute('aria-invalid', true); i.focus(); }
 }
-// Le contact : chaque bouton ouvre son champ, ou le referme et l'oublie. Un seul pseudo, Instagram ou X.
-let email = false, reseau = '';
-function montrerContact(){
-  const f = $('form', profil).elements;
-  $$('[data-plus]', profil).forEach(b => b.setAttribute('aria-pressed', b.dataset.plus === 'email' ? email : b.dataset.plus === reseau));
-  f.email.hidden = !email; f.pseudo.hidden = !reseau;
-  f.pseudo.placeholder = reseau === 'x' ? '@tonpseudo sur X' : '@tonpseudo sur Instagram'; f.pseudo.setAttribute('aria-label', reseau === 'x' ? 'Ton pseudo X' : 'Ton pseudo Instagram');
+// Le contact : chaque bouton ouvre son champ, ou le referme et l'oublie. Les trois peuvent être ouverts ensemble (DS-045).
+function montrerContact(b, ouvert){
+  const champ = $('form', profil).elements[b.dataset.plus];
+  champ.hidden = !ouvert; b.setAttribute('aria-pressed', ouvert);
+  return champ;
 }
 $('.pfr', profil).addEventListener('click', ev => {
   const b = ev.target.closest('[data-plus]'); if (!b) return;
-  const f = $('form', profil).elements, q = b.dataset.plus, champ = q === 'email' ? f.email : f.pseudo;
-  if (q === 'email') email = !email; else reseau = reseau === q ? '' : q;
-  erreurProfil(); montrerContact(); if (champ.hidden) { champ.value = ''; b.focus(); } else champ.focus();
+  const champ = montrerContact(b, b.getAttribute('aria-pressed') !== 'true');
+  erreurProfil(); if (champ.hidden) { champ.value = ''; b.focus(); } else champ.focus();
 });
 function ouvrirProfil(){
   const f = $('form', profil).elements, q = QUI || {};
-  f.prenom.value = q.prenom || ''; f.email.value = q.email || ''; f.pseudo.value = q.pseudo ? '@' + q.pseudo : '';
-  email = !!q.email; reseau = q.pseudo ? q.reseau : ''; montrerContact();
+  f.prenom.value = q.prenom || ''; f.email.value = q.email || '';
+  for (const r of ['instagram', 'x']) f[r].value = q[r] ? '@' + q[r] : '';
+  $$('[data-plus]', profil).forEach(b => montrerContact(b, !!q[b.dataset.plus]));
   // Vote clos : le programme refuse un prénom, mais ce qui a été donné reste effaçable jusqu'à la révélation, comme promis.
   $('.pfs', profil).hidden = !!QUI && MODE === 'v';
   $('.pfs', profil).textContent = MODE === 'v' ? 'Ton cœur est compté. Dis-nous qui vote\u00a0!' : 'Le vote est clos : tu ne peux plus les modifier, seulement les effacer.'; $('.pfx', profil).hidden = !QUI; $('[data-tard]', profil).textContent = QUI ? 'Annuler' : 'Plus tard';
@@ -877,11 +876,14 @@ async function envoyerProfil(corps, fait){
 }
 $('form', profil).addEventListener('submit', async ev => {
   ev.preventDefault();
-  const f = ev.target.elements, prenom = f.prenom.value.replace(/\s+/g, ' ').trim(), mail = f.email.value.trim(), pseudo = f.pseudo.value.trim().replace(/^@/, '');
+  const f = ev.target.elements, prenom = f.prenom.value.replace(/\s+/g, ' ').trim(), mail = f.email.value.trim();
   if (!/\p{L}/u.test(prenom)) return erreurProfil('Il manque ton prénom.', 'prenom');
   if (mail && !/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>".]{2,}$/.test(mail)) return erreurProfil('Cet e-mail a l\'air incomplet.', 'email');
-  if (pseudo && !/^[A-Za-z0-9._]{1,30}$/.test(pseudo)) return erreurProfil('Juste le pseudo : lettres, chiffres, points et tirets bas.', 'pseudo');
-  const q = { prenom, email: mail, reseau: pseudo ? reseau : '', pseudo };
+  const q = { prenom, email: mail };
+  for (const r of ['instagram', 'x']) {
+    q[r] = f[r].value.trim().replace(/^@/, '');
+    if (q[r] && !/^[A-Za-z0-9._]{1,30}$/.test(q[r])) return erreurProfil('Juste le pseudo : lettres, chiffres, points et tirets bas.', r);
+  }
   if (await envoyerProfil(q, () => { QUI = q; garderProfil(q); })) toast(`Merci ${prenom} !`);
 });
 $('.pfx', profil).addEventListener('click', async () => {

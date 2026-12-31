@@ -76,7 +76,7 @@ async function votants(env) {
   const [coeurs, bloques, profils] = await env.DB.batch([
     env.DB.prepare('SELECT votant, ip, cree FROM retro_coeurs'),
     env.DB.prepare('SELECT votant, cree FROM retro_bloques'),
-    env.DB.prepare('SELECT votant, prenom, email, reseau, pseudo, modifie FROM retro_profils'),
+    env.DB.prepare('SELECT votant, prenom, email, instagram, x, modifie FROM retro_profils'),
   ]);
   const parVotant = new Map(), parAdresse = new Map();
   for (const c of coeurs.results) {
@@ -105,7 +105,7 @@ async function votants(env) {
     const partagees = [...ips].filter(ip => parAdresse.get(ip).size > 1);
     for (const ip of partagees) if (!lettres.has(ip)) lettres.set(ip, lettre(lettres.size));
     return {
-      ...v, prenom: null, email: null, reseau: null, pseudo: null, ...profil.get(v.id), bloque: bloque.has(v.id),
+      ...v, prenom: null, email: null, instagram: null, x: null, ...profil.get(v.id), bloque: bloque.has(v.id),
       adresses: partagees.map(ip => lettres.get(ip)).sort(),
       memeAdresse: Math.max(0, ...partagees.map(ip => parAdresse.get(ip).size)),
     };
@@ -128,11 +128,11 @@ async function votant(env, id) {
   const [coeurs, bloque, profil] = await env.DB.batch([
     env.DB.prepare('SELECT affiche, cree FROM retro_coeurs WHERE votant = ? ORDER BY cree').bind(id),
     env.DB.prepare('SELECT cree FROM retro_bloques WHERE votant = ?').bind(id),
-    env.DB.prepare('SELECT prenom, email, reseau, pseudo FROM retro_profils WHERE votant = ?').bind(id),
+    env.DB.prepare('SELECT prenom, email, instagram, x FROM retro_profils WHERE votant = ?').bind(id),
   ]);
   if (!coeurs.results.length && !bloque.results.length && !profil.results.length) throw new Refus(404, 'votant inconnu');
   return {
-    votant: { id, bloque: bloque.results.length > 0, prenom: null, email: null, reseau: null, pseudo: null, ...profil.results[0] },
+    votant: { id, bloque: bloque.results.length > 0, prenom: null, email: null, instagram: null, x: null, ...profil.results[0] },
     coeurs: coeurs.results.map(c => ({ ...c, nom: nomAffiche(c.affiche), titre: EMISSIONS[c.affiche]?.titre || nomAffiche(c.affiche) })),
   };
 }

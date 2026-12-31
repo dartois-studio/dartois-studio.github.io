@@ -122,11 +122,11 @@ verifier('fiche d\'un inconnu (404)', (await admin('/api/votant?id=' + randomUUI
 /* ------------------------------------------------------------------ */
 console.log('\nPrénom et contact');
 const profil = (votant, corps) => appel(VOTES, '/api/profil', { corps: { votant, ...corps }, origine: ORIGINE, ip: '203.0.113.1' });
-await profil(lea, { prenom: 'Léa', email: 'lea@example.org', reseau: 'instagram', pseudo: 'lea_62' });
+await profil(lea, { prenom: 'Léa', email: 'lea@example.org', instagram: 'lea_62', x: 'lea_x' });
 await profil(spam, { prenom: '<b>Spam</b>' });
 const lp = (await admin('/api/votants')).data;
 const pl = lp.votants.find(v => v.id === lea);
-verifier('la liste donne prénom, e-mail et pseudo', pl.prenom === 'Léa' && pl.email === 'lea@example.org' && pl.reseau === 'instagram' && pl.pseudo === 'lea_62' && pl.coeurs === 2, pl);
+verifier('la liste donne prénom, e-mail et les deux pseudos', pl.prenom === 'Léa' && pl.email === 'lea@example.org' && pl.instagram === 'lea_62' && pl.x === 'lea_x' && pl.coeurs === 2, pl);
 verifier('… et un votant sans prénom reste là', lp.votants.find(v => v.id === tom).prenom === null);
 verifier('la fiche aussi', (await admin('/api/votant?id=' + lea)).data.votant.prenom === 'Léa');
 verifier('sans session, rien ne sort (401)', (await appel(ADMIN, '/api/votants', { cookie: '' })).status === 401);
