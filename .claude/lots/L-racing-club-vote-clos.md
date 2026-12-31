@@ -1,8 +1,8 @@
 # L-racing-club-vote-clos · Racing Club — clore le vote avant la révélation
 
-_dartois-studio — page de lot dérivée de `suivi.json` le 31/12/2026 18:23. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
+_dartois-studio — page de lot dérivée de `suivi.json` le 31/12/2026 18:32. **Ne pas éditer** : régénérer avec `.claude\generate-suivi.ps1`. Les autres lots : `.claude/suivi-actif.md`._
 
-_Mergé — à déployer · Moyen · branche `claude/gracious-chatelet-894999` · 0 ticket(s) ouvert(s) · 100 % fait (2/2 points)_
+_Mergé — à déployer · Moyen · branche `claude/gracious-chatelet-894999` · PR #26 (ouverte) · 0 ticket(s) ouvert(s) · 100 % fait (2/2 points)_
 
 Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → **[ Intégré (merge) ]** → Déployé (déploiement) → Terminé
 

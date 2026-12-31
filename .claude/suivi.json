@@ -709,7 +709,9 @@
       "model": "Opus 5.6",
       "difficulty": "Moyen",
       "captures": [],
-      "updated": "2026-12-31T17:22:59.261Z"
+      "updated": "2026-12-31T17:32:43.453Z",
+      "pr": 26,
+      "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/26"
     }
   ],
   "categories": [
@@ -1449,7 +1451,7 @@
       "name": "Racing Club — le back-office refait autour du classement",
       "goal": "Voir d'un coup d'œil quelles vignettes gagnent, et montrer le classement global en fin d'émission. Le lot se clôt quand le back-office est redéployé.",
       "order": 18,
-      "status": "Mergé — à déployer",
+      "status": "Déployé",
       "difficulty": "Difficile",
       "decisions": [
         {
@@ -1468,7 +1470,7 @@
       "branch": "lot/racing-club-back-office",
       "pr": 25,
       "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/25",
-      "prState": "open"
+      "prState": "merged"
     },
     {
       "id": "L-racing-club-vote-clos",
@@ -1499,7 +1501,10 @@
           "txt": "Texte public du vote clos validé par Guillaume : « Le vote est clos. Merci à tous ceux qui ont mis des cœurs ! Le résultat sera révélé dans une prochaine émission. » Pas de date annoncée."
         }
       ],
-      "branch": "claude/gracious-chatelet-894999"
+      "branch": "claude/gracious-chatelet-894999",
+      "pr": 26,
+      "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/26",
+      "prState": "open"
     }
   ],
   "defaults": {
@@ -1630,5 +1635,5 @@
     },
     "extensions": []
   },
-  "savedAt": "2026-12-31T17:22:59.261Z"
+  "savedAt": "2026-12-31T17:32:43.453Z"
 }
