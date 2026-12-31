@@ -41,7 +41,7 @@
 - Le navigateur intégré de Claude garde un pointeur de souris : le téléphone couché n'y passe pas en `.tel` (relevé le
   22/12/2026). L'essayer sur une copie de la page sans `(pointer: coarse)`, puis faire essayer Guillaume.
 - Pour voir le résultat révélé (Top 10, couronnes, ex aequo) sans cliquer 47 cœurs : poser des cœurs par
-  `POST /api/coeur` avec plusieurs votants, puis révéler dans le back-office local (onglet « Rétro 2026 ») ;
+  `POST /api/coeur` avec plusieurs votants, puis révéler dans le back-office local (écran « Classement ») ;
   « Revenir au vote » ensuite.
 
 - La page parle au programme des votes en ligne (base D1 réelle) : un clic de vote y écrit vraiment.
@@ -58,7 +58,9 @@
 - Le back-office (DS-009) est un second programme sur la même base : `npm run admin:dev` dans `worker/`
   (port 8788), puis `http://127.0.0.1:8788/`, mot de passe local `essai-local-du-back-office`. En ligne,
   le mot de passe est le secret `MOT_DE_PASSE`, posé par Guillaume seul : ne jamais le demander.
-  Son onglet Votants montre les votants des ♥ (retirer, bloquer, nouveaux votants par jour).
+  Écrans : `#classement` (accueil), `#votants`, `#visuels` ; « Présenter » ouvre le classement en plein écran (à essayer
+  par Guillaume dans Chrome ou Edge). Titres et matchs viennent de `racing-club/2026/donnees.js`, embarqué au déploiement :
+  une émission ajoutée demande de redéployer le back-office. Son écran Votants montre les votants des ♥ (retirer, bloquer, nouveaux votants par jour).
   Vérifications : `npm run essai`, `npm run retro:essai`, `npm run admin:essai` (les deux programmes lancés ;
   elles vident les cœurs de la base d'essai locale), `npm run connexion:essai`.
 - Arrêter la tâche de fond qui a lancé `npm run dev` ne tue pas wrangler : son `node.exe` (wrangler
@@ -66,7 +68,7 @@
   le `node.exe` parent par son numéro, puis vérifier le port, avant de relancer ou d'appliquer une
   migration locale.
 - Adresse d'essai de la rétro : `http://localhost:8080/racing-club/?api=http://127.0.0.1:8787#2026`. Ses cœurs
-  se lisent et se révèlent dans le back-office local, onglet « Rétro 2026 ». Ce navigateur garde ses cœurs
+  se lisent et se révèlent dans le back-office local, écran « Classement ». Ce navigateur garde ses cœurs
   (`racing-club-retro-coeurs`) et son votant (`racing-club-retro-votant`).
 - Sans `?api=`, une page servie sur `http://localhost:8080` parle au programme des votes en ligne, qui la
   refuse (CORS, relevé le 13/12/2026 sur la rétro) : rien ne s'y écrit, et les erreurs CORS de la console

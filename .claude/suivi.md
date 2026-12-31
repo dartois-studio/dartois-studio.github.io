@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 31/12/2026 13:55:11 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 31/12/2026 15:38:28 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -9,12 +9,12 @@ _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticke
 | Statut | P0 | P1 | P2 | P3 | Total |
 |---|---:|---:|---:|---:|---:|
 | À faire | 0 | 0 | 0 | 0 | 0 |
-| En cours | 0 | 0 | 0 | 0 | 0 |
+| En cours | 0 | 3 | 0 | 0 | 3 |
 | En PR | 0 | 0 | 0 | 0 | 0 |
 | Fait | 0 | 3 | 35 | 0 | 38 |
 | Parké | 0 | 0 | 0 | 0 | 0 |
 | Abandonné | 0 | 0 | 0 | 0 | 0 |
-| **Total** | 0 | 3 | 35 | 0 | **38** |
+| **Total** | 0 | 6 | 35 | 0 | **41** |
 
 ## Par lot
 
@@ -252,10 +252,44 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Pro
 - DS-039 · P2 · **Fait** · _UI & UX_ — Racing Club : les émissions s'ouvrent dans un nouvel onglet · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Facile** · Conseillé **Haiku 4.5** · PR #18
 - DS-040 · P2 · **Fait** · _UI & UX_ — Racing Club : la phrase de mai raconte le mois · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Facile** · Conseillé **Haiku 4.5** · PR #19
 
+### Racing Club — le back-office refait autour du classement — 3
+_Objectif : Voir d'un coup d'œil quelles vignettes gagnent, et montrer le classement global en fin d'émission. Le lot se clôt quand le back-office est redéployé._
+_statut : En cours · branche `lot/racing-club-back-office`_
+Parcours : **[ Modifié ]** → Rangé (commit) → Envoyé (push) → Proposé (PR) → Intégré (merge) → Déployé (déploiement) → Terminé
+> 📌 2026-12-31 — « Présenter » montre le classement dans l'émission sans rien ouvrir au public ; « Révéler au public » reste un geste à part. La page publique ne change pas : Top 10 et coup de cœur de chaque mois, comme décidé le 14/12/2026.
+> 📌 2026-12-31 — Le masquage est un choix retenu par le navigateur, pas un écran caché à chaque ouverture : voir le classement est l'usage principal.
+> 📌 2026-12-31 — Pas de migration de base. Mise en ligne : npx wrangler deploy -c wrangler.admin.toml depuis worker/, par Guillaume.
+- DS-041 · P1 · **En cours** · _Feature_ — Back-office : l'écran Classement, avec les vignettes · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Difficile** · Conseillé **Opus 5.5**
+- DS-042 · P1 · **En cours** · _Feature_ — Back-office : présenter le classement en plein écran · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Difficile** · Conseillé **Opus 5.5**
+- DS-043 · P1 · **En cours** · _UI & UX_ — Back-office : Votants et Visuels refaits, bouton Masquer · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Moyen** · Conseillé **Sonnet 5.5**
+
 ### Sans lot (backlog non planifié) — 1
 - DS-031 · P1 · **Fait** · _Feature_ — Racing Club : poser le lien YouTube du Top 5 · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Facile** · Conseillé **Haiku 4.5** · PR #17
 
 ## Détail par statut
+
+### En cours (3)
+
+#### DS-041 · Feature · P1 · 
+**Back-office : l'écran Classement, avec les vignettes**
+
+Accueil du back-office : podium en grand, les 50 affiches classées (vignette, titre, match, ♥, part des votants, ex aequo), coup de cœur mois par mois, recherche, fiche avec ♥ par jour, export pour tableur. Contrôle « un ♥ par adresse internet », qui signale si le podium en changerait, sans toucher au résultat. Titres et matchs lus dans racing-club/2026/donnees.js (worker/src/emissions.js), sans copie.
+
+<sub>créé le 2026-12-31T14:38:27.641Z · Codé avec Claude Code · Modèle Opus 5.6 · Difficulté Difficile · Conseillé Opus 5.5</sub>
+
+#### DS-042 · Feature · P1 · 
+**Back-office : présenter le classement en plein écran**
+
+Pour la fin de l'émission : un rang par appui, ex aequo ensemble, du Top 10, 5 ou 3 jusqu'à la première, puis les 50 affiches sur un écran. Images et ♥ chargés avant le départ : rien ne change en route. Reste à essayer par Guillaume dans Chrome ou Edge : le vrai plein écran, absent du navigateur intégré de Claude.
+
+<sub>créé le 2026-12-31T14:38:27.641Z · Codé avec Claude Code · Modèle Opus 5.6 · Difficulté Difficile · Conseillé Opus 5.5</sub>
+
+#### DS-043 · UI & UX · P1 · 
+**Back-office : Votants et Visuels refaits, bouton Masquer**
+
+Barre latérale, table dense avec recherche et filtres, fiche à droite, retraits plus discrets avec la liste des votants touchés ; changer de filtre vide la sélection. « Masquer » cache classement, visuels et contacts avant un partage d'écran. Images PNG des visuels identiques à avant (9 comparées à l'octet près).
+
+<sub>créé le 2026-12-31T14:38:27.641Z · Codé avec Claude Code · Modèle Opus 5.6 · Difficulté Moyen · Conseillé Sonnet 5.5</sub>
 
 ### Fait (38)
 

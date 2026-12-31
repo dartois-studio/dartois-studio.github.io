@@ -85,3 +85,5 @@ const MOIS = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août'
 const MOIS_COURTS = ['Janv.','Févr.','Mars','Avril','Mai','Juin','Juil.','Août','Sept.','Oct.','Nov.','Déc.'];   // la frise sur PC
 const IDS_MOIS = ['janvier','fevrier','mars','avril','mai','juin','juillet','aout','septembre','octobre','novembre','decembre'];
 const COUL = [['#101010'],['#A71B1C'],['#161311'],['#F6D40C','#111',1],['#A71B1C'],['#f7f1e6','#111',1],['#101010'],['#A71B1C'],['#F6D40C','#111',1],['#161311'],['#A71B1C'],['#101010']];
+// Le back-office (worker/src/emissions.js) lit cette même liste ; dans la page, « module » n'existe pas et la ligne ne fait rien.
+if (typeof module === 'object') module.exports = { D, X, MOIS };

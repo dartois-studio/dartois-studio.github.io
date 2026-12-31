@@ -79,6 +79,7 @@ console.log('\nLa page et la porte');
 const page = await fetch(ADMIN + '/', { headers: { Cookie: SESSION } });
 const pageTexte = await page.text();
 verifier('la page du back-office s\'ouvre', page.status === 200 && /Qui a voté/.test(pageTexte));
+verifier('… avec le classement et la présentation (DS-041, DS-042)', /data-onglet="classement"/.test(pageTexte) && /id="presenter"/.test(pageTexte));
 verifier('… sans onglet Miniatures ni bascule des duels', !/data-onglet="miniatures"/.test(pageTexte) && !/s'ouvre sur les duels/.test(pageTexte));
 verifier('… avec l\'onglet Visuels (DS-020) et son style recopié dans les images', /data-onglet="visuels"/.test(pageTexte) && /<style id="cssVisuel">/.test(pageTexte));
 for (const chemin of ['/api/miniatures', '/api/youtube', '/img/ep04-00000000.webp']) {
@@ -165,6 +166,14 @@ verifier('sans session, la révélation aussi (401)', (await appel(ADMIN, '/api/
 rt = (await admin('/api/retro')).data;
 verifier('avant la révélation, le back-office voit les totaux', rt.revelation === false && rt.coeurs === 3 && rt.votants === 2 && rt.affiches.length === 50
   && rt.affiches[0].id === 'ep33' && rt.affiches[0].n === 2 && rt.affiches[0].nom === 'Épisode 33' && rt.affiches[1].nom === 'Ligue des champions · J2', rt);
+const e33 = rt.affiches[0], ldc2 = rt.affiches[1];
+verifier('… avec le titre, le match et la date de l\'émission (DS-041)', e33.titre === 'GOAT !' && e33.match === 'ESTAC vs RC Lens' && e33.date === '2026-10-19' && ldc2.titre === 'Ligue des champions · J2', e33);
+verifier('… toutes les affiches ont leur émission', rt.affiches.every(a => a.date && a.match && a.titre));
+verifier('… les cœurs par jour (heure de Paris) et les adresses différentes', JSON.stringify(e33.jours) === JSON.stringify({ [jourParis]: 2 }) && e33.adresses === 1 && ldc2.adresses === 1, e33);
+verifier('… sans l\'empreinte des adresses', !JSON.stringify(rt).includes('"ip'));
+await coeur(autre, 'ldc6', '203.0.113.7'); await coeur(autre, 'ep02', '203.0.113.7');
+verifier('… à égalité, la plus ancienne d\'abord, comme la page publique', (await admin('/api/retro')).data.affiches.slice(1, 4).map(a => a.id).join() === 'ep02,ldc2,ldc6');
+await coeur(autre, 'ldc6', '203.0.113.7', false); await coeur(autre, 'ep02', '203.0.113.7', false);
 verifier('… le public, non', !('coeurs' in (await appel(VOTES, '/api/retro')).data));
 verifier('révélation depuis un autre site refusée (403)', (await admin('/api/retro/revelation', { revelation: true }, { origine: 'https://pirate.example' })).status === 403);
 verifier('révélation mal formée refusée (400)', (await admin('/api/retro/revelation', { revelation: 'oui' })).status === 400);
