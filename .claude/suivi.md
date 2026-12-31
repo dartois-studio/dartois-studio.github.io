@@ -1,6 +1,6 @@
 # Suivi dartois-studio
 
-_Généré le 31/12/2026 13:53:17 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
+_Généré le 31/12/2026 13:55:11 par `.claude\generate-suivi.ps1`. Source de vérité : `suivi.json` — ne pas éditer ce .md à la main._
 
 _Convention : au terme du code, chaque IA renseigne `codedWith` sur chaque ticket avec son nom exact avant tout passage à `Fait`._
 
@@ -233,8 +233,8 @@ Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Pro
 
 ### Racing Club — des affiches plus nettes sur grand écran — 1
 _Objectif : Sur grand écran, des affiches moins agrandies. Le lot se clôt quand la page est en ligne._
-_statut : Mergé — à déployer · branche `lot/racing-club-grandes-images`_
-Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → **[ Intégré (merge) ]** → Déployé (déploiement) → Terminé
+_statut : Déployé · PR #16 (mergée) · branche `lot/racing-club-grandes-images`_
+Parcours : ~~Modifié~~ → ~~Rangé (commit)~~ → ~~Envoyé (push)~~ → ~~Proposé (PR)~~ → ~~Intégré (merge)~~ → ~~Déployé (déploiement)~~ → **[ Terminé ]**
 > 📌 2026-12-25 — Guillaume demande DS-035 sans attendre des exports en 1920 px : les originaux de 1270 px du dossier miniatures servent.
 > 📌 2026-12-25 — Le lot emporte deux retouches de l'écran Merci : Simon rejoint l'équipe (demande de Guillaume), et la marge du téléphone, perdue avec DS-036, revient. Seule la page change : pas de programme des votes à redéployer.
 - DS-035 · P2 · **Fait** · _UI & UX_ — Racing Club : des images plus grandes pour les grands formats · Codé avec **Claude Code** · Modèle **Opus 5.6** · Difficulté **Facile** · Conseillé **Haiku 4.5**

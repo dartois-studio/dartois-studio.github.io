@@ -1327,7 +1327,7 @@
       "name": "Racing Club — des affiches plus nettes sur grand écran",
       "goal": "Sur grand écran, des affiches moins agrandies. Le lot se clôt quand la page est en ligne.",
       "order": 16,
-      "status": "Mergé — à déployer",
+      "status": "Déployé",
       "difficulty": "Facile",
       "decisions": [
         {
@@ -1339,7 +1339,10 @@
           "txt": "Le lot emporte deux retouches de l'écran Merci : Simon rejoint l'équipe (demande de Guillaume), et la marge du téléphone, perdue avec DS-036, revient. Seule la page change : pas de programme des votes à redéployer."
         }
       ],
-      "branch": "lot/racing-club-grandes-images"
+      "branch": "lot/racing-club-grandes-images",
+      "pr": 16,
+      "prUrl": "https://github.com/dartois-studio/dartois-studio.github.io/pull/16",
+      "prState": "merged"
     },
     {
       "id": "L-racing-club-prenom",
@@ -1500,5 +1503,5 @@
     },
     "extensions": []
   },
-  "savedAt": "2026-12-31T13:53:17.000Z"
+  "savedAt": "2026-12-31T13:55:11.000Z"
 }
